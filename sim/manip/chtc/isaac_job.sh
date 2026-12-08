@@ -1,0 +1,30 @@
+#!/bin/bash
+# One Isaac Sim T1 job inside an Isaac Sim 6.0.1 image (ecm-sim-v4.sif, read only): isaac_t1.py over a seed range.
+# usage: isaac_job.sh <run_id> <seeds a-b>     Output: the run folder.
+# Resumable: on eviction HTCondor sends the run folder back (ON_EXIT_OR_EVICT) and returns it on restart;
+# isaac_t1.py skips seeds already in <run>/trials/.
+set -u
+RUN=$1; SEEDS=$2
+T0=$(date +%s); stamp() { echo "[$(date +%T) +$(( $(date +%s) - T0 ))s] $*"; }
+J=$PWD
+export HOME=/tmp/home OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y && mkdir -p $HOME
+for d in cache data logs; do mkdir -p /tmp/isaac-kit-$d; done
+mkdir -p $RUN
+. ./vulkan_user.sh
+# The driver .run carries its own glvnd front ends (libGL, libGLdispatch, libOpenGL, libGLX, libEGL, libGLES*). They are
+# older than the image's and lack _glapi_tls_Current, so libusd_hdx and then the RTX renderer fail to load. Keep only
+# NVIDIA's vendor libraries (libGLX_nvidia, libEGL_nvidia, libnvidia-*), so the image's glvnd dispatches to them.
+rm -f $NVRUN_DIR/libGL.so* $NVRUN_DIR/libGLdispatch.so* $NVRUN_DIR/libOpenGL.so* $NVRUN_DIR/libGLX.so* \
+  $NVRUN_DIR/libEGL.so* $NVRUN_DIR/libGLESv1_CM.so* $NVRUN_DIR/libGLESv2.so*
+python gpumem.py $RUN &  # the container has no nvidia-smi
+VR=$!
+sleep 2; cat $RUN/gpu.txt
+echo "$(date -u +%FT%TZ) start on $(hostname), $(cat $RUN/gpu.txt), $(ls $RUN/trials 2>/dev/null | wc -l) seeds already done" >> $RUN/attempts.log
+cat $RUN/attempts.log
+vulkaninfo --summary 2>/dev/null | grep -m1 deviceName
+stamp "start isaac_t1"
+python isaac_t1.py $RUN --seeds $SEEDS --task pick_place_cube.json --cameras delivery_area.json --predicates . > $RUN/isaac.log 2>&1
+rc=$?; [ -s $RUN/metrics.json ] || rc=3  # Kit can exit 0 after a Python traceback
+stamp "isaac exit $rc"; grep -E "^seed|succeeded|Traceback|Error:|rtx" $RUN/isaac.log | grep -v glinterop | tail -30
+kill $VR 2>/dev/null
+exit $rc

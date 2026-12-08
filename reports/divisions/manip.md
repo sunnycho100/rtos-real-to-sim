@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-06-isaac-t1-bare
+
+Tried: M3, T1 in headless Isaac Sim 6.0.1 with NVIDIA's stock Franka pick-and-place controller and two RTX cameras (a 1280x720 exterior and a 640x480 wrist camera), on a free CHTC L40S instead of Colab or AWS. Same table layout, seeds 0 to 19 and sealed predicates as M1.
+
+Predicted: success rate 0.7 (low 0.4, high 0.95), about 40 sim updates per second, about 3800 MiB of GPU memory.
+
+Observed: 15 of 20 (0.75) at 47.78 updates per second with both cameras recording, 3800 MiB peak GPU memory. Two kinds of miss: three strongly turned cubes (seeds 0, 1 and 16) were never grasped, because the stock controller always closes the hand at the same angle; two cubes (seeds 7 and 19) were carried and set down beside the disc. The blind judge agreed on 19 of 20; it called seed 4 a miss where the predicate passed, a cube right at the disc's edge, inside the predicate's tolerance (the distance is in `trials.jsonl`). The prediction held.
+
+Evidence: one contact sheet per seed in `experiments/manip/20261208-06-isaac-t1-bare/evidence/` (seed 0 shows the missed grasp, seed 7 the short placement), exterior videos under `$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/`.
+
+Decision: keep the Isaac pipeline for M4 (fast enough, and room for a VLA on a 24 GB GPU); drop the stock controller as it stands, since 15 of 20 is under the 16 bar. Next card turns its hand by the cube's yaw, as the MuJoCo skills do. Headless Isaac with RTX cameras now runs free on CHTC: the fix was deleting the old glvnd libraries that the NVIDIA driver installer ships into the container (`sim/manip/chtc/isaac_job.sh`).
+
+Needs from others: none. The Isaac drop counter is unreliable and is not cited.
+
 ## 20261208-02-pi05-libero-spatial
 
 Tried: M2, openpi's pi05_libero checkpoint on LIBERO-Spatial tasks 0 and 1, initial states 0 to 19 each, with openpi's own episode loop (seed 7, replan every 5 steps). Ran on CHTC in our own image, not Colab.

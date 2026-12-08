@@ -1,0 +1,232 @@
+{
+ "observed": {
+  "success_rate": 0.75,
+  "n_success": 15,
+  "sim_updates_per_s": 47.78,
+  "peak_vram_total_mib": 3800,
+  "judge_agree": 19
+ },
+ "prediction_error": 0.05,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_00_sheet.jpg",
+   "sha256": "67a2725b72e9624cc6dd5756d845acfb91a8b8976103a10d1b6514e5dd80e7e1",
+   "what": "seed 0 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_00.mp4",
+   "sha256": "3718d7fe5391324c684b17cdea5941b948e47a425f2cf890f2027598f94580cb",
+   "what": "seed 0 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_01_sheet.jpg",
+   "sha256": "4348553c158df63cd1593c4197c47f88cd974a9f45acdca8a2886b25833896ad",
+   "what": "seed 1 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_01.mp4",
+   "sha256": "0f997a308ecc6f7c56e84175118b3a68215ed9ff2f5115fd90c25a01baf9f6f5",
+   "what": "seed 1 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_02_sheet.jpg",
+   "sha256": "3fe6ce49501106c5b6bd31f84a27a7cc7f9eec43671d77c4b96d51a83a763fc0",
+   "what": "seed 2 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_02.mp4",
+   "sha256": "1a12d22ca8cdad7709e6393d750acc3ffaa87407cb975f5ee66f6275c11ab3fa",
+   "what": "seed 2 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_03_sheet.jpg",
+   "sha256": "368084d5b2961b2361bc5e25759ef06b4e5d9d6f16d2e33346453fc56a600857",
+   "what": "seed 3 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_03.mp4",
+   "sha256": "c8b75f773edf51dd82f9f48f79c6191b5311c4d18b7440ff05ed76ba235954ba",
+   "what": "seed 3 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_04_sheet.jpg",
+   "sha256": "98f238843c7da3e6527fec5b1cdb579d5f1927aad6d72873d9f79b4181e7dc6b",
+   "what": "seed 4 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_04.mp4",
+   "sha256": "73e8e9291f5f8e13a6ff4b2f3756d49cec715ffcbb7eed5446e781c66000aa7d",
+   "what": "seed 4 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_05_sheet.jpg",
+   "sha256": "6ff3e0c0bc1c5efe143da0d7dde2348db6e0a80c71534f9ff01935cc2a6db992",
+   "what": "seed 5 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_05.mp4",
+   "sha256": "7522bb9d5e7a98669dc2108a98347084bb0f83ce0e697588d24a4fb2f04e3b50",
+   "what": "seed 5 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_06_sheet.jpg",
+   "sha256": "da50fbc5b6d2d64976eafc0f5f1617d9b972b35c3cf7c4ce139ab08fb8fefbf9",
+   "what": "seed 6 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_06.mp4",
+   "sha256": "3fe6dc6c456891cc48ecd1b56a198b3734e8880cd629da08ddab63e873147757",
+   "what": "seed 6 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_07_sheet.jpg",
+   "sha256": "4a235c2249c54f9a7ff5daed94eb0f6528cb9e14f5c9da78db0b8ac751a49271",
+   "what": "seed 7 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_07.mp4",
+   "sha256": "af1be37e6df714e426adda3325f3b0ff5ab81d2748767bb10f59f8ebc4b5959b",
+   "what": "seed 7 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_08_sheet.jpg",
+   "sha256": "17bf5d62150dbc792c5d17011bdebc3f323afa7cf9b861411e406ab3ae7cf52c",
+   "what": "seed 8 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_08.mp4",
+   "sha256": "b3518d6573b910d0d28a49470bf0804b10f6a55f4b2d71291115d1f5fce12926",
+   "what": "seed 8 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_09_sheet.jpg",
+   "sha256": "6bfbfe69a891423322b70b8c703b9b73f41435f730350c4bca738317da67a634",
+   "what": "seed 9 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_09.mp4",
+   "sha256": "e5336d0aeebf21b9c9695804da13ed84fc2c1aea7f6f8409e5ff79de18b17af1",
+   "what": "seed 9 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_10_sheet.jpg",
+   "sha256": "58b46ad3a62740bd55a00276e383ee97aa057bcbf258af99debd8e61752e3e9e",
+   "what": "seed 10 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_10.mp4",
+   "sha256": "36ea8a13e0ca4faa815fd9f60971be1769dbd2f3ed23b35ede98e6bdee628215",
+   "what": "seed 10 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_11_sheet.jpg",
+   "sha256": "f5e993e2298f627ab9b6d852d96857b51508f64557936cb8fd1b3a731e06bbfa",
+   "what": "seed 11 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_11.mp4",
+   "sha256": "081165756bf63b3c5d8f19c343eb85e5f670997784e80097f63d3f1d117500fa",
+   "what": "seed 11 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_12_sheet.jpg",
+   "sha256": "a5ecb5d85b9d174d122dc7c67ba7994a71fac9b645a2a7ffc8a679c063824a12",
+   "what": "seed 12 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_12.mp4",
+   "sha256": "28743a73b17287a9840ec363106f27a8f6804b3167457929854ff72607163c96",
+   "what": "seed 12 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_13_sheet.jpg",
+   "sha256": "8fb47dbcc3d189327f70f558a3fbf750e89b90419aee285b7f06d8a84ee1919d",
+   "what": "seed 13 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_13.mp4",
+   "sha256": "1aac53b54ef07526849ccbb8c4bd4b712aaaa0e4617f7c18b38f741ce5485e9c",
+   "what": "seed 13 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_14_sheet.jpg",
+   "sha256": "1c83ab54ec0834d82ae5a143ffead5e31b3bdc43d095d6e67320de7630f6618e",
+   "what": "seed 14 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_14.mp4",
+   "sha256": "d80a3f7507ae77e1d19be0d1ac88414174d5d321c2918fe2fed85c3a1ef3f693",
+   "what": "seed 14 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_15_sheet.jpg",
+   "sha256": "8c8294ef92899d9aea2b857070a5a85025d879ee7234628377239320dcad727a",
+   "what": "seed 15 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_15.mp4",
+   "sha256": "3d7a81bc7c8812b93eb21feb3218b36adfa5a43064a9b783228b5f26a7c4189c",
+   "what": "seed 15 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_16_sheet.jpg",
+   "sha256": "759bd9c97641a3c2d6e804d5b30bfec319d2e9c4cf024cbc9b061612c20936ce",
+   "what": "seed 16 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_16.mp4",
+   "sha256": "cb6d4d471724c73e131523ee83d58bee772fbc769f49317c9d75509394a05ecd",
+   "what": "seed 16 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_17_sheet.jpg",
+   "sha256": "a6a8ec1ece62b99d98b33e1059dd60c6ebee296ebc88c376b0798120cbc8c779",
+   "what": "seed 17 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_17.mp4",
+   "sha256": "a1407f8d6a57913529246f61bcd2ceedcb30dfc6b78385e9f5cf5e0e1891fa7e",
+   "what": "seed 17 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_18_sheet.jpg",
+   "sha256": "f5d00184f31d09671cceece3c51fe04784055e0804a041f719522d4b77aeaa1d",
+   "what": "seed 18 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_18.mp4",
+   "sha256": "30860fdff6e110b039dad0700eabb8a074d9a19d3b20d91c28ec1c0265a83404",
+   "what": "seed 18 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-06-isaac-t1-bare/evidence/seed_19_sheet.jpg",
+   "sha256": "87ad04f4d1550f54bf51e1910efe96afd9b8f013606cfb791f85c196c46a76a4",
+   "what": "seed 19 contact sheet (exterior RTX camera, tile 12 end view)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-06-isaac-t1-bare/seed_19.mp4",
+   "sha256": "82899364a29f4dcade75cf2ffe4f972cb161669c3b9aeb9d4adcfa774eb3de07",
+   "what": "seed 19 exterior video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+  "job": "cluster 9321205",
+  "image": "ecm-sim-v4.sif (Isaac Sim 6.0.1), read-only"
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-06-isaac-t1-bare/judge.json",
+  "agree": 19,
+  "disagree_seeds": [
+   4
+  ],
+  "blind": "20 sheets shuffled under neutral names, one fresh judge"
+ },
+ "notes": "Pipeline kept for M4: 47.78 updates/s with a 1280x720 exterior and a 640x480 wrist RTX camera on a CHTC L40S, 3800 MiB peak GPU memory, so a VLA fits beside it on a 24 GB GPU. Controller not kept: 15 of 20 is under 0.8. Two failure modes in the sheets: seeds 0, 1 and 16 (cube turned -41, -32 and -36 degrees) were never grasped, the fixed hand angle closing on a turned cube; seeds 7 and 19 were carried and set down beside the disc. The judge called seed 4 a miss where the predicate passed: its cube centre is 0.0322 m from the disc centre, inside the 0.05 m tolerance but at the disc's edge. The Isaac drop counter (drop_ticks) fires during release in nearly every trial and is not a usable number; behaviour fields other than time are not computed in Isaac yet. Next card: the yaw-matched hand orientation in Isaac.",
+ "handoff": null
+}

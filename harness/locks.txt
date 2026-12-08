@@ -9,3 +9,5 @@
 20261208-03-t1-grip100-0p6kg
 20261208-04-t1-grip4000-0p6kg
 20261208-05-t1-grip4000-0p1kg
+# verified on claude/inspiring-hawking-c04b9a at 1858f1e before its squash merge
+20261208-06-isaac-t1-bare
