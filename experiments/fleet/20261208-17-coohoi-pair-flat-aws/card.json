@@ -1,0 +1,67 @@
+{
+ "id": "20261208-17-coohoi-pair-flat-aws",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "CooHOI's published two-humanoid box carry (TwoAgent.pth, no retraining) keeps its Brev success rate in Isaac Lab v3.0.0 on Isaac Sim 6.1, because the port's fixes (knee and elbow drives, Gym masses, pelvis root) are in the asset layer, not tied to Isaac Sim 6.2; this is F4's flat-floor baseline before the carry moves into the delivery_area twin.",
+ "change": "Backend and protocol: the coohoi_lab port moves from a Brev L40S on Isaac Sim 6.2 (32 episodes in parallel envs) to the AWS L40S on Isaac Sim 6.1 with one seeded episode per process, each with a video and a contact sheet.",
+ "baseline": {
+  "card": null,
+  "success_rate": 0.88,
+  "note": "sim/sunny-isaac-sim/coohoi_lab/README.md: pair 88% over 32 episodes on a Brev L40S, Isaac Lab 3.0 on Isaac Sim 6.2, --effort unlimited"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_coohoi.py",
+  "command": "bash sim/fleet/aws_coohoi.sh start 20261208-17-coohoi-pair-flat-aws 0-19; bash sim/fleet/aws_coohoi.sh fetch 20261208-17-coohoi-pair-flat-aws",
+  "scene": "Isaac Lab ground plane, CooHOI's 2 x 0.5 x 0.5 m box, humanoids starting at x = -5 and +5",
+  "split": "seeds",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (frozen copy of the rnd install on the AWS L40S), CooHOI TwoAgent.pth at commit 3183d99, --effort unlimited, dt 1/120 x 4"
+ },
+ "predicted": {
+  "value": 0.85,
+  "low": 0.65,
+  "high": 1.0,
+  "mean_box_to_target_m": {
+   "value": 0.1,
+   "low": 0.03,
+   "high": 0.2
+  },
+  "behaviour": "In each sheet both humanoids walk to the box, lift it to about 1 m together, carry it and set it down; a few seeds end with a humanoid down or the box short of the target."
+ },
+ "decision_rule": "keep (F4 baseline accepted; next the same carry in the delivery_area twin) if success_rate is at least 0.7 and the video judge agrees on at least 18 of 20; else drop and compare per-term against the Brev port before moving to the twin",
+ "budget": {
+  "gpu_minutes": 60,
+  "where": "aws"
+ },
+ "license": {
+  "CooHOI TwoAgent.pth (repository has no license file)": "NC-internal"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_coohoi.py": "98320d573c598f9af091b95613494f3d1ddfa1cde46ddfa0abe51feadeb4aa07"
+ }
+}

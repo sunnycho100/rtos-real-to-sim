@@ -3,7 +3,7 @@ scanned room sits inside walls or splat floaters. Same arguments as play.py plus
 without --look the camera stays at the eye and turns to follow the box. --home X starts the humanoids at x = -X and
 +X instead of CooHOI's -5 and +5, for floors without 11 m of free straight line.
   python play_scene.py --mode pair --episodes 4 --num_envs 1 --effort unlimited --scene ~/da/da_world.usda \
-      --video ~/frames_da --eye 1.2 -6.3 1.6
+      --frames ~/frames_da --eye 1.2 -6.3 1.6
 """
 import argparse
 import contextlib

@@ -2,6 +2,48 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-12-deliveries-2-arcturn-chtc
+
+Tried: the fix for card 08's Go2 lock, head to head with card 13 on the same seeds. Same job and team (H1 + Go2, nearest-first, CHTC Isaac Sim 6.0.1), but quadrupeds turn in an arc, keeping at least 0.3 m/s forward while turning, instead of pivoting in place.
+
+Predicted: success rate 0.9 (0.6 to 1.0), throughput 330 tasks per hour.
+
+Observed: 10 of 10 succeeded, throughput 345.4 tasks per hour (172.7 per robot), mean finish 62.5 s, closest approach 1.041 m, 0 collisions, 0 falls, idle share 0.33. The stall detector never fired. The prediction held. Arc turns are the fleet's turn rule from now on. The blind video judge agreed on 7 of 10: for seeds 1, 3 and 5 it could not rule out contact, because from this fixed camera the Go2 passes behind the H1's legs in one sampled frame. The pose log puts the two robots more than a metre apart there, and the scorer counts no collision or near miss. `check.py run` fails on judge agreement, so by the lead's rule this card is dropped and rerun with a second, overhead camera. The arc-turn finding stands as the pose-log result.
+
+Evidence: one contact sheet per seed in `experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-12-deliveries-2-arcturn-chtc/`, judge answers in `judge.json`.
+
+Decision: drop (judge agreement under the bar from occlusion; the pose log shows no contact). Rerun with the overhead camera as a new card.
+
+Needs from others: none. The lead ruled on the occlusion: a second rendered camera straight overhead, in the runner, not in the sealed scenarios.
+
+## 20261208-13-deliveries-2-slowturn-chtc
+
+Tried: the alternative fix, head to head with card 12. Same setup as card 08, but every robot turns in place at most 0.5 rad/s.
+
+Predicted: success rate 0.5 (0.0 to 1.0).
+
+Observed: 0 of 10 succeeded. Every seed made 3 of 6 deliveries and timed out at 180 s (throughput 60.0 tasks per hour), the same Go2 lock as card 08. The stall detector flagged the Go2 in every seed, and the blind judge agreed on 10 of 10. The prediction failed. Slower pivots do not save the 6.0.1 Go2 policy, and arc turns do. Lesson P50 is closed: never ask the Isaac Sim 6.0.1 Go2 flat policy for a large turn in place.
+
+Evidence: one contact sheet per seed in `experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/` (the Go2 parked on the far blue disc from the fourth frame on), videos under `$RTOS_ARTIFACTS/evidence/20261208-13-deliveries-2-slowturn-chtc/`.
+
+Decision: drop.
+
+Needs from others: none.
+
+## 20261208-07-deliveries-1-nearest-chtc
+
+Tried: F3's team-size baseline. One H1 alone does the six deliveries (3 s load at the dock, 1 s drop at one of three drop-offs) on the grid in Isaac Sim 6.0.1 on CHTC, 10 seeds, one seed per job.
+
+Predicted: throughput 220 tasks per hour (170 to 280), success rate 1.0.
+
+Observed: 10 of 10 succeeded, throughput 216.5 tasks per hour per robot, mean finish 99.8 s, idle share 0.19, no falls. The blind video judge agreed on 10 of 10. The prediction held. This is the per-robot ceiling the 2- and 3-robot teams get compared against.
+
+Evidence: one contact sheet per seed in `experiments/fleet/20261208-07-deliveries-1-nearest-chtc/evidence/`, videos and trajectories under `$RTOS_ARTIFACTS/evidence/20261208-07-deliveries-1-nearest-chtc/`, judge answers in `judge.json`. Four seeds first landed on nodes that cannot render and were rerun on good nodes (`result.json`).
+
+Decision: keep.
+
+Needs from others: none.
+
 ## 20261208-08-deliveries-2-nearest-chtc
 
 Tried: F3, the delivery job (six deliveries through one dock) with an H1 and a Go2, nearest-first, on CHTC in Isaac Sim 6.0.1, one seed per job.

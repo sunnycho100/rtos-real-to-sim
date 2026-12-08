@@ -1,0 +1,92 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 60.0,
+  "throughput_per_robot": 30.0,
+  "tasks_done_share": 0.5,
+  "min_separation_m": 1.036,
+  "collisions": 0,
+  "falls": 0,
+  "idle_share": 0.8735,
+  "mean_end_s": 180.0
+ },
+ "prediction_error": {
+  "success_rate": -0.5,
+  "throughput_tasks_per_hour": -270.0
+ },
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "f617a916d31913edf7eec67e75ba3522758a2b6c170f5458d09843d9ead27ad4",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "37fd45f2d556b6f692b0cf273f42da14811ee39136c623ff672583fe52056dbb",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "952f09937e20635e9737a6faca6ca869400ca387aa9149f0e3be9d0b5ce2e0a7",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "faeda7d8181e4b8c0e2401b6af38d6fb664454f40a465bb2031f205e50c1e6be",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "09190e5635c7d97a90f28bf1c3ee28b648a9677a0d6bb1736dc2407a17be166d",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "df6638486d3b98e6056f21423cd8735d55d2e548e1989980eff9d033a6367060",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "ffe42e436ad400df73b18c9db929bafc9b621e2b5c29078e746d26e019b62ab0",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "b935c381f61a9f74390dd669c5750f2bdd32b557fd9a5fa8e3b2253118050796",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "66eaba332f61de247c0fd9a4c5f95c918dbbb400c81c7ac35979fe8358c86799",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "b6b4bdbc3a95600672a53b31478c44a7b6ca7e7f56fb8df33ca47d74da555b95",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-deliveries-2-slowturn-chtc/seed_00.mp4",
+   "sha256": "c093857bd348451af06db86941d593749ebf17fd6d152c854f3bbaf092b08eca",
+   "what": "seed 0 video: after one delivery the Go2 sits on the far blue disc for the rest of the trial"
+  },
+  {
+   "path": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/judge.json",
+   "sha256": "c3160b1ca6ecf751fcd0b6b93dc33e33e2fd2ba1b4c5c8611b93e557e6489f69",
+   "what": "blind video judge answers (sheets and questions only)"
+  }
+ ],
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": []
+ },
+ "chtc_clusters": [
+  9321270
+ ],
+ "critic": null,
+ "handoff": null,
+ "verdict": "falsified",
+ "decision": "drop",
+ "notes": "Slower in-place turns (0.5 rad/s for every robot) did not stop the 6.0.1 Go2 lock: every seed made 3 of 6 deliveries and timed out at 180 s, as card 08 did. The stall detector flagged the Go2 in every seed, at the dock about 18.6 s and again at drop-off B from about 36.9 s (raw stalls). The blind judge agreed on 10 of 10 (all failures). Lost to card 12 (arc turns, 10 of 10) head to head. Lesson P50 closed: never ask the Isaac Sim 6.0.1 Go2 flat policy for a large pivot in place. This card was resubmitted once (cluster 9321270) after a queue edit of mine broke the first submission's requirements before any seed ran."
+}

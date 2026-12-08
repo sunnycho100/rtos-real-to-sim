@@ -1,0 +1,61 @@
+{
+ "seed": 0,
+ "backend": "isaac",
+ "allocation": "nearest",
+ "commit": "946f148",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.568911493803564,
+   "y": 2.7109360141291607,
+   "yaw": -2.5862381274949247
+  },
+  {
+   "body": "go2_1",
+   "kind": "go2",
+   "x": -9.025041709341442,
+   "y": 0.8139810717600817,
+   "yaw": 0.2662519242289258
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 1
+  },
+  {
+   "t": 14.58,
+   "robot": 0,
+   "task": 2
+  },
+  {
+   "t": 23.36,
+   "robot": 1,
+   "task": 3
+  },
+  {
+   "t": 32.1,
+   "robot": 0,
+   "task": 4
+  },
+  {
+   "t": 44.98,
+   "robot": 1,
+   "task": 5
+  }
+ ],
+ "stalls": [],
+ "steps": 3135,
+ "sim_seconds": 62.68,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-12-deliveries-2-arcturn-chtc/seed_00.mp4",
+ "sheet": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_00_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-12-deliveries-2-arcturn-chtc/seed_00_traj.csv"
+}

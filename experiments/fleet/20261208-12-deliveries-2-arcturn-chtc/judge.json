@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. In frame 3 the quadruped's silhouette overlaps the humanoid's legs; it looks slightly behind it, but contact cannot be ruled out from this view."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. In frame 3 the quadruped's silhouette overlaps the humanoid's legs; it looks slightly behind it, but contact cannot be ruled out from this view."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. In frame 3 the quadruped's silhouette overlaps the humanoid's legs; it looks slightly behind it, but contact cannot be ruled out from this view."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Both robots alternate between the yellow disc and different blue discs throughout; nobody stays parked for long. Last frame: humanoid standing at the far blue disc, quadruped on the right blue disc, yellow disc empty. Closest pass is frame 3, with a visible gap."
+ }
+]

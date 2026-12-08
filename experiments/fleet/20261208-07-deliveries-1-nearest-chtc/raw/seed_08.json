@@ -1,0 +1,53 @@
+{
+ "seed": 8,
+ "backend": "isaac",
+ "allocation": "nearest",
+ "commit": "e932b90",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.661908317018332,
+   "y": 2.9261830530013775,
+   "yaw": -2.4892895156042685
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 14.62,
+   "robot": 0,
+   "task": 1
+  },
+  {
+   "t": 33.0,
+   "robot": 0,
+   "task": 2
+  },
+  {
+   "t": 49.12,
+   "robot": 0,
+   "task": 3
+  },
+  {
+   "t": 65.4,
+   "robot": 0,
+   "task": 4
+  },
+  {
+   "t": 83.74,
+   "robot": 0,
+   "task": 5
+  }
+ ],
+ "steps": 4994,
+ "sim_seconds": 99.86,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-07-deliveries-1-nearest-chtc/seed_08.mp4",
+ "sheet": "experiments/fleet/20261208-07-deliveries-1-nearest-chtc/evidence/seed_08_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-07-deliveries-1-nearest-chtc/seed_08_traj.csv"
+}
