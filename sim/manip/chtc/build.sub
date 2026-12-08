@@ -1,0 +1,10 @@
+# Interactive build job for rtos_openpi (CHTC builds only in interactive build jobs; a batch build fails with
+# "FATAL: no such file or directory"). Start it detached from the login: bash start_build.sh (from ~/rtos-manip).
+log = logs/build.log.condor
+transfer_input_files = openpi.def, build_in_job.sh
++IsBuildJob = true
+requirements = (HasCHTCStaging == true)
+request_cpus = 8
+request_memory = 24GB
+request_disk = 60GB
+queue

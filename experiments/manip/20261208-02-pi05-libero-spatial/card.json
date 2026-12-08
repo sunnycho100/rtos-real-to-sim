@@ -1,0 +1,17 @@
+{
+ "id": "20261208-02-pi05-libero-spatial",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "openpi's pi05_libero checkpoint served by scripts/serve_policy.py and driven by openpi's own LIBERO loop (seed 7, 10 wait steps, replan every 5, 224 px inputs) reproduces the published LIBERO-Spatial number, because our client keeps main.py's preprocessing and step limits and only adds recording.",
+ "change": "first VLA benchmark run: pi05_libero on LIBERO-Spatial tasks 0 and 1, initial states 0 to 19 each",
+ "baseline": {"card": null, "published": {"source": "openpi examples/libero/README.md at 215abfb, pi0.5 @ 30k", "libero_spatial": 0.988, "libero_object": 0.982, "libero_goal": 0.98, "libero_10": 0.924, "average": 0.9685, "trials_per_task": 50}},
+ "metric": {"name": "success_rate", "script": "sim/manip/policies/libero_eval.py", "command": "condor_submit libero.sub run=20261208-02-pi05-libero-spatial suite=libero_spatial tasks=0,1 trials=20 ckpt=pi05_libero", "scene": "libero_spatial", "split": "tasks 0 and 1, init states 0 to 19", "n_trials": 40, "seeds": [0, 19]},
+ "predicted": {"value": 0.97, "low": 0.89, "high": 1.0, "behaviour": "the videos show the Panda pick the named black bowl and set it on the plate in well under the 220 step limit; failures, if any, are a bowl knocked off the plate or a missed grasp", "peak_vram_policy_mib": {"value": 9000, "low": 6500, "high": 14000}},
+ "decision_rule": "keep if success_rate is at least 0.888 (within 10 points of the published 0.988), the video judge agrees on at least 36 of 40, and check.py run passes; peak_vram_policy_mib under 20000 means the policy fits on a 24 GB L4 next to a sim; else drop and compare our loop with main.py line by line",
+ "budget": {"gpu_minutes": 60, "where": "chtc"},
+ "license": {"openpi_code": "Apache-2.0", "pi05_libero_weights": "NC-internal", "libero_code": "MIT", "robosuite": "MIT", "mujoco": "Apache-2.0"},
+ "license_note": "pi05 weights are under the Gemma Terms of Use (R&D audit D1), not in the allowed set: results are benchmark-only",
+ "sealed_sha256": {}
+}

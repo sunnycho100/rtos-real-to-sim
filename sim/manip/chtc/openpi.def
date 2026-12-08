@@ -1,0 +1,34 @@
+Bootstrap: docker
+From: nvidia/cuda:12.2.2-cudnn8-runtime-ubuntu22.04
+
+# RTOS manip image: openpi policy server (python 3.11, JAX) and the LIBERO client (python 3.8, robosuite 1.4.1),
+# as openpi's examples/libero/Dockerfile sets them up. openpi pinned to 215abfb. Built by build.sh on a CHTC build node.
+
+%environment
+    export UV_PYTHON_INSTALL_DIR=/opt/uv-python
+    export LIBERO_CONFIG_PATH=/opt/libero-config
+    export MUJOCO_GL=egl PYOPENGL_PLATFORM=egl
+
+%post
+    set -ex
+    chmod 777 /tmp
+    export DEBIAN_FRONTEND=noninteractive UV_PYTHON_INSTALL_DIR=/opt/uv-python UV_CACHE_DIR=/tmp/uvcache UV_LINK_MODE=copy
+    apt-get update -qq
+    apt-get install -y -qq git curl ca-certificates make g++ clang libosmesa6-dev libgl1-mesa-glx libegl1 \
+      libglew-dev libglfw3-dev libgles2-mesa-dev libglib2.0-0 libsm6 libxrender1 libxext6 ffmpeg netcat-openbsd
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+    git clone -q https://github.com/Physical-Intelligence/openpi.git /opt/openpi
+    cd /opt/openpi
+    git checkout -q 215abfb217dbac7d5f1273282331b9b1866c0479
+    git submodule update --init --recursive third_party/libero
+    GIT_LFS_SKIP_SMUDGE=1 uv sync
+    uv venv --python 3.8 /opt/libero-venv
+    uv pip sync --python /opt/libero-venv/bin/python examples/libero/requirements.txt third_party/libero/requirements.txt \
+      packages/openpi-client/pyproject.toml --extra-index-url https://download.pytorch.org/whl/cu113 --index-strategy=unsafe-best-match
+    mkdir -p /opt/libero-config
+    L=/opt/openpi/third_party/libero/libero/libero
+    printf 'benchmark_root: %s\nbddl_files: %s/bddl_files\ninit_states: %s/init_files\ndatasets: %s/../datasets\nassets: %s/assets\n' $L $L $L $L $L > /opt/libero-config/config.yaml
+    mkdir -p /usr/share/glvnd/egl_vendor.d
+    echo '{"file_format_version" : "1.0.0", "ICD" : { "library_path" : "libEGL_nvidia.so.0" }}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json
+    chmod -R a+rX /opt
+    rm -rf /tmp/uvcache
