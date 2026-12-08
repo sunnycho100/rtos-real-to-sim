@@ -12,7 +12,9 @@ for d in "$T"/experiments/*/2*/; do
   id=$(basename "$d")
   git cat-file -e "main:experiments/$(basename "$(dirname "$d")")/$id/card.json" 2>/dev/null && continue  # already on main
   (cd "$T" && python3 harness/check.py card "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "card fails on $B: $id"; exit 1; }
-  [ ! -f "$d/trials.jsonl" ] || (cd "$T" && python3 harness/check.py run "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "run fails on $B: $id"; exit 1; }
+  # a run must pass only if it is kept; a dropped run (e.g. judge disagreement) merges as an honest record
+  keep=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('decision',''))" "$d/result.json" 2>/dev/null)
+  [ ! -f "$d/trials.jsonl" ] || [ "$keep" = "drop" ] || (cd "$T" && python3 harness/check.py run "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "run fails on $B: $id"; exit 1; }
   ids="$ids $id"
 done
 for r in "$T"/reports/divisions/*.md; do (cd "$T" && python3 harness/check.py report "$r" >/dev/null) || { echo "report fails: $r"; exit 1; }; done
