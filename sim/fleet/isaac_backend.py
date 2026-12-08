@@ -192,13 +192,14 @@ def run_isaac(scen, robots, fleet, seed):
         app.update()
     print(f"[isaac_backend] sleep off on {_no_sleep(stage, robots)} articulation roots for {len(robots)} robots", flush=True)
     omni.timeline.get_timeline_interface().play()
-    frames, frames_top, limit = [], [], scen["time_limit_s"]
+    frames, frames_top, frame_t, limit = [], [], [], scen["time_limit_s"]
     while app.is_running():
         app.update()
         t = state["tick"] * PHYS_DT
         img = rgb.get_data()
         if state["ready"] and img is not None and getattr(img, "size", 0):
             frames.append(Image.fromarray(np.asarray(img)[:, :, :3]))
+            frame_t.append(round(t, 3))
             top = rgb_top.get_data()
             if top is not None and getattr(top, "size", 0):
                 frames_top.append(Image.fromarray(np.asarray(top)[:, :, :3]))
@@ -218,7 +219,7 @@ def run_isaac(scen, robots, fleet, seed):
     want = t / RENDER_DT
     assert rows and len(frames) >= 0.8 * want and len(frames_top) >= 0.8 * want, \
         f"trajectory {len(rows)} rows, frames {len(frames)} and overhead {len(frames_top)} of about {want:.0f}: {state['failed']}"
-    return rows, frames, frames_top
+    return rows, frames, frames_top, frame_t
 
 
 def close():

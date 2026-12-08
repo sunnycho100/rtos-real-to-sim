@@ -5,6 +5,8 @@
 set -u
 ID=$1; IT=$2; TO=$3; SEEDS=${4:-42}; ARMS=${5:-MAPPO IPPO}; J=$PWD
 T0=$(date +%s); stamp() { echo "[$(date +%T) +$(( $(date +%s) - T0 ))s] $*"; }
+# An exit-7 retry needs the declared output to exist, or HTCondor holds the job before retry_until is read (ECM tip).
+trap '[ -e "$J/$ID.tar.gz" ] || tar czf "$J/$ID.tar.gz" -C "$J" "$ID" 2>/dev/null || touch "$J/$ID.tar.gz"' EXIT
 export HOME=/tmp/home OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y PYTHONUNBUFFERED=1 && mkdir -p $HOME
 for d in cache data logs; do mkdir -p /tmp/isaac-kit-$d; done
 mkdir -p $ID
@@ -40,7 +42,8 @@ ALG=$(echo $CK | grep -q _mappo_ && echo MAPPO || echo IPPO)
 mkdir -p $J/$ID/play && cd $J/$ID/play
 for TRY in 1 2 3; do
   stamp "play $ALG $CK try $TRY"
-  [ -n "$CK" ] && timeout 400 python $L/play.py --task Isaac-Shadow-Hand-Over-Direct-v0 --algorithm $ALG --headless \
+  python $J/patch_play.py $L/play.py $J/play_log.py $J/$ID/play_dist.json  # per-step goal distance for the rule-built sheet
+  [ -n "$CK" ] && PYTHONPATH=$L:$(dirname $L):$PYTHONPATH timeout 400 python $J/play_log.py --task Isaac-Shadow-Hand-Over-Direct-v0 --algorithm $ALG --headless \
     --enable_cameras --video --video_length 300 --num_envs 1 --checkpoint $CK \
     "env.viewer.eye=[1.5,-0.5,0.9]" "env.viewer.lookat=[0.0,-0.5,0.5]" "env.viewer.origin_type=env" "env.viewer.env_index=0" \
     > play.log 2>&1; rc=$?  # close side view of one env (card 08's default view made each scene ~20 px wide)
@@ -50,5 +53,5 @@ cd $J/$ID
 kill $VR 2>/dev/null
 grep -q "vkCreateInstance failed" $J/$ID/play/play.log 2>/dev/null && { stamp "play had no Vulkan on $(hostname)"; exit 7; }
 python $J/summarize_speed.py $J/$ID $ID > summarize.log 2>&1; cat summarize.log
-cd $J && tar czf $ID.tar.gz $ID/metrics.json $ID/*.log $ID/*/*.log $ID/gpu.txt $ID/vram_*.csv $ID/pip_freeze.* $(find $ID -name "*.mp4") \
+cd $J && tar czf $ID.tar.gz $ID/metrics.json $ID/*.log $ID/*/*.log $ID/gpu.txt $ID/vram_*.csv $ID/pip_freeze.* $ID/play_dist.json $(find $ID -name "*.mp4") \
   $(find $ID -path "*events.out*") 2>/dev/null; ls -la $ID.tar.gz

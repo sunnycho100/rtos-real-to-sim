@@ -29,13 +29,18 @@ ap.add_argument("--origin", type=float, nargs=3, default=(0.0, 0.0, 0.0), metava
 ap.add_argument("--frames", help="folder for env 0's viewport frames (frame_00000.png ...); not --video, which Isaac Lab 3.0's launcher claims for MoviePy recording")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", help="write the episode rows as JSON here (sim/fleet/coohoi_pack.py reads it)")
+ap.add_argument("--home", type=float, help="pair: humanoids start at x = -HOME and +HOME (CooHOI: 5) for floors without 11 m")
 add_launcher_args(ap)
 args = ap.parse_args()
 if args.frames:
     # headless + enable_cameras loads isaaclab.python.headless.rendering.kit, which keeps a Kit viewport to capture
     args.enable_cameras = True
 
+import coohoi_env  # noqa: E402
 from coohoi_env import CoohoiEnv, make_cfg  # noqa: E402
+
+if args.home:  # read by _humanoid (spawn) and _reset_idx (every reset), as play_scene.py --home
+    coohoi_env.HOME_X.update(left=-args.home, right=args.home)
 from joint_map import coohoi_root  # noqa: E402
 from policy import CoohoiActor  # noqa: E402
 
@@ -53,6 +58,12 @@ def main():
         env = CoohoiEnv(cfg)
         pi = CoohoiActor.load(ckpt, env.device)
         obs, _ = env.reset()
+        # env 0's layout in world coordinates, so a scan's floor under the box start and the target can be checked
+        o = env.origin[0]
+        layout = {"box_start_xy": [round(v, 3) for v in (env.box.data.root_pos_w.torch[0, :2]).tolist()],
+                  "target_xy": [round(v, 3) for v in (env.tar_pos[0, :2] + o[:2]).tolist()],
+                  "humanoid_start_x_from_origin": [coohoi_env.HOME_X["left"], coohoi_env.HOME_X["right"]],
+                  "origin_xyz": [round(v, 3) for v in o.tolist()]}
         # quaternion-order check: after an identity-yaw reset the left thigh must sit on +y of the pelvis
         p = env.bodies(env.possible_agents[0])[0]
         dy = p[:, env.jmap.gym_bodies.index("left_thigh"), 1] - p[:, 0, 1]
@@ -107,7 +118,7 @@ def main():
             import json
             with open(args.out, "w") as f:
                 json.dump([{"success": bool(r[0]), "box_to_target_m": round(r[1], 4), "max_box_height_m": round(r[2], 4),
-                            "early_termination": bool(r[3])} for r in rows], f)
+                            "early_termination": bool(r[3]), **layout} for r in rows], f)
         if rows:
             n = len(rows)
             print(f"[play] {n} episodes: success rate {sum(r[0] for r in rows) / n:.2f}, mean final distance "

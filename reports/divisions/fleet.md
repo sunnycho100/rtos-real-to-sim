@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-14-deliveries-2-auction-arc-chtc
+
+Tried: the allocation head-to-head for two robots. Same job, team (H1 + Go2), seeds, arc turns and CHTC image as card 12, but tasks are assigned by a sequential single-item auction at t=0 (each round, the task and robot with the earliest straight-line finish time) instead of nearest-first. Two cameras, as in the overhead rerun of card 12.
+
+Predicted: throughput 300 tasks per hour (220 to 380), success rate 0.9; keep the auction only if it beats card 12 by 5% or more.
+
+Observed: 10 of 10 succeeded, but throughput was 285.5 tasks per hour (142.7 per robot) against nearest-first's 345.4 on the same seeds. Mean finish was 75.7 s, later than nearest-first. The auction gives the faster Go2 more trips but ignores the queue at the single dock, so the robots wait there longer. They also pass closer: 5 near misses, closest approach 0.822 m, no collision; nearest-first had neither. The blind video judge agreed on 10 of 10, judging contact from the overhead view. The throughput prediction held; the auction lost the head-to-head.
+
+Evidence: an angled and an overhead contact sheet per seed in `experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/`, both videos per seed under `$RTOS_ARTIFACTS/evidence/20261208-14-deliveries-2-auction-arc-chtc/`, judge answers in `judge.json`.
+
+Decision: drop the auction. Nearest-first stays the fleet's allocation rule. The scout's no-GPU model also caps any plan's gain over nearest-first near 12% for two robots.
+
+Needs from others: none.
+
 ## 20261208-18-deliveries-2-arcturn-overhead-chtc
 
 Tried: card 12 rerun exactly (H1 + Go2, nearest-first, arc turns, seeds 0 to 9, CHTC Isaac Sim 6.0.1), plus a second rendered camera straight overhead whose contact sheet the judge also sees. This is the lead's fix for card 12, where the judge could not rule out contact through the angled view.

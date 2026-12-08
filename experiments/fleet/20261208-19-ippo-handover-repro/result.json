@@ -1,0 +1,48 @@
+{
+ "observed": {
+  "ippo_steps_to_0p1": 2000.0,
+  "ippo_final_dist_goal": 0.020314911380410194,
+  "ippo_env_steps_per_s": 61474.31647519238
+ },
+ "prediction_error": {
+  "ippo_steps_to_0p1": 0.0,
+  "ippo_final_dist_goal": 1.5e-05
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "decision_reason": "metrics reproduce rnd card 09 to the last digit, but the blind judge said no on a sheet whose 4 event frames I anchored on the last frame instead of the first step the success predicate holds",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-19-ippo-handover-repro/evidence/play_seed42_sheet.jpg",
+   "sha256": "d746860664c0124c5cd5f738739c1c95ad2988f8e7c89e45d6e4bc50acf7d9e4",
+   "what": "contact sheet of the play rollout (8 even frames plus 4 ending at the LAST frame; see notes)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-19-ippo-handover-repro/play_seed42.mp4",
+   "sha256": "f978f936c4220f747070953c7414d0d3a15c326a43b80e1df4f0dc7785490cc4",
+   "what": "play rollout video, close side camera, 300 frames"
+  },
+  {
+   "path": "experiments/fleet/20261208-19-ippo-handover-repro/judge.json",
+   "sha256": "38726c1cad04f0b9f8144fe2f2e89181810f57b312c85dcc341ccb8d64362fee",
+   "what": "blind video judge answer"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-19-ippo-handover-repro/pip_freeze.txt",
+   "sha256": "4b0b5899da94356aab2dbcbe9652013bed24df9635d7cd6719858a805d29d645",
+   "what": "job environment"
+  }
+ ],
+ "judge": {
+  "agree": 0,
+  "of": 1,
+  "answers": "q1 no, q2 no, q3 no: the judge saw the ball in the left hand from frame 2 on and the right hand empty",
+  "why": "the pass (right hand tosses, left hand catches) is over before the second even frame, so the judge read the left hand as the first hand; the event frames sat at the end of a rollout that keeps going after the catch"
+ },
+ "notes": "Training reproduced R&D's IPPO seed 42 exactly (0.1 m at timestep 2000, final 0.0203 m, one try) in fleet's copy of the job. The sheet was built by run_fleet.sheet_index with the event at the last frame, which is right for fleet trials (they stop the step their tasks are done) but wrong here, where play runs 300 steps past the catch; R&D hit the same issue in card 09 and fixed it with a per-step goal-distance log (patch_play.py) and harness/contact_sheet.py, which my copy of the job predates. Dropped by the precedent of card 12 (a judge miss is fixed by a rerun, never a re-judge); rerun as a new card with the updated job and the harness sheet anchored on the first step under 0.1 m. metrics.json carries the script name sim/rnd/mappo/summarize_speed.py from inside the job; the file is byte-identical to the sealed sim/fleet/ippo/summarize_speed.py. Frame 0 of the video is the black reset frame (rnd card 09 saw the same).",
+ "chtc_clusters": [
+  9321358
+ ],
+ "critic": null,
+ "handoff": null
+}
