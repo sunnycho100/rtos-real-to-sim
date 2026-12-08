@@ -1,0 +1,35 @@
+/Users/sunny/jobs/rtos/wt-scout/docs/research/scout/scripts/refit_cards15_16.py:54: RuntimeWarning: Mean of empty slice
+  e, _, sp = c.run(n, a, 0.62, 0.65, range(10)); r[a] = (np.nanmean(e), np.nanmax(e), sp.min(), int(np.isnan(e).sum()))
+/Users/sunny/jobs/rtos/wt-scout/docs/research/scout/scripts/refit_cards15_16.py:54: RuntimeWarning: All-NaN slice encountered
+  e, _, sp = c.run(n, a, 0.62, 0.65, range(10)); r[a] = (np.nanmean(e), np.nanmax(e), sp.min(), int(np.isnan(e).sum()))
+== Part 1: locked predictions vs measured
+card 15 nearest x3: predicted 352/h, measured 346.4/h (mean end 62.36 s), error +5.6/h
+card 16 auction x3: predicted 336/h, measured 279.9/h (mean end 77.17 s), error +56.1/h
+
+== Part 2: trips per robot (assign events), measured vs model, seeds 0-9
+card 15: measured trips per robot {0: 20, 1: 20, 2: 20}; model {0: 20, 1: 20, 2: 20}; first-round (robot, task) plans: {((0, 0), (1, 1), (2, 2)): 10}
+card 16: measured trips per robot {0: 20, 1: 20, 2: 20}; model {0: 20, 1: 20, 2: 20}; first-round (robot, task) plans: {((0, 5), (1, 2), (2, 1)): 7, ((0, 1), (1, 2), (2, 5)): 3}
+
+== Part 3: refit H1 and Go2 speed on card 07 per-task times, card 12 end, card 14 end, card 15 end
+  H1 0.62 Go2 0.40: end12 74.1 (62.5) end14 99.3 (75.7) end15 65.8 (62.4) rms 15.34
+  H1 0.62 Go2 0.45: end12 70.3 (62.5) end14 101.9 (75.7) end15 64.5 (62.4) rms 15.86
+  H1 0.62 Go2 0.50: end12 67.7 (62.5) end14 89.0 (75.7) end15 63.5 (62.4) rms 8.30
+  H1 0.62 Go2 0.55: end12 65.9 (62.5) end14 81.5 (75.7) end15 62.7 (62.4) rms 3.85
+  H1 0.62 Go2 0.60: end12 64.3 (62.5) end14 77.8 (75.7) end15 62.0 (62.4) rms 1.60
+  H1 0.62 Go2 0.65: end12 63.0 (62.5) end14 75.4 (75.7) end15 61.4 (62.4) rms 0.62
+  H1 0.62 Go2 0.70: end12 61.9 (62.5) end14 73.9 (75.7) end15 61.0 (62.4) rms 1.34
+  H1 0.62 Go2 0.75: end12 61.0 (62.5) end14 73.0 (75.7) end15 60.6 (62.4) rms 2.05
+  H1 0.62 Go2 0.80: end12 60.2 (62.5) end14 72.5 (75.7) end15 60.3 (62.4) rms 2.60
+  H1 0.62 Go2 0.85: end12 59.5 (62.5) end14 71.9 (75.7) end15 60.0 (62.4) rms 3.13
+  H1 0.62 Go2 0.90: end12 58.9 (62.5) end14 71.1 (75.7) end15 59.8 (62.4) rms 3.70
+  H1 0.62 Go2 0.95: end12 58.4 (62.5) end14 69.9 (75.7) end15 59.6 (62.4) rms 4.43
+  H1 0.62 Go2 1.00: end12 57.9 (62.5) end14 69.3 (75.7) end15 59.5 (62.4) rms 4.88
+refit: H1 0.62, Go2 0.65, rms 0.62 s (card 15 now a fit target)
+
+== Part 4: auction x3 against measured; measured ends by seed and the avoidance clearance knob
+measured ends [71.6, 72.8, 71.5, 71.3, 72.4, 73.0, 71.2, 75.3, 62.7, 130.0] mean 77.2 mean without seed 9 71.3 median 71.97999999999999
+collisions [0, 2, 1, 0, 0, 0, 0, 0, 0, 0] near misses [3, 3, 3, 2, 1, 1, 6, 1, 1, 10] min sep [0.62, 0.55, 0.58, 0.64, 0.61, 0.6, 0.62, 0.64, 0.82, 0.64]
+clearance 1.2: nearest end 61.4 sep 1.15 | auction end 64.3 max 65.1 sep 0.88 fails 0
+clearance 1.5: nearest end 63.4 sep 1.44 | auction end 70.4 max 76.3 sep 1.02 fails 0
+clearance 1.8: nearest end 66.1 sep 1.74 | auction end 98.9 max 121.3 sep 1.06 fails 8
+clearance 2.1: nearest end 70.9 sep 2.04 | auction end nan max nan sep 1.08 fails 10

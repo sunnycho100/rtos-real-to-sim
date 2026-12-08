@@ -1,0 +1,8 @@
+clearance 1.2 | 1 dock | 2 robots: end  63.0 [62.2, 63.9]  343/h  min sep 1.15  trips per robot over 10 seeds [30, 30]  unfinished 0
+clearance 1.2 | 1 dock | 3 robots: end  61.4 [60.6, 62.3]  352/h  min sep 1.15  trips per robot over 10 seeds [20, 20, 20]  unfinished 0
+clearance 1.2 | 2 dock | 2 robots: end  89.5 [89.1, 89.9]  241/h  min sep 1.16  trips per robot over 10 seeds [30, 30]  unfinished 0
+clearance 1.2 | 2 dock | 3 robots: end  56.1 [55.7, 56.4]  385/h  min sep 1.16  trips per robot over 10 seeds [20, 20, 20]  unfinished 0
+clearance 1.5 | 1 dock | 2 robots: end  65.0 [64.0, 66.2]  332/h  min sep 1.44  trips per robot over 10 seeds [30, 30]  unfinished 0
+clearance 1.5 | 1 dock | 3 robots: end  63.4 [62.3, 64.7]  341/h  min sep 1.44  trips per robot over 10 seeds [20, 20, 20]  unfinished 0
+clearance 1.5 | 2 dock | 2 robots: end  92.2 [91.7, 92.5]  234/h  min sep 1.47  trips per robot over 10 seeds [30, 30]  unfinished 0
+clearance 1.5 | 2 dock | 3 robots: end  56.2 [55.8, 56.5]  384/h  min sep 1.47  trips per robot over 10 seeds [20, 20, 20]  unfinished 0

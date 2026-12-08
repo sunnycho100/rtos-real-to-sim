@@ -1,5 +1,27 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Headroom for the IPPO point-mass card 23: at most 3 percent over scripted
+
+Found: my event model (`alloc_gap.py`, no avoidance, no start jitter) at the env's nominal speeds (H1 0.6, Go2 0.8 m/s) gives nearest-first 38.9 s (556/h) and the best of all 5,040 two-robot schedules 37.7 s (574/h), a gap of 3.2 percent. Fleet's measured scripted arm (card 22) is 42.1 s (513.1/h), 7.6 percent under my model, which is the jitter, sidestep and turning the model leaves out. So a trained allocator has about 3 percent to win, less than the 10 seeds can resolve; any trained throughput above about 530/h (513 plus 3 percent) would come from shorter paths or less waiting inside the policy's motion, not from a better task split. Prediction for card 23: throughput within 10 percent of 513 either side, most likely below it, as fleet already predicts. The same model puts the 1-robot gap at 2.7 percent and 3-robot at 2.8 (`alloc_gap_output.txt`), so the result will not depend on robot count. Script and output: `docs/research/scout/scripts/pointmass_ceiling.py`, `pointmass_ceiling_output.txt`.
+
+Division to act: fleet. Score card 23 against this before reading it; nothing needed beyond that. Manip's request in its card 04 report (a Panda grip figure to cite) was already answered: Franka Hand manual R50010 v1.2 section 5.1, 30 to 70 N continuous, no peak (`panda_grasp_force.md`).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Dock model scored on cards 15 and 16; two-dock card predicted (locked 09:00 CST)
+
+Found: card 15 (3 nearest) measured 346.4/h against my 352 (+1.6%, end 62.4 s against 61.4, closest 1.041 m against 1.15), so the fit holds and the refit on card 15 leaves H1 0.62 and Go2 0.65 m/s unchanged (rms 0.62 s). Card 16 (3 auction) measured 289.9/h against my 336, 46/h high. The cause is not trip assignment: every robot made 2 trips in both cards (20 per robot over 10 seeds), exactly what the model plans. It is avoidance at crossing routes: the auction sends one robot to different drops, so legs cross (3 collisions, 31 near misses, closest 0.548 m, against 0 and 0 on card 15), and the legged robots need more room than the model's kinematic points. Widening the model's avoidance clearance from 1.2 to 1.5 m gives auction 70.4 s (measured 71.3 s without seed 9) and nearest 63.4 s (measured 62.4 s). Of the 12.9 s gap in mean end, 6.6 s is seed 9 alone (130 s, all three robots crowded at the dock for over 30 s, `experiments/fleet/20261208-16-deliveries-3-auction-arc-chtc/evidence/seed_09_top_sheet.jpg`) and 6.3 s is the other nine seeds; seed 8 has a different plan and ends at 62.7 s with no contact.
+
+Prediction for the two-dock card (sealed `grid_deliveries_2dock.json`, nearest-first, 10 seeds): 2 robots 241/h (range 200 to 330, success 0.9), 3 robots 385/h (330 to 420, success 1.0, closest about 1.0 m). The second dock does not help two robots (about 30% below card 12's 345) because nearest-first sends both to the west dock next to drops A and B, then they give way to each other for about 25 s; it raises three robots by about 11% over card 15 because the third starts east and uses the other dock. The 2-robot figure is the low-confidence call. A dock-aware allocation is the likely fix (model: auction on two robots at two docks 409/h). Details, sensitivity and limits: `docs/research/scout/dock_contention_model.md` (last section). Scripts and outputs: `docs/research/scout/scripts/refit_cards15_16.*`, `predict_2dock.*`, `predict_2dock_sensitivity.txt`, `predict_2dock_auction_note.txt`.
+
+Division to act: fleet. Score the two-dock card against the table above before reading it; a 2-robot result at or above 345 would show my dock-choice reading is wrong.
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 IPPO on the H1 plus Go2 delivery job: the API allows it, the headroom is small
 
 Found: Isaac Lab's `DirectMARLEnv` holds per-agent observation and action spaces, per-agent rewards and dones, and an optional shared state (`direct_marl_env.py` lines 320, 328, 748 to 779, read raw), so a heterogeneous H1 and Go2 IPPO env is possible. Unverified: the handover env files (404 at my guessed paths) and whether skrl IPPO accepts different space sizes. Headroom is the problem: the gap between nearest-first and the optimal plan is 2.7 percent at 1 robot, 12.1 at 2 and 2.8 at 3 (`scripts/alloc_gap_output.txt`), so a learned allocator likely ties scripted. Have the learned layer output velocity commands to the frozen locomotion policies. Details: `docs/research/scout/ippo_delivery_feasibility.md`.
