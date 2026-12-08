@@ -1,0 +1,45 @@
+{
+ "observed": {
+  "lpips_alex": 0.2043,
+  "psnr": 22.905,
+  "median_splat_minus_laser_m": 0.0863,
+  "splat_within_5cm_laser": 0.0908
+ },
+ "prediction_error": {
+  "lpips_alex": 0.0033,
+  "median_splat_minus_laser_m": -0.0137
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-12-r5-cap3m-seed2/evidence/heldout_per_view.json",
+   "sha256": "470e0637f8c33b7e8ddf6964e98d467a5e82f2d63bc0ba03185a31404701e69c",
+   "what": "held-out LPIPS per view for seed 7; against card 07's per-view numbers the views move by up to 0.028 but the mean by 0.003"
+  },
+  {
+   "path": "experiments/recon/20261208-12-r5-cap3m-seed2/evidence/svc_laser.json",
+   "sha256": "840678c236fe737aec4e68681241ead3e5aee3dec47752ffb1cbddd02049828d",
+   "what": "sealed splat_vs_collider laser report: within 5 cm 0.0908, median offset 0.0863 m"
+  },
+  {
+   "path": "experiments/recon/20261208-12-r5-cap3m-seed2/evidence/side_by_side_heldout_3.jpg",
+   "sha256": "f6b7e9b77637370dd82625643cd4a0197854c63ca2ac1d5ab1879eae09d26d51",
+   "what": "held-out view 3, photo beside the seed-7 render: indistinguishable from card 07's by eye"
+  },
+  {
+   "path": "experiments/recon/20261208-12-r5-cap3m-seed2/evidence/heldout_metrics.json",
+   "sha256": "77428246f274deb697ffe353e7eadfb6df0d3a2214e07d4c0e35d93c5bce9713",
+   "what": "held-out means: LPIPS 0.2043, PSNR 22.905, SSIM 0.891"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_depth_prior.md",
+  "after": "docs/research/critic_depth_prior.md"
+ },
+ "notes": "Run-to-run noise from two cap-3M seeds (42 and 7): LPIPS 0.003 (0.2013 and 0.2043), PSNR 0.507 dB (23.412 and 22.905), within 5 cm 0.0038 (0.087 and 0.0908), median offset 0.0165 m (0.1028 and 0.0863). The cap-3M gain over v0 is claimed: LPIPS 0.245 to a two-run mean of 0.2028 (gain 0.0422, over twice the noise), median offset 0.421 to 0.0946 m, within 5 cm 0.0626 to 0.0889. The 0.20 photoreal bar is not claimed: both runs are above it. PSNR noise is large (half a dB), so PSNR alone should not rank arms. These noise figures set the bars for cards 13 and 17.",
+ "handoff": null
+}

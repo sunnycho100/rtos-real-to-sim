@@ -1,0 +1,45 @@
+{
+ "views": 38,
+ "band_m": [
+  3.0,
+  10.0
+ ],
+ "local": {
+  "positive": {
+   "hidden_m2": 12.0,
+   "filled_share": 0.694,
+   "height_err_p95_m": 0.0015
+  },
+  "negative": {
+   "hidden_m2": 5.0,
+   "filled_share": 0.378
+  },
+  "fill": {
+   "candidate_m2": 33.06,
+   "filled_m2": 12.83,
+   "vetoed_m2": 0.28,
+   "confirmed_over_12m_share": 0.024,
+   "views": 38
+  },
+  "scale_median": 0.9541
+ },
+ "global": {
+  "positive": {
+   "hidden_m2": 12.0,
+   "filled_share": 0.023,
+   "height_err_p95_m": 0.0014
+  },
+  "negative": {
+   "hidden_m2": 5.0,
+   "filled_share": 0.062
+  },
+  "fill": {
+   "candidate_m2": 33.06,
+   "filled_m2": 0.07,
+   "vetoed_m2": 0.0,
+   "confirmed_over_12m_share": 0.0,
+   "views": 38
+  },
+  "scale_median": 0.9541
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "observed": {
+  "splat_within_5cm_laser": 0.2517,
+  "lpips_alex": 0.2458,
+  "splat_collider_gt10cm_share": 0.6661
+ },
+ "prediction_error": {
+  "splat_within_5cm_laser": 0.0017,
+  "lpips_alex": 0.0358,
+  "splat_collider_gt10cm_share": -0.0339
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-13-r5-cap3m-prior/evidence/side_by_side_heldout_3.jpg",
+   "sha256": "3b0601f9d14f106ee6b2dbd5fdb97e7a1ab0b7b6a6d849cde7c7be066929de15",
+   "what": "held-out view 3, photo beside the render: the near striped pillar is smeared and the floor texture washed out; the far room holds"
+  },
+  {
+   "path": "experiments/recon/20261208-13-r5-cap3m-prior/evidence/heldout_per_view.json",
+   "sha256": "e0e7bcc7afa8b2cfb2742103ad263a65f84f9b0bb523d5f716feade1a3a104ed",
+   "what": "held-out LPIPS per view: worse than card 07 in 5 of 6 views (0.2252 to 0.2968 against 0.1732 to 0.2759); only DSC_0675 improves"
+  },
+  {
+   "path": "experiments/recon/20261208-13-r5-cap3m-prior/evidence/svc_laser.json",
+   "sha256": "e30f1c7f4571548d99e28e19fe7fcbe840a2dbb07418157764a75e2adf484c73",
+   "what": "sealed laser report: within 5 cm 0.2517 (card 07 0.087), median offset 0.0237 m (0.1028)"
+  },
+  {
+   "path": "experiments/recon/20261208-13-r5-cap3m-prior/evidence/prior_check.json",
+   "sha256": "49382aaf4e0913d76951703b4ffd0e8f47563f37311c1b9045418758333e7c33",
+   "what": "prior coverage at step 29000: 38 of 38 views, scale spread 0.084, normal-depth agreement 0.998"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_depth_prior.md",
+  "after": "docs/research/critic_depth_prior.md"
+ },
+ "notes": "The depth half held: within 5 cm of the laser rose from 0.087 to 0.2517 (bar: a rise of 0.10; card 12's noise is under 0.004), the median offset fell to 0.0237 m and the splat-collider disagreement to 0.6661. The appearance half failed: held-out LPIPS 0.2458 against 0.2013 (bar: a rise of at most 0.01, twice card 12's 0.003 noise being 0.006), PSNR 22.699, worse in 5 of 6 views; the near pillar smears. So the hypothesis that appearance holds is falsified, and by the decision rule the prior is kept only as the geometry arm, not for the photoreal splat. Deviation: the smoke gate asked for priors on 30 of 38 views, but its check fires at step 1000, the step the prior starts, so it showed 1; the chain launched the full run on the file's existence alone. The full run's check shows all 38 views had priors. Card 17 (multi-view term) therefore stays on card 07, not on this card.",
+ "handoff": null
+}

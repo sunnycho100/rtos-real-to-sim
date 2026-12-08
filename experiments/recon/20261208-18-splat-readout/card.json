@@ -1,0 +1,20 @@
+{
+ "id": "20261208-18-splat-readout",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-07-r5-cap3m",
+ "hypothesis": "Part of the 3DGRUT splat's offset behind the laser (median 0.421 m for v0, 0.1028 m for cap-3M) is the readout, not the geometry: splat_vs_collider.py reads expected depth (pred_dist / opacity), which averages a near surface lobe with low-weight particles behind it, while R&D's 2DGS runs (a surface primitive) read near zero; the median depth (accumulated opacity reaching 0.5) of the same particles sits closer to the laser.",
+ "change": "the readout only: hand-composited expected, median and peak depth of the same checkpoints (v0 and cap-3M) at the same pixels, validated against the tracer's own expected depth; no training",
+ "baseline": {"v0": {"card": "20261208-02-delivery-area-v0", "splat_within_5cm_laser": 0.0626, "median_splat_minus_laser_m": 0.421}, "cap3m": {"card": "20261208-07-r5-cap3m", "splat_within_5cm_laser": 0.087, "median_splat_minus_laser_m": 0.1028}},
+ "metric": {"name": "median_readout_within_5cm_laser_cap3m", "script": "sim/sunny-scene-recon/colab/readout_check.py (laser_depth from sealed splat_vs_collider.py)", "command": "bash aws_run.sh readout.sh 20261208-18-splat-readout", "scene": "delivery_area", "split": "38 training views, 3000 random pixels each from splat_vs_collider's stride-4 grid", "n_trials": 1, "seeds": [0]},
+ "predicted": {"value": 0.25, "low": 0.1, "high": 0.5,
+   "median_readout_within_5cm_laser_v0": {"value": 0.15, "low": 0.06, "high": 0.4},
+   "median_readout_offset_cap3m_m": {"value": 0.01, "low": -0.05, "high": 0.06},
+   "hand_vs_tracer_expected_within_1cm": {"value": 0.95, "low": 0.8, "high": 1.0},
+   "behaviour": "Median and peak readouts sit on the laser where the splat is a crisp surface; the expected readout trails behind it."},
+ "decision_rule": "Valid only if the hand-composited expected depth matches the tracer's within 1 cm on at least 0.8 of opaque pixels (else inconclusive: fix the compositing). If the median readout raises within 5 cm by at least 0.05 on both checkpoints, the offset is mostly readout: report both readouts for every R5 arm from now on, ask the lead whether splat_vs_collider's sealed readout should add the median, and judge card 17 on both. If not, the offset is geometry and cards 13 and 17 stand as designed.",
+ "budget": {"gpu_minutes": 10, "where": "aws_l40s"},
+ "license": {"3DGRUT": "Apache-2.0"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c"}
+}

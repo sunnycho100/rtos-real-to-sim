@@ -1,0 +1,18 @@
+{
+ "run_id": "20261208-18-splat-readout",
+ "script": "sim/sunny-scene-recon/colab/readout_check.py",
+ "commit": "99106866",
+ "scene": "delivery_area",
+ "split": "38 training views, 3000 random pixels each",
+ "n_trials": 1,
+ "seeds": [
+  0
+ ],
+ "hand_vs_tracer_expected_within_1cm_v0": 0.0466,
+ "hand_vs_tracer_expected_within_1cm_cap3m": 0.0539,
+ "hand_vs_tracer_opacity_gap_median": 0.0,
+ "median_readout_within_5cm_laser_cap3m": 0.2282,
+ "median_readout_within_5cm_laser_v0": 0.1909,
+ "median_readout_offset_cap3m_m": 0.013,
+ "tracer_expected_within_5cm_laser_cap3m": 0.0861
+}

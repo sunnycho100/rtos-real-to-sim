@@ -1,0 +1,21 @@
+{
+ "id": "20261208-08-floor-fill",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Replacing fill_cracks.py's Poisson triangles with planes fitted to the measured floor (floor_fill.py: the capture area, clipped to the camera hull grown by 1 m, and empty patches under 0.5 m2) fixes the delivery_area collider's floor bars, because the Poisson triangles are what lift the floor height (95th percentile 0.0507 m with them, 0.0136 m on the TSDF alone, measured before this card) and the holes sit where the tripod stood, ground no photo saw but someone stood on.",
+ "change": "one variable against v0: the collider's hole filling (Poisson crack fill -> floor_fill.py planes); the TSDF, splat, poses and free_floor are v0's",
+ "baseline": {"card": "20261208-02-delivery-area-v0", "collider_floor_holes": 0.1109, "floor_max_crack_m": 0.77, "floor_height_p95_m": 0.0507, "collider_within_5cm_laser": 0.8021, "alternative": "fill_cracks.py Poisson (the v0 collider itself) and the TSDF with no fill (p95 0.0136)"},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_pack.py with the sealed twin_metrics.py; sim/contracts/check_twin.py; fill_check.py for the laser share of the fill", "command": "bash aws_run.sh fill_v01.sh 20261208-08-floor-fill; python sim/contracts/check_twin.py twins/delivery_area/v0.1", "scene": "delivery_area", "split": "free_floor from the laser (sealed); 38 training views for splat_vs_collider", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.04, "low": 0.0, "high": 0.11,
+   "floor_max_crack_m": {"value": 0.3, "low": 0.0, "high": 0.8},
+   "floor_height_p95_m": {"value": 0.015, "low": 0.008, "high": 0.03},
+   "collider_within_5cm_laser": {"value": 0.82, "low": 0.78, "high": 0.88},
+   "confirmed_share_of_seen": {"value": 0.9, "low": 0.7, "high": 0.99},
+   "behaviour": "The top-down map shows a flat floor patch over most of the tripod area; any hole left sits more than 1 m from the camera hull, at the free_floor edge."},
+ "decision_rule": "Ship as twins/delivery_area/v0.1 if check_twin.py prints ok at grade physics, no filled region touches the raster border (by construction), and confirmed_share_of_seen is at least 0.95. If the holes left sit beyond the camera hull grown by 1 m, report it and open a card on how far the capture prior reaches; never change the sealed free_floor to pass.",
+ "budget": {"gpu_minutes": 10, "where": "aws_l40s"},
+ "license": {"scipy": "BSD-3-Clause", "trimesh": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c", "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c"}
+}

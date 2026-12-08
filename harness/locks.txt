@@ -172,3 +172,17 @@
 20261208-29-deliveries-2-ippo-entropyp001-pointmass-chtc
 20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc
 20261208-31-deliveries-2-ippo-progress1-pointmass-chtc
+# verified on claude/nostalgic-cohen-1ff3d8 at 77e4802f before its squash merge
+20261208-02-delivery-area-v0
+20261208-05-tnt-meetingroom
+20261208-06-r5-moge-prior
+20261208-07-r5-cap3m
+20261208-08-floor-fill
+20261208-09-floor-fill-blind
+20261208-10-floor-fill-signed
+20261208-11-floor-fill-raster
+20261208-12-r5-cap3m-seed2
+20261208-13-r5-cap3m-prior
+20261208-15-floor-prior
+20261208-17-r5-cap3m-mv
+20261208-18-splat-readout

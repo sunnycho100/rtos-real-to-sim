@@ -1,0 +1,76 @@
+#!/bin/bash
+# One R5 lever against the delivery_area v0 splat, one variable each, on the v0 job's scratch (same images_3, poses,
+# collider, laser scan and held-out split): train 3DGRUT 30k with the arm's change, then the same scorers as v0
+# (grut_heldout.py, sealed splat_vs_collider.py with the laser, frame_check.py). Inside the rtos-recon image, from the
+# folder holding da_v0's scratch (AWS: ~/recon/run via aws_run.sh). Takes the shared GPU lock for train and score.
+#   r5.sh ARM EXP_ID     ARM: prior (MoGe-2 depth 0.2 and normal 0.1 losses from step 1000, R&D card 03 forms)
+#                             cap3m (MCMC Gaussian cap 1M -> 3M); cap3m_s2 (the same, model init seed 7);
+#                             cap3m_prior (cap 3M plus the prior losses); prior_smoke (cap3m_prior for 1200 steps,
+#                             train only: the prior path loads, builds its targets and trains past step 1000);
+#                             cap3m_mv (cap 3M plus R&D's multi-view photometric term, 0.15 from step 9000); mv_smoke
+#                             (cap3m_mv for 1200 steps with the term from step 600, train only); mv_resume (300 steps of
+#                             the term on card 07's converged checkpoint, train only: the gate stats on real geometry)
+# Writes r5_<ARM>/ with metrics.json, the held-out pairs, svc_laser.json and the log; leaves r5_<ARM>.tar.
+set -x
+ARM=$1; EXP=$2
+S=$_CONDOR_SCRATCH_DIR; export HOME=$S UV_PYTHON_INSTALL_DIR=/opt/uv-python TORCH_CUDA_ARCH_LIST=8.9
+CODE=$S/code; D=$S/eth3d/delivery_area; W=$S/work/pm_da; G=$S/grut_da; O=$S/r5_$ARM
+mkdir -p $CODE $O && tar xzf code.tgz -C $CODE
+HELD=0
+lock() { [ -n "${LOCKDIR:-}" ] || return 0; until mkdir $LOCKDIR 2>/dev/null; do sleep 60; done; HELD=1; echo "recon $EXP $1" > $LOCKDIR/owner; }
+unlock() { [ "$HELD" = 1 ] || return 0; rm -f $LOCKDIR/owner; rmdir $LOCKDIR; HELD=0; }
+trap unlock EXIT
+[ -d $G/images_3 ] && [ -f $W/fill/collider.ply ] || { echo "run da_v0.sh first: no $G/images_3 or collider"; exit 1; }
+[ -d $S/3dgrut ] || { mkdir -p $S/3dgrut && tar -C /opt/3dgrut --exclude=.venv -cf - . | tar -C $S/3dgrut -xf -; }
+cd $S/3dgrut && . /opt/3dgrut/.venv/bin/activate
+# MoGe and utils3d without their dependencies: a second torch in the overlay would shadow the venv's and break fused_ssim
+X=$S/pyextra_r5; PIP="uv pip install -q --target $X --python /opt/3dgrut/.venv/bin/python"
+[ -d $X/moge ] || { $PIP open3d==0.19.0 trimesh rtree huggingface_hub safetensors opencv-python-headless && \
+  $PIP --no-deps "moge @ git+https://github.com/microsoft/MoGe.git" "utils3d @ git+https://github.com/EasternJournalist/utils3d.git"; }
+export PYTHONPATH=$S/3dgrut:$S/pyextra_r5
+COMMON="--config-name apps/colmap_3dgut_mcmc.yaml path=$G out_dir=$O/runs experiment_name=$ARM dataset.downsample_factor=3 dataset.load_exif=false n_iterations=30000 num_workers=8 checkpoint.iterations=[30000] export_usd.enabled=false"
+lock train; t=$(date +%s)
+case $ARM in
+  prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON ;;
+  cap3m) python train.py $COMMON strategy.add.max_n_gaussians=3000000 ;;
+  cap3m_s2) python train.py $COMMON strategy.add.max_n_gaussians=3000000 seed_initialization=7 ;;  # run-to-run noise
+  cap3m_prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON strategy.add.max_n_gaussians=3000000 ;;
+  cap3m_mv) python $CODE/grut_mv_train.py 0.15 9000 $COMMON strategy.add.max_n_gaussians=3000000 ;;
+  mv_resume) python $CODE/grut_mv_train.py 0.15 30000 $COMMON strategy.add.max_n_gaussians=3000000 resume=$S/r5_cap3m/ckpt_last.pt n_iterations=30300 checkpoint.iterations=[30300] ;;  # the term on card 07's converged splat
+  mv_smoke) python $CODE/grut_mv_train.py 0.15 600 $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;
+  prior_smoke) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;
+  *) echo "unknown arm $ARM"; exit 1 ;;
+esac > $O/train.log 2>&1
+echo "TIME train $(( $(date +%s) - t ))" | tee -a $O/timing.txt
+grep -a -v "it/s\]" $O/train.log | tail -25
+CKPT=$(ls -t $O/runs/$ARM/*/ckpt_last.pt 2>/dev/null | head -1); echo "CKPT $CKPT"
+[ -n "$CKPT" ] || { echo "no checkpoint"; exit 1; }
+cp $(dirname $CKPT)/prior_check.json $(dirname $CKPT)/mv_check.json $O/ 2>/dev/null; ls $O/runs/$ARM/*/*_check.json 2>/dev/null
+[ "$ARM" = prior_smoke ] && { cat $O/prior_check.json 2>/dev/null; [ -s $O/prior_check.json ] && echo SMOKE_OK || echo SMOKE_FAIL; exit 0; }
+[ "$ARM" = mv_smoke ] || [ "$ARM" = mv_resume ] && { grep -a "^\[mv" $O/train.log | tail -4; cat $O/mv_check.json 2>/dev/null; [ -s $O/mv_check.json ] && echo SMOKE_OK || echo SMOKE_FAIL; exit 0; }
+python $CODE/frame_check.py $CKPT $D/dslr_calibration_undistorted | tail -1 | tee $O/frame.json
+python $CODE/splat_vs_collider.py $CKPT $W/fill/collider.ply $O/svc_laser.json $W/fused.ply $D/dslr_scan_eval 2>&1 | tail -4
+python $CODE/grut_heldout.py $CKPT $O/heldout $O/heldout_metrics.json 2>&1 | tail -2
+unlock
+python - $O $ARM $EXP <<'PY'
+import json, sys
+from pathlib import Path
+o, arm, exp = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+h, s, f = (json.loads((o / n).read_text()) for n in ("heldout_metrics.json", "svc_laser.json", "frame.json"))
+m = {"run_id": exp, "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py, splat_vs_collider.py, frame_check.py)",
+     "scene": "delivery_area", "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+     "n_trials": 1, "seeds": [], "arm": arm,
+     "lpips_alex": h["lpips_alex"], "psnr": h["psnr"], "ssim": h["ssim"],
+     "median_splat_minus_laser_m": round(s["median_splat_minus_laser_m"], 4),
+     "splat_within_5cm_laser": round(s["splat_within_5cm_laser"], 4),
+     "splat_collider_gt10cm_share": round(s["collider_nearer_10cm"] + s["collider_farther_10cm"] + s["collider_missing"], 4),
+     "frame_max_centre_err_m": round(f["max_centre_err_m"], 6)}
+for k in ("prior_check", "mv_check"):
+    p = o / f"{k}.json"
+    if p.exists():
+        m[k] = json.loads(p.read_text())
+(o / "metrics.json").write_text(json.dumps(m, indent=1)); print(json.dumps(m))
+PY
+cp $CKPT $O/ckpt_last.pt
+cd $S && tar cf r5_$ARM.tar --exclude=runs r5_$ARM && ls -la r5_$ARM.tar
+echo R5_DONE

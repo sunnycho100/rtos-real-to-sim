@@ -1,0 +1,25 @@
+{
+ "run_id": "20261208-15-floor-prior",
+ "script": "sim/sunny-scene-recon/colab/prior_floor.py fill (no laser) and prior_score.py (laser, scoring only)",
+ "commit": "2038241f",
+ "scene": "delivery_area",
+ "split": "38 training views (6 held out by name, never used); laser scan only to score",
+ "n_trials": 1,
+ "seeds": [
+  0
+ ],
+ "confirmed_share_of_seen": 0.9934,
+ "laser_seen_share": 0.2509,
+ "laser_seen_m2": 3.22,
+ "prior_m2": 12.832,
+ "height_err_p95_m": 0.0054,
+ "verdict_gate": "unscored",
+ "positive_control_filled_share": 0.694,
+ "positive_control_height_err_p95_m": 0.0015,
+ "negative_control_filled_share": 0.378,
+ "global_arm_positive_control_filled_share": 0.023,
+ "global_arm_negative_control_filled_share": 0.062,
+ "global_arm_prior_m2": 0.074,
+ "with_prior_collider_floor_holes": 0.0224,
+ "with_prior_floor_max_crack_m": 0.29
+}

@@ -1,0 +1,19 @@
+{
+ "id": "20261208-13-r5-cap3m-prior",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-07-r5-cap3m",
+ "hypothesis": "At the 3M cap, the MoGe-2 depth and normal prior losses (R&D card 03 forms) move more of the splat's depth readout onto real surfaces, because cap-3M left 91% of laser-checked rays off by more than 5 cm (critic_depth_prior.md section 2: the offset drop was mostly the readout tail, not geometry) and a per-view metric depth target penalises exactly the off-surface weight; appearance holds because the loss is edge-weighted and starts at step 1000.",
+ "change": "one variable against card 07: add the prior depth (weight 0.2) and normal (weight 0.1) losses from step 1000; cap 3M, seed, 30k steps, 2069 px, ETH3D poses unchanged. Order set by the lead (after the cap-3M second seed); card 06 (prior at the 1M cap) stays unrun, so this measures the prior at the cap we keep.",
+ "baseline": {"card": "20261208-07-r5-cap3m", "lpips_alex": 0.2013, "splat_within_5cm_laser": 0.087, "median_splat_minus_laser_m": 0.1028, "noise": "card 12 (second cap-3M seed) gives the run-to-run noise"},
+ "metric": {"name": "splat_within_5cm_laser", "script": "sim/sunny-scene-recon/chtc/r5.sh (sealed splat_vs_collider.py with the ETH3D laser; grut_heldout.py with sealed compare_eval.scores)", "command": "bash aws_run.sh r5.sh prior_smoke 20261208-13-r5-cap3m-prior; then bash aws_run.sh r5.sh cap3m_prior 20261208-13-r5-cap3m-prior", "scene": "delivery_area", "split": "38 training views for splat_vs_collider; 6 held-out views (every 8th) at 2069 px", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.25, "low": 0.15, "high": 0.35,
+   "lpips_alex": {"value": 0.21, "low": 0.2, "high": 0.22},
+   "splat_collider_gt10cm_share": {"value": 0.7, "low": 0.5, "high": 0.86},
+   "behaviour": "Held-out renders like card 07's, slightly softer on fine texture; the floor and walls in the splat depth line up with the collider."},
+ "decision_rule": "The smoke run (1200 steps) must write prior_check.json with priors for at least 30 of the 38 views and finite losses, else stop and fix before the full run. Keep the prior with cap 3M if splat_within_5cm_laser rises by at least 0.10 over card 07 and lpips_alex rises by no more than the larger of 0.01 and twice card 12's run-to-run noise; if the depth gain holds but LPIPS rises more, keep it only as the geometry arm; drop if within 5 cm rises by less than 0.05.",
+ "budget": {"gpu_minutes": 55, "where": "aws_l40s"},
+ "license": {"MoGe-2 code and moge-2-vitl-normal weights": "MIT", "3DGRUT": "Apache-2.0"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

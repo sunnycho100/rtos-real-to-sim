@@ -171,6 +171,8 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
               "free_floor_m2": round(float(free.sum()) * 0.0625, 2)})
     for name in os.listdir(heldout_dir):
         src = os.path.join(heldout_dir, name)
+        if not os.path.isfile(src):  # the renderer leaves a render_tmp folder here
+            continue
         if name.startswith("side_by_side_"):
             shutil.copy(src, os.path.join(art, "eval", name))
         elif name.startswith(("real_", "render_")) or name == "views.json":
@@ -185,7 +187,7 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
     keys = ("collider_floor_holes", "floor_max_crack_m", "floor_z_median_err_m", "collider_within_5cm_laser",
             "splat_collider_gt10cm_share", "frame_max_centre_err_m", "lpips_alex", "psnr", "ssim")
     twin = {
-        "schema": "rtos.twin/1", "scene": "delivery_area", "version": "v0", "created": "2026-12-08",
+        "schema": "rtos.twin/1", "scene": "delivery_area", "version": os.environ.get("TWIN_VERSION", "v0"), "created": "2026-12-08",
         "commit": metrics["commit"], "grade": "physics",
         "source": {"dataset": "ETH3D delivery_area DSLR", "license": "CC BY-NC-SA 4.0", "n_images": len(names),
                    "poses": "given", "n_registered": len(names), "scan": True},
@@ -195,13 +197,16 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
                        "trainer": "3DGRUT bb203b1, 3DGUT MCMC, 30k steps, NuRec export with --no-transform",
                        "n_gaussians": None, "train_res_px": 2069},
         "collider": {"file": "collider.ply", "sha256": sha(os.path.join(art, "collider.ply")),
-                     "method": "PatchMatch geometric depth (3200 px), TSDF 2 cm (Open3D 0.19), cracks filled from Poisson (fill_cracks.py)",
-                     "voxel_m": 0.02, "triangles": int(len(mesh.faces)), "prim": "/World/mesh", "frame": "recon"},
+                     "method": os.environ.get("COLLIDER_METHOD", "PatchMatch geometric depth (3200 px), TSDF 2 cm (Open3D 0.19), cracks filled from Poisson (fill_cracks.py)"),
+                     "voxel_m": 0.02, "triangles": int(len(mesh.faces)), "prim": "/World/gauss/mesh", "frame": "recon"},  # where add_mesh_to_usdz composes it (manip)
         "mujoco": None,
         "bbox_m": [v.min(0).round(3).tolist(), v.max(0).round(3).tolist()],
         "free_floor": polys,
         "validated_cameras": [],
         "metrics": {k: m[k] for k in keys},
+        "filled_floor": (lambda r: {"m2_capture": r["filled_m2_capture"], "m2_crack": r["filled_m2_crack"],
+                                    "note": "floor the photos never saw, filled by floor_fill.py from the measured floor around it; see eval/fill_report.json"}
+                         )(json.load(open(os.environ["FILL_REPORT"]))) if os.environ.get("FILL_REPORT") else None,
         "known_issues": [
             "The splat's depth sits behind real surfaces (median_splat_minus_laser_m in eval/metrics.json); the collider, not the splat, is the surface a robot touches.",
             "The roofed area has no laser ground, so free_floor leaves it out even where the collider has floor.",

@@ -1,0 +1,45 @@
+{
+ "observed": {
+  "collider_floor_holes": 0.0413,
+  "floor_max_crack_m": 0.39,
+  "collider_within_5cm_laser": 0.8696
+ },
+ "prediction_error": {
+  "collider_floor_holes": 0.0213,
+  "floor_max_crack_m": 0.14,
+  "collider_within_5cm_laser": 0.0104
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-10-floor-fill-signed/evidence/collider_topdown_v03.png",
+   "sha256": "269e7d778492634bbbbe309c5c75ee4bb56ef1f1bc1540b07b4e2066cff21afc",
+   "what": "collider from above: the fill meets the measured floor round the tripod area; the holes left are small gaps at the free_floor edge (west side) and by the south wall"
+  },
+  {
+   "path": "experiments/recon/20261208-10-floor-fill-signed/evidence/fill_report_plane.json",
+   "sha256": "fefed6352b8417de34ad500dfc41b0a755fd2c290e7f3cf5988f6f2364f27095",
+   "what": "capture region 121.688 m2 filled (ring step 99th percentile 0.0128 m, 18 seam cells over 3 cm, all risers above the plane, none below), crack regions 9.73 m2"
+  },
+  {
+   "path": "experiments/recon/20261208-10-floor-fill-signed/evidence/fill_check_plane.json",
+   "sha256": "e3702d56f9623aaf3b23299cb26bd226f697fdf8a8e12b2998b3ddf5a8822b19",
+   "what": "laser check: 0.9893 of what it sees confirmed; outside card 08's fill 0.9925, obstacle share 0.0067"
+  },
+  {
+   "path": "experiments/recon/20261208-10-floor-fill-signed/evidence/floor_plane.json",
+   "sha256": "eed753c44e341533a07a48d39333c7564b5a88b9f95c0803c7e37ade81d13f44",
+   "what": "floor metrics before packing: floor height 95th percentile 0.0139 m"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "Every prediction landed in its range: holes 0.0413 (0.0 to 0.08), crack 0.39 m (0.03 to 1.01), collider within 5 cm 0.8696, laser agreement outside card 08's fill 0.9925. The capture region filled because its large seam steps are all risers above the plane. check_twin fails only the crack bar (0.39 m over 0.03), so v0.3 does not ship. The keep rule asked for holes at most 0.04 and 0.0413 misses it by 0.0013, so the decision is drop by the rule. The packed v0.3 twin is still the nearest to physics and card 11 measures from it, changing only how cracks are filled. collider.prim in twins/delivery_area/v0.3/twin.json was corrected to /World/gauss/mesh after the run (a packing field; no geometry changed). The fleet strip on v0.3 (floor_report.py) runs 8.9 m at heading 5 degrees, strip crack 0.03 m, strip holes 0.0023.",
+ "handoff": null
+}

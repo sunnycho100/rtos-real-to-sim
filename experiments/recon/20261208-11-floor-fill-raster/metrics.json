@@ -1,0 +1,22 @@
+{
+ "run_id": "20261208-11-floor-fill-raster",
+ "script": "sim/sunny-scene-recon/colab/floor_fill.py with the sealed twin_metrics.py floor_metrics",
+ "commit": "9a168bb5",
+ "scene": "delivery_area",
+ "split": "free_floor from the laser (sealed)",
+ "n_trials": 1,
+ "seeds": [],
+ "collider_floor_holes": 0.0321,
+ "floor_max_crack_m": 0.39,
+ "floor_height_p95_m": 0.0137,
+ "small_holes_5_to_9cm": 3,
+ "fill_faces": 87594,
+ "outside_ref_confirmed_share_of_seen": 0.9899,
+ "crack_regions_filled": 4734,
+ "rays_collider_floor_holes": 0.0258,
+ "rays_floor_max_crack_m": 0.39,
+ "rays_small_holes_5_to_9cm": 1,
+ "rays_fill_faces": 74030,
+ "rays_outside_ref_confirmed_share_of_seen": 0.9741,
+ "rays_regions_filled": 2717
+}

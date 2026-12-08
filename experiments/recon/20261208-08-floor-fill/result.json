@@ -1,0 +1,61 @@
+{
+ "observed": {
+  "collider_floor_holes": 0.1812,
+  "floor_max_crack_m": 1.01,
+  "collider_within_5cm_laser": 0.8802,
+  "splat_collider_gt10cm_share": 0.9168
+ },
+ "prediction_error": {
+  "collider_floor_holes": 0.1412,
+  "floor_max_crack_m": 0.71,
+  "collider_within_5cm_laser": 0.0602
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/collider_topdown_v01.png",
+   "sha256": "da67e942f77a3e94202d3012a6ce51f18e5fa4a4bb3d88246c26fd05c6939415",
+   "what": "v0.1 collider from above: the capture fill covers the middle; the holes left form a 0.5 to 1.5 m band between it and the measured floor"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/floor_plane.json",
+   "sha256": "6be24d70eca261797e0da01a230ee567d2160e856a86a4f184996690c530fb18",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/floor_flat.json",
+   "sha256": "6be24d70eca261797e0da01a230ee567d2160e856a86a4f184996690c530fb18",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/fill_report_plane.json",
+   "sha256": "f72f3451fe761c1f047766d3aca627c270752989c5785a6d21290d1670332a80",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/fill_report_flat.json",
+   "sha256": "c73c3c57d60ab90c14e5e5a0e7031c84c580160bf4e0261703c32ef33e729c09",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/fill_check_plane.json",
+   "sha256": "bb5a1d39ecdafec66314231e72fc12d182046ee6ef8daf17f030dc4ee9c5114f",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  },
+  {
+   "path": "experiments/recon/20261208-08-floor-fill/evidence/fill_check_flat.json",
+   "sha256": "f33ba6b03a53c0ccf140a7d9ec9467b464fabb258335578a16a48624272b9f30",
+   "what": "head-to-head arm output (plane vs flat on the same holes)"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "Plane and flat fills ran head to head on the same holes and scored alike (floor holes 0.1798 each before packing; laser-confirmed share of the seen fill 0.9854 plane, 0.9824 flat, with fill_check.py corrected: the first version counted the ceiling over the scanner's blind spot as seen floor and needed 3 points per 5 cm cell in a sparse scan). The floor-height bar now passes (95th percentile 0.0135 m against v0's 0.0507) and the collider sits within 5 cm of the laser on 0.8802 of rays (v0 0.8021), because the Poisson triangles are gone. But the holes rose to 0.1812 and the crack to 1.01 m: the capture fill reaches only the camera hull plus 1 m, and the ground the cameras could not see extends further, leaving a band at the free_floor edge; without Poisson some cracks also reopened. Dropped; card 20261208-09 grows the reach by each camera's ground blind distance. The flat arm was packed by the tie rule; the plane arm is kept for the next card.",
+ "handoff": null
+}

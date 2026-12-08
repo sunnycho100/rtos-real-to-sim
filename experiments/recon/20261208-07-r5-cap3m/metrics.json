@@ -1,0 +1,16 @@
+{
+ "run_id": "20261208-07-r5-cap3m",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py, splat_vs_collider.py, frame_check.py)",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+ "n_trials": 1,
+ "seeds": [],
+ "arm": "cap3m",
+ "lpips_alex": 0.2013,
+ "psnr": 23.412,
+ "ssim": 0.8957,
+ "median_splat_minus_laser_m": 0.1028,
+ "splat_within_5cm_laser": 0.087,
+ "splat_collider_gt10cm_share": 0.8564,
+ "frame_max_centre_err_m": 1.1e-05
+}

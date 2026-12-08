@@ -1,0 +1,19 @@
+{
+ "run_id": "20261208-17-r5-cap3m-mv",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh cap3m_mv (grut_mv_train.py)",
+ "commit": "9b67c65a",
+ "scene": "delivery_area",
+ "split": "38 training views (the run crashed before the held-out and laser scorers)",
+ "n_trials": 1,
+ "seeds": [],
+ "crashed_at_step": 11100,
+ "gated_share_at_term_start": 0.1466,
+ "gated_share_at_crash": 0.0015,
+ "phi_median_px_at_term_start": 4.24,
+ "phi_median_px_at_crash": 408.0,
+ "valid_share_at_term_start": 0.877,
+ "valid_share_at_crash": 0.194,
+ "smoke_converged_gated_share": 0.1567,
+ "smoke_converged_phi_median_px": 5.88,
+ "camcheck_collider_phi_median_px": 0.0014
+}

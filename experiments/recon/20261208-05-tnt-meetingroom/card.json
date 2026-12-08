@@ -1,0 +1,50 @@
+{
+ "id": "20261208-05-tnt-meetingroom",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Our geometry path (PatchMatch on GOF's COLMAP poses, TSDF at 6 mm with cracks filled from Poisson) scores at least as well as the published COLMAP number on Tanks and Temples Meetingroom under the official evaluator, because it is the same classical MVS plus a TSDF that keeps only observed surfaces, but below the splat-based surface methods, because Meetingroom has large textureless walls where PatchMatch has no depth.",
+ "change": "none: first run of the existing pipeline on a public benchmark scene (D45); every 8th photo held out of PatchMatch, as on every benchmark scene from now on",
+ "baseline": {
+  "card": null,
+  "published": {
+   "COLMAP (Neuralangelo arXiv 2306.03092 Table 2)": 0.19,
+   "Neuralangelo (same table)": 0.32,
+   "2DGS (arXiv 2403.17888 Table 2)": 0.17,
+   "GOF (arXiv 2404.10772 Table 1)": 0.28,
+   "PGSR (arXiv 2406.06521 Table III)": 0.33
+  }
+ },
+ "metric": {
+  "name": "collider_fscore",
+  "script": "sim/sunny-scene-recon/chtc/tnt.sh (official TanksAndTemples python_toolbox/evaluation/run.py, threshold 0.01 for Meetingroom)",
+  "command": "condor_submit sim/sunny-scene-recon/chtc/tnt.sub scene=Meetingroom exp=20261208-05-tnt-meetingroom voxel=0.006",
+  "scene": "tnt_meetingroom",
+  "split": "every 8th photo by name held out of PatchMatch; evaluation on the full official ground truth; poses and images from GOF's preprocessed TNT_GOF.zip (scoring only, never shipped)",
+  "n_trials": 1,
+  "seeds": []
+ },
+ "predicted": {
+  "value": 0.22,
+  "low": 0.1,
+  "high": 0.35,
+  "fused_fscore": {
+   "value": 0.3,
+   "low": 0.15,
+   "high": 0.45
+  },
+  "behaviour": "High precision on furniture and floor, low recall on the plain walls and ceiling; the collider loses a little recall against the fused points where the TSDF drops thin or single-view surfaces."
+ },
+ "decision_rule": "Report either way in docs/research/recon_benchmark.md. If collider_fscore is under 0.19 (COLMAP's published number), open a card on the collider settings (voxel, crack fill) before running Church, Barn and Courthouse; else run those three next with the same settings.",
+ "budget": {
+  "gpu_minutes": 90,
+  "where": "chtc"
+ },
+ "license": {
+  "COLMAP": "BSD-3-Clause",
+  "open3d": "MIT",
+  "TanksAndTemples toolbox": "MIT"
+ },
+ "sealed_sha256": {}
+}

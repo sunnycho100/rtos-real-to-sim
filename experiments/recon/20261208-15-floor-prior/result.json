@@ -1,0 +1,49 @@
+{
+ "observed": {
+  "confirmed_share_of_seen": 0.9934,
+  "positive_control_filled_share": 0.694,
+  "negative_control_filled_share": 0.378,
+  "global_arm_positive_control_filled_share": 0.023,
+  "prior_m2": 12.832
+ },
+ "prediction_error": {
+  "confirmed_share_of_seen": 0.0934,
+  "positive_control_filled_share": -0.006,
+  "negative_control_filled_share": 0.328,
+  "global_arm_positive_control_filled_share": -0.077,
+  "prior_m2": -2.168
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-15-floor-prior/evidence/prior_report.json",
+   "sha256": "4eb229a6feb26dab59562334f3189bfc6b490eb2b77a15f4ad9896a0773a3e33",
+   "what": "both arms' controls: local arm fills 0.694 of hidden floor (height error p95 0.0015 m) but also 0.378 of hidden wall feet and kerbs; global arm fills 0.023 and 0.062"
+  },
+  {
+   "path": "experiments/recon/20261208-15-floor-prior/evidence/prior_score_local.json",
+   "sha256": "ae097d53c38cc7a73ec53c550f002137ececa32ba425215d50e2a6788f6a57b3",
+   "what": "laser on the local prior fill: 0.2509 seen, 0.9934 of it confirmed, height error p95 0.0054 m, no cell over a drop; gate unscored (61 of the 98 main components under 0.2 seen)"
+  },
+  {
+   "path": "experiments/recon/20261208-15-floor-prior/evidence/prior_score_global.json",
+   "sha256": "5eb50d26bfc244536909a470f98f8770e636bba69fe9d35e6c84266e699a66f0",
+   "what": "laser on the global arm's 0.074 m2: unscored"
+  },
+  {
+   "path": "experiments/recon/20261208-15-floor-prior/evidence/floor_with_prior_local.json",
+   "sha256": "8664ffc874aad8b19deec5584138aa0043c95e7aeb525475a4ad4006edc165ce",
+   "what": "informational only: collider plus prior floor, holes 0.0224, crack 0.29 m"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "The vote cannot say no. With the local scale, hidden wall feet and kerbs were filled at 0.378 (bar 0.05, predicted 0.05 with range up to 0.3), so the hypothesis that the controls would separate floor from non-floor is falsified; the positive control filled 0.694 of hidden floor (bar 0.8) at the right height. The global scale fills almost nothing (0.023 and 0.062), as the critic expected. Where the laser looks, the local prior fill agrees with it (0.9934 confirmed, height error p95 0.0054 m, no drop), but it sees too little of most pieces (gate unscored), and the negative control alone rejects the arm. No prior_filled field is added to any twin. Even counted, the prior floor would leave the crack at 0.29 m. delivery_area stays physics-fail; the fix is a capture that sees that floor.",
+ "handoff": null
+}

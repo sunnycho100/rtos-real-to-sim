@@ -1,0 +1,62 @@
+{
+ "observed": {
+  "collider_floor_holes": 0.0321,
+  "floor_max_crack_m": 0.39,
+  "small_holes_5_to_9cm": 3,
+  "fill_faces": 87594
+ },
+ "prediction_error": {
+  "collider_floor_holes": 0.0021,
+  "floor_max_crack_m": 0.0,
+  "small_holes_5_to_9cm": 0,
+  "fill_faces": 67594
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/holes_vertex.json",
+   "sha256": "7314b5399311ce2de8b40c617b85ad6e6be0a73c9c97210dc3687917bbaa59a0",
+   "what": "vertex arm: 13 holes wider than 3 cm left, 3 of them 5 to 9 cm; the widest five are v0.3's west-edge and south-east gaps"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/floor_vertex.json",
+   "sha256": "9b61eb99c2527285c3b9a0b2da6d55837fd7cfc2e05133893ebeb8a49e31890f",
+   "what": "vertex arm floor metrics (sealed floor_metrics): holes 0.0321, crack 0.39 m, height 95th percentile 0.0137 m"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/fill_check_vertex.json",
+   "sha256": "b36f9afc214295182d546645c21c1e65e924409c59859685dad1897e0d00e4eb",
+   "what": "vertex arm laser check: outside v0.3's fill 0.9899 of what the laser sees is flat and clear"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/fill_report_vertex.json",
+   "sha256": "f650dc7a48ae34adb06d5623bfde1bca814b8f9d296d03cb98693e589f595f57",
+   "what": "vertex arm fill: 4734 regions filled, 87594 fill triangles, ring step 99th percentile 0.0296 m"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/holes_rays.json",
+   "sha256": "799c14b0f791065951d726a9a5c528ba15dbb88cc5af5deac19009bd4e8e6989",
+   "what": "ray arm: 10 holes wider than 3 cm, 1 of them 5 to 9 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/floor_rays.json",
+   "sha256": "5b2a50d15f6f8ce11474ae1def6f3f3286c97c9b4a4c1f0efe57cbfdf621710e",
+   "what": "ray arm floor metrics: holes 0.0258, crack 0.39 m"
+  },
+  {
+   "path": "experiments/recon/20261208-11-floor-fill-raster/evidence/fill_check_rays.json",
+   "sha256": "0ee9fe85d4f4e817b6950dff28654b09b87e92d3524c38212490935b2a64105f",
+   "what": "ray arm laser check: outside v0.3's fill 0.9741, obstacle share 0.0255"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "Every prediction held. The vertex arm meets each bar measured here: small holes 30 to 3, holes 0.0321 (bar 0.037), crack 0.39 m unchanged, height 95th percentile 0.0137 m, 87594 fill triangles, laser 0.9899 outside v0.3's fill. No fill touches the raster border: all fill lies at least 0.7 m inside the collider's box and the raster runs 1 m past it. Largest contradicted blob is bounded rather than measured: all unconfirmed laser-seen fill adds up to under 0.2 m2, below the 0.25 m2 bar. The ray arm closed more (holes 0.0258, 1 small hole) but by the rule the vertex arm is kept since it passes; the ray arm also put more fill under obstacles (0.0255 against 0.0091). The 5 cm laser agreement is scored when this collider is packed with the splat. Not packed or shipped: the crack bar still fails on the wide gaps (critic section 3: the next card needs evidence from our photos, or it is an honest stop).",
+ "handoff": null
+}

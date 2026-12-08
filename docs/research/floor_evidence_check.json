@@ -1,0 +1,166 @@
+{
+ "reprojection": {
+  "median_m": 0.0029,
+  "within_1cm": 0.771,
+  "n": 1239652
+ },
+ "evidence": {
+  "candidate_m2": 33.06,
+  "filled_m2": 10.61,
+  "vetoed_m2": 0.17,
+  "confirmed_over_12m_share": 0.049,
+  "views": 38
+ },
+ "wide_holes": {
+  "area_m2": 2.013,
+  "pos2_share": 0.04,
+  "kept_share": 0.039,
+  "vetoed_share": 0.003,
+  "over_12m_share_of_pos2": 0.0,
+  "components": [
+   {
+    "width_m": 0.39,
+    "cx": -3.9,
+    "cy": 9.07,
+    "area_m2": 0.607,
+    "candidate": 0.866,
+    "pos2": 0.067,
+    "kept": 0.067,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.31,
+    "cx": -4.04,
+    "cy": 3.56,
+    "area_m2": 0.093,
+    "candidate": 0.881,
+    "pos2": 0.051,
+    "kept": 0.051,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.25,
+    "cx": -3.92,
+    "cy": 4.37,
+    "area_m2": 0.12,
+    "candidate": 0.857,
+    "pos2": 0.0,
+    "kept": 0.0,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.25,
+    "cx": -3.79,
+    "cy": 7.79,
+    "area_m2": 0.318,
+    "candidate": 0.858,
+    "pos2": 0.064,
+    "kept": 0.064,
+    "vetoed": 0.005,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.25,
+    "cx": 5.53,
+    "cy": -3.65,
+    "area_m2": 0.285,
+    "candidate": 0.911,
+    "pos2": 0.003,
+    "kept": 0.003,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.19,
+    "cx": 0.59,
+    "cy": -4.72,
+    "area_m2": 0.107,
+    "candidate": 0.411,
+    "pos2": 0.037,
+    "kept": 0.034,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.19,
+    "cx": 1.38,
+    "cy": -4.66,
+    "area_m2": 0.134,
+    "candidate": 0.0,
+    "pos2": 0.0,
+    "kept": 0.0,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.13,
+    "cx": -3.03,
+    "cy": 9.16,
+    "area_m2": 0.063,
+    "candidate": 0.726,
+    "pos2": 0.025,
+    "kept": 0.025,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.13,
+    "cx": -2.42,
+    "cy": -5.44,
+    "area_m2": 0.161,
+    "candidate": 0.144,
+    "pos2": 0.022,
+    "kept": 0.022,
+    "vetoed": 0.022,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.13,
+    "cx": 4.83,
+    "cy": 10.89,
+    "area_m2": 0.036,
+    "candidate": 0.74,
+    "pos2": 0.099,
+    "kept": 0.099,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.09,
+    "cx": 3.85,
+    "cy": -4.96,
+    "area_m2": 0.037,
+    "candidate": 0.0,
+    "pos2": 0.0,
+    "kept": 0.0,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.07,
+    "cx": 4.96,
+    "cy": -5.14,
+    "area_m2": 0.047,
+    "candidate": 0.0,
+    "pos2": 0.0,
+    "kept": 0.0,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   },
+   {
+    "width_m": 0.05,
+    "cx": 6.25,
+    "cy": 10.77,
+    "area_m2": 0.005,
+    "candidate": 0.0,
+    "pos2": 0.0,
+    "kept": 0.0,
+    "vetoed": 0.0,
+    "over_12m": 0.0
+   }
+  ]
+ }
+}

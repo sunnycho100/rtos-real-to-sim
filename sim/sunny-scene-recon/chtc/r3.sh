@@ -9,7 +9,7 @@ mkdir -p $S/code $S/eth3d && tar xzf code.tgz -C $S/code
 (cd $S/eth3d && for f in delivery_area_dslr_undistorted delivery_area_dslr_scan_eval; do
   wget -q https://www.eth3d.net/data/$f.7z && 7z x -y $f.7z > /dev/null && rm $f.7z; done)
 D=$S/eth3d/delivery_area
-rsync -a --exclude .venv /opt/3dgrut/ $S/3dgrut/
+mkdir -p $S/3dgrut && tar -C /opt/3dgrut --exclude=.venv -cf - . | tar -C $S/3dgrut -xf -  # no rsync in the image
 export GRUT_DIR=$S/3dgrut SCAN_DIR=$D/dslr_scan_eval
 mkdir -p $S/cap/da $S/cap/da_sfm
 cp -r $D/images $S/cap/da/images && cp -r $D/images $S/cap/da_sfm/images
@@ -42,7 +42,7 @@ json.dump(out, open('$S/poses_err.json', 'w')); print(out)"
 bash $S/code/recon.sh $C da_sfm 2>&1 | tail -60
 
 mkdir -p $S/r3 && for n in da/out/da_base da_sfm/out/da_sfm; do
-  mkdir -p $S/r3/$n && rsync -a --exclude dense --exclude tsdf --exclude grut $S/cap/$n/ $S/r3/$n/
+  mkdir -p $S/r3/$n && tar -C $S/cap/$n --exclude=./dense --exclude=./tsdf --exclude=./grut -cf - . | tar -C $S/r3/$n -xf -
   cp $(ls -t $S/cap/$n/grut/*/*/ckpt_last.pt | head -1) $S/r3/$n/ckpt_last.pt
 done
 cp $S/cap/da/poses.json $S/r3/da/; cp $C/poses.json $S/poses_err.json $S/sfm_to_eth3d.txt $S/r3/da_sfm/ 2>/dev/null

@@ -1,0 +1,36 @@
+{
+ "observed": {
+  "crashed_at_step": 11100,
+  "gated_share_at_crash": 0.0015,
+  "phi_median_px_at_crash": 408.0
+ },
+ "prediction_error": {},
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-17-r5-cap3m-mv/evidence/mv_check_trajectory.jsonl",
+   "sha256": "7b8c74d519e665b91b8a1a845f72b4fe1c4eb7916080a049c704a9359171b564",
+   "what": "the term's stats every 100 steps from step 9000: valid share 0.877 to 0.192, gated share 0.147 to 0.001, phi 4.2 to 426 px, then a CUDA error at step 11100"
+  },
+  {
+   "path": "experiments/recon/20261208-17-r5-cap3m-mv/evidence/mv_check_resume_smoke.json",
+   "sha256": "4a368845de4cbbfc60f448c838822cbaae6fdb95bea9a85bbaba03c6a78d39de",
+   "what": "smoke on card 07's converged splat: plumbing right (density gradient 0, depth gap 0) but gated share 0.16 and phi 5.9 px against the gate's 0.3 and 1.5"
+  },
+  {
+   "path": "experiments/recon/20261208-17-r5-cap3m-mv/evidence/mv_camcheck.json",
+   "sha256": "554b0894938a8a1ee0b5a07b0746126f0856dbfd9ac9a3c0b3938fc0fae9a1df",
+   "what": "the same consistency check on collider depth: phi 0.0014 px, gated 0.94, so the cameras are right"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_depth_prior.md",
+  "after": "docs/research/critic_depth_prior.md"
+ },
+ "notes": "The term made the 3DGUT splat diverge. From step 9000 every 200 steps the cross-view agreement fell (gated share 0.147 to 0.001, phi 4.2 to 426 px) and the valid share with it; the run died at step 11100 on a CUDA error, before any scorer ran, so no laser or LPIPS number exists. Deviation: the smoke gate failed on the converged splat (gated 0.16, phi 5.9 px against 0.3 and 1.5); the collider check proved the cameras right, so the full run went ahead as a disclosed deviation, and the gate's warning was the right one: on 3DGUT's expected depth only a sixth of pixels agree across views, and the term acting through positions on those pulled the rest apart. R&D's result stands for 2DGS (a surface primitive with consistent depth); on 3DGRUT this port at weight 0.15 is dropped. A retry would need a much smaller weight or a depth that agrees across views first (PGSR's geometric term, Eqs. 7-10, with its own gradient), a new card.",
+ "handoff": null
+}

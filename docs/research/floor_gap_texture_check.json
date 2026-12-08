@@ -1,0 +1,9 @@
+{
+ "gap_area_m2": 2.013,
+ "seen_by_2_share": 0.828,
+ "seen_by_3_share": 0.29,
+ "texture_samples_matched": 45879,
+ "texture_ratio_median": 0.96,
+ "texture_under_ref_p25_share": 0.308,
+ "photometric_on_plane_2plus_share": 0.079
+}

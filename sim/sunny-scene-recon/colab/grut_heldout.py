@@ -48,7 +48,7 @@ def main():
         for i, batch in enumerate(torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=0)):
             b = val.get_gpu_batch_with_intrinsics(batch)
             o = renderer.model(b)
-            pred = o["pred_rgb"][0].clip(0, 1).cpu().numpy()
+            pred = (o["pred_rgb"] if "pred_rgb" in o else o["pred_features"])[0, ..., :3].clip(0, 1).cpu().numpy()  # bb203b1 names it pred_features
             gt = b.rgb_gt[0].clip(0, 1).cpu().numpy()
             alpha = o["pred_opacity"][0, ..., 0].cpu().numpy()
             s = compare_eval.scores(pred, gt, alpha > 0.5, metrics)

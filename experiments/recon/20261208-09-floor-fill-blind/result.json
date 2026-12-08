@@ -1,0 +1,39 @@
+{
+ "observed": {
+  "collider_floor_holes": 0.1834,
+  "floor_max_crack_m": 1.01,
+  "collider_within_5cm_laser": 0.88
+ },
+ "prediction_error": {
+  "collider_floor_holes": 0.1484,
+  "floor_max_crack_m": 0.71
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-09-floor-fill-blind/evidence/fill_report_plane.json",
+   "sha256": "2afa9f509dcf70156b0b6dbfdeb6d742de448455bdf51477407dc0dcb86b448b",
+   "what": "the capture region grew to 121.688 m2 and was rejected whole: ring step 99th percentile 0.0442 m over the 0.03 m guard"
+  },
+  {
+   "path": "experiments/recon/20261208-09-floor-fill-blind/evidence/floor_plane.json",
+   "sha256": "32a77d95ada2daa9a5218d461010a2f72ec5a9f7a07c8ab4f5d98b301ddf6720",
+   "what": "floor metrics of the collider before packing"
+  },
+  {
+   "path": "experiments/recon/20261208-09-floor-fill-blind/evidence/fill_check_plane.json",
+   "sha256": "f46493005bd5d6bfab948633dcca235a6b89305c6f6fdf63325962b67ea8dffc",
+   "what": "laser check of the crack fill"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "REACH=blind made the capture region 121.688 m2 (hull plus 1 m gave 55.41): the disks reach behind each camera and into the open quadrant, as the critic warned. Its seam has a few steps over 3 cm (99th percentile 0.0442 m), and the guard rejects a whole region, so nothing was filled there and the holes stayed at 0.1834. The crack fill alone is unchanged from card 08 and the laser still agrees with it (0.9845 of what it sees). Next card 20261208-10 keeps REACH=blind and leaves open only the seam cells with a step over 3 cm instead of the whole region.",
+ "handoff": null
+}

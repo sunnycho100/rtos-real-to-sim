@@ -1,0 +1,41 @@
+{
+ "observed": {
+  "lpips_alex": 0.2013,
+  "psnr": 23.412,
+  "ssim": 0.8957,
+  "median_splat_minus_laser_m": 0.1028,
+  "splat_within_5cm_laser": 0.087,
+  "splat_collider_gt10cm_share": 0.8564
+ },
+ "prediction_error": {
+  "lpips_alex": -0.0237,
+  "median_splat_minus_laser_m": -0.2972
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-07-r5-cap3m/evidence/side_by_side_heldout_3.jpg",
+   "sha256": "31a063c56067628d2910a37d890a36e97ff08e8fd2462fc32c6e4a52c8133392",
+   "what": "held-out photo 3 next to the cap-3M render (compare with card 02's side_by_side_heldout_3.jpg)"
+  },
+  {
+   "path": "experiments/recon/20261208-07-r5-cap3m/evidence/heldout_per_view.json",
+   "sha256": "7e6559526125b54fb0566fe8f44fb3a77322cc7affccb726e2977dc513f60270",
+   "what": "per-view scores: 5 of 6 held-out views improve on v0, DSC_0707 is level"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-07-r5-cap3m/ckpt_last.pt",
+   "what": "the cap-3M checkpoint"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_depth_prior.md",
+  "after": "docs/research/critic_depth_prior.md"
+ },
+ "notes": "Primary metric inside its predicted range and past the keep bar (lpips_alex 0.2013 vs v0 0.245; PSNR 23.412, inside the 0.3 dB allowance). 5 of 6 held-out views improve, DSC_0707 is level. The depth prediction missed: the median splat depth behind the laser fell to 0.1028 m from 0.421, on nearly the same opaque pixels (6725478 vs 6507597), but the share within 5 cm of the laser only rose from 0.0626 to 0.087; the critic (section 2) reads it as a cleaner expected-depth readout (surfaces turn opaque sooner) rather than better geometry. One run per arm, so no claim yet: card 20261208-12 runs a second seed for run-to-run noise. 0.2013 does not meet the 0.20 photoreal bar.",
+ "handoff": null
+}

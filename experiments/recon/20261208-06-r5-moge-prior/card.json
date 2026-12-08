@@ -1,0 +1,19 @@
+{
+ "id": "20261208-06-r5-moge-prior",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-03-gs2d-moge-prior",
+ "hypothesis": "MoGe-2 depth and normal prior losses (R&D card 03's DN-Splatter forms and weights) pull the 3DGUT splat's expected depth onto real surfaces, because the v0 splat sits behind the laser through low-weight far Gaussians that the photometric loss never penalises, while a per-view metric depth target does; appearance should hold because the loss is edge-weighted and starts at step 1000.",
+ "change": "one variable against v0: add the prior depth (weight 0.2) and normal (weight 0.1) losses from step 1000; everything else as v0 (3DGUT MCMC, 1M cap, 30k steps, 2069 px, ETH3D poses)",
+ "baseline": {"card": "20261208-02-delivery-area-v0", "lpips_alex": 0.245, "psnr": 23.565, "median_splat_minus_laser_m": 0.42, "alternative": {"card": "20261208-03-gs2d-moge-prior", "method": "gsplat 2DGS with the same losses, 7k steps", "lpips_alex": 0.282, "psnr": 22.00}, "head_to_head": "20261208-07-r5-cap3m"},
+ "metric": {"name": "median_splat_minus_laser_m", "script": "sim/sunny-scene-recon/chtc/r5.sh (sealed splat_vs_collider.py with the ETH3D laser; grut_heldout.py with sealed compare_eval.scores)", "command": "bash aws_run.sh r5.sh prior 20261208-06-r5-moge-prior (AWS L40S, v0 scratch)", "scene": "delivery_area", "split": "38 training views for splat_vs_collider; 6 held-out views (every 8th) at 2069 px", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.15, "low": 0.03, "high": 0.35,
+   "lpips_alex": {"value": 0.24, "low": 0.22, "high": 0.27},
+   "splat_collider_gt10cm_share": {"value": 0.6, "low": 0.35, "high": 0.85},
+   "behaviour": "Held-out renders look like v0's with fewer near-camera floaters; the splat depth lines up with the collider on walls and the floor."},
+ "decision_rule": "keep for R5 if median_splat_minus_laser_m drops to at most 0.25 and lpips_alex is at most 0.255 (v0 plus 0.01); if the offset drops but LPIPS rises more, keep as the geometry arm and combine only after the head-to-head; drop if the offset stays above 0.35. Rank against 20261208-07 on both numbers.",
+ "budget": {"gpu_minutes": 45, "where": "aws_l40s"},
+ "license": {"MoGe-2 code and moge-2-vitl-normal weights": "MIT", "3DGRUT": "Apache-2.0"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

@@ -1,0 +1,33 @@
+{
+ "observed": {
+  "median_readout_within_5cm_laser_cap3m": 0.2282,
+  "median_readout_within_5cm_laser_v0": 0.1909
+ },
+ "prediction_error": {
+  "median_readout_within_5cm_laser_cap3m": -0.0218,
+  "median_readout_within_5cm_laser_v0": 0.0409
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-18-splat-readout/evidence/readout_cap3m.json",
+   "sha256": "2cf6c72657ef866a7eebc47c267ab2d6a4d9b7bda2d0bebddbd12f4e368d7924",
+   "what": "cap-3M: hand-composited opacity equals the tracer's, but its expected depth is within 1 cm of the tracer's on only 0.0539 of pixels; median readout 0.2282 within 5 cm (not valid by the gate)"
+  },
+  {
+   "path": "experiments/recon/20261208-18-splat-readout/evidence/readout_v0.json",
+   "sha256": "e1655ec5d314d328e819d655d8540f92957af977fa8a0d06a354280c992e9142",
+   "what": "v0: the same failure (0.0466 within 1 cm); tracer expected readout reproduces the sealed numbers (0.0616 within 5 cm, offset 0.428 m)"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_depth_prior.md",
+  "after": "docs/research/critic_depth_prior.md"
+ },
+ "notes": "Invalid by its own gate: the hand compositing reproduces the tracer's opacity exactly (median gap 0) but not its expected depth (within 1 cm on 0.0539 and 0.0466 of pixels; median gaps 0.18 and 0.25 m), so 3DGUT weights depth differently from a per-ray sort by peak-response distance (its tile-level depth ordering or its hit distance definition). The median and peak readouts it gives (cap-3M 0.2282 and 0.1595 within 5 cm, median offset 0.013 m, against the tracer's expected 0.0861) suggest the readout matters, but they are not claimed. Next: a readout from the tracer itself (the critic's sharpened-density render, or a transmittance-threshold readout inside 3DGUT).",
+ "handoff": null
+}

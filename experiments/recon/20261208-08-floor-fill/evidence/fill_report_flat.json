@@ -1,0 +1,274 @@
+{
+ "filled_m2_capture": 55.41,
+ "filled_m2_crack": 8.61,
+ "regions_filled": 912,
+ "regions_skipped": 278,
+ "ring_step_p99_m": 0.0295,
+ "ring_step_max_m": 0.0326,
+ "regions": [
+  {
+   "kind": "capture",
+   "area_m2": 55.41,
+   "ring_residual_m": 0.0021,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0056,
+   "ring_step_max_m": 0.0057,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.413,
+   "ring_residual_m": 0.0021,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0632,
+   "ring_step_max_m": 0.0642,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.293,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.28,
+   "ring_residual_m": 0.0033,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0966,
+   "ring_step_max_m": 0.1115,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.263,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.26,
+   "ring_residual_m": 0.0019,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0121,
+   "ring_step_max_m": 0.0198,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.2,
+   "ring_residual_m": 0.0016,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0041,
+   "ring_step_max_m": 0.0043,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.185,
+   "ring_residual_m": 0.0032,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0141,
+   "ring_step_max_m": 0.0153,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.183,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.18,
+   "ring_residual_m": 0.0031,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0243,
+   "ring_step_max_m": 0.0247,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.17,
+   "ring_residual_m": 0.003,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0349,
+   "ring_step_max_m": 0.035,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.165,
+   "ring_residual_m": 0.0146,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.165,
+   "ring_residual_m": 0.0194,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.163,
+   "ring_residual_m": 0.003,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.1292,
+   "ring_step_max_m": 0.1297,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.15,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.145,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.143,
+   "ring_residual_m": 0.0451,
+   "tilt_deg": 0.0,
+   "filled": false,
+   "why": "ring not planar"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.14,
+   "ring_residual_m": 0.0069,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0075,
+   "ring_step_max_m": 0.0079,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.138,
+   "ring_residual_m": 0.0034,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0443,
+   "ring_step_max_m": 0.045,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.128,
+   "ring_residual_m": 0.0031,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.11,
+   "ring_residual_m": 0.0043,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.105,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0267,
+   "ring_step_max_m": 0.0269,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.103,
+   "ring_residual_m": 0.0024,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.098,
+   "ring_residual_m": 0.0032,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.095,
+   "ring_residual_m": 0.0022,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0174,
+   "ring_step_max_m": 0.018,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.093,
+   "ring_residual_m": 0.0033,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0068,
+   "ring_step_max_m": 0.0069,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.088,
+   "ring_residual_m": 0.0024,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0311,
+   "ring_step_max_m": 0.0314,
+   "filled": false,
+   "why": "step at the ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.085,
+   "ring_residual_m": 0.0025,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.0053,
+   "ring_step_max_m": 0.0054,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.083,
+   "ring_residual_m": 0.0036,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.029,
+   "ring_step_max_m": 0.0295,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.078,
+   "ring_residual_m": 0.0022,
+   "tilt_deg": 0.0,
+   "ring_step_p99_m": 0.1011,
+   "ring_step_max_m": 0.1019,
+   "filled": false,
+   "why": "step at the ring"
+  }
+ ]
+}

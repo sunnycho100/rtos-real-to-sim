@@ -1,0 +1,30 @@
+{
+ "rays": 114000,
+ "opaque_rays": 112885,
+ "laser_rays": 84631,
+ "hand_vs_tracer_expected": {
+  "median_abs_gap_m": 0.1814,
+  "within_1cm": 0.0539,
+  "opacity_median_abs_gap": 0.0
+ },
+ "tracer_expected": {
+  "within_5cm_laser": 0.0861,
+  "median_minus_laser_m": 0.1028,
+  "rays": 84631
+ },
+ "expected": {
+  "within_5cm_laser": 0.0718,
+  "median_minus_laser_m": 0.0629,
+  "rays": 84631
+ },
+ "median": {
+  "within_5cm_laser": 0.2282,
+  "median_minus_laser_m": 0.013,
+  "rays": 84631
+ },
+ "peak": {
+  "within_5cm_laser": 0.1595,
+  "median_minus_laser_m": -0.0047,
+  "rays": 84631
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "id": "20261208-17-r5-cap3m-mv",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-16-gs2d-mv-photo-opdetach",
+ "hypothesis": "R&D's multi-view photometric term (PGSR Eq. 11, gated by the geometric consistency weight, fed a render with density detached) pulls the cap-3M 3DGRUT splat's depth onto the photographed surfaces without the appearance cost the MoGe prior had (card 13: LPIPS 0.2458), because it matches the training photos to each other instead of to a learned depth, so it agrees with the photometric loss rather than fighting it; on 2DGS it lifted within 5 cm of the laser from 0.290 to 0.523 with PSNR moving 0.29 dB.",
+ "change": "one variable against card 07 (cap 3M): add the term with weight 0.15 from step 9000 of 30000 (grut_mv_train.py: one PGSR neighbour per step, reference re-rendered with density detached, neighbour without gradients, normals from rendered depth and detached, 8192 gated pixels). Card 13 failed its appearance bar, so the term goes on card 07, not on the prior.",
+ "baseline": {
+  "card": "20261208-07-r5-cap3m",
+  "lpips_alex": 0.2013,
+  "psnr": 23.412,
+  "splat_within_5cm_laser": 0.087,
+  "median_splat_minus_laser_m": 0.1028,
+  "splat_collider_gt10cm_share": 0.8564,
+  "noise_card": "20261208-12-r5-cap3m-seed2",
+  "noise": {
+   "lpips_alex": 0.003,
+   "splat_within_5cm_laser": 0.0038,
+   "psnr": 0.507
+  }
+ },
+ "metric": {
+  "name": "splat_within_5cm_laser",
+  "script": "sim/sunny-scene-recon/chtc/r5.sh (sealed splat_vs_collider.py with the ETH3D laser; grut_heldout.py with sealed compare_eval.scores)",
+  "command": "bash aws_run.sh r5.sh mv_smoke 20261208-17-r5-cap3m-mv; then bash aws_run.sh r5.sh cap3m_mv 20261208-17-r5-cap3m-mv",
+  "scene": "delivery_area",
+  "split": "38 training views for splat_vs_collider; 6 held-out views (every 8th) at 2069 px",
+  "n_trials": 1,
+  "seeds": []
+ },
+ "predicted": {
+  "value": 0.3,
+  "low": 0.12,
+  "high": 0.5,
+  "lpips_alex": {
+   "value": 0.205,
+   "low": 0.198,
+   "high": 0.215
+  },
+  "splat_collider_gt10cm_share": {
+   "value": 0.75,
+   "low": 0.55,
+   "high": 0.86
+  },
+  "behaviour": "Held-out renders like card 07's; the floor and walls in the splat's depth line up with the collider more often."
+ },
+ "decision_rule": "The smoke run (1200 steps, term from step 600) must show on the term's first step a zero density gradient and a non-zero position gradient, the second render's depth within 0.001 m of the training render's, and in mv_check valid share at least 0.5, gated share 0.3 to 0.9, phi median under 1.5 px, NCC mean over 0.2, photo pixels near 8192 and neighbour fallbacks at most 2; else stop and fix. With N from card 12 floored at 0.02 (within 5 cm) and 0.003 (LPIPS): keep if splat_within_5cm_laser rises by at least max(0.10, 2N), the absolute median offset and splat_collider_gt10cm_share both fall, LPIPS rises by no more than max(0.01, 2N) and PSNR stays within the larger of 0.3 dB and card 12's PSNR noise of card 07; if depth passes but LPIPS fails, keep only as the geometry arm; drop if within 5 cm rises by less than 0.05. The critic's sharp-depth check waits for a readout from the renderer itself (card 18 was inconclusive).",
+ "budget": {
+  "gpu_minutes": 90,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c",
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

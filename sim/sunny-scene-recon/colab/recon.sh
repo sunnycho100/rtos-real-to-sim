@@ -4,7 +4,7 @@
 #   bash recon.sh CAPTURE NAME [GIVEN_MODEL_DIR]
 #     poses       poses.sh                                      CAPTURE/sparse/0, CAPTURE/poses.json
 #     patchmatch  PatchMatch 3200 px, fusion, Poisson (pm_da.sh)  OUT/fused.ply, OUT/frames/mesh.ply
-#     tsdf        TSDF 2 cm of the geometric depth (da_tsdf.sh), cracks filled from Poisson (fill_cracks.py)  OUT/collider.ply
+#     tsdf        TSDF (VOXEL, default 2 cm) of the geometric depth (da_tsdf.sh), cracks filled from Poisson (fill_cracks.py)  OUT/collider.ply
 #     grut        3DGUT MCMC, 30k steps at 1/3 resolution (grut_run.sh)   OUT/grut/.../ckpt_last.pt
 #     pack        NuRec --no-transform, collider packed as /World/mesh (grut_post.sh)  OUT/splat.usdz
 #     checks      frame_check.py, splat_vs_collider.py (laser if SCAN_DIR), grut_heldout.py, ETH3D evaluator  OUT/checks.json
@@ -15,7 +15,9 @@ CAP=$(cd $1 && pwd); NAME=$2; GIVEN=${3:-}
 CODE=$(cd "$(dirname "$0")" && pwd)
 COLMAP=${COLMAP:-colmap}; O3D_PY=${O3D_PY:-/opt/o3d19/bin/python}; GRUT_DIR=${GRUT_DIR:-/opt/3dgrut}
 GRUT_VENV=${GRUT_VENV:-/opt/3dgrut/.venv}; ETH3D_EVAL=${ETH3D_EVAL:-/opt/eth3d/ETH3DMultiViewEvaluation}
-SCAN_DIR=${SCAN_DIR:-}; ITERS=${ITERS:-30000}; DS=${DS:-3}
+SCAN_DIR=${SCAN_DIR:-}; ITERS=${ITERS:-30000}; DS=${DS:-3}; VOXEL=${VOXEL:-0.02}
+HOLDOUT=${HOLDOUT:-0}    # 8: PatchMatch and the collider use only training photos (every 8th by name held out, as 3DGRUT and compare_eval split)
+STOP_AFTER=${STOP_AFTER:-}  # tsdf: geometry only
 O=$CAP/out/$NAME; mkdir -p $O; export COLMAP
 clock() { echo "TIME $1 $(( $(date +%s) - $2 ))" | tee -a $O/timing.txt; }
 eval_pts() {  # ETH3D F1 at 2 and 5 cm of a point cloud against the laser scan
@@ -28,8 +30,13 @@ echo "== poses"
 
 echo "== patchmatch"
 if [ ! -f $O/frames/mesh.ply ]; then
-  t=$(date +%s)
-  $COLMAP image_undistorter --image_path $CAP/images --input_path $CAP/sparse/0 --output_path $O/dense \
+  t=$(date +%s); MODEL=$CAP/sparse/0
+  if [ "$HOLDOUT" -gt 0 ]; then
+    grep -v '^#' $CAP/sparse/0/images.txt | awk 'NR % 2 == 1 && NF >= 10 {print $10}' | sort | awk -v k=$HOLDOUT 'NR % k == 1' > $O/heldout_names.txt
+    mkdir -p $O/sparse_train && $COLMAP image_deleter --input_path $CAP/sparse/0 --output_path $O/sparse_train --image_names_path $O/heldout_names.txt
+    MODEL=$O/sparse_train; echo "held out $(wc -l < $O/heldout_names.txt) photos from PatchMatch"
+  fi
+  $COLMAP image_undistorter --image_path $CAP/images --input_path $MODEL --output_path $O/dense \
     --output_type COLMAP --max_image_size 3200
   $COLMAP patch_match_stereo --workspace_path $O/dense --workspace_format COLMAP --PatchMatchStereo.geom_consistency true \
     --PatchMatchStereo.max_image_size 3200 --PatchMatchStereo.window_radius 7 --PatchMatchStereo.num_iterations 7 2>&1 | grep -v "^Processing\|^  " | tail -5
@@ -65,7 +72,7 @@ for l in (C / "sparse/0/images.txt").read_text().splitlines():  # flat PNG names
 print(n, "views")
 PY
   )
-  (cd $CODE && $O3D_PY tsdf_mesh.py $C $C/tsdf_mesh.ply 0.02)
+  (cd $CODE && $O3D_PY tsdf_mesh.py $C $C/tsdf_mesh.ply $VOXEL)
   $O3D_PY $CODE/fill_cracks.py $C/tsdf_mesh.ply $O/frames/mesh.ply $O/collider.ply
   (cd $CODE && $O3D_PY -c "
 import numpy as np, score_robot as sr
@@ -75,8 +82,13 @@ f = open('$O/collider_points.ply', 'wb'); f.write(f'ply\nformat binary_little_en
   eval_pts $O/collider_points.ply $O/eval_collider.txt
 fi
 
+[ "$STOP_AFTER" = tsdf ] && { echo RECON_DONE; exit 0; }
 set +u; . $GRUT_VENV/bin/activate; set -u
 cd $GRUT_DIR
+# the writable GRUT_DIR must win over the venv's editable install (kernels JIT-compile into the tree), and the CHTC
+# and AWS image's venv lacks open3d (frame_check, splat_vs_collider, grut_collider): both from scratch, ahead on the path
+python -c "import open3d" 2>/dev/null || uv pip install -q --target $O/pyextra --python $GRUT_VENV/bin/python open3d==0.19.0 trimesh rtree
+export PYTHONPATH=$GRUT_DIR:$O/pyextra${PYTHONPATH:+:$PYTHONPATH}
 echo "== grut"
 CKPT=$(ls -t $O/grut/$NAME/*/ckpt_last.pt 2>/dev/null | head -1 || true)
 if [ -z "$CKPT" ]; then
@@ -95,7 +107,7 @@ PY
   fi
   python train.py --config-name apps/colmap_3dgut_mcmc.yaml path=$CAP out_dir=$O/grut experiment_name=$NAME \
     dataset.downsample_factor=$DS dataset.load_exif=false n_iterations=$ITERS num_workers=8 \
-    "checkpoint.iterations=[$ITERS]" export_usd.enabled=false 2>&1 | grep -v "it/s\]" | tail -15
+    "checkpoint.iterations=[$ITERS]" export_usd.enabled=false 2>&1 | grep -a -v "it/s\]" | tail -15
   clock grut $t
   CKPT=$(ls -t $O/grut/$NAME/*/ckpt_last.pt | head -1)
 fi
@@ -111,7 +123,7 @@ fi
 
 echo "== checks"
 if [ ! -f $O/checks.json ]; then
-  python $CODE/frame_check.py $CKPT $CAP/sparse/0 $O/splat.usdz | tee $O/frame.json
+  python $CODE/frame_check.py $CKPT $CAP/sparse/0 $O/splat.usdz | tail -1 | tee $O/frame.json  # its JSON is the last line
   python $CODE/splat_vs_collider.py $CKPT $O/collider.ply $O/svc.json $O/fused.ply $SCAN_DIR 2>&1 | tail -3
   python $CODE/grut_heldout.py $CKPT $O/heldout $O/heldout_metrics.json 2>&1 | tail -2
   python - $O <<'PY'

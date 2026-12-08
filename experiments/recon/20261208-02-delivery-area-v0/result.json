@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "collider_floor_holes": 0.1109,
+  "floor_max_crack_m": 0.77,
+  "collider_within_5cm_laser": 0.8021,
+  "splat_collider_gt10cm_share": 0.9012,
+  "frame_max_centre_err_m": 1.1e-05,
+  "lpips_alex": 0.245,
+  "psnr": 23.565,
+  "ssim": 0.8941,
+  "median_splat_minus_laser_m": 0.421
+ },
+ "prediction_error": {
+  "collider_floor_holes": 0.0809,
+  "floor_max_crack_m": 0.74,
+  "lpips_alex": -0.115
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-02-delivery-area-v0/evidence/collider_topdown.png",
+   "sha256": "6cb533ba474303a400ef69fbad1de4306dc81725afa424bbfda7ed8be29893f3",
+   "what": "collider from above in the twin frame, laser free_floor outlined, hole cells marked; the empty centre is where 43 of 44 tripod positions stood"
+  },
+  {
+   "path": "experiments/recon/20261208-02-delivery-area-v0/evidence/side_by_side_heldout_0.jpg",
+   "sha256": "9f20642d6a95e15c1d0c09331426ca8c2edb432ae97e8727d5961a00e4f7a7f2",
+   "what": "held-out photo 0 next to the 3DGRUT render (sealed scorer view)"
+  },
+  {
+   "path": "experiments/recon/20261208-02-delivery-area-v0/evidence/side_by_side_heldout_3.jpg",
+   "sha256": "9d2bc587f1f1d0f6482db4dd8d301f91e889f58e6ef8e2d67ac1a0b3801bf032",
+   "what": "held-out photo 3 next to the 3DGRUT render"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/twins/delivery_area/v0/eval/metrics.json",
+   "what": "the twin's eval metrics; same numbers as metrics.json"
+  },
+  {
+   "path": "twins/delivery_area/v0/twin.json",
+   "what": "twin package; check_twin.py fails it on the floor bars (holes, crack, floor height)"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {},
+ "notes": "Built on the shared AWS L40S in docker (CHTC image build was queued; same recipe). check_twin.py fails the physics floor bars: holes 0.1109 and max crack 0.77 m over the laser free floor, and the collider floor 95th percentile off z = 0 by 0.051 m. The holes sit at the inner edge of the tripod area: 43 of 44 camera centres stand in the empty centre of the top-down map, so no photo saw the ground under the capture, while the laser did. Everything else passes the physics bars (collider within 5 cm of the laser 0.8021, frame error 1.1e-05 m). The LPIPS prediction used the README's VGG number; on the sealed AlexNet scorer the splat scores 0.245. Per the decision rule the build is kept and a floor fill card follows (20261208-08). Fused PatchMatch points score ETH3D F1 0.782 and 0.883 at 2 and 5 cm (eval_fused.txt), level with published COLMAP.",
+ "handoff": null
+}

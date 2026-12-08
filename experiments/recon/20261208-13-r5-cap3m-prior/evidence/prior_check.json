@@ -1,0 +1,1 @@
+{"step": 29000, "normal_frame": "opencv", "normal_depth_agree": 0.9977448582649231, "scale_median": 0.9821907607272422, "scale_cv": 0.08369157478167762, "views_with_prior": 38, "views_without_scale": 0, "depth_loss": 0.11131921410560608, "normal_loss": 0.057276900857686996}

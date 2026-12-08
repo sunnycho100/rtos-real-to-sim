@@ -1,0 +1,20 @@
+{
+ "id": "20261208-10-floor-fill-signed",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "With the blind-distance reach, a step guard that leaves open only fill beside a drop (a seam cell over 3 cm below the fill plane) fills the capture region card 09 rejected, because all 18 seam cells over 3 cm in that region sit above the plane (risers the fill meets, measured before this card) and none below, so the region fills and the band of holes at the free_floor edge closes.",
+ "change": "one variable against card 09: floor_fill.py STEP_GUARD=region -> signed (REACH=blind, plane fill, no Poisson unchanged)",
+ "baseline": {"card": "20261208-09-floor-fill-blind", "collider_floor_holes": 0.1834, "floor_max_crack_m": 1.01, "collider_within_5cm_laser": 0.88},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_pack.py with the sealed twin_metrics.py; sim/contracts/check_twin.py; fill_check.py split by card 08's fill", "command": "bash aws_run.sh fill_v03.sh 20261208-10-floor-fill-signed; python sim/contracts/check_twin.py twins/delivery_area/v0.3", "scene": "delivery_area", "split": "free_floor from the laser (sealed); 38 training views for splat_vs_collider", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.02, "low": 0.0, "high": 0.08,
+   "floor_max_crack_m": {"value": 0.25, "low": 0.03, "high": 1.01},
+   "collider_within_5cm_laser": {"value": 0.88, "low": 0.86, "high": 0.89},
+   "outside_ref_confirmed_share_of_seen": {"value": 0.97, "low": 0.9, "high": 1.0},
+   "behaviour": "The top-down map shows the fill meeting the measured floor all round the tripod area; holes left are cracks away from the cameras, which card 11 targets."},
+ "decision_rule": "Ship twins/delivery_area/v0.3 only if check_twin.py prints ok at physics (holes at most 0.05, crack at most 0.03 m), the floor height 95th percentile is at most 0.02 m, no fill touches the raster border, the laser marks at least 0.95 of the new fill outside card 08's fill flat and clear with no contradicted blob over 0.25 m2, and every open strip borders a drop (critic_floor_fill.md section 3). Keep STEP_GUARD=signed as the fill rule if holes fall to at most 0.04 even when the crack bar still fails, and open card 11 on the cracks left. If only the new fill outside card 08's fails the laser check, clip the reach back to the hull plus 1 m.",
+ "budget": {"gpu_minutes": 10, "where": "aws_l40s"},
+ "license": {"scipy": "BSD-3-Clause", "trimesh": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c", "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c"}
+}

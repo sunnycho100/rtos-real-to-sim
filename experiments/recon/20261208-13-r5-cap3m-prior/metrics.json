@@ -1,0 +1,27 @@
+{
+ "run_id": "20261208-13-r5-cap3m-prior",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py, splat_vs_collider.py, frame_check.py)",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+ "n_trials": 1,
+ "seeds": [],
+ "arm": "cap3m_prior",
+ "lpips_alex": 0.2458,
+ "psnr": 22.699,
+ "ssim": 0.8809,
+ "median_splat_minus_laser_m": 0.0237,
+ "splat_within_5cm_laser": 0.2517,
+ "splat_collider_gt10cm_share": 0.6661,
+ "frame_max_centre_err_m": 1.1e-05,
+ "prior_check": {
+  "step": 29000,
+  "normal_frame": "opencv",
+  "normal_depth_agree": 0.9977448582649231,
+  "scale_median": 0.9821907607272422,
+  "scale_cv": 0.08369157478167762,
+  "views_with_prior": 38,
+  "views_without_scale": 0,
+  "depth_loss": 0.11131921410560608,
+  "normal_loss": 0.057276900857686996
+ }
+}

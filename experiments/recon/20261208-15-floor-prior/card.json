@@ -1,0 +1,22 @@
+{
+ "id": "20261208-15-floor-prior",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-11-floor-fill-raster",
+ "hypothesis": "Where PatchMatch found no depth but two or more training views see the floor (0.828 of the wide holes' area, visibility_check.py), MoGe-2 depth scaled to the measured depth around it lands on the local floor plane in those views, so the evidence vote fills the gaps as a declared guess; the controls show whether that vote can also say no (hidden measured floor is filled at the right height, hidden kerbs and wall feet are not).",
+ "change": "one variable against card 11: after card 11's fill, floor_fill.evidence() votes with each training view's MoGe-2 depth scaled to its PatchMatch geometric depth (prior_depth.scale_image, local arm) instead of measured depth; head-to-head arm: the global scale only. Output is a separate prior_floor mesh, never merged into the collider; the collider and its check_twin grade are card 11's.",
+ "baseline": {"card": "20261208-11-floor-fill-raster", "collider_floor_holes": 0.0321, "floor_max_crack_m": 0.39, "wide_hole_area_m2": 2.013, "seen_by_2_views_share": 0.828},
+ "metric": {"name": "confirmed_share_of_seen", "script": "sim/sunny-scene-recon/colab/prior_score.py on the prior cells (laser, scoring only); controls and fill from prior_floor.py (no laser)", "command": "bash aws_run.sh fill_v15.sh 20261208-15-floor-prior", "scene": "delivery_area", "split": "38 training views (6 held out by name, never used); laser scan only to score", "n_trials": 1, "seeds": [0]},
+ "predicted": {"value": 0.9, "low": 0.6, "high": 1.0,
+   "positive_control_filled_share": {"value": 0.7, "low": 0.3, "high": 0.95},
+   "negative_control_filled_share": {"value": 0.05, "low": 0.0, "high": 0.3},
+   "global_arm_positive_control_filled_share": {"value": 0.1, "low": 0.0, "high": 0.5},
+   "prior_m2": {"value": 15, "low": 2, "high": 40},
+   "verdict_gate": "unscored is likely: the laser saw about 13% of card 11's fill",
+   "behaviour": "The prior floor covers the west-edge and south-east gaps flat at floor height; the global arm fills little."},
+ "decision_rule": "Keep the local arm as prior_filled (critic_floor_fill.md section 6) only if the positive control fills at least 0.8 of hidden floor with height error p95 at most 2 cm, the negative control false-fills at most 0.05, prior_score's gate says scored (at least 0.5 m2 and 25% of the prior fill seen by the laser, 20% in each component holding 80% of it), the laser confirms at least 0.95 of what it sees with height error p95 at most 2 cm, no contradicted blob over 0.25 m2, no prior cell over a laser drop, and no fill on the border. Otherwise reject and report delivery_area as physics-fail with no prior floor. Either way the physics grade is card 11's collider alone; the global arm is reported beside the local one, never kept.",
+ "budget": {"gpu_minutes": 0, "where": "mac_mini_cpu (MoGe) and aws_cpu"},
+ "license": {"MoGe-2 code and moge-2-vitl-normal weights": "MIT", "scipy": "BSD-3-Clause", "trimesh": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c"}
+}

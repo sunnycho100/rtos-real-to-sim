@@ -1,0 +1,18 @@
+{
+ "filled_cells": 385534,
+ "laser_seen_share": 0.142,
+ "confirmed_share_of_seen": 0.9766,
+ "obstacle_on_fill_share_of_seen": 0.023,
+ "inside_ref": {
+  "filled_cells": 51456,
+  "laser_seen_share": 0.1112,
+  "confirmed_share_of_seen": 0.9983,
+  "obstacle_on_fill_share_of_seen": 0.0016
+ },
+ "outside_ref": {
+  "filled_cells": 334078,
+  "laser_seen_share": 0.1468,
+  "confirmed_share_of_seen": 0.9741,
+  "obstacle_on_fill_share_of_seen": 0.0255
+ }
+}

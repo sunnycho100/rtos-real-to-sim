@@ -1,0 +1,20 @@
+{
+ "id": "20261208-11-floor-fill-raster",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-10-floor-fill-signed",
+ "hypothesis": "Half of v0.3's holes wider than 3 cm are 5 to 7 cm gaps the 5 cm vertex raster cannot see (a cell with any vertex counts occupied even when its triangles leave a gap), and on a 2 cm raster every gap that can fail the crack bar holds an empty cell the existing crack rule fills, so the small gaps close; the wide gaps are whole regions the rules do not reach and stay.",
+ "change": "one variable against card 10: floor_fill.py raster cell 0.05 -> 0.02 m (FILL_CELL), occupancy from BASE vertices (candidate) or from the first BASE hit straight down from 1.85 m (RASTER=rays, head-to-head arm); REACH=blind, STEP_GUARD=signed, plane fill, crack limit 0.5 m2 unchanged; fill emitted as one quad per row run on its plane (exact, fewer triangles)",
+ "baseline": {"card": "20261208-10-floor-fill-signed", "collider_floor_holes": 0.0413, "floor_max_crack_m": 0.39, "small_holes_5_to_9cm": 30},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_metrics.py floor_metrics (sealed) on each arm's collider; fill_check.py split by v0.3's fill; hole components by width from the same ray grid (diagnostic)", "command": "bash aws_run.sh fill_v11.sh 20261208-11-floor-fill-raster", "scene": "delivery_area", "split": "free_floor from the laser (sealed)", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.03, "low": 0.02, "high": 0.04,
+   "floor_max_crack_m": {"value": 0.39, "low": 0.25, "high": 0.39},
+   "small_holes_5_to_9cm": {"value": 3, "low": 0, "high": 10},
+   "fill_faces": {"value": 20000, "low": 2000, "high": 300000},
+   "behaviour": "The small gaps beside the fill and inside measured patches close; the wide gaps on the free_floor's west edge and by the south-east wall stay, so check_twin still fails the crack bar. The vertex arm fills many more small regions (empty 2 cm cells inside measured triangles) than the ray arm."},
+ "decision_rule": "Keep an arm (critic_floor_fill.md section 4) only if small holes (5 to 9 cm wide) fall to 5 or fewer, holes are at most 0.037, the crack is not above 0.39 m, floor height 95th percentile is at most 0.02 m, no fill touches the raster border, the laser marks at least 0.95 of the fill outside v0.3's fill flat and clear, and fill triangles stay under 300000. Take the vertex arm if it passes; the ray arm only if it passes and the vertex arm does not. The collider within 5 cm of the laser (at least 0.865) is scored when the kept arm is packed with the splat. The wide gaps go to a later card that needs positive evidence from our photos (rendered depth on the ring plane), or are an honest stop.",
+ "budget": {"gpu_minutes": 0, "where": "aws_l40s"},
+ "license": {"scipy": "BSD-3-Clause", "trimesh": "MIT", "open3d": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c"}
+}

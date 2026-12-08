@@ -1,0 +1,18 @@
+{
+ "id": "20261208-07-r5-cap3m",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Raising the MCMC Gaussian cap from 1M to 3M lowers held-out LPIPS, because at 2069 px the 1M cap is reached early (MCMC adds Gaussians until the cap) and fine texture is under-represented; the extra Gaussians go where the photometric loss is high, so depth behind the laser does not change much.",
+ "change": "one variable against v0: strategy.add.max_n_gaussians 1000000 -> 3000000; everything else as v0",
+ "baseline": {"card": "20261208-02-delivery-area-v0", "lpips_alex": 0.245, "psnr": 23.565, "median_splat_minus_laser_m": 0.42, "head_to_head": "20261208-06-r5-moge-prior"},
+ "metric": {"name": "lpips_alex", "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py with sealed compare_eval.scores; sealed splat_vs_collider.py)", "command": "bash aws_run.sh r5.sh cap3m 20261208-07-r5-cap3m (AWS L40S, v0 scratch)", "scene": "delivery_area", "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.225, "low": 0.2, "high": 0.24,
+   "median_splat_minus_laser_m": {"value": 0.4, "low": 0.3, "high": 0.5},
+   "behaviour": "Sharper text and edges in the held-out side-by-sides; floaters and depth unchanged from v0."},
+ "decision_rule": "keep for R5 if lpips_alex is at most 0.235 (v0 minus 0.01) with PSNR not below v0 minus 0.3 dB and the run fits the L40S; else drop. Rank against 20261208-06 on both LPIPS and the splat offset.",
+ "budget": {"gpu_minutes": 70, "where": "aws_l40s"},
+ "license": {"3DGRUT": "Apache-2.0"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

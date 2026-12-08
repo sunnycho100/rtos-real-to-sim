@@ -1,0 +1,19 @@
+{
+ "id": "20261208-09-floor-fill-blind",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Growing the capture fill from the camera hull plus 1 m to each camera's ground blind distance plus 0.5 m (camera height over the tangent of its lowest image ray, from pose and intrinsics) closes the band of holes card 08 left at the free_floor edge, because 0.847 of that band's 12.65 m2 lies inside a camera's blind radius plus 0.5 m (measured before this card from poses and intrinsics only; blind radius median 2.14 m, no camera at the 6 m cap).",
+ "change": "one variable against card 08's plane arm: floor_fill.py REACH=hull -> REACH=blind; plane fill, 3 cm ring-step guard, no Poisson, everything else unchanged",
+ "baseline": {"card": "20261208-08-floor-fill", "collider_floor_holes": 0.1812, "floor_max_crack_m": 1.01, "collider_within_5cm_laser": 0.8802, "note": "0.666 of the band is also seen by 2 or more frames above the bottom 5% of the image, so PatchMatch failing near the image edge explains part of it; the blind distance is the reach tested here"},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_pack.py with the sealed twin_metrics.py; sim/contracts/check_twin.py; fill_check.py for the laser share of the new fill", "command": "bash aws_run.sh fill_v02.sh 20261208-09-floor-fill-blind; python sim/contracts/check_twin.py twins/delivery_area/v0.2", "scene": "delivery_area", "split": "free_floor from the laser (sealed); 38 training views for splat_vs_collider", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.035, "low": 0.01, "high": 0.1,
+   "floor_max_crack_m": {"value": 0.3, "low": 0.05, "high": 1.0},
+   "collider_within_5cm_laser": {"value": 0.88, "low": 0.86, "high": 0.89},
+   "behaviour": "The top-down map shows the fill meeting the measured floor around the tripod area; remaining holes are scattered cracks away from the cameras."},
+ "decision_rule": "Keep REACH=blind and ship twins/delivery_area/v0.2 only if collider_floor_holes is at most 0.04, floor_max_crack_m at most 0.30 (and check_twin.py prints ok at physics), the floor height 95th percentile is at most 0.02 m, collider_within_5cm_laser at least 0.875, the laser marks at least 0.95 of the new fill flat and clear with no contradicted blob over 0.25 m2, no camera at the cap adds fill, and no region touches the raster border (critic_floor_fill.md section 2). Else drop and open the crack card (10).",
+ "budget": {"gpu_minutes": 10, "where": "aws_l40s"},
+ "license": {"scipy": "BSD-3-Clause", "trimesh": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c", "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c"}
+}

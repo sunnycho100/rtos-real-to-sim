@@ -1,0 +1,18 @@
+{
+ "id": "20261208-12-r5-cap3m-seed2",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-07-r5-cap3m",
+ "hypothesis": "The cap-3M splat's held-out LPIPS and depth offset repeat within a small run-to-run noise when only the model initialization seed changes, because MCMC with a 3M cap converges to a similar density of Gaussians; the depth change is not a mask artifact (the opaque pixels splat_vs_collider samples grew only from 6507597 to 6725478).",
+ "change": "the model initialization seed only (seed_initialization 42 -> 7), cap-3M config otherwise identical to card 07",
+ "baseline": {"card": "20261208-07-r5-cap3m", "lpips_alex": 0.2013, "psnr": 23.412, "median_splat_minus_laser_m": 0.1028, "v0": {"lpips_alex": 0.245, "median_splat_minus_laser_m": 0.421}},
+ "metric": {"name": "lpips_alex", "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py with sealed compare_eval.scores; sealed splat_vs_collider.py)", "command": "bash aws_run.sh r5.sh cap3m_s2 20261208-12-r5-cap3m-seed2", "scene": "delivery_area", "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider", "n_trials": 1, "seeds": [7]},
+ "predicted": {"value": 0.201, "low": 0.19, "high": 0.215,
+   "median_splat_minus_laser_m": {"value": 0.1, "low": 0.05, "high": 0.2},
+   "behaviour": "Held-out renders indistinguishable from card 07's by eye."},
+ "decision_rule": "Run-to-run noise is the absolute difference between this run and card 07, per metric. Claim the cap-3M LPIPS gain over v0 (0.245) only if it exceeds twice that noise, and the depth gain likewise; report the mean of the two runs as the cap-3M number. No claim of the 0.20 bar unless both runs are at or below it.",
+ "budget": {"gpu_minutes": 50, "where": "aws_l40s"},
+ "license": {"3DGRUT": "Apache-2.0"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

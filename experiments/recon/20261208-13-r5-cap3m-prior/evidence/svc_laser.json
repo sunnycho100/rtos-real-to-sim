@@ -1,0 +1,36 @@
+{
+ "pixels": 6775735,
+ "collider_nearer_10cm": 0.397915502893782,
+ "collider_farther_10cm": 0.152926878043489,
+ "collider_missing": 0.11523266479577492,
+ "median_abs_gap_m": 0.15658187866210938,
+ "views": 38,
+ "camera_centres_first3": [
+  [
+   1.7890000343322754,
+   1.0010000467300415,
+   -3.4670000076293945
+  ],
+  [
+   1.8049999475479126,
+   1.6990000009536743,
+   -3.4639999866485596
+  ],
+  [
+   1.7879999876022339,
+   2.4189999103546143,
+   -3.4600000381469727
+  ]
+ ],
+ "nearer_collider_hit_supported_5cm": 0.801235,
+ "nearer_splat_hit_supported_5cm": 0.109675,
+ "agree_collider_hit_supported_5cm": 0.82504,
+ "laser_coverage": 0.7488573564343942,
+ "collider_within_5cm_laser": 0.8000259324700898,
+ "splat_within_5cm_laser": 0.2516673534935246,
+ "nearer_collider_within_5cm_laser": 0.7271134285925718,
+ "nearer_splat_within_5cm_laser": 0.028893105615376374,
+ "agree_collider_within_5cm_laser": 0.9071868027422542,
+ "median_collider_minus_laser_m": 0.0034156769194531034,
+ "median_splat_minus_laser_m": 0.02373857476006691
+}
