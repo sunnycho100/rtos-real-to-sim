@@ -76,3 +76,6 @@ bash sim/sunny-isaac-sim/isaac_aws.sh terminate   # deletes the machine and its 
 ```
 
 The machine also stops itself 3 hours after every boot. Run `sudo shutdown -c` on it to cancel. The public IP changes after a stop, so run `isaac_up.sh up` again after every start.
+
+## Gotcha (2026-12-08, Isaac Sim workstation AMI)
+In portable mode Kit writes to `/opt/IsaacSim/kit/{cache,data,logs}`, which do not exist and are root-owned on the AMI, so RTX fails to start (`Failed to initialize rtx::shaderdb::ContextManager`) and cameras return 0 frames while physics runs. Fix once per instance: `sudo mkdir -p /opt/IsaacSim/kit/{cache,data,logs} && sudo chown -R ubuntu /opt/IsaacSim/kit/{cache,data,logs}`.
