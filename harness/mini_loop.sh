@@ -26,6 +26,7 @@ while [[ ! $R/STOP -nt $R/started.$A && ! $R/STOP.$A -nt $R/started.$A ]]; do
   if grep -qiE "usage limit|limit reached|rate.limit|resets (at )?[0-9]" $R/outbox/$A/$TS.md; then
     python3 harness/mini_usage.py --hit > /dev/null; echo "limit hit, cap recorded"; sleep 1800
   fi
-  echo "=== $(date +%T) end"; sleep 90
+  echo "=== $(date +%T) end"
+  [ -n "$TASK" ] && sleep 90 || sleep 1200   # self-picked runs at most every ~20 min (no-change runs burn the window)
 done
 echo stopped
