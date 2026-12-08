@@ -2,6 +2,48 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-15-deliveries-3-nearest-arc-chtc
+
+Tried: F3 with three robots (H1, Go2, H1), nearest-first, arc turns, two-camera runner, seeds 0 to 9 on CHTC.
+
+Predicted: 345 deliveries per hour (250 to 440), success 0.9 (0.6 to 1.0), idle share 0.5. Scout's dock-contention model, written before the run, is scored in `result.json`.
+
+Observed: 10 of 10 at 346.4 per hour, closest approach 1.041 m, 0 collisions, 0 near misses, idle share 0.5562, mean end 62.362 s. The blind judge agreed on 10 of 10 with the overhead view. Two robots did 345.4 per hour on the same seeds (`20261208-18-deliveries-2-arcturn-overhead-chtc`), so the third robot adds nothing here: the one dock is the bottleneck and the extra H1 waits. Throughput falls inside the scout's range; the closest approach is lower than the scout predicted. The prediction held.
+
+Evidence: angled and overhead contact sheets per seed in `experiments/fleet/20261208-15-deliveries-3-nearest-arc-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-15-deliveries-3-nearest-arc-chtc/`, judge answers in `judge.json`. This card's runner predates the per-frame sim times, so the sheets' success frame is the finish time's share of the video's frames, rebuilt on the Mac mini by `harness/contact_sheet.py`.
+
+Decision: keep. For this job a third robot is not worth buying.
+
+Needs from others: none.
+
+## 20261208-16-deliveries-3-auction-arc-chtc
+
+Tried: the same three robots with the sequential auction, head to head with card 15 on the same seeds.
+
+Predicted: 300 deliveries per hour (200 to 400), success 0.9 (0.6 to 1.0); the auction trails nearest-first.
+
+Observed: 8 of 10 at 289.9 per hour, below nearest-first on the same seeds (card 15), 3 collisions, 31 near misses, closest approach 0.548 m, mean end 77.166 s. The auction trails again, as with two robots. The scout's model overestimated both the auction's throughput and its spacing (values in `result.json`). The pose-log collisions are the two H1s passing 0.548 m apart in seed 1 and closer than their two 0.3 m body radii in seed 2; both happen between the sheet's frames, so the blind judge saw no contact there. In seed 8 the judge called contact where the pose log keeps every pair well clear (closest per seed in `trials.jsonl`). Judge agreement is 7 of 10, so `check.py run` fails on it, as for card 12. The decision rests on the pose log.
+
+Evidence: angled and overhead sheets per seed in `experiments/fleet/20261208-16-deliveries-3-auction-arc-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-16-deliveries-3-auction-arc-chtc/`, judge answers in `judge.json`.
+
+Decision: drop. Nearest-first stays the fleet's allocation.
+
+Needs from others: none.
+
+## 20261208-22-deliveries-2-scripted-pointmass
+
+Tried: the scripted arm for the first scripted vs trained comparison. The grid_deliveries job (H1 and Go2, six deliveries, sealed seeds and start jitter) as two point masses in `sim/fleet/marl/delivery_env.py`, with run_fleet's task rules (one robot at the dock, 3 s load, 1 s drop) and scripted nearest-first: straight to the next stop at top speed, wait for a dock the other robot holds, the Go2 steps right of an H1 ahead. Exported in run_fleet's raw and trajectory format and scored by the sealed scorer, on the Mac mini.
+
+Predicted: 515 deliveries per hour (500 to 530), 10 of 10, closest approach 0.8 m (0.7 to 0.95), no contact. The prediction used a dev run on seeds 0 to 2 while building the env (513.2 per hour, 3 of 3).
+
+Observed: 10 of 10 at 513.1 deliveries per hour (mean end 42.1 s), closest approach 0.799 m, 0 collisions, 4 near misses. The blind judge agreed on 10 of 10. The prediction held. The legged run of the same job in Isaac Sim did 345.4 per hour: turning, gait and the arc-turn rule are what this abstraction leaves out.
+
+Evidence: one top-down contact sheet per seed in `experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/`, videos and trajectories under `$RTOS_ARTIFACTS/evidence/20261208-22-deliveries-2-scripted-pointmass/`, judge answers in `judge.json`.
+
+Decision: keep as the scripted arm. The trained arm (`20261208-23-deliveries-2-ippo-pointmass-chtc`, IPPO with the accepted handover settings) is training on CHTC; it is scored on the same seeds and env.
+
+Needs from others: none.
+
 ## 20261208-20-ippo-handover-repro-ruled
 
 Tried: card 19 rerun with R&D's updated job (the object-to-goal distance logged on every play step), and the contact sheet built by `harness/contact_sheet.py` anchored on the first frame under 0.1 m. Training, seed 42 and iterations as card 19.

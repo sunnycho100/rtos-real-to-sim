@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 13 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 24 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 11 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 12 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 20 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 19 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 22 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 22 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 18 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass near the dock around t 6 s with a visible gap (about 20 px between circle edges); last frame has blue at dropB and red at dropC, both off the dock."
+ }
+]

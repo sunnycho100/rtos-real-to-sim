@@ -1,0 +1,85 @@
+{
+ "id": "20261208-23-deliveries-2-ippo-pointmass-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-20-ippo-handover-repro-ruled",
+ "hypothesis": "IPPO trained with card 20's skrl settings on the point-mass delivery job (reward +1 per delivery, +0.3 per load, -0.5 per step closer than 0.65 m, small per-agent progress term) learns to finish all six deliveries without contact on most sealed seeds, but delivers fewer per hour than scripted nearest-first, because the scripted rule already drives straight at top speed and the dock is shared fairly, so there is little left for learning to win in this layout; it also passes closer, since only the 0.65 m line is penalised.",
+ "change": "Trained arm: the policy from IPPO (Isaac Lab's skrl_ippo_cfg.yaml for the two-agent handover, as card 20; 2048 envs, 100000 timesteps, final checkpoint, deterministic mean actions) in place of the scripted controller, same env, task rules, seeds and scorer as card 22.",
+ "baseline": {
+  "card": "20261208-22-deliveries-2-scripted-pointmass",
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 515,
+  "note": "card 22's predicted values; its measured values are read at scoring time"
+ },
+ "alternatives": "Scripted nearest-first head to head on identical seeds (card 22). Training seeds 43 and 44 are trained in the same job and reported beside seed 42 to show spread; MAPPO is not run (card 20 accepted IPPO).",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/marl/submit.sh 20261208-23-deliveries-2-ippo-pointmass-chtc (CHTC: train.sub TS=100000 NE=2048 SEEDS='42 43 44'); on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc seed_42/.../checkpoints/agent_100000.pt --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (sim/fleet/marl/delivery_env.py: two holonomic discs, H1 radius 0.3 m at up to 0.6 m/s and Go2 radius 0.35 m at up to 0.8 m/s, 5 Hz velocity actions, run_fleet's task rules: dock holds one robot, 3 s load, 1 s drop, tasks handed out in order; torch, Isaac Lab DirectMARLEnv interface, no physics engine). Rows written at 50 Hz along the straight segments the discs move on; top-down video from run_fleet's TopDown; training on a CHTC GPU, evaluation on the Mac mini CPU"
+ },
+ "predicted": {
+  "value": 460,
+  "low": 350,
+  "high": 530,
+  "success_rate": {
+   "value": 0.9,
+   "low": 0.6,
+   "high": 1.0
+  },
+  "min_separation_m": {
+   "value": 0.7,
+   "low": 0.5,
+   "high": 0.85
+  },
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 2
+  },
+  "seeds_faster_than_scripted": {
+   "value": 1,
+   "low": 0,
+   "high": 4
+  },
+  "behaviour": "Both discs head to the dock and drop-offs on near-straight paths; the one without the dock hovers near it rather than waiting still, and passes closer to the other than the scripted Go2 does."
+ },
+ "decision_rule": "Trained beats scripted only if it is faster on at least 7 of 10 seeds with no more collisions; else scripted nearest-first stays the fleet controller and the trained arm is kept as the baseline for the next trained-coordination card. Keep the IPPO pipeline for the legged step if success_rate is at least 0.8 with zero collisions; else drop and report the failure seeds.",
+ "budget": {
+  "gpu_minutes": 90,
+  "where": "chtc"
+ },
+ "license": {
+  "skrl": "MIT",
+  "ippo_cfg.yaml (Isaac Lab)": "BSD-3-Clause"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

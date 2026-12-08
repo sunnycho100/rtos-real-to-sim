@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2075/2075 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2126/2126 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2075/2075 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2113/2113 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2093/2093 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2111/2111 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2059/2059 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2107/2107 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2084/2084 has the dog and both humanoids standing still on blue discs away from yellow."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass is frame 2 (about step 300) in the overhead view where the dog and a humanoid sit near the yellow disc about one body apart without touching; last frame 2092/2092 has the dog and both humanoids standing still on blue discs away from yellow."
+ }
+]
