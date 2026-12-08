@@ -1,0 +1,70 @@
+{
+ "id": "20261208-06-mappo-handover",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": null,
+ "requested_by": "fleet (D45): first probe for trained coordination, MAPPO in Isaac Lab",
+ "hypothesis": "Isaac Lab's DirectMARLEnv with skrl MAPPO trains a two-agent cooperative task end to end on a CHTC GPU inside the existing Isaac Sim 6.0.1 image, and on the Shadow Hand handover the centralised critic (MAPPO sees the global state) learns the pass faster than independent critics (IPPO), because the success of a pass depends on both hands and a per-agent critic sees only half of it.",
+ "change": "MAPPO against IPPO, the one variable, on Isaac-Shadow-Hand-Over-Direct-v0 with Isaac Lab's own skrl configs, seed 42, the same iteration budget and wall cap per arm.",
+ "baseline": {
+  "card": null,
+  "arm": "IPPO in the same job",
+  "note": "No published success rate for this task. Isaac Lab's default schedule is 36000 timesteps (2250 iterations of 16 rollouts); the coordination survey reports about 30 min on a DGX Spark (unverified). This probe runs 400 iterations per arm, so absolute success stays low; the comparison and the pipeline are what it tests."
+ },
+ "alternatives": "IPPO (run head to head here); HARL HAPPO and the original on-policy MAPPO are listed in docs/research/alternatives.md and not run (not in Isaac Lab).",
+ "metric": {
+  "name": "mappo_success_rate",
+  "also": [
+   "ippo_success_rate",
+   "success_delta_mappo_minus_ippo",
+   "mappo_env_steps_per_s",
+   "peak_vram_gb"
+  ],
+  "definition": "Isaac Lab's Metrics/success_rate (share of finished episodes whose object came within 0.1 m of the goal), mean of the last 3 logged points; the delta compares both arms at the last timestep both reached.",
+  "script": "sim/rnd/mappo/summarize.py",
+  "command": "condor_submit job_mappo.sub ID=20261208-06-mappo-handover IT=400 TO=300 (run_mappo.sh in ecm-sim-v4.sif)",
+  "scene": "Isaac-Shadow-Hand-Over-Direct-v0, 2048 envs",
+  "split": "training curve, seed 42",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.15,
+  "low": 0.02,
+  "high": 0.45,
+  "ippo_success_rate": {
+   "value": 0.12,
+   "low": 0.02,
+   "high": 0.4
+  },
+  "success_delta_mappo_minus_ippo": {
+   "value": 0.03,
+   "low": -0.1,
+   "high": 0.15
+  },
+  "mappo_env_steps_per_s": {
+   "value": 40000,
+   "low": 15000,
+   "high": 100000
+  },
+  "behaviour": "The play video shows the throwing hand lifting the object toward the catching hand; most passes fall short, a few land in the catching palm."
+ },
+ "decision_rule": "Hand to fleet as the trained-coordination scaffold if both arms train without error, MAPPO's success rate ends above its first logged value, and the play video shows the object leaving one hand toward the other at least once. Recommend MAPPO over IPPO for fleet only if success_delta_mappo_minus_ippo is at least 0.05; otherwise recommend IPPO (no central critic, simpler to scale to N robots). Use mappo_env_steps_per_s to price a CooHOI-style retrain.",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc",
+  "note": "2 arms by at most 5 min training plus one rendered play rollout"
+ },
+ "license": {
+  "isaac_lab": "BSD-3-Clause",
+  "skrl": "MIT",
+  "isaac_sim_source": "Apache-2.0"
+ },
+ "sealed_sha256": {},
+ "tools": {
+  "isaac_sim_kit_and_assets": "NVIDIA Isaac Sim materials license; a tool we run, allowed by D44 (harness/check.py's license field takes code and weights only)"
+ }
+}

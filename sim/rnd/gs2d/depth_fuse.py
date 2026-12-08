@@ -84,7 +84,9 @@ def main(ex, ckpt, data_dir, work, voxel):
         vol.integrate(rgbd, intr, v["w2c"])
     mesh = vol.extract_triangle_mesh()
     o3d.io.write_triangle_mesh(str(work / "mesh.ply"), mesh)
-    o3d.io.write_point_cloud(str(work / "mesh_points.ply"), o3d.geometry.PointCloud(mesh.vertices))
+    # float32 xyz only: the ETH3D evaluator scores double coordinates as an empty cloud (compare_eval.write_float32)
+    o3d.t.io.write_point_cloud(str(work / "mesh_points.ply"),
+                               o3d.t.geometry.PointCloud(np.asarray(mesh.vertices, dtype=np.float32)))
     print("mesh vertices", len(mesh.vertices), "triangles", len(mesh.triangles), flush=True)
 
 

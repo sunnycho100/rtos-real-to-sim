@@ -1,0 +1,40 @@
+|   11  | robot0_THJ3 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.222] |     100.000     |     1.450     |
+|   12  | robot0_FFJ1 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.725     |
+|   13  | robot0_MFJ1 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.725     |
+|   14  | robot0_RFJ1 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.725     |
+|   15  | robot0_LFJ2 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.900     |
+|   16  | robot0_THJ2 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.209, 0.209] |     100.000     |     0.990     |
+|   17  | robot0_FFJ0 |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.000     |
+|   18  | robot0_MFJ0 |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.000     |
+|   19  | robot0_RFJ0 |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.000     |
+|   20  | robot0_LFJ1 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.725     |
+|   21  | robot0_THJ1 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       | [-0.524, 0.524] |     100.000     |     0.990     |
+|   22  | robot0_LFJ0 |   0.000   |  0.000  |  0.000   |      0.000      |      0.000       |      0.000       |  [0.000, 1.571] |     100.000     |     0.000     |
+|   23  | robot0_THJ0 |   1.000   |  0.100  |  0.000   |      0.000      |      0.000       |      0.000       | [-1.571, 0.000] |     100.000     |     0.810     |
++-------+-------------+-----------+---------+----------+-----------------+------------------+------------------+-----------------+-----------------+---------------+
+[INFO]: Simulation parameters for fixed tendons in /World/envs/env_.*/LeftRobot:
++----------------------------------------------------------------------------------------+
+|     Simulation Fixed Tendon Information (Prim path: /World/envs/env_.*/LeftRobot)      |
++-------+-----------+---------+-----------------+-----------------+-------------+--------+
+| Index | Stiffness | Damping | Limit Stiffness |      Limits     | Rest Length | Offset |
++-------+-----------+---------+-----------------+-----------------+-------------+--------+
+|   0   |   0.000   |  0.000  |      0.000      | [-0.001, 0.001] |    0.000    | 0.000  |
+|   1   |   0.000   |  0.000  |      0.000      | [-0.001, 0.001] |    0.000    | 0.000  |
+|   2   |   0.000   |  0.000  |      0.000      | [-0.001, 0.001] |    0.000    | 0.000  |
+|   3   |   0.000   |  0.000  |      0.000      | [-0.001, 0.001] |    0.000    | 0.000  |
++-------+-----------+---------+-----------------+-----------------+-------------+--------+
+[INFO]: Time taken for simulation start Last: 33.189089 s, Mean: 33.189089 s, Std: 0.000000 s, N: 1
+[INFO]: Completed setting up the environment...
+[38;20m[skrl:INFO] Environment wrapper: Isaac Lab (multi-agent)[0m
+[33;20m[skrl:WARNING] The 'lambda' field in the configuration is deprecated. Use 'gae_lambda' instead[0m
+2026-12-08T09:34:39Z [48,517ms] [Warning] [skrl] The 'lambda' field in the configuration is deprecated. Use 'gae_lambda' instead
+[33;20m[skrl:WARNING] The 'clip_predicted_values' field in the configuration is deprecated. Use a 'value_clip' value greater than 0 to clip the predicted values instead[0m
+2026-12-08T09:34:39Z [48,517ms] [Warning] [skrl] The 'clip_predicted_values' field in the configuration is deprecated. Use a 'value_clip' value greater than 0 to clip the predicted values instead
+[33;20m[skrl:WARNING] The 'random_timesteps' field in the configuration is not supported by on-policy agents. It will be ignored (remove it from the configuration to suppress this warning)[0m
+2026-12-08T09:34:39Z [48,517ms] [Warning] [skrl] The 'random_timesteps' field in the configuration is not supported by on-policy agents. It will be ignored (remove it from the configuration to suppress this warning)
+[33;20m[skrl:WARNING] The 'learning_starts' field in the configuration is not supported by on-policy agents. It will be ignored (remove it from the configuration to suppress this warning)[0m
+2026-12-08T09:34:39Z [48,518ms] [Warning] [skrl] The 'learning_starts' field in the configuration is not supported by on-policy agents. It will be ignored (remove it from the configuration to suppress this warning)
+[38;20m[skrl:INFO] Seed: 42[0m
+Training time: 229.65 seconds
+[INFO] Saved final agent checkpoint to: /var/lib/condor/execute/slot1/dir_44039/scratch/20261208-06-mappo-handover/logs/skrl/shadow_hand_over/2026-12-08_03-33-54_ippo_torch/checkpoints
+[INFO]: SimulationContext cleared

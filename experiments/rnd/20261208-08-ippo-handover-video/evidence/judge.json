@@ -1,0 +1,3 @@
+{"judge": "blind Claude subagent; saw only evidence/rollout_sheet.jpg and the 5 questions in the card's decision rule",
+ "answers": {"hands_and_object_visible": "unclear", "object_leaves_one_hand_toward_other": "unclear", "object_held_by_other_hand_at_end": "unclear", "object_falls": "unclear", "rendering_problem": "yes: frame 0 black, camera so far back that each of the 4 scenes is about 20 px wide"},
+ "success_by_video": "unclear"}

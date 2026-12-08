@@ -1,0 +1,30 @@
+{
+ "observed": {},
+ "prediction_error": null,
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-06-mappo-handover/evidence/train_MAPPO_crash.log",
+   "sha256": "01e5a49571729940c146dd5ecffa247c0bca1796ae9601f4c0471c277488df44",
+   "what": "MAPPO arm: Kit segfault 6 s after start (getenv inside XOpenDisplay, omni.platforminfo plugin), exit 139"
+  },
+  {
+   "path": "experiments/rnd/20261208-06-mappo-handover/evidence/train_IPPO_tail.log",
+   "sha256": "84bb19d585b8c7d2d90dc3852f22ecae53bcf5ff1350afe303f8bfa71e11efe6",
+   "what": "IPPO arm: trained 6400 timesteps in 229.65 s, checkpoint saved"
+  },
+  {
+   "path": "experiments/rnd/20261208-06-mappo-handover/evidence/ippo_events.tfevents",
+   "sha256": "ce019d4b3716a4c13e7c85881fd89003dd8a46e8cc786a48e46d6340eaf69074",
+   "what": "IPPO tensorboard events: 22 scalar tags, no success_rate tag; Info / dist_goal falls from 0.298 to 0.014 m"
+  }
+ ],
+ "chtc_cluster": 9321195,
+ "gpu": "NVIDIA L40S (CHTC)",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Not scored as defined. (1) The MAPPO arm crashed while Kit started (exit 139, backtrace in evidence); IPPO, started next in the same job, ran, so the crash looks like a first-launch race, not MAPPO itself. (2) The card's metric, Isaac Lab's Metrics/success_rate, is never logged: the env stores it as a Python float and skrl records only tensor values, so only Info / dist_goal (tensor) reached tensorboard; summarize.py found no success series and wrote mappo_ok and ippo_ok false. (3) The play step had no MAPPO checkpoint. Read from the IPPO events file (not in metrics.json, so no claim beyond this note): mean object-to-goal distance fell from about 0.30 m to about 0.014 m, under the 0.1 m success threshold, within the 400 iterations, crossing it between timesteps 1600 and 2368. Card 20261208-07-mappo-ippo-speed replaces this one: dist_goal-based metrics, a retry on the Kit start crash, two seeds per arm.",
+ "handoff": null
+}

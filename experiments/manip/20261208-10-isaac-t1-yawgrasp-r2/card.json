@@ -1,0 +1,51 @@
+{
+ "id": "20261208-10-isaac-t1-yawgrasp-r2",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Card 07's yaw-matched grasp re-run with tile 12 a close top-down view of the disc (robot hidden for that frame) gives the judge a view in which a cube centred on the disc and one on its rim look different, so the judge agrees with the predicates on at least 18 of 20; the controller's result itself should come out near card 07's 19 of 20 (Isaac PhysX on a GPU is not guaranteed bitwise repeatable).",
+ "change": "evidence only: tile 12 of each contact sheet is a top-down view from 0.2 m over the disc with the robot hidden, in place of the low side view; controller (--yaw-grasp), seeds, cameras and predicates as card 07",
+ "baseline": {
+  "card": "20261208-07-isaac-t1-yawgrasp",
+  "success_rate": 0.95,
+  "judge_agree": 16,
+  "note": "keep blocked by judge agreement"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "bash submit_isaac.sh run=20261208-10-isaac-t1-yawgrasp-r2 seeds=0-19 extra=--yaw-grasp",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.95,
+  "low": 0.85,
+  "high": 1.0,
+  "judge_agree": {
+   "value": 19,
+   "low": 18,
+   "high": 20
+  },
+  "behaviour": "tile 12 shows the red cube and the green disc from straight above, so whether the cube's centre is on the disc is plain"
+ },
+ "decision_rule": "keep the yaw-matched grasp as the Isaac T1 controller for M4 if success_rate is at least 0.8, the judge agrees on at least 18 of 20 and check.py run passes; if the clear view still splits judge and predicate at the rim, draft task v2 with the judge question matched to the predicate",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship. Container ecm-sim-v4.sif used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

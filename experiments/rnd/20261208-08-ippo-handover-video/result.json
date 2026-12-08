@@ -1,0 +1,49 @@
+{
+ "observed": {
+  "ippo_final_dist_goal": 0.020314911380410194,
+  "ippo_steps_to_0p1": 2000.0,
+  "ippo_env_steps_per_s": 66934.36902621448,
+  "peak_vram_gb": 6.640625
+ },
+ "prediction_error": {
+  "ippo_final_dist_goal": -0.0006850886195898069,
+  "ippo_steps_to_0p1": 0.0
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-08-ippo-handover-video/evidence/rollout_sheet.jpg",
+   "sha256": "d2e63a15e64a64c08ef154d5cea9a4eaf7e383f7f2cb7adf891db1702502a184",
+   "what": "12 frames of the rollout (run 2): 4 envs seen from the default viewer at (7.5, 7.5, 7.5); each scene about 20 px wide"
+  },
+  {
+   "path": "experiments/rnd/20261208-08-ippo-handover-video/evidence/judge.json",
+   "sha256": "d7acbc096db9b4ae56e8f5dc09dbe8f7564e14c24f053a8e4b0e124301402779",
+   "what": "blind judge answers: success_by_video unclear"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ippo-handover-video/ippo_seed42_rollout.mp4",
+   "sha256": "666db1bcb9d7f9d8f55fb89fde37ab9deb0f907028a06f8d206c14cc5bba0ee3",
+   "what": "rollout video, run 2"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ippo-handover-video/run1_black_play.log",
+   "sha256": "38b195aef654cd27abee20fc6a8a4bafa8d58cf954eae6d4242361c33ced7786",
+   "what": "run 1 play log: vkCreateInstance failed on mrudolphgpu4001, all 300 frames black"
+  }
+ ],
+ "chtc_cluster": [
+  9321235,
+  9321269
+ ],
+ "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+ "colab_units": 0,
+ "judge": {
+  "success_by_video": "unclear",
+  "file": "experiments/rnd/20261208-08-ippo-handover-video/evidence/judge.json"
+ },
+ "critic": null,
+ "notes": "The training prediction holds: final distance 0.0203 m and 0.1 m reached at timestep 2000, both inside the predicted ranges, and identical in both runs (seed 42 is deterministic here). Run 1 (cluster 9321235) landed on mrudolphgpu4001, a node whose Vulkan fails with the extracted driver: its video is 300 black frames; it is kept only as the log in evidence. Run 2 (cluster 9321269, jcaicedogpu0004) rendered, but from Isaac Lab's default viewer 7.5 m away, so the blind judge could not see the object and answered unclear. By the decision rule (hand off only on a judge yes) there is no hand-off. Card 20261208-09 renders one env from a close side camera.",
+ "handoff": null
+}

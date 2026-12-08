@@ -1,0 +1,60 @@
+{
+ "id": "20261208-09-ippo-handover-closeup",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-08-ippo-handover-video",
+ "requested_by": "fleet (D45): trained coordination; card 07 recommends IPPO but had no rollout video",
+ "hypothesis": "Card 08's IPPO handover policy (seed 42 reproduced to the last digit across two runs) visibly passes the object from one hand into the other when the rollout is filmed close up; card 08's video could not show it because the default camera stood 7.5 m away and four scenes shared the frame.",
+ "change": "Play step only: one environment, camera at (1.5, -0.5, 0.9) m looking at (0, -0.5, 0.5) m in that env's frame (side view of both hands, which stand at y 0 and -1); training identical to card 08.",
+ "baseline": {
+  "card": "20261208-08-ippo-handover-video",
+  "ippo_final_dist_goal": 0.0203,
+  "ippo_steps_to_0p1": 2000,
+  "judge": "unclear (scenes about 20 px wide)"
+ },
+ "alternatives": "MAPPO, run head to head in card 07 (slower: 1 of 2 seeds crossed 0.1 m in budget).",
+ "metric": {
+  "name": "ippo_final_dist_goal",
+  "also": [
+   "ippo_steps_to_0p1",
+   "ippo_env_steps_per_s",
+   "videos"
+  ],
+  "definition": "As card 07 (summarize_speed.py): final_dist_goal = mean of the last 3 logged Info / dist_goal points; steps_to_0p1 = first timestep with the 3-point running mean under 0.1 m.",
+  "script": "sim/rnd/mappo/summarize_speed.py",
+  "command": "condor_submit job_mappo.sub ID=20261208-09-ippo-handover-closeup IT=250 TO=240 SEEDS=42 ARMS=IPPO",
+  "scene": "Isaac-Shadow-Hand-Over-Direct-v0, 2048 envs for training; play with 1 env, 300 steps, close side camera",
+  "split": "training curve plus one rollout",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.0203,
+  "low": 0.015,
+  "high": 0.03,
+  "ippo_steps_to_0p1": {
+   "value": 2000,
+   "low": 1800,
+   "high": 2400
+  },
+  "behaviour": "The close-up shows the throwing hand flick the object up and across, the catching hand closing on it, and the object held near the goal pose through the end; at least one full pass in the 10 s."
+ },
+ "decision_rule": "Hand IPPO on Isaac Lab to fleet as the trained-coordination scaffold if a blind video judge, given a contact sheet of the rollout and asked whether the object goes from one hand into the other and stays there, says yes for at least one environment; otherwise drop and report.",
+ "budget": {
+  "gpu_minutes": 8,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_lab": "BSD-3-Clause",
+  "skrl": "MIT",
+  "moviepy": "MIT",
+  "isaac_sim_source": "Apache-2.0"
+ },
+ "tools": {
+  "isaac_sim_kit_and_assets": "NVIDIA Isaac Sim materials license; a tool we run, allowed by D44"
+ },
+ "sealed_sha256": {}
+}

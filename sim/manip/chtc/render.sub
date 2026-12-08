@@ -1,0 +1,22 @@
+# Render a minilab card's states into videos and 12-frame sheets on a CHTC CPU node. From ~/rtos-manip on CHTC, with
+# code_render.tar.gz and states_<id>.tar.gz there:   condor_submit render.sub id=<minilab card id>
+batch_name = rtos_manip_render
++RtosId = "$(id)"
+U = $ENV(USER)
+universe = container
+container_image = osdf:///chtc/staging/$SUBSTR(U,0,1)/$(U)/rtos/rtos_openpi_v1.sif
+executable = render_job.sh
+arguments = $(id)
+transfer_input_files = code_render.tar.gz, states_$(id).tar.gz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = rendered_$(id).tar.gz
+request_cpus = 2
+request_memory = 6GB
+# the 9.2 GB image lands in scratch
+request_disk = 20GB
++is_resumable = true
+log = logs/render_$(id).log
+output = logs/render_$(id).out
+error = logs/render_$(id).err
+queue
