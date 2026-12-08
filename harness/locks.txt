@@ -108,3 +108,17 @@
 20261208-11-mapanything-intrinsics
 20261208-12-gs2d-da3-prior
 20261208-13-gs2d-fuse-filter
+# verified on div/fleet at 7597b142 before its squash merge
+20261208-14-deliveries-2-auction-arc-chtc
+20261208-15-deliveries-3-nearest-arc-chtc
+20261208-16-deliveries-3-auction-arc-chtc
+20261208-18-deliveries-2-arcturn-overhead-chtc
+20261208-19-ippo-handover-repro
+20261208-20-ippo-handover-repro-ruled
+20261208-21-coohoi-pair-flat-home4p2-aws
+20261208-22-deliveries-2-scripted-pointmass
+20261208-23-deliveries-2-ippo-pointmass-chtc
+20261208-24-deliveries-2dock-2-nearest-chtc
+20261208-25-deliveries-2dock-2-nearestfree-chtc
+20261208-26-deliveries-2dock-3-nearestfree-chtc
+20261208-27-deliveries-2-ippo-entropy-pointmass-chtc

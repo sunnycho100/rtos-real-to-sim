@@ -1,0 +1,134 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 259.017,
+  "throughput_per_robot": 129.5085,
+  "min_separation_m": 1.073,
+  "collisions": 0,
+  "near_misses": 0,
+  "falls": 0,
+  "idle_share": 0.4088,
+  "mean_end_s": 83.41
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": 3.017
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": []
+ },
+ "chtc_clusters": [
+  9321378
+ ],
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "plain-nearest arm; success 1.0",
+ "notes": "Plain nearest-first with two robots on two docks: 10 of 10 at 259.017 per hour (mean end 83.41 s), below the one-dock 345.3729 (card 18), as predicted: a robot is handed the task whose dock the other robot holds and waits or retreats while the free dock sits idle. Closest approach 1.073 m, no contact; the blind judge agreed on 10 of 10. Plain-nearest arm for card 25.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "00a6660c3025a4f3c93c1f20b7774167336a6b4af4d27ec7e7b8af0e3be5367b",
+   "what": "angled contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "5fbd87e6dcf689151e20a52cc201726e3756670bb40aff54b0bd7294b7b1dcab",
+   "what": "overhead contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "ef1b41977d3fc71eab665d9e2ba685201f4555a11511de5e9505e094715651ad",
+   "what": "angled contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "15431fbce6d02fc756100a621011493633a10328058b8236d25231a737b9ea91",
+   "what": "overhead contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "943023dadef8142f81aec336d92d1c596cc8385c38580b1dbf9fa62836c1fa62",
+   "what": "angled contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "ef0b3aeec738931f5b6e6beed17327b5ef77bb6904d588b7a751cd26519f2ff7",
+   "what": "overhead contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "d6b9e2f1c21caeede51e107b52ecdb59ee3db0ac5e21e08b87f95a5951fc33cf",
+   "what": "angled contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "e52b8fa5c795bcab773daf1833f64bdf968af59962575c69b8cd2bddedd5c8e7",
+   "what": "overhead contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "ecc11f7a2f81a163ed096f0e699a3a139148b9885b3df84bb9474b233da8797d",
+   "what": "angled contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "953365f05e8c7125ea0e01934b0e2968d4649e2e7a55568207b21e5894914d98",
+   "what": "overhead contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "0189a4ee5ee498f992a2aeb48124374bf4b6ac345413a4b8c078b967ea68dd16",
+   "what": "angled contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "59a04e7d90901643d41dab791962c405dca619a4bbc318156151982ea9045d19",
+   "what": "overhead contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "8e5efa621b8d60e4d931f7c290093a82084622338e3a42b38cd38b42265ce4d1",
+   "what": "angled contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "fe2068099eed37c18e099f437b00a764822ee6116d49264f1318f25579adb93a",
+   "what": "overhead contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "3e16b3d7a69c523f9fe6625469e2dd85ef7e69e4e0bfe22f37fe656b3ef50ffb",
+   "what": "angled contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "f9c4a39a0d455de35be083a7a954cf0468a6b35b1332eb8a03597da9f6021d40",
+   "what": "overhead contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "4e7304cd12ecf8fa0666b32d68c536c787253b3cf446d10e9d8e2862d541f616",
+   "what": "angled contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "800dff72420bc9db590ba75cb7d973241ca852e72dfae29878293e3e953245f7",
+   "what": "overhead contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "b5179394e49eb50ad0f409fe559881239282019fb84fb0717f78318a23417545",
+   "what": "angled contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "29a36d0e6855aff13bee50779c8263fe825c52588fe95bb6f50375a991602e56",
+   "what": "overhead contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-24-deliveries-2dock-2-nearest-chtc/seed_00_top.mp4",
+   "what": "overhead video seed 00"
+  }
+ ]
+}

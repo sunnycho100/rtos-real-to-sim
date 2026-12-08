@@ -1,0 +1,12 @@
+[
+{"seed":0,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Blue wanders north then down toward the dock; red tours near dropC and drifts south off the bottom of the view after t102 and never returns; last frame shows only blue just below the dock."},
+{"seed":1,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"no"},"success_by_video":false,"note":"Red drifts south and vanishes after t128; blue ends sitting on the dock square in the last frame."},
+{"seed":2,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Red passes dropC then leaves the view to the south by t128; blue ends below the dock, clear of it."},
+{"seed":3,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Red goes south and disappears after t102; blue parks below the dock, not on it."},
+{"seed":4,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Red exits south by t128 and is gone; blue ends below the dock clear of it."},
+{"seed":5,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"no"},"success_by_video":false,"note":"Red heads to the bottom edge at t128 and vanishes; blue ends overlapping the left edge of the dock square."},
+{"seed":6,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Red passes dropC, goes south and disappears after t102; blue ends below the dock, away from it."},
+{"seed":7,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"no"},"success_by_video":false,"note":"Red drifts to the bottom edge by t128 and vanishes; blue ends sitting on the dock square."},
+{"seed":8,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"no"},"success_by_video":false,"note":"Red goes south and vanishes after t128; blue ends overlapping the dock square."},
+{"seed":9,"answers":{"q1":"no","q2":"yes","q3":"no","q4":"yes"},"success_by_video":false,"note":"Red leaves the view to the south after t102 and never returns; blue ends below the dock, clear of it."}
+]

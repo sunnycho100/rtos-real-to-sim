@@ -1,0 +1,145 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 442.9742,
+  "throughput_per_robot": 221.4871,
+  "min_separation_m": 1.058,
+  "collisions": 0,
+  "near_misses": 0,
+  "falls": 0,
+  "idle_share": 0.1456,
+  "mean_end_s": 48.778
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": 101.9742
+ },
+ "judge": {
+  "agree": 0,
+  "of": 10,
+  "disagree_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
+ },
+ "chtc_clusters": [
+  9321379
+ ],
+ "verdict": "supported",
+ "decision": "drop",
+ "decision_reason": "dropped on judge 0/10 (Go2 posture read as sprawled); pose-log finding kept: dock-aware rule 442.97 vs 259.02 per hour",
+ "notes": "Pose-log result (lead ruling, card 12 precedent): occupancy-aware nearest-first with two robots on two docks, 10 of 10 at 442.9742 per hour (mean end 48.778 s), +71% over plain nearest on the same seeds (card 24, 259.017) and +28% over one dock (card 18, 345.3729); closest approach 1.058 m, no contact, no stall. Above the predicted 290 to 390: the kinematic dev run that set the prediction hands out the same tasks in the same order but lost about 12 s to a give-way standoff where the last two deliveries cross, which the legged run clears in about 3 s. The blind judge answered that the Go2 is sprawled on the ground in every seed (q2 yes), so agreement is 0 of 10 and the card is dropped on judge with these numbers kept. The Go2 base rides at about 0.17 to 0.19 m in every fleet Isaac card; whether that is the stock policy's gait or a scene bug is being checked against Isaac Lab's own Go2 flat-velocity play before 25 and 26 are rerun as new cards.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "c92b7362ff9223bdc75e7ac38271f931f16386d9704139396449b05a64c5e3bd",
+   "what": "angled contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "588b1ca0559157ef2e64f71ea833d1644726445bb9836e0850491d22b21244b1",
+   "what": "overhead contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "13963164edede727578180da77dc6c10b93e00ff1dcdf629012ef6fd7dac1cf6",
+   "what": "angled contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "aef41992b993918839744da00e8e824d7b768e8d65f6ad7478c0a560cc051de1",
+   "what": "overhead contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "26de69a7924166c73bbfefd4601da723559a99e01c9768384250c4394e72f88d",
+   "what": "angled contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "ceb57337bdbb8b5a1228fa5c529141ba5ae6228b6879faf4181017c439393e67",
+   "what": "overhead contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "bf26058c15700473921781f77f0788cb1a846f67cf809538d26ffb13344a1d2f",
+   "what": "angled contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "407fe231e1a6edbb54c3fe25d9e950e941abe8f121ae55ab9275b6fffddd2b51",
+   "what": "overhead contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "9a3a71ae5b5e47e81fb4fd6d184bcea8684b67f72e8276db1f7d039fd939ad10",
+   "what": "angled contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "a4e45ace36d217430d33fcb879f90752a2656e23edc156d30f42cc8a73dd15a0",
+   "what": "overhead contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "5c14c6713020fa960db95ab6d6fea7f4ca5c5e4c29604103bf0e8ccd5184e176",
+   "what": "angled contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "7b32464b789dcb6b06ecb2af6dfee57d06157e2e592c77d1928c8a6f573887c2",
+   "what": "overhead contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "904bfeb00cd96e1c177695019d0677f83991531e5c3e512d8111d2fcac8f91b8",
+   "what": "angled contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "e5eaf99ab3eb1557738c2a91e35bfcaca4f9128348d025bb712a4a5f254849ef",
+   "what": "overhead contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "66fc35e2431d74f41e05ba4c51e6e4f9ccc3baf26b9ed55f337a5352fc80e926",
+   "what": "angled contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "1b016fa6204a568d719eff98188b9c7156926a9488597fe57bf5625afb3695dc",
+   "what": "overhead contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "6526f2a42614287e186c39d66d2bbac4248516d29292b8d904db3789ff565cc4",
+   "what": "angled contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "4c3cdda9ea5b9c3fa74958b3eb05f2ce69c56cee47ce54f9bda2611d45e63cdf",
+   "what": "overhead contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "96cadd457c2abb33f285f264dad36038b56e6afefa41e2e3e3affda8d904f918",
+   "what": "angled contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "202703f35f2da8ba3441454c6554d2f0eaf188765fa62fb639cb05236c8e8e3c",
+   "what": "overhead contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-25-deliveries-2dock-2-nearestfree-chtc/seed_00_top.mp4",
+   "what": "overhead video seed 00"
+  }
+ ]
+}

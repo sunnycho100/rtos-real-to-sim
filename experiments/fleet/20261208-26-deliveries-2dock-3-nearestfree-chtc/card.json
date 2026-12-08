@@ -1,0 +1,72 @@
+{
+ "id": "20261208-26-deliveries-2dock-3-nearestfree-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-15-deliveries-3-nearest-arc-chtc",
+ "hypothesis": "With two docks a third robot (H1) raises throughput, unlike at one dock where it added nothing (346.3943 against 345.3729 per hour, cards 15 and 18): the dock, not the number of robots, set the one-dock ceiling.",
+ "change": "Team size only: 3 robots instead of 2, with nearest_free on the two-dock scenario; seeds, turn rule and runner as card 25.",
+ "baseline": {
+  "card": "20261208-25-deliveries-2dock-2-nearestfree-chtc",
+  "throughput_tasks_per_hour": 341,
+  "note": "card 25's predicted value; its measured value is read at scoring time"
+ },
+ "alternatives": "Two robots on the same scenario and rule (card 25); one-dock team comparison in cards 15 and 18.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "idle_share"
+  ],
+  "script": "sim/fleet/score_fleet.py",
+  "command": "SUBVARS='vturn=0.3' bash sim/fleet/chtc/submit.sh 20261208-26-deliveries-2dock-3-nearestfree-chtc grid_deliveries_2dock \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 3 --allocation nearest_free; bash sim/fleet/chtc/fetch.sh 20261208-26-deliveries-2dock-3-nearestfree-chtc grid_deliveries_2dock",
+  "scene": "grid_deliveries_2dock",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, arc turns (vturn 0.3), two rendered cameras, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 396,
+  "low": 330,
+  "high": 460,
+  "success_rate": {
+   "value": 0.9,
+   "low": 0.6,
+   "high": 1.0
+  },
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 2
+  },
+  "behaviour": "Two robots load at the two docks while the third walks a delivery; the two H1s pass each other more often than with two robots.",
+  "dev_evidence": "Kinematic dev evidence (Mac mini, run_fleet kin backend, seeds 0 to 9, all 10 of 10, no contact; points follow commands exactly): one dock, nearest 353.8 per hour with 2 robots and 355.1 with 3 (Isaac gave 345.3729 and 346.3943 on those seeds, about 0.975 of kinematic); two docks, nearest 262.7 with 2 robots and 406.6 with 3; two docks, nearest_free 350.2 with 2 and 406.6 with 3. Isaac predictions below are kinematic times 0.975. Scout's refit of the dock model had not landed when this card was locked."
+ },
+ "decision_rule": "the dock sets throughput (report: a second dock, not a third robot, is what to buy) if 3 robots beat card 25 by 10% or more with success at least 0.7 and no collisions; else robots are not the limit here either and the walk times are",
+ "budget": {
+  "gpu_minutes": 100,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries_2dock.json": "1cde9450bce415c0ff287dd621b38dbbff3a6b484c1ffbe45f9f3709e09324de"
+ }
+}

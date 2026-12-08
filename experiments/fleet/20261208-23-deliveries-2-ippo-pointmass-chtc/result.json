@@ -1,0 +1,131 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 0.0,
+  "min_separation_m": 1.448,
+  "collisions": 0,
+  "near_misses": 0,
+  "idle_share": 0.7695,
+  "tasks_done_share": 0.0,
+  "mean_end_s": 179.98
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": -460.0,
+  "success_rate": -0.9
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "success_rate": 0.0,
+   "tasks_done_share": 0.0,
+   "min_separation_m": 3.162
+  },
+  "44": {
+   "success_rate": 0.0,
+   "tasks_done_share": 0.0,
+   "min_separation_m": 0.705,
+   "near_misses": 1060
+  }
+ },
+ "training": {
+  "chtc_cluster": 9321375,
+  "gpu": "NVIDIA L40S",
+  "pip_freeze_sha": "c60c620ba50e6a70",
+  "minutes_per_seed": 13.7,
+  "seed_42_curve": {
+   "mean_step_reward": [
+    [
+     1000,
+     -0.011
+    ],
+    [
+     26000,
+     -0.004
+    ],
+    [
+     100000,
+     -0.005
+    ]
+   ],
+   "policy_std_h1": [
+    [
+     1000,
+     0.894
+    ],
+    [
+     26000,
+     0.0256
+    ],
+    [
+     100000,
+     0.0022
+    ]
+   ],
+   "episode_length_steps": 900
+  }
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": []
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "decision_reason": "0 of 10 deliveries (prediction 0.9 success); scripted nearest-first (card 22, 513.0692 per hour) wins on every seed",
+ "notes": "IPPO with card 20's skrl settings (Isaac Lab's two-agent handover config: no entropy bonus, KL-adaptive learning rate) did not learn the point-mass delivery job in 100000 timesteps x 2048 envs on any of three training seeds: the locked seed 42 policy completes 0 of 6 deliveries on all 10 sealed seeds, and seeds 43 and 44 also deliver nothing. Training curves show why: mean step reward stays at the time cost (about -0.004) from 26000 timesteps to the end, every training episode runs the full 900 steps (no episode ever finished the job), and the policy's action standard deviation collapses from 0.89 to 0.026 by timestep 26000 and to 0.002 at the end, so exploration stops before a single delivery is found; the sparse +1 per delivery and the small progress term were not enough without an entropy bonus. On video the H1 drives off the south edge in every seed (the point-mass env has no walls) and the Go2 parks near the dock. No collisions (closest approach 1.448 m). The comparison is scripted 10 of 10 at 513.0692 per hour against trained 0 of 10 on identical seeds. The env is batched torch with Isaac Lab's DirectMARLEnv interface run through skrl's isaaclab-multi-agent wrapper, not a PhysX scene: point masses need no physics engine, and the legged step will move it into Isaac Lab proper.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "11bc0b4bc09a798ae4c6248e754aaa7e0150ef6ed16535b667099f0b53895f05",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "4a2506100a0bf2b8949625eaa336c950e86e3bf53919b990ac9e798e76450020",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "881241d7c53d514a6b72f5b46c0cedfd553b66b1851ce44550753e86f83c36a2",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "b0b8f399aee605b8055431c2415203f99a6ae6244954e23aa4f39efb80c504d5",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "ac1492274ab5e8393532ac67f992c40e66ac187323b2923ce7171559f05c6d6f",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "b807d0f5c8d07c74bd0d5950e2d0fff002f724d66b44dfbd4c04dad64e1a473d",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "0f9c37d2688f91636055d872c01f2d91156075c55453252dadf73348afd463b7",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "c6bacb4d869af13085f402c12d09ddedca0b11fd21b0836fca88c1304ddb27f7",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "c7d70d001a6a643473718e392e619ffc68f90437a9def3361e6a12ea139b60ab",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "7317ef6b634f6dc409e31959b644d434ffe720cd9e13b2cace079563c6550748",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-23-deliveries-2-ippo-pointmass-chtc/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}
