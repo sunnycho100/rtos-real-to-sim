@@ -1,6 +1,6 @@
-"""Token use of this machine's Claude account in the last 5 hours, to pace the Mac mini agents at about 80%.
+"""Token use of this machine's Claude account in the last 5 hours, to pace the Mac mini agents (target about 80%, never past 95%).
 
-  python3 harness/mini_usage.py            print "<used> <cap or 0> <share or ->"; exit 2 when used >= 80% of cap
+  python3 harness/mini_usage.py            print "<used> <cap or 0> <share or ->"; exit 2 when used >= 95% of cap (target about 80%)
   python3 harness/mini_usage.py --hit      record the current use as the window cap (call when a run hit the limit)
 Use is summed from ~/.claude/projects/**/*.jsonl message usage: input + output + cache writes + 0.1 x cache reads,
 a proxy for how the plan meters. The cap is learned from the first limit hit (~/jobs/rtos/window_cap) and only
@@ -49,4 +49,4 @@ if __name__ == "__main__":
         open(CAP, "w").write(str(int(cap)))
     share = u / cap if cap else None
     print(int(u), int(cap), f"{share:.0%}" if share is not None else "-")
-    sys.exit(2 if share is not None and share >= 0.8 else 0)
+    sys.exit(2 if share is not None and share >= 0.95 else 0)  # 80% is the target, 95% the line (at 100% runs stop mid-task)

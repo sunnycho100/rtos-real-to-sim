@@ -20,6 +20,8 @@ Read or pick an idea, then write the card, then commit it, then run, then show t
 6. Add a `## <card id>` entry at the top of `reports/divisions/<division>.md`: tried, predicted, observed, evidence, keep or drop, needs from others. `python harness/check.py report reports/divisions/<division>.md` must print ok.
 7. Show, do not just state: every claim in a report points to an image or video, and robot runs go through the video judge (architecture section 5.3).
 
+**Decide from measurements and papers.** Every keep or drop rests on numbers we built and measured ourselves, read next to what the papers report. R&D keeps feeding ideas from the literature; a division that adopts an idea cites the paper in its card.
+
 **Always compare with other methods.** Every `method` card names at least one alternative method from the literature or the other divisions and runs it head to head on the same scene, split and sealed scorer when it fits the budget; if it does not fit, the card says why and cites the alternative's published number. A result reported without a comparison is a demo, not a result. R&D keeps a running list of the alternatives worth testing.
 
 A healthy loop disproves many of its own predictions. Record misses honestly; never change the scorer, the split or a sealed file to reach a bar.

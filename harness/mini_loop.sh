@@ -14,7 +14,7 @@ cd $WT || exit 1
 mkdir -p $R/venvs
 touch $R/started.$A   # a STOP file only counts if it is newer than this start
 while [[ ! $R/STOP -nt $R/started.$A && ! $R/STOP.$A -nt $R/started.$A ]]; do
-  # Pace at about 80% of the 5-hour plan window (harness/mini_usage.py); wait while over it.
+  # Pace below 95% of the 5-hour plan window (harness/mini_usage.py); wait while over it.
   until python3 harness/mini_usage.py > $R/usage.$A; do sleep 600; done
   git merge -q --no-edit main 2>/dev/null || git merge --abort 2>/dev/null
   TASKS=($R/inbox/$A/*.md(N)); TASK=${TASKS[1]:-}   # empty when the inbox is empty (never fall back to ls of cwd)
