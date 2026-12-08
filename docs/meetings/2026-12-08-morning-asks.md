@@ -6,7 +6,7 @@
 
 4. **Two small deletions the safety check left for you:** the stray README copies in `~/jobs/rtos/inbox/*/done/` on the Mac mini, and the partial file `~/rtos-manip/states_20261208-01-t1-scripted-robustness` (no `.tar.gz`) on CHTC. Both are harmless.
 
-5. **delivery_area floor (updated 10:30):** the twin fails the sealed physics check on one 0.39 m floor crack (everything else passes; the 8.9 m robot strip is clean). Correction to my first note: the photos did see that floor (0.828 of the gap area is in two or more training views), but PatchMatch could not match it, likely low texture. Recon is testing a MoGe-2 fill that stays labelled as a guess and never changes the physics grade, and R&D's photometric splat term may also help there. A new walk-around capture is one fix but no longer the only one; no decision needed tonight.
+5. **delivery_area floor (updated 10:45):** the twin fails the sealed physics check on one 0.39 m floor crack (everything else passes; the 8.9 m robot strip is clean). The photos do see that floor (0.828 of the gap area in two or more views) but PatchMatch cannot match it (low texture). Recon's MoGe-2 fill was rejected by its own controls: it also filled 0.378 of hidden wall feet and kerbs against a 0.05 bar. Recon tries one matching method made for textureless planes next; if that fails, the fix is a capture of that floor. Should the walk-around capture move up? No decision needed tonight.
 
 ## For the record (no decision needed)
 - AWS g6e.2xlarge (L40S, credits) has run since about 02:10 CST; I moved its auto-stop to 23:15 UTC for the recon and R&D splat queue. I will stop it when the lock queue empties; say if you want a lower daily cap.
