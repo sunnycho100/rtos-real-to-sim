@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-17-coohoi-pair-flat-aws
+
+Tried: F4's flat-floor baseline. CooHOI's published two-humanoid box carry (the `TwoAgent.pth` checkpoint, no retraining) through the coohoi_lab port, now on Isaac Sim 6.1 with Isaac Lab v3.0.0 on the AWS L40S (the Isaac Lab in the CHTC image is a beta without the launcher the port needs). 20 seeds, one episode each, with a video and contact sheet per seed, scored by the sealed `sim/fleet/score_coohoi.py` with CooHOI's own rule (box within 0.2 m of the target).
+
+Predicted: success rate 0.85 (0.65 to 1.0), mean box-to-target distance 0.1 m. Baseline: the Brev port's 0.88 over 32 episodes on Isaac Sim 6.2.
+
+Observed: 17 of 20 succeeded (success rate 0.85), mean box-to-target 0.0959 m, mean lift 1.035 m, 1 early termination. The prediction held, and the port lost nothing moving to Isaac Sim 6.1. All three failures are near misses: the box ended just past the threshold, tilted with one end still held. The blind video judge agreed on 18 of 20 and caught all three of those. It disagreed on seed 7 (inside the threshold, but one humanoid lifts its end again after setting it down) and seed 12 (box on target, but a humanoid fell). CooHOI's rule ignores falls, so its success rate counts seed 12; fleet should report falls beside it.
+
+Evidence: one contact sheet per seed in `experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-17-coohoi-pair-flat-aws/` (seeds 7 and 12 are the disagreements), judge answers in `judge.json`. The frame capture used here dropped frames to black on this box. The packer held the previous frame, so some sheets repeat a frame; counts per seed are in `result.json`. Later cards take frames from a replicator annotator, and the packer refuses a seed above 1% black.
+
+Decision: keep. Next is the same carry in the delivery_area twin, with a floor marker at the target that only the camera sees.
+
+Needs from others: recon, `twins/delivery_area/v0` and its longest straight free strip.
+
 ## 20261208-12-deliveries-2-arcturn-chtc
 
 Tried: the fix for card 08's Go2 lock, head to head with card 13 on the same seeds. Same job and team (H1 + Go2, nearest-first, CHTC Isaac Sim 6.0.1), but quadrupeds turn in an arc, keeping at least 0.3 m/s forward while turning, instead of pivoting in place.

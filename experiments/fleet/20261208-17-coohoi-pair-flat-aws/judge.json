@@ -1,0 +1,22 @@
+[
+{"seed": 0, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Carried in frames 3-4, set down level from frame 5, both stand at the ends."},
+{"seed": 1, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Set down by frame 5, both stand beside it."},
+{"seed": 2, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Frame 1 black. Box on floor from frame 5; both humanoids stay crouched at the ends, not lying."},
+{"seed": 3, "answers": {"q1": "yes", "q2": "no", "q3": "no"}, "success_by_video": false, "note": "Frames 4-12 box stays tilted with the right end held up; left humanoid crouched low but not lying. Frame 1 black."},
+{"seed": 4, "answers": {"q1": "yes", "q2": "no", "q3": "no"}, "success_by_video": false, "note": "Box keeps getting tipped; in frame 12 the left end is raised with a gap under it. Frame 1 black."},
+{"seed": 5, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Box rests diagonally on the floor; both humanoids squat at the ends, not lying. Frame 1 black."},
+{"seed": 6, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Frame 1 black. Clean set-down, both stand at the ends."},
+{"seed": 7, "answers": {"q1": "yes", "q2": "no", "q3": "no"}, "success_by_video": false, "note": "After set-down the right humanoid repeatedly lifts its end; in frame 12 the right end is raised. Frame 1 black."},
+{"seed": 8, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Right end gets lifted again in frames 7 and 10, but frame 12 shows the box level on the floor."},
+{"seed": 9, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Box on floor; in frame 12 the left humanoid has stepped a little away from the box but is still close. Frame 1 black."},
+{"seed": 10, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Box rests diagonally; both humanoids crouched at the ends. Frame 1 black."},
+{"seed": 11, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Frame 1 black. Clean set-down, both stand at the ends."},
+{"seed": 12, "answers": {"q1": "yes", "q2": "yes", "q3": "yes"}, "success_by_video": false, "note": "Lift starts late (frame 5). Box is on the floor in frame 12, but the right humanoid is lying on the ground. Frame 1 black."},
+{"seed": 13, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Right humanoid lifts its end again several times; frame 12 shows the box level on the floor. Frame 1 black."},
+{"seed": 14, "answers": {"q1": "yes", "q2": "no", "q3": "no"}, "success_by_video": false, "note": "Box keeps getting tipped up; in frame 12 the left end is held up with a shadow gap under it."},
+{"seed": 15, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "One end gets lifted again in frame 6; frame 12 box rests diagonally with both humanoids beside it. Frame 1 black."},
+{"seed": 16, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Re-tipped in frame 6; frame 12 box resting, both beside it. Frame 1 black."},
+{"seed": 17, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Frame 1 black. Box resting from frame 5, both beside it."},
+{"seed": 18, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Clean set-down, both stand at the ends."},
+{"seed": 19, "answers": {"q1": "yes", "q2": "yes", "q3": "no"}, "success_by_video": true, "note": "Frame 1 black. Box resting from frame 5, both beside it."}
+]

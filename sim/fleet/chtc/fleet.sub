@@ -1,4 +1,4 @@
-# Isaac Sim fleet trials. From ~/rtos-fleet on CHTC (submit.sh writes fleet_code.tgz):
+# Isaac Sim fleet trials. From ~/rtos-fleet on CHTC (submit.sh writes fleet_code_<id>.tgz):
 #   condor_submit fleet.sub id=<card id> scen=<scenario> commit=<sha> extra="" -queue "seeds in (0-4 5-9 10-14 15-19)"
 # One seed range per job (a whole job reruns on eviction: keep ranges short). RT cores (L40, L40S, A40, RTX PRO 6000); A100 and H100 cannot render (ecm eval.sub).
 batch_name = rtos_fleet_$(id)
@@ -7,7 +7,7 @@ container_image = osdf:///chtc/staging/s/$ENV(USER)/ecm-sim-v4.sif
 executable = fleet_job.sh
 environment = "FLEET_VTURN=$(vturn:0) FLEET_WMAX=$(wmax:0.8)"
 arguments = $(id) $(scen) $(seeds) $(commit) $(extra)
-transfer_input_files = fleet_code.tgz, vulkan_user.sh
+transfer_input_files = fleet_code_$(id).tgz, vulkan_user.sh
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
 transfer_output_files = out_$(id)_$(seeds).tgz

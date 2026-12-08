@@ -1,0 +1,173 @@
+{
+ "observed": {
+  "success_rate": 0.85,
+  "mean_box_to_target_m": 0.0959,
+  "mean_max_box_height_m": 1.035,
+  "early_terminations": 1
+ },
+ "prediction_error": {
+  "success_rate": 0.0,
+  "mean_box_to_target_m": -0.0041
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_00_sheet.jpg",
+   "sha256": "1fe2437dce0eb6033a07c29448cf862f30ac3c9202144392f5bd7f576495cd39",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_01_sheet.jpg",
+   "sha256": "2a2e699753fc3b531b9d131d7c1c79edf52daeeba9c360796f3e2f7f709892c3",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_02_sheet.jpg",
+   "sha256": "f95aa9dc1afc66be9a4b392a7a885b93535e63463f6ce467bb99721b746be01e",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_03_sheet.jpg",
+   "sha256": "56db0392dcdd83c7dbbcd36c2d8205b04fdf70499d031c7966e22644c75836c5",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_04_sheet.jpg",
+   "sha256": "487d6b08ec5c30ede0102551e5ed4304ffe458ef6eb10a3b2119e970080a4c67",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_05_sheet.jpg",
+   "sha256": "f10fc71e92c3b84ef90dc1a8e818cc140658375e527a2000ede368a4d8f6b9bf",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_06_sheet.jpg",
+   "sha256": "2b99e71da59a714b357c8ed6c55f60ef76520a6abd3ebec48399f3cb59c09e10",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_07_sheet.jpg",
+   "sha256": "f29b17d5aed1673244326b6b776758864c6ee248ec04fa46a9efbd0f48e80ff2",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_08_sheet.jpg",
+   "sha256": "10186f768e6bd28cfc0b6f65cb5d2cfbc4dbd01df1a32811e024e6892e7291e6",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_09_sheet.jpg",
+   "sha256": "97443acc45339afc8f50e441750f95e602ad9f51f9491056fd93fcef7380e732",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_10_sheet.jpg",
+   "sha256": "6511f9c038dea700b94e0673675a76e2512c9ca413bd2c184756c020acff1a57",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_11_sheet.jpg",
+   "sha256": "3e8ca70c82f0b73854195e26a7e77f870c218e217cacf47d3cab8631bbb0577f",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_12_sheet.jpg",
+   "sha256": "cf11a553e7fdb2fdeb204a0c1abeecaddd11d3de4cf3e8b111635e25c1239cca",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_13_sheet.jpg",
+   "sha256": "7fa10d5355837c4b4a626b1b0b026c926f2ca04644432d8122d9dbfd825951fb",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_14_sheet.jpg",
+   "sha256": "caa33fd65391c0063e7945617d8206ce05f4cf568dca6c4f9d3a2e07bfef7b96",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_15_sheet.jpg",
+   "sha256": "91e5e96cc50a1b4d95c65d0f6199c6cbf8fa066a1bef2c4f8b636a1f437eaa20",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_16_sheet.jpg",
+   "sha256": "f1efb0a87aa112e94b9037d4d199a10645c9a8a4b289bfae73e813525fccfa81",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_17_sheet.jpg",
+   "sha256": "a008bff5e440669bae9751548364b75f9b801756d1bd6265941a4a6fdbcea1c1",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_18_sheet.jpg",
+   "sha256": "eef048996433f33dfd304815c5dac37ee6b379d473b369dbc24ee23892b37596",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/seed_19_sheet.jpg",
+   "sha256": "53d4331687aa9a9591de45a36777b37316fd9a8fa847bda7c0d37ccbe1d9790a",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-17-coohoi-pair-flat-aws/seed_00.mp4",
+   "sha256": "3ff5e57f5031a45785b113fad9980be94d5f7c056cd38a2c645aaccee4a41920",
+   "what": "seed 0 video: lift, carry, set-down"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-17-coohoi-pair-flat-aws/seed_07.mp4",
+   "sha256": "5f51492a50903314101f30eb4a663af584fcf79053ef7fbf0aa627c30d6303f0",
+   "what": "seed 7 video: after the set-down one humanoid lifts its end again (judge: not set down)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-17-coohoi-pair-flat-aws/seed_12.mp4",
+   "sha256": "74db3109b89278989caa009dde89684e724d02805ad912f031657ac4915e8054",
+   "what": "seed 12 video: box on target but a humanoid on the ground (early termination; CooHOI's rule counts it a success)"
+  },
+  {
+   "path": "experiments/fleet/20261208-17-coohoi-pair-flat-aws/judge.json",
+   "sha256": "49ea9f9f2d59f55ec586bef17a9d74993823851ffc446320b30592e3dba27057",
+   "what": "blind video judge answers (sheets and questions only)"
+  }
+ ],
+ "judge": {
+  "agree": 18,
+  "of": 20,
+  "disagree_seeds": [
+   7,
+   12
+  ],
+  "note": "seed 7: box 0.194 m from target by the predicate, but one humanoid raises its end again after the set-down; seed 12: box 0.085 m from target, but a humanoid fell (CooHOI's own rule ignores falls). The judge also failed seeds 3, 4 and 14 (box tilted, one end held up), which the predicate fails too (0.21 to 0.23 m)."
+ },
+ "env_sha256": [
+  "568797eda3b6a1162ab1e7ab517c18376113b053b146a2dc5c2714d6bbcff4f9"
+ ],
+ "black_frames_held": {
+  "0": 0,
+  "1": 0,
+  "2": 31,
+  "3": 64,
+  "4": 50,
+  "5": 28,
+  "6": 50,
+  "7": 42,
+  "8": 42,
+  "9": 46,
+  "10": 29,
+  "11": 46,
+  "12": 48,
+  "13": 54,
+  "14": 44,
+  "15": 40,
+  "16": 44,
+  "17": 45,
+  "18": 81,
+  "19": 40
+ },
+ "notes": "Within the Brev port's 88% (32 episodes): no drop moving to Isaac Sim 6.1 and Isaac Lab v3.0.0. Every failure is a near miss (box 0.21 to 0.23 m from target, CooHOI's threshold 0.2 m); one early termination (seed 12) still counts as success under CooHOI's rule, which the report flags. Frames were taken with the asynchronous viewport capture, which wrote 5 to 19% black frames per seed from seed 2 on; the packer held the previous good frame there, so the sheets show no gaps but repeat some frames (counts per seed in black_frames_held). The capture is now a replicator annotator and the packer refuses a seed above 1% black, for later cards. Sheets here use the earlier rule (12 even frames, last included); the event-anchored rule came after. Seed 0 ran at commit 3bde2e7, seeds 1 to 19 at 9c7ea5a (adds only the 90 s lock gap). One frozen copy of the rnd Isaac Lab install for all seeds (env_sha256). Seeds 1 to 19 were held while recon needed the box, then resumed.",
+ "critic": null,
+ "handoff": null
+}

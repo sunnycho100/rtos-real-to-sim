@@ -272,15 +272,27 @@ def write_video(frames, path, fps=25):
     assert p.wait() == 0, f"ffmpeg failed on {path}"
 
 
-def write_sheet(frames, path, n=12, cols=4, width=320):
-    """12 evenly spaced frames, last frame included, tiled 4 by 3, each labelled with its index."""
+def sheet_index(n_frames, event=None, gap=12):
+    """Frame indices for a contact sheet, by rule (division README): 8 evenly spaced, then 4 ending at the event frame,
+    `gap` frames apart (about 0.5 s at 25 fps). event: the first frame where the success predicate holds; None means the
+    last frame, which is right for both outcomes here because the runner stops a trial the step its tasks are done and a
+    failed trial's sheet ends on its last frames. ponytail: no recomputation from the scorer's predicate."""
+    last = n_frames - 1
+    e = last if event is None else min(max(int(event), 0), last)
+    even = np.linspace(0, last, 8).round().astype(int).tolist()
+    return even + [max(0, e - k * gap) for k in (3, 2, 1, 0)]
+
+
+def write_sheet(frames, path, cols=4, width=320, event=None):
+    """Contact sheet of sheet_index(len(frames), event) tiled 4 by 3, each tile labelled; the last row is the event."""
     from PIL import Image, ImageDraw
-    idx = np.linspace(0, len(frames) - 1, n).round().astype(int)
+    idx = sheet_index(len(frames), event)
     tiles = [frames[i].convert("RGB").resize((width, int(width * frames[i].size[1] / frames[i].size[0]))) for i in idx]
     w, h = tiles[0].size
-    sheet = Image.new("RGB", (cols * w, -(-n // cols) * h), (255, 255, 255))
+    sheet = Image.new("RGB", (cols * w, -(-len(idx) // cols) * h), (255, 255, 255))
     for k, tile in enumerate(tiles):
-        ImageDraw.Draw(tile).text((4, h - 14), f"{k + 1}/{n}", fill=(255, 255, 0))
+        label = f"{k + 1}/8" if k < 8 else f"end {k - 7}/4"
+        ImageDraw.Draw(tile).text((4, h - 14), label, fill=(255, 255, 0))
         sheet.paste(tile, ((k % cols) * w, (k // cols) * h))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     sheet.save(path, quality=85)
@@ -303,10 +315,10 @@ def run_seed(out, scen, seed, backend, n_robots, allocation, frames_dir=None):
     if backend == "kin":
         cam = TopDown(scen, robots)
         rows = run_kin(scen, robots, fleet, cam)
-        frames = cam.frames
+        frames, frames_top = cam.frames, None  # the kin video is already top-down
     else:
         from isaac_backend import run_isaac  # imports Isaac Sim; only inside the container
-        rows, frames = run_isaac(scen, robots, fleet, seed)
+        rows, frames, frames_top = run_isaac(scen, robots, fleet, seed)
     vid_rel = f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}.mp4"
     traj_rel = f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}_traj.csv"
     sheet_rel = os.path.relpath(os.path.join(out, "evidence", f"{tag}_sheet.jpg"), ROOT)
@@ -315,10 +327,16 @@ def run_seed(out, scen, seed, backend, n_robots, allocation, frames_dir=None):
     write_video(frames, os.path.join(base, f"{tag}.mp4"))
     write_traj(rows, os.path.join(base, f"{tag}_traj.csv"))
     write_sheet(frames, os.path.join(out, "evidence", f"{tag}_sheet.jpg"))
+    top = {}
+    if frames_top:  # second view for the video judge: straight overhead, so no robot hides behind another
+        write_video(frames_top, os.path.join(base, f"{tag}_top.mp4"))
+        write_sheet(frames_top, os.path.join(out, "evidence", f"{tag}_top_sheet.jpg"), width=480)
+        top = {"video_top": f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}_top.mp4",
+               "sheet_top": os.path.relpath(os.path.join(out, "evidence", f"{tag}_top_sheet.jpg"), ROOT)}
     commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     raw = {"seed": seed, "backend": backend, "allocation": allocation, "commit": commit or os.environ.get("FLEET_COMMIT"),
            "env_sha256": os.environ.get("FLEET_ENV_SHA"), "robots": robots, "assign": fleet.events, "stalls": fleet.stalls, "steps": len(rows) // len(robots),
-           "sim_seconds": round(rows[-1][0], 2), "video": vid_rel, "sheet": sheet_rel, "traj": traj_rel}
+           "sim_seconds": round(rows[-1][0], 2), "video": vid_rel, "sheet": sheet_rel, "traj": traj_rel, **top}
     os.makedirs(os.path.join(out, "raw"), exist_ok=True)
     with open(os.path.join(out, "raw", f"{tag}.json"), "w") as f:
         json.dump(raw, f, indent=1)
@@ -353,6 +371,7 @@ def _selfcheck():
             "allocation": "fixed", "seeds": [0, 1], "jitter": {"start_xy_m": 0.1, "start_yaw_deg": 5},
             "time_limit_s": 60, "reach_m": 0.5, "body_radius_m": {"go2": 0.35, "h1": 0.3},
             "thresholds": {"fall_frac": 0.5, "near_miss_margin_m": 0.3, "idle_speed_mps": 0.1, "idle_window_s": 0.5}}
+    assert sheet_index(100) == [0, 14, 28, 42, 57, 71, 85, 99, 63, 75, 87, 99] and sheet_index(20, event=5)[8:] == [0, 0, 0, 5]
     # auction: the faster Go2 near the pick gets the first task; ties broken by order
     q = auction(sample_robots(scen, 0), scen["tasks"], scen["stations"])
     assert sorted(k for qq in q for k in qq) == [0, 1], q

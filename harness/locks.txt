@@ -52,3 +52,7 @@
 20261208-10-isaac-t1-yawgrasp-r2
 # verified on claude/inspiring-hawking-c04b9a at a32ce9c before its squash merge
 20261208-10-isaac-t1-yawgrasp-r2
+# verified on div/fleet at 40d4b93 before its squash merge
+20261208-17-coohoi-pair-flat-aws
+20261208-18-deliveries-2-arcturn-overhead-chtc
+20261208-19-ippo-handover-repro

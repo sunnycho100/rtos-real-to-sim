@@ -1,0 +1,64 @@
+{
+ "id": "20261208-18-deliveries-2-arcturn-overhead-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Card 12's arc-turn result (10 of 10, no contact in the pose log) holds when rerun exactly, and a second rendered camera straight overhead lets the blind video judge confirm there is no contact where the fixed camera's view of the Go2 is blocked by the H1, so the judge agrees on at least 9 of 10.",
+ "change": "Evidence only: card 12's exact configuration (H1 + Go2, nearest-first, arc turns with quadrupeds keeping at least 0.3 m/s forward, seeds 0 to 9, CHTC Isaac Sim 6.0.1), plus a second rendered Isaac camera straight overhead whose contact sheet the judge also sees (lead ruling on card 12's occlusion).",
+ "baseline": {
+  "card": "20261208-12-deliveries-2-arcturn-chtc",
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 345.3729,
+  "judge_agree": 7
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "SUBVARS='vturn=0.3' bash sim/fleet/chtc/submit.sh 20261208-18-deliveries-2-arcturn-overhead-chtc grid_deliveries \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 2 --allocation nearest; bash sim/fleet/chtc/fetch.sh 20261208-18-deliveries-2-arcturn-overhead-chtc grid_deliveries",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 1.0,
+  "low": 0.8,
+  "high": 1.0,
+  "throughput_tasks_per_hour": {
+   "value": 345,
+   "low": 300,
+   "high": 400
+  },
+  "judge_agree": {
+   "value": 10,
+   "low": 9,
+   "high": 10
+  },
+  "behaviour": "Both robots alternate between the dock and the drop-offs; in the overhead sheet the two are always clearly apart."
+ },
+ "decision_rule": "keep arc turns as the fleet's turn rule with video evidence if success_rate is at least 0.8 and the judge agrees on at least 9 of 10; else drop and report which seeds the judge flags",
+ "budget": {
+  "gpu_minutes": 100,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}
