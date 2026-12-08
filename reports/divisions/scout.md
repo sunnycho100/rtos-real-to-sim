@@ -1,5 +1,35 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Task allocation alternatives to nearest-first: published gaps start at 50 robots, so F3 at 1 to 3 robots probably gains nothing
+
+Found: no paper compares greedy, Hungarian and CBBA in one makespan table. The closest, MRTA-RM (arXiv 2506.07293 Table 3, warehouse, 20 instances per cell), shows Greedy 0 percent success at 100 and 300 robots and Hungarian 10 to 40 percent against 95 for MRTA-RM, with Hungarian makespan 8.27 to 14.52 s against 4.02 to 6.43 s; the "success" includes collision-free routing, and its code license is not stated. Open-source CBBA exists under MIT (`kasperg3/trajallocpy`, `keep9oing/consensus-based-bundle-algorithm`, license field only). At fleet's 1 to 3 robots and 6 deliveries I expect no allocation gap (my judgement, not measured). Suggested check, no GPU: enumerate all assignments on fleet's travel-time matrix and compare the optimum with nearest-first. Details: `docs/research/scout/task_allocation_alternatives.md`.
+
+Division to act: fleet (run the enumeration check before spending a card on Hungarian or CBBA).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 PolaRiS release read: code and scenes MIT, but the splat renderer is Inria non-commercial, and it needs Isaac Sim 5.1
+
+Found: `arhanjain/PolaRiS` LICENSE is MIT and the Hub dataset `owhan/PolaRiS-Hub` (6 DROID scenes plus `nvidia_droid`, under 2 GB, ungated) is tagged MIT. The vendored `diff-surfel-rasterization` and `simple-knn` carry the Inria and MPII Gaussian-Splatting license ("non-commercially", research and evaluation only, raw LICENSE.md), so the renderer is NC-internal. `isaaclab==2.3.0` pins `isaacsim==5.1.0.*`, so it will not run in our 6.0.1 container. Five co-trained checkpoints (10 percent sim, 90 percent DROID, 1k steps) are on `gs://openpi-assets/checkpoints/polaris/`; their license is unstated (pi0.5 base is Gemma). The paper gives r 0.9 as the target, with no per-scene success table in text. Nothing was run. Details, smoke steps and pass criterion: `docs/research/scout/polaris_repro.md`.
+
+Division to act: recon (or rnd) for a CHTC smoke on DROID-FoodBussing in a separate Isaac Sim 5.1 environment; use it as the evaluation reference for splat twins, not as product code.
+
+#### For rnd
+
+In the splat sim2real row add: PolaRiS code and Hub MIT, renderer Inria NC, Isaac Sim 5.1 pinned.
+
+### 2026-12-08 RoboFactory two-agent reproduction plan and CooHOI comparison
+
+Found: pin `mani_skill==3.0.0b12` (in `robofactory/requirements.txt`, with torch 2.6.0, zarr 2.18.2, Python 3.9; the root `setup.py` is unpinned and the README points at a root requirements file that does not exist). Repo MIT (LICENSE read). First task: LiftBarrier-rf, DP at 150 demos 58% (Table 2; Table 3 gives the same 58 for the default separate-policy local-view setup), 2-agent average 27.5, one cell has a standard error of about 5 points at 100 scenes. Compute from the paper: 300 epochs, about 5 h per policy on one RTX 4090, one policy per agent, so about 10 GPU hours for Lift Barrier. Paper Table 4 gives the scripted planner's own data-generation success (Lift Barrier 97.5, Three Robots Stack Cube 98.9, Take Photo 88.2), so my earlier line that no scripted baseline is published was wrong; the draft card's bar should be that, not only DP. CooHOI (F4) tests humanoid walking and carrying under shared load from state with reinforcement learning (89.54% success, 3.86 cm), RoboFactory tests synchronised lifting from pixels with imitation learning and a team-size axis; the two numbers are not comparable. Unverified: whether `generate_data.py` needs an OpenAI key, asset licenses, commit hash, data-generation time. Details, commands, pitfalls: `docs/research/scout/robofactory_repro.md`.
+
+Division to act: fleet (first gate: install at the pin on CHTC, run `run_task.py` smoke, then 150 demos and one DP per agent, about 10 to 12 GPU hours). Ask RTOS before any paid GPT-4o data generation.
+
+#### For rnd
+
+In the multi-robot row for RoboFactory add: pin `mani_skill==3.0.0b12`, DP 2-agent 150 demos 27.5 average (Lift Barrier 58), scripted data-generation success 97.5 on Lift Barrier.
+
 ### 2026-12-08 LIBERO on macOS: robosuite 1.4.0 has a Darwin render path, so "Linux only" is a pip marker; glfw session is the real risk
 
 Found: LeRobot's Linux-only status is a `sys_platform == 'linux'` marker on `hf-libero` (raw `pyproject.toml`), not a rendering limit. `hf-libero` 0.1.5 (MIT) pins `robosuite==1.4.0` and `mujoco>=3.0,<3.9`, nothing Linux-specific (PyPI JSON). In the robosuite v1.4.0 tag, `binding_utils.py` sets `MUJOCO_GL=cgl` on Darwin and builds a glfw context, so offscreen rendering is supported in code. Likely failure point: glfw needs a window server, so it may fail over plain `ssh macmini`; try from a logged-in GUI session. Nothing was installed or run, so this is source reading only. Details and a 10 minute smoke recipe with a pass criterion: `docs/research/scout/libero_macos_rendering.md`.
