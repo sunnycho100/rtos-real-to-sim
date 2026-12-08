@@ -58,3 +58,5 @@
 20261208-19-ippo-handover-repro
 # verified on div/fleet at fecf737 before its squash merge
 20261208-18-deliveries-2-arcturn-overhead-chtc
+# verified on div/fleet at 6a60b1c before its squash merge
+20261208-18-deliveries-2-arcturn-overhead-chtc

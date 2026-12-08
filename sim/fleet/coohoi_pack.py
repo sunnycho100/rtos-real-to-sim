@@ -35,7 +35,8 @@ def pack(card_dir, seed, frames_dir, play_json):
     assert len(rows) == 1, f"one episode per trial, got {len(rows)}"
     frames = sorted(glob.glob(os.path.join(frames_dir, "frame_*.png")))
     assert len(frames) >= 30, f"only {len(frames)} frames in {frames_dir}: no video, no trial"
-    # the async viewport capture sometimes writes an all-black PNG; hold the previous good frame there (timing kept)
+    # count all-black frames and refuse the seed above 1% (lead rule after card 20261208-17, where the async viewport
+    # capture dropped 5 to 19%); a few below that hold the previous good frame, and the count goes in the raw record
     black, last = 0, None
     for f in frames:
         if Image.open(f).convert("L").getextrema()[1] < 8:
@@ -44,7 +45,7 @@ def pack(card_dir, seed, frames_dir, play_json):
                 shutil.copyfile(last, f)
         else:
             last = f
-    assert black < 0.2 * len(frames), f"{black} of {len(frames)} frames are black: renderer problem, no trial"
+    assert black <= 0.01 * len(frames), f"{black} of {len(frames)} frames are black (over 1%): renderer problem, no trial"
     art = os.path.join(os.environ["FLEET_ARTIFACTS_OUT"], cid)
     os.makedirs(art, exist_ok=True)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "30", "-i", os.path.join(frames_dir, "frame_%05d.png"),

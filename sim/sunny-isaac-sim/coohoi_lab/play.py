@@ -58,10 +58,25 @@ def main():
         dy = p[:, env.jmap.gym_bodies.index("left_thigh"), 1] - p[:, 0, 1]
         assert (dy > 0).all(), f"left thigh not on +y of the pelvis after reset ({dy.tolist()}): quaternion order?"
         if args.frames:
+            import omni.replicator.core as rep
             from isaaclab_physx.renderers.isaac_rtx_renderer_utils import ensure_isaac_rtx_render_update
             from isaaclab_physx.renderers.kit_viewport_utils import set_kit_renderer_camera_view
-            from omni.kit.viewport.utility import capture_viewport_to_file, get_active_viewport
+            from omni.kit.viewport.utility import get_active_viewport
+            from PIL import Image
+            from pxr import Gf, UsdGeom
             os.makedirs(args.frames, exist_ok=True)
+            # target marker for the video judge: a flat disc of CooHOI's 0.2 m success radius, render only (no collision)
+            stage = env.sim.stage
+            disc = UsdGeom.Cylinder.Define(stage, "/World/coohoi_target")
+            disc.CreateRadiusAttr(0.2), disc.CreateHeightAttr(0.005), disc.CreateAxisAttr("Z")
+            disc.CreateDisplayColorAttr([(0.95, 0.15, 0.1)])
+            tx, ty, _ = (env.tar_pos[0] + env.origin[0]).tolist()
+            UsdGeom.Xformable(disc).AddTranslateOp().Set(Gf.Vec3d(tx, ty, env.origin[0, 2].item() + 0.003))
+            # frames from a replicator annotator on the viewport camera, read after each step's render; the async
+            # capture_viewport_to_file wrote 5 to 19% black frames on the AWS box (card 20261208-17)
+            rgb = rep.AnnotatorRegistry.get_annotator("rgb")
+            rgb.attach([rep.create.render_product(get_active_viewport().camera_path, (1280, 720))])
+            empty = 0
         done, rows, frame = 0, [], 0
         print(f"[play] {args.mode}: {ckpt}, {args.num_envs} envs, dt {cfg.sim.dt:.5f} x {cfg.decimation}, effort {args.effort}")
         while done < args.episodes and env.sim.is_running():
@@ -78,13 +93,14 @@ def main():
                 x, y, _ = (env.box.data.root_pos_w.torch[0]).tolist()
                 set_kit_renderer_camera_view((x, y - CAM_BACK, CAM_UP), (x, y, LOOK_Z))  # follows the box
                 ensure_isaac_rtx_render_update(force=True)
-                capture_viewport_to_file(get_active_viewport(), os.path.join(args.frames, f"frame_{frame:05d}.png"))
-                frame += 1
+                img = rgb.get_data()
+                if img is None or not getattr(img, "size", 0):
+                    empty += 1
+                else:
+                    Image.fromarray(img[:, :, :3]).save(os.path.join(args.frames, f"frame_{frame:05d}.png"))
+                    frame += 1
         if args.frames:
-            import omni.kit.app
-
-            for _ in range(10):  # captures are written asynchronously; let the last ones land
-                omni.kit.app.get_app().update()
+            print(f"[play] {empty} steps without an image")
             print(f"[play] {frame} frames in {args.frames}; mp4: ffmpeg -framerate 30 -i {args.frames}/frame_%05d.png "
                   f"-c:v libx264 -pix_fmt yuv420p {args.frames}.mp4")
         if args.out:
