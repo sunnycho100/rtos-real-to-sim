@@ -1,0 +1,82 @@
+"""3DGRUT native render of the held-out views, scored with the sealed scorer, plus the poses for other renderers.
+
+    python grut_heldout.py CKPT OUT [OUT_METRICS.json]     (3dgrut venv, from the 3dgrut repo root)
+
+For every view in the checkpoint's held-out split (every 8th photo), at the training resolution: OUT/real_<i>.png
+(the photo as 3DGRUT loads it), OUT/render_<i>.png, OUT/side_by_side_<i>.jpg (real | render). Each pair is scored
+by compare_eval.scores (sealed) with the metrics it builds: torchmetrics LPIPS AlexNet with normalize=True and SSIM
+with data_range 1. OUT/views.json keeps each view's camera-to-world (OpenCV axes, dataset frame) and PINHOLE
+intrinsics, so the Isaac Sim render (R2) can use the same six cameras. OUT/heldout.json has per-view scores and the
+means; OUT_METRICS.json, if given, gets the flat means (lpips_alex, psnr, ssim).
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compare_eval  # sealed scorer
+
+
+def intrinsics(rays_dir):
+    """PINHOLE fx, fy, cx, cy from camera-frame ray directions (as grut_depth.py), pixel centres at +0.5."""
+    d = rays_dir
+    h, w = d.shape[:2]
+    fx = (w - 1) / (d[0, -1, 0] / d[0, -1, 2] - d[0, 0, 0] / d[0, 0, 2])
+    fy = (h - 1) / (d[-1, 0, 1] / d[-1, 0, 2] - d[0, 0, 1] / d[0, 0, 2])
+    cx, cy = 0.5 - fx * d[0, 0, 0] / d[0, 0, 2], 0.5 - fy * d[0, 0, 1] / d[0, 0, 2]
+    return float(fx), float(fy), float(cx), float(cy), int(w), int(h)
+
+
+def main():
+    import torch
+    from threedgrut.render import Renderer
+    import threedgrut.datasets as datasets
+    from torchmetrics.image import StructuralSimilarityIndexMeasure
+    from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
+    ckpt, out = sys.argv[1], sys.argv[2]
+    os.makedirs(out, exist_ok=True)
+    metrics = {"ssim": StructuralSimilarityIndexMeasure(data_range=1.0).cuda(),
+               "lpips": LearnedPerceptualImagePatchSimilarity(net_type="alex", normalize=True).cuda()}
+    renderer = Renderer.from_checkpoint(ckpt, os.path.join(out, "render_tmp"), computes_extra_metrics=False)
+    _, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
+    names = [os.path.basename(p) for p in getattr(val, "image_paths", [])] or [None] * len(val)
+    rows, views = [], []
+    with torch.no_grad():
+        for i, batch in enumerate(torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=0)):
+            b = val.get_gpu_batch_with_intrinsics(batch)
+            o = renderer.model(b)
+            pred = o["pred_rgb"][0].clip(0, 1).cpu().numpy()
+            gt = b.rgb_gt[0].clip(0, 1).cpu().numpy()
+            alpha = o["pred_opacity"][0, ..., 0].cpu().numpy()
+            s = compare_eval.scores(pred, gt, alpha > 0.5, metrics)
+            s["view"] = names[i] or f"view_{i}"
+            rows.append(s)
+            real8, rend8 = ((x * 255).round().astype(np.uint8) for x in (gt, pred))
+            Image.fromarray(real8).save(os.path.join(out, f"real_{i}.png"))
+            Image.fromarray(rend8).save(os.path.join(out, f"render_{i}.png"))
+            Image.fromarray(np.concatenate([real8, rend8], 1)).save(os.path.join(out, f"side_by_side_{i}.jpg"), quality=90)
+            fx, fy, cx, cy, w, h = intrinsics(b.rays_dir[0].cpu().numpy())
+            views.append({"index": i, "name": s["view"], "T_world_from_cam": b.T_to_world[0].cpu().numpy().tolist(),
+                          "fx": fx, "fy": fy, "cx": cx, "cy": cy, "w": w, "h": h})
+            print(json.dumps(s), flush=True)
+    mean = {k: float(np.mean([r[k] for r in rows])) for k in ("psnr", "ssim", "lpips", "coverage")}
+    json.dump({"views": rows, "mean": mean, "n_views": len(rows)}, open(os.path.join(out, "heldout.json"), "w"), indent=1)
+    json.dump(views, open(os.path.join(out, "views.json"), "w"), indent=1)
+    if len(sys.argv) > 3:
+        json.dump({"lpips_alex": round(mean["lpips"], 4), "psnr": round(mean["psnr"], 3), "ssim": round(mean["ssim"], 4),
+                   "n_views": len(rows)}, open(sys.argv[3], "w"), indent=1)
+    print("mean", json.dumps(mean))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 1:  # self-check: rays of a known pinhole give its intrinsics back
+        fx, fy, cx, cy, w, h = 500.0, 480.0, 320.0, 240.0, 640, 480
+        u, v = np.meshgrid(np.arange(w) + 0.5, np.arange(h) + 0.5)
+        d = np.stack([(u - cx) / fx, (v - cy) / fy, np.ones_like(u)], -1)
+        assert np.allclose(intrinsics(d)[:4], (fx, fy, cx, cy), rtol=1e-6), intrinsics(d)
+        print("ok")
+    else:
+        main()

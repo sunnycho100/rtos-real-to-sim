@@ -1,0 +1,21 @@
+{
+ "id": "20261208-04-one-pose-solve",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "One pose solve read by every stage (poses.sh, recon.sh, frame_check.py; 11-26 plan Task 1) reproduces the given-pose baseline on delivery_area, and from the images alone global_mapper registers all 44 photos within 3 cm of ETH3D's camera centres, because the earlier GLOMAP-style solve on the same photos did (44 of 44, 2.3 cm).",
+ "change": "the pipeline only: stages driven by recon.sh from CAPTURE/sparse/0; da_base reads ETH3D's poses, da_sfm solves its own (scored after model_aligner onto ETH3D's camera centres)",
+ "baseline": {"card": "20261208-02-delivery-area-v0", "note": "same recipe by da_v0.sh; README: collider within 5 cm of the laser on most rays, splat +0.54 m behind the laser, GLOMAP 44 of 44 at 0.023 m"},
+ "metric": {"name": "sfm_n_registered", "script": "sim/sunny-scene-recon/chtc/r3.sh", "command": "condor_submit sim/sunny-scene-recon/chtc/r3.sub exp=20261208-04-one-pose-solve", "scene": "delivery_area", "split": "38 training views for splat_vs_collider; 6 held-out views (every 8th)", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 44, "low": 40, "high": 44,
+   "sfm_median_centre_err_m": {"value": 0.023, "low": 0.01, "high": 0.03},
+   "base_frame_max_centre_err_m": {"value": 0.0005, "low": 0.0, "high": 0.001},
+   "base_median_splat_minus_laser_m": {"value": 0.54, "low": 0.40, "high": 0.65},
+   "sfm_lpips_alex_minus_base": {"value": 0.0, "low": -0.03, "high": 0.03},
+   "behaviour": "Both runs produce the same looking held-out renders; the solved run's collider lines up with the laser like the given-pose one."},
+ "decision_rule": "keep recon.sh as the pipeline if da_base frame check passes and its splat and collider laser numbers are within 0.02 of card 20261208-02's; R3 done if sfm registers at least 40 of 44 (90%) with median centre error at most 0.03 m; else drop the solved-pose path and report why",
+ "budget": {"gpu_minutes": 300, "where": "chtc"},
+ "license": {"3DGRUT": "Apache-2.0", "COLMAP": "BSD-3-Clause", "open3d": "MIT"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

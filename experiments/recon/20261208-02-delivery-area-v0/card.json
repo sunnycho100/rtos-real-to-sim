@@ -1,0 +1,22 @@
+{
+ "id": "20261208-02-delivery-area-v0",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Rebuilding the 2026-10-31 hybrid on CHTC (PatchMatch 3200 px on ETH3D poses, 2 cm TSDF with its cracks filled from Poisson, 3DGUT MCMC 30k at 2069 px exported as NuRec with --no-transform and the collider packed as /World/mesh) reproduces the README numbers and passes check_twin.py at grade physics, because the filled collider closed the cracks that dropped the H1s (2.6 cm) and the TSDF sits within 5 cm of the laser on most rays.",
+ "change": "none: the existing recipe re-run on a CHTC L40S in an Apptainer image instead of a Colab L4 (R1); floor holes and cracks measured on laser-defined free floor with 1 cm downward rays",
+ "baseline": {"card": null, "note": "sim/sunny-scene-recon/README.md, 2026-10-31 Colab run: LPIPS 0.36 from 3DGRUT render.py, crack 2.6 cm after fill_cracks.py, splat +54 cm behind the laser"},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_pack.py", "command": "condor_submit sim/sunny-scene-recon/chtc/da_v0.sub (da_v0.sh: splat_vs_collider.py, frame_check.py, grut_heldout.py, twin_pack.py da); python sim/contracts/check_twin.py twins/delivery_area/v0", "scene": "delivery_area", "split": "free_floor from the laser scan; 38 training views for splat_vs_collider; 6 held-out views (every 8th) for LPIPS", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.03, "low": 0.0, "high": 0.08,
+   "floor_max_crack_m": {"value": 0.03, "low": 0.01, "high": 0.10},
+   "collider_within_5cm_laser": {"value": 0.85, "low": 0.75, "high": 0.92},
+   "splat_collider_gt10cm_share": {"value": 0.75, "low": 0.60, "high": 0.88},
+   "frame_max_centre_err_m": {"value": 0.0005, "low": 0.0, "high": 0.001},
+   "lpips_alex": {"value": 0.36, "low": 0.30, "high": 0.42},
+   "behaviour": "Held-out side-by-sides look like the photos but softer, with floaters at the edges; the collider top-down shows the courtyard floor solid with a few red cells at crack lines."},
+ "decision_rule": "keep (ship delivery_area/v0 to manip) if check_twin.py prints ok at grade physics; if only the floor bars miss, keep the build and open a fill-band card; if frame_max_centre_err_m misses, drop and fix the export",
+ "budget": {"gpu_minutes": 180, "where": "chtc"},
+ "license": {"3DGRUT": "Apache-2.0", "COLMAP": "BSD-3-Clause", "open3d": "MIT", "trimesh": "MIT", "usd-core": "Apache-2.0"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c", "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

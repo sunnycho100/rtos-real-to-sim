@@ -1,0 +1,16 @@
+{
+ "id": "20261208-01-ws30-v0",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "The authored WS30 station (ws30_station.usd from layout.json, CarDA plant frame with z up and floor at z = 0) packed as visual.usd plus its prims as a triangle collider is a physics-grade twin, because authored boxes leave no gaps in the floor, so downward rays over both walkways all land on the floor.",
+ "change": "none: packaging of the existing station USD into the twin package format (R1)",
+ "baseline": {"card": null, "note": "no ws30 twin package exists"},
+ "metric": {"name": "collider_floor_holes", "script": "sim/sunny-scene-recon/colab/twin_pack.py", "command": "python sim/sunny-scene-recon/colab/twin_pack.py ws30 STATION.usd SBS_DIR ART_DIR twins/ws30/v0 EXP_DIR; python sim/contracts/check_twin.py twins/ws30/v0", "scene": "ws30", "split": "free_floor (walkways minus obstacle cells)", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.0, "low": 0.0, "high": 0.01, "floor_max_crack_m": {"value": 0.0, "low": 0.0, "high": 0.03}, "behaviour": "check_twin.py prints ok at grade physics; the collider shows belt, platform, carrier and line-side boxes on a flat floor."},
+ "decision_rule": "keep (ship ws30/v0 to manip) if check_twin.py prints ok and collider_floor_holes at most 0.05 and floor_max_crack_m at most 0.03, else drop and fix the packer",
+ "budget": {"gpu_minutes": 0, "where": "mac"},
+ "license": {"usd-core": "Apache-2.0", "open3d": "MIT", "trimesh": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b"}
+}
