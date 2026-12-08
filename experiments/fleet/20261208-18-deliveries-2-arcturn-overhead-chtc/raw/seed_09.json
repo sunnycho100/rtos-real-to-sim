@@ -1,0 +1,63 @@
+{
+ "seed": 9,
+ "backend": "isaac",
+ "allocation": "nearest",
+ "commit": "6586906",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.498925238808975,
+   "y": 2.7160451627262665,
+   "yaw": -2.3900021635572997
+  },
+  {
+   "body": "go2_1",
+   "kind": "go2",
+   "x": -8.796739775123948,
+   "y": 0.7848223888810696,
+   "yaw": 0.2671680626374055
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 1
+  },
+  {
+   "t": 14.86,
+   "robot": 0,
+   "task": 2
+  },
+  {
+   "t": 23.92,
+   "robot": 1,
+   "task": 3
+  },
+  {
+   "t": 32.38,
+   "robot": 0,
+   "task": 4
+  },
+  {
+   "t": 45.02,
+   "robot": 1,
+   "task": 5
+  }
+ ],
+ "stalls": [],
+ "steps": 3138,
+ "sim_seconds": 62.74,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/seed_09.mp4",
+ "sheet": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_09_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/seed_09_traj.csv",
+ "video_top": "$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/seed_09_top.mp4",
+ "sheet_top": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_09_top_sheet.jpg"
+}

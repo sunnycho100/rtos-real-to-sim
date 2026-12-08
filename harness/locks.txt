@@ -56,3 +56,5 @@
 20261208-17-coohoi-pair-flat-aws
 20261208-18-deliveries-2-arcturn-overhead-chtc
 20261208-19-ippo-handover-repro
+# verified on div/fleet at fecf737 before its squash merge
+20261208-18-deliveries-2-arcturn-overhead-chtc

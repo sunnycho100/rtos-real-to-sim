@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-18-deliveries-2-arcturn-overhead-chtc
+
+Tried: card 12 rerun exactly (H1 + Go2, nearest-first, arc turns, seeds 0 to 9, CHTC Isaac Sim 6.0.1), plus a second rendered camera straight overhead whose contact sheet the judge also sees. This is the lead's fix for card 12, where the judge could not rule out contact through the angled view.
+
+Predicted: success rate 1.0 (0.8 to 1.0), throughput 345 tasks per hour, judge agreement 10 of 10 (at least 9).
+
+Observed: 10 of 10 succeeded, throughput 345.4 tasks per hour (172.7 per robot), closest approach 1.041 m, 0 collisions, 0 falls, mean finish 62.5 s. Every number matches card 12, so the run is deterministic on these seeds. The blind video judge agreed on 10 of 10, judging contact from the overhead view. The prediction held. Arc turns are now the fleet's turn rule with video evidence.
+
+Evidence: an angled and an overhead contact sheet per seed in `experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/`, both videos per seed under `$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/`, judge answers in `judge.json`.
+
+Decision: keep.
+
+Needs from others: none.
+
 ## 20261208-17-coohoi-pair-flat-aws
 
 Tried: F4's flat-floor baseline. CooHOI's published two-humanoid box carry (the `TwoAgent.pth` checkpoint, no retraining) through the coohoi_lab port, now on Isaac Sim 6.1 with Isaac Lab v3.0.0 on the AWS L40S (the Isaac Lab in the CHTC image is a beta without the launcher the port needs). 20 seeds, one episode each, with a video and contact sheet per seed, scored by the sealed `sim/fleet/score_coohoi.py` with CooHOI's own rule (box within 0.2 m of the target).

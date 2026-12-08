@@ -1,0 +1,149 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 345.3729,
+  "throughput_per_robot": 172.6865,
+  "min_separation_m": 1.041,
+  "collisions": 0,
+  "falls": 0,
+  "idle_share": 0.3316,
+  "mean_end_s": 62.548,
+  "judge_agree": 10
+ },
+ "prediction_error": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 0.3729,
+  "judge_agree": 0
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "ca50888a2d9f22c10c826e876a6ec72add7a540b369e995a9f78780e4a2d2105",
+   "what": "angled contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "59a0c24cc8fd9169fa00d191a036b98db0e17aea712ae2e274bc396fbcbad02b",
+   "what": "overhead contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "db7322fb8e4235269505c61be038e9ab69e40e7296bbcb01dc363d6bd3ce5662",
+   "what": "angled contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "3caa83957994b9961b7de6543ac4fb3de9849ce06f0db6e153fa60fc155604a2",
+   "what": "overhead contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "be27e55421a7445631672d89d52a32c7753cb31b99c6f2689139e898c0db8ac7",
+   "what": "angled contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "0a1b1aab078b3e5799ae7ecf8ad055f83a13c812bd4fd21385e1ee29c6cfed69",
+   "what": "overhead contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "f4861e83089e1d30c087f61a7c1b6351064460e0e269f613ce97a57cd6946d06",
+   "what": "angled contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "6d844e5181d199e622b6bdb8166cfabc55a64d8d87a2137eac3f4775631cbc62",
+   "what": "overhead contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "af03dc0d1ce69278254ab0aa4bbdbdeb176a0cdfd983a2289ae5c1b0f626ea4d",
+   "what": "angled contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "2f47ab36a2fa9f04d8a7c1e098224b0bc32f21699802016d19a9650fd4afc6d2",
+   "what": "overhead contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "3eb479f8eb1cb05a65897b414d8324ff70d34d0ff6eff3a3a994023df7419ead",
+   "what": "angled contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "2591db87f8f1f4e85a19f18acbe719194acbdb95522eae1d1e6591cd228868d4",
+   "what": "overhead contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "4300fbc1d7b97d88fe9cbbc55ebc7f8f5c4904ff31d2535aaa59360e0544323f",
+   "what": "angled contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "001c5e0fe910f610e2cb24a116ff0a4a248d21cd1e6cac54cdaed028df6d79ca",
+   "what": "overhead contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "932a6c3f8d82ab2729a2abc847ac16d6ba63f00013074ea1a0ed3df11d8aef18",
+   "what": "angled contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "d3622aa376604c37a0d883642669c42358fdeb07446a4e78f650212c3cda4c02",
+   "what": "overhead contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "3effa5352bc6245cfd0e93adaee70ce759c6ac6c9579e693ffeade7b907155f5",
+   "what": "angled contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "df954e2eaaacba26a3fd6612c12b5a3daea094164af270d86b458919023ab320",
+   "what": "overhead contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "dc8d536ed420bd2a378190261e5ffea210c4d80e9c927cd21b06587423fc97a1",
+   "what": "angled contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "a3ed14f8152ffe8013ad83a30c6fa56eb20b4e189ec1dea5869c685ad2d200f5",
+   "what": "overhead contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/seed_00.mp4",
+   "sha256": "150272ff6910d2ee7f90f8437eaf70d64575914439392646fbe5023451e7d84c",
+   "what": "seed 0 video, fixed angled camera"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/seed_00_top.mp4",
+   "sha256": "2629a7d7f77c4769a8ce46459b12667561279c7ea5104ba8666f7387528bc8c8",
+   "what": "seed 0 video, overhead camera"
+  },
+  {
+   "path": "experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/judge.json",
+   "sha256": "f0013b63a1cf85c894fc6d9c7fecc264818f8523ba521bed97454e672c90ae98",
+   "what": "blind video judge answers (both sheets per seed, questions only)"
+  }
+ ],
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "note": "contact judged from the overhead view; closest pass about two grid cells apart"
+ },
+ "notes": "Card 12 rerun exactly with a second rendered camera straight overhead (lead ruling on card 12's occlusion). Every number equals card 12's, so the run is deterministic on these seeds in this image; the overhead view settles the contact question card 12's angled camera could not. Arc turns are the fleet's turn rule with video evidence. Contact sheets use the earlier rule (12 even frames, last included): the card was locked and submitted before the event-anchored rule. The overhead camera was framed in two dev runs (dev-overhead-01 too tight, dev-overhead-02 fixed) before this card was locked.",
+ "chtc_clusters": [
+  9321345
+ ],
+ "critic": null,
+ "handoff": null
+}
