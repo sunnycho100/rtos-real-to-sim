@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-13-gs2d-fuse-filter
+
+- Tried (D5, top failure in rnd's lane: card 03's geometry, accuracy the weak side): filter card 03's saved training-view depth maps before the same TSDF fusion, no retraining. Arms: multi-view consistency, grazing angle and depth edges, and plain fusion as the control.
+- Predicted: multi-view `f1_5cm` 0.41 (0.36 to 0.47), grazing 0.38 (0.35 to 0.42); plain must reproduce card 03.
+- Observed: plain reproduced card 03 exactly. Both filters lose: multi-view 0.320092, grazing 0.360808. Dropping the pixels that neighbour views disagree with leaves accuracy where it was, so the wrong surface is consistent across views.
+- Evidence: `experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/eval_mv.txt` and the other arms; after the card, `evidence/tolerance_sweep_plain.txt` beside `evidence/tolerance_sweep_eth3d_sfm_points.txt` shows frames are aligned and card 03's surface error is spread over centimetres to decimetres, not offset.
+- Keep or drop: drop. The geometry gap is on the training side: card 10's longer run, then a multi-view geometric consistency loss, are next.
+- Needs from others: none.
+
 ## 20261208-05-smolvla-libero
 
 - Tried (manip's request): SmolVLA, `lerobot/smolvla_libero` (Apache), through lerobot-eval on LIBERO-Spatial tasks 0 and 1, 10 rollouts each, on a CHTC L40S.

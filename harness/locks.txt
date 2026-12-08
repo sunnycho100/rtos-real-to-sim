@@ -101,3 +101,10 @@
 20261208-21-coohoi-pair-flat-home4p2-aws
 20261208-22-deliveries-2-scripted-pointmass
 20261208-23-deliveries-2-ippo-pointmass-chtc
+# verified on claude/zealous-lederberg-5683c8 at d64e36d6 before its squash merge
+20261208-04-mapanything-rig
+20261208-05-smolvla-libero
+20261208-09-ippo-handover-closeup
+20261208-11-mapanything-intrinsics
+20261208-12-gs2d-da3-prior
+20261208-13-gs2d-fuse-filter

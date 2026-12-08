@@ -1,0 +1,9 @@
+Loading reconstruction: grazing/mesh_points.ply
+Loading scan: /w/eth3d/delivery_area/dslr_scan_eval/scan1.ply
+Loading scan: /w/eth3d/delivery_area/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.194173 0.402461
+Accuracies: 0.179612 0.326968
+F1-scores: 0.186609 0.360808

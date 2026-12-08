@@ -1,0 +1,48 @@
+{
+ "run_id": "20261208-13-gs2d-fuse-filter",
+ "script": "sim/rnd/gs2d/fuse_filter.py",
+ "scene": "eth3d_delivery_area",
+ "split": "38 training views (fusion)",
+ "n_trials": 1,
+ "seeds": [
+  0
+ ],
+ "arms": {
+  "plain": {
+   "f1_2cm": 0.194893,
+   "f1_5cm": 0.368694,
+   "accuracy_2cm": 0.172429,
+   "accuracy_5cm": 0.320908,
+   "completeness_2cm": 0.224087,
+   "completeness_5cm": 0.4332,
+   "kept_share": 1.0,
+   "n_views": 38,
+   "vertices": 26597894
+  },
+  "mv": {
+   "f1_2cm": 0.16983,
+   "f1_5cm": 0.320092,
+   "accuracy_2cm": 0.175094,
+   "accuracy_5cm": 0.314367,
+   "completeness_2cm": 0.164873,
+   "completeness_5cm": 0.32603,
+   "kept_share": 0.5234207964596256,
+   "n_views": 38,
+   "vertices": 15197197
+  },
+  "grazing": {
+   "f1_2cm": 0.186609,
+   "f1_5cm": 0.360808,
+   "accuracy_2cm": 0.179612,
+   "accuracy_5cm": 0.326968,
+   "completeness_2cm": 0.194173,
+   "completeness_5cm": 0.402461,
+   "kept_share": 0.7826420881791981,
+   "n_views": 38,
+   "vertices": 18618536
+  }
+ },
+ "best_filter": "grazing",
+ "f1_5cm": 0.360808,
+ "gain_over_plain": -0.007886000000000004
+}
