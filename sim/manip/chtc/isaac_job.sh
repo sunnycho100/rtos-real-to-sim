@@ -16,15 +16,20 @@ mkdir -p $RUN
 # NVIDIA's vendor libraries (libGLX_nvidia, libEGL_nvidia, libnvidia-*), so the image's glvnd dispatches to them.
 rm -f $NVRUN_DIR/libGL.so* $NVRUN_DIR/libGLdispatch.so* $NVRUN_DIR/libOpenGL.so* $NVRUN_DIR/libGLX.so* \
   $NVRUN_DIR/libEGL.so* $NVRUN_DIR/libGLESv1_CM.so* $NVRUN_DIR/libGLESv2.so*
+# pre-flight: some nodes cannot create a Vulkan instance at all; find out in seconds, not after a full Isaac start
+if ! vulkaninfo --summary 2>/dev/null | grep -q "deviceName.*NVIDIA"; then
+  echo "$(date -u +%FT%TZ) vulkan pre-flight failed on $(hostname)" | tee -a $RUN/attempts.log; exit 7
+fi
 python gpumem.py $RUN &  # the container has no nvidia-smi
 VR=$!
 sleep 2; cat $RUN/gpu.txt
 echo "$(date -u +%FT%TZ) start on $(hostname), $(cat $RUN/gpu.txt), $(ls $RUN/trials 2>/dev/null | wc -l) seeds already done" >> $RUN/attempts.log
 cat $RUN/attempts.log
-vulkaninfo --summary 2>/dev/null | grep -m1 deviceName
 stamp "start isaac_t1"
 python isaac_t1.py $RUN --seeds $SEEDS --task pick_place_cube.json --cameras delivery_area.json --predicates . "$@" > $RUN/isaac.log 2>&1
 rc=$?; [ -s $RUN/metrics.json ] || rc=3  # Kit can exit 0 after a Python traceback
+# exit 7: this node's Vulkan failed before any seed ran (some L40S nodes do, on drivers 570 and 590); isaac.sub retries elsewhere
+grep -q "never produced a frame" $RUN/isaac.log && rc=7
 stamp "isaac exit $rc"; grep -E "^seed|succeeded|Traceback|Error:|rtx" $RUN/isaac.log | grep -v glinterop | tail -30
 kill $VR 2>/dev/null
 exit $rc

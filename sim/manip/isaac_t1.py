@@ -125,12 +125,12 @@ def write_video(frames, path, fps):
 
 
 def sheet(frames, path):
-    """11 evenly spaced video frames, then the last entry (the low end view) as tile 12."""
+    """11 evenly spaced video frames, then the last entry (the top-down end view) as tile 12."""
     idx = np.r_[np.linspace(0, len(frames) - 2, 11).round().astype(int), len(frames) - 1]
     tiles = [Image.fromarray(frames[i][1]).resize((320, 180)) for i in idx]
     out = Image.new("RGB", (1280, 540))
     for k, (i, im) in enumerate(zip(idx, tiles)):
-        ImageDraw.Draw(im).text((6, 4), f"{k + 1}  t={frames[i][0]:.1f}s" + ("  end, low side view" if k == 11 else ""),
+        ImageDraw.Draw(im).text((6, 4), f"{k + 1}  t={frames[i][0]:.1f}s" + ("  end, top-down, robot hidden" if k == 11 else ""),
                                 fill=(255, 255, 255))
         out.paste(im, ((k % 4) * 320, (k // 4) * 180))
     out.save(path, quality=85)
@@ -236,15 +236,19 @@ def main():
                 if len(hold) >= hold_n:
                     break
         wall = time.time() - t0
-        # tile 12: the exterior camera moved for one frame to a low view from the far side, under the raised hand
+        # tile 12: the exterior camera moved for one frame to look straight down on the disc from 0.2 m, robot hidden,
+        # so whether the cube's centre is on the disc is plain to see (a low side view showed the disc as a sliver)
         tgt3 = np.array([tgt_w[0], tgt_w[1], top])
-        ext_op.Set(usd_matrix(look(tgt3 + [0.6 * math.cos(0.35), 0, 0.6 * math.sin(0.35)], tgt3)))
+        robot_img = UsdGeom.Imageable(stage.GetPrimAtPath("/World/robot"))
+        robot_img.MakeInvisible()
+        ext_op.Set(usd_matrix(look(tgt3 + [0.001, 0, 0.2], tgt3)))
         end = None
         for _ in range(8):  # RTX annotator output trails the scene by a few updates: render past the move first
             app.update()
             end = frame(ann_ext)
         ext.append((t, end if end is not None else ext[-1][1]))
         ext_op.Set(usd_matrix(e["T_twin_from_cam"]))
+        robot_img.MakeVisible()
         for _ in range(8):  # and past the move back, so the next seed's first frames are from the exterior camera
             app.update()
         name = f"seed_{seed:02d}"

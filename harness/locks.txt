@@ -48,3 +48,5 @@
 20261208-08-ippo-handover-video
 20261208-09-ippo-handover-closeup
 20261208-10-gs2d-prior-full
+# verified on claude/inspiring-hawking-c04b9a at 661a9fc before its squash merge
+20261208-10-isaac-t1-yawgrasp-r2
