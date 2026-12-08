@@ -10,6 +10,9 @@ J=$PWD
 export HOME=/tmp/home OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y && mkdir -p $HOME
 for d in cache data logs; do mkdir -p /tmp/isaac-kit-$d; done
 mkdir -p $RUN
+# a twin tar holds twins/<scene>/<version>/twin.json and art/twins/... binaries (load_twin.py reads RTOS_ARTIFACTS)
+for t in twin_*.tar; do [ -f "$t" ] && tar xf "$t" && rm "$t"; done
+export RTOS_ARTIFACTS=$J/art
 . ./vulkan_user.sh
 # The driver .run carries its own glvnd front ends (libGL, libGLdispatch, libOpenGL, libGLX, libEGL, libGLES*). They are
 # older than the image's and lack _glapi_tls_Current, so libusd_hdx and then the RTX renderer fail to load. Keep only
@@ -20,6 +23,9 @@ rm -f $NVRUN_DIR/libGL.so* $NVRUN_DIR/libGLdispatch.so* $NVRUN_DIR/libOpenGL.so*
 if ! vulkaninfo --summary 2>/dev/null | grep -q "deviceName.*NVIDIA"; then
   echo "$(date -u +%FT%TZ) vulkan pre-flight failed on $(hostname)" | tee -a $RUN/attempts.log; exit 7
 fi
+# opencv for harness/contact_sheet.py; --no-deps keeps the image's numpy (4.10 wheels work with numpy 1 and 2)
+python -c "import cv2" 2>/dev/null || python -m pip install -q --target pydeps --no-deps opencv-python-headless==4.10.0.84 || exit 31
+export PYTHONPATH=$J/pydeps
 python gpumem.py $RUN &  # the container has no nvidia-smi
 VR=$!
 sleep 2; cat $RUN/gpu.txt

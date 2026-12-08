@@ -82,3 +82,5 @@
 20261208-19-ippo-handover-repro
 20261208-20-ippo-handover-repro-ruled
 20261208-21-coohoi-pair-flat-home4p2-aws
+# verified on claude/inspiring-hawking-c04b9a at c2333fcd before its squash merge
+20261208-13-isaac-pi05-beside

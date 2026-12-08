@@ -29,3 +29,4 @@ Things that cost a run each, so the next arm or job does not repeat them. The ca
 - In the openpi image, use the shipped Python 3.11 (`/opt/uv-python` is read-only, so `uv` cannot install another).
 - robosuite reads `CUDA_VISIBLE_DEVICES` as an index; HTCondor sets a GPU UUID. Set it to 0 for the rendering client.
 - A held job (status 5) stays in the queue: background waits must watch for it as well as for the job leaving.
+- GPU jobs need `+is_resumable = true`: most free L40S slots are on owner-prioritized nodes that take other jobs only as backfill. Without it a job sat idle for 30 minutes with 0 matching slots. [card 13 dev]

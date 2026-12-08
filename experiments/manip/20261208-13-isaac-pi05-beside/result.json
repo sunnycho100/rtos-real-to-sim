@@ -1,0 +1,82 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "n_success": 0,
+  "peak_vram_total_mib": 12459,
+  "policy_latency_ms_mean": 76.3,
+  "policy_latency_ms_p95": 77.2,
+  "policy_first_call_ms": 9531.8,
+  "sim_updates_per_s": 36.0,
+  "judge_agree": 5
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-13-isaac-pi05-beside/evidence/seed_00_sheet.jpg",
+   "sha256": "bf0575c7d9ccccc7e98c9b0896f8b5e16be7e4a98ebfaefd524cd3231cb4f70c",
+   "what": "seed 0 contact sheet (8 even frames plus the last 4; no success)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/seed_00.mp4",
+   "sha256": "b4658548c201495d5a2a5c98b12ca3312863cb10fb44b4679ec891dd0eb009f8",
+   "what": "seed 0 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-13-isaac-pi05-beside/evidence/seed_01_sheet.jpg",
+   "sha256": "52c1ffabd844c7f27b0c0d1f12096e98c8ce32954b7954a326442c76651b1464",
+   "what": "seed 1 contact sheet (8 even frames plus the last 4; no success)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/seed_01.mp4",
+   "sha256": "8d245d3e9ff95294b2ab2207b5f6b686ebb30f8d4dec3917073a0088cc1521cc",
+   "what": "seed 1 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-13-isaac-pi05-beside/evidence/seed_02_sheet.jpg",
+   "sha256": "9ed6e07e1e7499147450d5517e71c2dd3ffd5619ae129ca8faa2e3ea928a6c54",
+   "what": "seed 2 contact sheet (8 even frames plus the last 4; no success)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/seed_02.mp4",
+   "sha256": "f15e76fd7527323a7c699fdfa933bc907bd93905fafd201c4f594c95c1d5d52c",
+   "what": "seed 2 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-13-isaac-pi05-beside/evidence/seed_03_sheet.jpg",
+   "sha256": "ff457719df19ef97204bc0e4b90b25bf62fee97122f80fb6794425be04623121",
+   "what": "seed 3 contact sheet (8 even frames plus the last 4; no success)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/seed_03.mp4",
+   "sha256": "b80396c1dbc1e385bc3a2b6668297b00171472bf19231a3048cd18ee0eee3f25",
+   "what": "seed 3 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-13-isaac-pi05-beside/evidence/seed_04_sheet.jpg",
+   "sha256": "0050dd6d2cc36fc542494e30c26230caed90519d91e5ada10c51687d7b9d9832",
+   "what": "seed 4 contact sheet (8 even frames plus the last 4; no success)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/seed_04.mp4",
+   "sha256": "8f7b5f82f12fdb53b7422e7f2910025386b48cda77649d7bf9fc6d6528a0629a",
+   "what": "seed 4 exterior video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+  "job": "cluster 9321367 (policy server and Isaac Sim in one vanilla-universe job, both from staging under apptainer)"
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-13-isaac-pi05-beside/judge.json",
+  "agree": 5,
+  "disagree_seeds": [],
+  "blind": "5 sheets shuffled under neutral names, one fresh judge"
+ },
+ "notes": "Risk 3 answer: pi0.5 (LIBERO fine-tune) beside Isaac Sim 6.0.1 with two RTX cameras peaks at 12459 MiB on one GPU (policy 8650 plus Isaac 3157), so it fits a 24 GB L4 with about 11 GB to spare; an L40S is not required. Per call after the first, 76.3 ms mean and 77.2 ms p95; the first call (JIT compile) took 9531.8 ms. Isaac ran 36.0 updates per second with the policy in the loop, against 44.69 alone (card 10). Against scout's floors (pi0.5 above 8 GB, Isaac Sim 16 GB minimum): the measured policy matches, while Isaac's own use in this scene is far below its stated 16 GB minimum. All 5 seeds ran end to end; the policy never grasped (0 of 5, as predicted), since LIBERO's cameras, 0.05 m action scale and prompts differ from this scene. Latency came in under the predicted 80 to 200 ms range; every other prediction held.",
+ "handoff": null
+}

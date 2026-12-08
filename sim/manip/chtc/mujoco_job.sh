@@ -9,7 +9,7 @@ export HOME=$PWD MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa RTOS_ARTIFACTS=$PWD/a
 tar -xzf code_$RUN.tar.gz && rm code_$RUN.tar.gz
 export RTOS_COMMIT=$(cat COMMIT) RTOS_DIRTY=$(cat DIRTY)
 # the image ships cpython 3.11 in read-only /opt/uv-python, so nothing is downloaded or written there
-uv venv -q --python 3.11 venv && VIRTUAL_ENV=$PWD/venv uv pip install -q mujoco==3.14.0 numpy pillow || exit 20
+uv venv -q --python 3.11 venv && VIRTUAL_ENV=$PWD/venv uv pip install -q mujoco==3.14.0 numpy pillow opencv-python-headless python-dotenv || exit 20
 venv/bin/python sim/manip/$SCRIPT experiments/manip/$RUN "$@" > run.log 2>&1
 rc=$?; tail -25 run.log
 cp run.log experiments/manip/$RUN/run.log
