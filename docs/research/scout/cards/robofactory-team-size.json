@@ -7,7 +7,7 @@
   "hypothesis": "A scripted, planner-sequenced arm team with explicit hand-off and spatial reservation beats the published Diffusion Policy on RoboFactory multi-agent tasks, because the DP failures grow with agent count from coordination and collision errors that a reservation table removes.",
   "change": "controller: scripted planner with reservation table instead of Diffusion Policy (150 demos)",
   "baseline": "published RoboFactory Table 2, DP 150 demos: Pass Shoe 12, Place Food 20, Lift Barrier 58, Two Robots Stack Cube 20 (2-agent average 27.5); Camera Alignment 19, Three Robots Stack Cube 22 (3-agent average 20.5)",
-  "metric": {"name": "success_rate_by_agent_count", "script": "TODO fleet: sealed scorer wrapping RoboFactory's own success predicates", "command": "TODO", "scene": "RoboFactory ManiSkill3 tasks, 2 and 3 agents", "split": "RoboFactory default seeds", "n_trials": 100, "seeds": "TODO match paper protocol (trials per task not read, unverified)"},
+  "metric": {"name": "success_rate_by_agent_count", "script": "TODO fleet: sealed scorer wrapping RoboFactory's own success predicates", "command": "TODO", "scene": "RoboFactory ManiSkill3 tasks, 2 and 3 agents", "split": "RoboFactory default seeds", "n_trials": 100, "seeds": "paper uses 100 scene configurations per task (App. B.2), seed values not published; pin the ManiSkill3 version"},
   "predicted": {"value": 0.6, "low": 0.35, "high": 0.85, "behaviour": "arms hand over and stop at reservation cells; failures are grasp misses, not collisions"},
   "decision_rule": "keep if 2-agent and 3-agent averages both exceed the DP 150-demo averages (27.5 and 20.5); otherwise drop",
   "budget": {"gpu_minutes": 0, "where": "chtc"},

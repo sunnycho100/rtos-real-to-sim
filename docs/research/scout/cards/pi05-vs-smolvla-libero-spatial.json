@@ -7,7 +7,7 @@
   "hypothesis": "The released openpi pi05_libero checkpoint reproduces its published LIBERO-Spatial success in our container, and beats SmolVLA 0.45B on the same seeds, because pi0.5 starts from large-scale robot pretraining that SmolVLA lacks (SmolVLA is initialised from the VLM only).",
   "change": "policy: pi05_libero checkpoint instead of SmolVLA 0.45B, same suite, seeds and sealed success predicate",
   "baseline": "published SmolVLA 0.45B LIBERO-Spatial 90 (arXiv 2506.01844 Table 2)",
-  "metric": {"name": "libero_spatial_success_rate", "script": "TODO manip: sealed wrapper around the LIBERO success predicate", "command": "TODO", "scene": "LIBERO libero_spatial, 10 tasks", "split": "LIBERO default init states", "n_trials": 500, "seeds": "TODO trials per task not read from the papers (unverified)"},
+  "metric": {"name": "libero_spatial_success_rate", "script": "TODO manip: sealed wrapper around the LIBERO success predicate", "command": "TODO", "scene": "LIBERO libero_spatial, 10 tasks", "split": "LIBERO default init states", "n_trials": 500, "seeds": "openpi client default: 50 trials per task, seed 7, replan_steps 5 (examples/libero/main.py)"},
   "predicted": {"value": 0.95, "low": 0.88, "high": 0.99, "behaviour": "misses are grasp slips, not wrong-object picks"},
   "decision_rule": "keep pi0.5 as the policy reference if it is within 3 points of the published 98.8 and above the SmolVLA run; otherwise record the gap as a container or version problem and drop",
   "budget": {"gpu_minutes": 120, "where": "chtc"},

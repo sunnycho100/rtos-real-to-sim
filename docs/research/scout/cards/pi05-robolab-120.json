@@ -1,0 +1,16 @@
+{
+  "id": "DRAFT-pi05-robolab-120",
+  "division": "manip",
+  "date": "2026-12-08",
+  "kind": "benchmark",
+  "source_card": null,
+  "hypothesis": "The released pi0.5 DROID joint-position checkpoint run in our Apptainer Isaac Sim 5.0 stack reproduces the leaderboard success on RoboLab-120, because the benchmark fixes the scenes, predicates and policy server, so only the PhysX build and container can move the number.",
+  "change": "runtime: our CHTC container instead of NVIDIA's leaderboard machine, same checkpoint pi05_droid_jointpos, tasks, 10 episodes per task and no pose noise",
+  "baseline": "published pi0.5 28.0% (336 of 1200), RoboLab leaderboard via benchmarks_2026-12-08.md, page not reopened",
+  "metric": {"name": "robolab120_success_rate", "script": "TODO manip: sealed wrapper over RoboLab's own success predicates", "command": "uv run python policies/pi0_family/run.py --policy pi05 --headless", "scene": "RoboLab-120", "split": "benchmark default", "n_trials": 1200, "seeds": "TODO not stated in README"},
+  "predicted": {"value": 0.24, "low": 0.15, "high": 0.30, "behaviour": "the contact-dynamics difference lowers grasp success a few points; failures are grasp slips and placement, not language errors"},
+  "decision_rule": "keep as the M6 manipulation reference if within 3 points of 28.0 (about 2 standard errors); a larger gap is recorded as a simulator version or container difference and the run is repeated on the leaderboard's stack before dropping",
+  "budget": {"gpu_minutes": 2160, "where": "chtc, 48 GB or 96 GB RTX node, upper bound from the README's 30 GPU hours per 100 tasks"},
+  "license": "robolab Apache-2.0 (README); pi0.5 weight license unverified",
+  "sealed_sha256": {}
+}

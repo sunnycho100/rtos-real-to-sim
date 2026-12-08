@@ -1,0 +1,30 @@
+{
+  "id": "DRAFT-gsplat-2dgs-monodepth-d3",
+  "division": "rnd",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Adding a dense scale-invariant (Pearson) depth loss from MoGe-2 relative depth to gsplat 2DGS (with its normal and distortion terms on) lowers floor-height depth bias in the splat, because sparse COLMAP points leave textureless floor surfaces unconstrained and the dense prior fixes their depth.",
+  "change": "simple_trainer_2dgs.py: depth_loss source switched from sparse COLMAP points to MoGe-2 dense depth with a Pearson loss (lambda 0.2, DN-Splatter README value); everything else identical, normal_loss and dist_loss on in both arms.",
+  "baseline": "same capture and seed, gsplat 2DGS with normal_loss and dist_loss on and no dense depth. Published context: 2DGS with regularisation 27.80 PSNR on Mip-NeRF 360 against 28.76 without (gsplat eval page); 2DGS T&T F1 0.30 (MILo paper Table 1).",
+  "alternative": "DN-Splatter on nerfstudio (Apache-2.0, Omnidata or DSINE normal prior, licenses unverified); 3DGUT/3DGRUT native as the PSNR reference (critic bar).",
+  "metric": {
+    "name": "collider_f1_5cm_and_psnr",
+    "script": "TODO rnd: sealed scorer, TSDF mesh (o3dtsdf style) from median depth, F1 at 5 cm against the PatchMatch collider; psnr and lpips on held-out views",
+    "command": "TODO",
+    "scene": "delivery_area",
+    "split": "TODO",
+    "n_trials": 1,
+    "seeds": "1 seed"
+  },
+  "predicted": {
+    "value": 0.55,
+    "low": 0.35,
+    "high": 0.75,
+    "behaviour": "F1 at 5 cm; PSNR 0.5 to 1.5 dB below 3DGUT, so the 0.75 bar passes only at the high end"
+  },
+  "decision_rule": "critic bar: F1 at 5 cm at least 0.75 and PSNR within 1 dB of 3DGUT. Pass replaces the PatchMatch collider on easy scenes; fail keeps the hybrid.",
+  "budget": {"gpu_minutes": 120, "where": "CHTC"},
+  "license": "gsplat Apache-2.0; MoGe-2 per metric_depth_permissive.md; Pearson loss written in-house",
+  "sealed_sha256": {}
+}

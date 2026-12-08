@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT-coohoi-two-agent-carry",
+  "division": "fleet",
+  "date": "2026-12-08",
+  "kind": "benchmark",
+  "source_card": null,
+  "hypothesis": "Our two-robot carry controller, once the box mass is inside CooHOI's 15 to 40 kg range, reaches at least CooHOI's two-agent success, because the paper's own ablation shows the pair succeeds only when each agent has a single-agent carry skill first (from scratch scores 0) and a shared box state keeps the pair in step.",
+  "change": "controller: our fleet carry controller against the published CooHOI two-agent line (no re-run of CooHOI; its repo has no license)",
+  "baseline": "published CooHOI Table 1, two agents, 15 to 40 kg, 2 to 20 m: success 89.54 %, placement precision 3.86 cm (arXiv 2406.14558, read from HTML). Context only: Table 4 shows 20 kg pairs fall from 90.33 to 79.93 % at observation noise std 4.",
+  "metric": {"name": "carry_success_and_precision", "script": "TODO fleet: sealed scorer, success = box within threshold of goal and not dropped; precision = final box position error in cm", "command": "TODO", "scene": "door_team or coohoi_lab carry scene", "split": "box mass drawn uniformly 15 to 40 kg, distance 2 to 20 m, TODO match paper success threshold (not read, unverified)", "n_trials": 100, "seeds": "TODO"},
+  "predicted": {"value": 0.8, "low": 0.5, "high": 0.95, "behaviour": "failures are drops at turns and overshoot at the goal, not collisions between the robots"},
+  "decision_rule": "keep if success is at least 89.5 % and precision at most 3.9 cm on the same mass range; if the mass range or threshold differs, report as context and do not call it a comparison",
+  "secondary": "mean interaction force in N between robots and box, as COLA reports (Table III, 12.3 to 19.4 N for human-robot carry)",
+  "budget": {"gpu_minutes": 0, "where": "TODO fleet: depends on whether the scene runs on CHTC L40S or RTX PRO 6000 (Isaac Sim needs RT cores)"},
+  "license": "CooHOI repo unlicensed, internal reference only; no new dependency",
+  "sealed_sha256": {}
+}

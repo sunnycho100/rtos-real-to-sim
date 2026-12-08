@@ -1,0 +1,33 @@
+{
+  "id": "DRAFT-gsplat-ppisp-exposure",
+  "division": "recon",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Training gsplat with post_processing=ppisp and its controller stage raises held-out PSNR by at least 0.5 dB on a handheld capture with auto-exposure drift, because per-image exposure and colour is absorbed by the physically based ISP modules instead of being baked into Gaussian colours.",
+  "change": "simple_trainer.py --post_processing ppisp (instead of None); everything else identical",
+  "baseline": "same capture, same seed, default gsplat MCMC 3 M, no post-processing (TODO recon: its measured PSNR). Published reference (PPISP paper arXiv 2601.18336 Table 1, 3DGS, novel-view PSNR): Tanks and Temples 23.08 plain, 24.36 with PPISP and controller; Mip-NeRF 360 27.67 and 27.97. Bilateral grid on the same table loses: 20.58 and 25.46.",
+  "alternative": "bilateral_grid (same flag, other value) and app_opt; run head to head if budget allows",
+  "metric": {
+    "name": "heldout_psnr_lpips",
+    "script": "TODO recon: sealed scorer; PPISP run evaluated WITH the controller (without it, paper T&T 3DGUT gives 21.52, below the 22.86 baseline); bilateral grid evaluated with its grid disabled, as the paper does",
+    "command": "TODO",
+    "scene": "one existing recon capture",
+    "split": "every 8th frame held out",
+    "n_trials": 1,
+    "seeds": "3 seeds"
+  },
+  "predicted": {
+    "value": 1.0,
+    "low": -0.5,
+    "high": 2.0,
+    "behaviour": "gain in dB over no post-processing; paper shows +1.3 on Tanks and Temples (exposure-drift scenes) and +0.3 on Mip-NeRF 360; near zero if exposure was locked"
+  },
+  "decision_rule": "keep ppisp if gain is at least 0.5 dB and LPIPS does not worsen; otherwise drop",
+  "budget": {
+    "gpu_minutes": 60,
+    "where": "CHTC"
+  },
+  "license": "gsplat Apache-2.0; PPISP code (nv-tlabs/ppisp LICENSE, Apache-2.0, read); gsplat integration needs the ppisp package",
+  "sealed_sha256": {}
+}

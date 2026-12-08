@@ -7,9 +7,9 @@ Date 2026-12-08. Scope: methods that turn a splat or images into a collision mes
 | Method | T&T mean F1 | Mesh vertices (T&T avg) | Train time, memory | License | Source |
 |---|---|---|---|---|---|
 | 2DGS | 0.30 | 16.39 M | 29 min, 4.7 GiB | Inria-style, NC (per splat doc) | MILo arXiv 2506.24096 Tables 1 and 2 |
-| RaDe-GS | 0.40 | 14.75 M | 42 min, 12.4 GiB | NC (Inria-derived, unverified here) | same |
-| GOF | 0.46 | 16.49 M | 93 min, 10.6 GiB | NC (Inria-derived, unverified here) | same |
-| MILo base | 0.47 (RaDe rasterizer) or 0.49 (GOF rasterizer) | 4.36 M | 50 min, 10.0 GiB | "Gaussian-Splatting License" in README, full LICENSE.md not read: treat as NC | same; github.com/Anttwo/MILo |
+| RaDe-GS | 0.40 | 14.75 M | 42 min, 12.4 GiB | NC (LICENSE.md read 2026-12-08: Gaussian-Splatting License, non-commercial) | same |
+| GOF | 0.46 | 16.49 M | 93 min, 10.6 GiB | NC (LICENSE.md read 2026-12-08: same Gaussian-Splatting License, non-commercial) | same |
+| MILo base | 0.47 (RaDe rasterizer) or 0.49 (GOF rasterizer) | 4.36 M | 50 min, 10.0 GiB | NC (LICENSE.md read on branch master 2026-12-08: Gaussian-Splatting License, non-commercial research use only) | same; github.com/Anttwo/MILo |
 | MILo dense | 0.49 | 6.89 M | 110 min, 16.5 GiB | same | same |
 | PGSR | 0.52 | not read | not read | NC (per splat doc) | splat doc |
 | Geometry-Grounded GS | 0.60 | not read | 32 min per scene | NC (per splat doc) | splat doc, arXiv 2601.17835 |
@@ -27,4 +27,10 @@ Caveat: the MILo table text was extracted without column headers; I matched 2DGS
 - MILo and GOF need CUDA extensions built per GPU architecture; expect a build step on CHTC.
 
 ## Unverified
-MILo LICENSE.md text; PGSR and RaDe-GS vertex counts; whether any permissive method publishes T&T F1 above 0.30.
+Licenses of RaDe-GS (baowenz/RaDe-GS), GOF (autonomousvision/gaussian-opacity-fields) and MILo (Anttwo/MILo) are now read from raw LICENSE.md: all three carry the Inria Gaussian-Splatting License, which bars commercial use. Still open: PGSR and RaDe-GS vertex counts; whether any permissive method publishes T&T F1 above 0.30.
+
+## Addendum: MILo tables verified from raw arXiv HTML (2026-12-08)
+Parsed the table cells of arxiv.org/html/2506.24096 (LaTeXML output, no summarizer), so the header-less extraction caveat above is closed.
+- Table 2 (T&T F1, mean): 2DGS 0.30, GOF 0.46, RaDe-GS 0.40, QGS 0.44, VCR-GauS 0.40, MILo base 0.47 (RaDe-GS rasterizer, 50 m) and 0.49 (GOF rasterizer, 150 m), MILo dense 0.49 (110 m). Times: 2DGS 12.3 m, GOF 69 m, RaDe-GS 11.5 m. Every value in the table at the top matches. Per scene, MILo dense leads on Barn (0.64); on Ignatius it trails Neuralangelo (0.89) and NeuS (0.83).
+- Table 1 (resources): vertices and triangles 2DGS 16.39 M and 21.68 M, GOF 16.49 M and 33.17 M, RaDe-GS 14.75 M and 29.59 M, MILo base 4.36 M and 8.97 M, dense 6.89 M and 13.79 M; mesh size 557, 600, 592, 179.6 and 276.1 MB. This closes the open RaDe-GS vertex count (14.75 M, so "14 to 16 M" is the honest range, not "15 to 16 M").
+- Not in this paper: PGSR 0.52 and Geometry-Grounded GS 0.60 (from other sources, not re-read here).

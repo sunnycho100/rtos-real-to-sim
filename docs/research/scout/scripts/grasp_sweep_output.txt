@@ -1,0 +1,5 @@
+variant, mass_kg -> finger normal force N (sum), held
+stock mu=1.0    | 0.05:   2.0N HELD | 0.1:   2.0N HELD | 0.25:   2.0N drop | 0.5:   2.1N drop | 1.0:   2.2N drop
+stock mu=1.5    | 0.05:   2.0N HELD | 0.1:   2.0N HELD | 0.25:   2.0N HELD | 0.5:   2.0N drop | 1.0:   2.0N drop
+kp x10 mu=1.0   | 0.05:  19.5N HELD | 0.1:  19.7N HELD | 0.25:  19.8N HELD | 0.5:  19.9N HELD | 1.0:  19.9N HELD
+kp x30 mu=1.0   | 0.05:  57.4N HELD | 0.1:  58.1N HELD | 0.25:  58.6N HELD | 0.5:  58.9N HELD | 1.0:  59.1N HELD

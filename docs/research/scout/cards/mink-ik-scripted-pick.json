@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT-mink-ik-scripted-pick",
+  "division": "manip",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Replacing the damped-least-squares IK in sim/vla_sim.py with mink (QP differential IK with joint limits and a hand-table collision limit) raises scripted T1 pick-and-place success, because the current solver ignores collisions and clips joints after each step, so some seeds fail from hand-table contact or out-of-reach errors rather than from grasp physics.",
+  "change": "Panda.ik implementation only (mink 1.4.0 frame task on the TCP with home orientation, posture task, limits); cosine joint ramp, gripper and skills unchanged",
+  "baseline": "current Panda.ik; number to be measured by manip on seeds 0 to 19 (architecture bar is 16 of 20)",
+  "metric": {"name": "scripted_success_rate", "script": "TODO manip: sealed scorer in sim/manip/run_trials.py", "command": "TODO", "scene": "T1 pick_place_cube on a bare table", "split": "seeds 0 to 19", "n_trials": 20, "seeds": "0-19"},
+  "predicted": {"value": 0.9, "low": 0.75, "high": 1.0, "behaviour": "small gain at most if the baseline already passes 16 of 20; the main benefit shows on T2 with obstacles"},
+  "decision_rule": "keep if success is at least baseline plus 2 of 20, or equal with a lower worst-case hand-table clearance violation; otherwise drop",
+  "budget": {"gpu_minutes": 0, "where": "mini"},
+  "license": "mink Apache-2.0 (new dependency, Python 3.11 or newer)",
+  "alternative": "MPlib (MIT) and cuRobo (Apache-2.0) planners; neither publishes success on this task, cuRobo needs a GPU",
+  "sealed_sha256": {}
+}

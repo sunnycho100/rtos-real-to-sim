@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT-panda-gripper-kp-payload",
+  "division": "manip",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Raising the Menagerie Panda gripper actuator stiffness 10x lets the scripted pick hold cubes up to 1 kg, because at ctrl 0 the stock servo (kp 100 N/m on the tendon) squeezes only about 2 N on a 4 cm object, which friction caps at about 0.2 kg at mu 1.0; 10x gives about 20 N.",
+  "change": "gripper actuator8 biasprm from '0 -100 -10' to '0 -1000 -100' (gainprm unchanged), set by override in manip's own model file",
+  "baseline": "stock actuator, hand-only sweep in docs/research/scout/scripts/grasp_sweep_output.txt: holds 0.1 kg, drops 0.25 kg at mu 1.0 (squeeze 2.0 N); on the full task the baseline number must be measured by manip",
+  "metric": {"name": "lift_success_rate_by_mass", "script": "TODO manip: sealed scorer wrapping sim/manip/predicates.py lift check", "command": "TODO", "scene": "T1 pick_place_cube, cube masses 0.1, 0.25, 0.5, 1.0 kg", "split": "seeds 0 to 19", "n_trials": 20, "seeds": "0-19"},
+  "predicted": {"value": 0.95, "low": 0.8, "high": 1.0, "behaviour": "baseline fails from 0.25 kg up; the stiff gripper holds all masses; failures at 1.0 kg come from wrist joint saturation, not slip"},
+  "decision_rule": "keep if success is at least 0.9 at 0.5 kg and the baseline is below 0.5 at 0.5 kg on the same seeds; otherwise drop",
+  "budget": {"gpu_minutes": 0, "where": "mini"},
+  "license": "Menagerie Apache-2.0, no new dependency",
+  "alternative": "stock actuator with object friction 1.5 (holds 0.25 kg, drops 0.5 kg in the sweep)",
+  "sealed_sha256": {}
+}
