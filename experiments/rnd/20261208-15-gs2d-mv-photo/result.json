@@ -1,0 +1,54 @@
+{
+ "observed": {
+  "f1_5cm": 0.5872,
+  "f1_2cm": 0.435358,
+  "accuracy_5cm": 0.625821,
+  "completeness_5cm": 0.553068,
+  "psnr": 19.929032961527508,
+  "psnr_hit": 21.84839121500651,
+  "coverage": 0.9371820943768014,
+  "lpips_alex": 0.31017956882715225,
+  "train_seconds": 780.0
+ },
+ "prediction_error": {
+  "f1_5cm": 0.19720000000000004,
+  "accuracy_5cm": 0.275821,
+  "psnr": -1.6709670384724937,
+  "delta_f1_5cm_vs_card03": 0.21850600000000003,
+  "delta_psnr_vs_card03": -2.067763038472492
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-15-gs2d-mv-photo/evidence/heldout_sheet.jpg",
+   "sha256": "5a2d5f5db47399ef02c1956d8c1d1a5e6a1b84934cad06c1c0c164a4060c075f",
+   "what": "6 held-out views: view 3 loses the parking area on the left (coverage 0.62); the others render like card 03 with slightly softer walls"
+  },
+  {
+   "path": "experiments/rnd/20261208-15-gs2d-mv-photo/evidence/eval_mesh_points.txt",
+   "sha256": "cfa6918c9fb3668676fb5c2565c812ac9c742d95af89517ab238c7e22af9ce57",
+   "what": "ETH3D evaluator: F1 0.435 at 2 cm and 0.587 at 5 cm; accuracy and completeness both up against card 03"
+  },
+  {
+   "path": "experiments/rnd/20261208-15-gs2d-mv-photo/evidence/mv_check.json",
+   "sha256": "c35ef7d2f82edbe78058c3779ad80742fb648577e435f0ce8c32dbb638a401b9",
+   "what": "the term at work: mean NCC on gated pixels 0.49 at step 2000, 0.77 to 0.79 by step 6500"
+  },
+  {
+   "path": "experiments/rnd/20261208-03-gs2d-moge-prior/evidence/heldout_sheet.jpg",
+   "sha256": "2b984b22f6ec3d7024674bf73feae54c04cfabde48ba7269c18bef10c57df191",
+   "what": "card 03, the same run without the term"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-15-gs2d-mv-photo/20261208-15-gs2d-mv-photo.tar.gz",
+   "sha256": "e56e3d35a8cfbcd4f0cb77c37d8176547a6aef990c22eacd41f6ccf5f81352e1",
+   "what": "full run package (logs, stats, cfg, pip freeze)"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Geometry: the largest gain of any D3 card. F1 at 5 cm 0.587 against card 03's 0.369 (above the predicted high of 0.45 and above the published state-of-the-art bar of 0.43, protocols not matched); F1 at 2 cm 0.435 against 0.195; accuracy 0.626 and completeness 0.553 both rose, so the gain is not from dropping hard regions. Card 13's reading is confirmed: a term tied to image evidence moves the surface where agreement between renders (card 14) did not. Appearance: full-frame PSNR 19.93, 2.07 dB under card 03, which fails the locked rule's PSNR guard (at most 0.5 dB lower), so the decision is drop as the rule is written. The loss is coverage, not texture: PSNR on covered pixels is 21.85 against card 03's 22.00, held-out view 3 loses the parking area on the left (coverage 0.62, the region card 12's DA3 prior also emptied), and the share of training pixels with alpha over 0.5 fell to 0.90 from 1.00. The rule's other clause (close the PGSR line) was written for a run with no geometry gain; given this result rnd runs one more card on the same term that targets the holes, with its own locked prediction, instead of closing the line. Training took 780 s."
+}

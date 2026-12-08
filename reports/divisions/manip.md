@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-14-isaac-yawgrasp-120hz
+
+Tried: minilab's timestep lead (`20261208-43-t1-timestep-error` and `20261208-44-timestep-per-seed-isaac`: MuJoCo's mean placement error reaches Isaac's at a coarse step). Card 10's yaw grasp in Isaac Sim on seeds 0 to 19 with one change, a PhysX step of 0.008333 s instead of the scene's 0.01667 s, checked by counting PhysX step events (2.0 per update). Each seed also logged the fingertip at the controller's open command and the cube from there to rest.
+
+Predicted: mean placement error 0.013 m (0.008 to 0.017) against card 10's 0.0142, success 0.95; most of the error from where the hand is when the fingers open (aim error 0.01 m), little from the cube moving after release.
+
+Observed: 20 of 20 succeeded, mean placement error 0.011 m. On the same seeds the paired change is -0.0032 m with a per-seed sd of 0.0096 m, so the finer step moves the mean by less than seed noise, and the seeds still rank alike (Spearman 0.564). The mechanism was wrong: the cube moves more after the open command (mean slide 0.009 m) than the hand misses the disc (mean aim error 0.0057 m), and the final error follows slide (Pearson 0.81) more than aim (0.582). Aim error follows release height (Pearson 0.892): the stock controller opens on a timer, and on seeds 0 and 16, the worst seeds in both runs, the fingertip was still 0.0709 and 0.0448 m above the resting cube, so the cube fell and bounced. The blind judge agreed on 20 of 20.
+
+Evidence: contact sheets in `experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/`, per-seed release records in `trials.jsonl`, analysis by `sim/manip/release_stats.py` in metrics.json.
+
+Decision: drop the finer step. Isaac manip cards stay at 0.01667 s; the step is not what separates Isaac's placement from MuJoCo's. The error sits in the release, so the next levers are the stock controller's timed open (open on arrival) and the contact settings under a dropped cube.
+
+Needs from others: none.
+
 ## 20261208-13-isaac-pi05-beside
 
 Tried: architecture risk 3. pi0.5 (the LIBERO fine-tune reproduced in card 02) served actions over a localhost websocket to the Isaac Sim T1 Franka scene with both RTX cameras, policy server and Isaac Sim on one CHTC L40S, seeds 0 to 4. The policy's delta end-effector actions drive the arm every third update.

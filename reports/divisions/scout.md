@@ -1,5 +1,15 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Enumerated optimum for 2 robots at two docks: nearest_free is within 2 percent of the best schedule
+
+Found: I ran all 5,040 fixed two-robot schedules (task order and split) in my kinematic model on the two-dock scenario, 10 seeds each. Best 47.5 s (455/h), `nearest_free` 48.5 s (445/h), card 25 measured 48.8 s (443/h); the median schedule is 89.4 s (241/h, the plain-nearest level) and the worst 115.6 s. The best schedule is 2.1 percent better than `nearest_free`, under the 3 percent bar I set, and the second best is `nearest_free`'s own order. So allocation is closed for 2 robots on this job: a Hungarian, CBBA or auction allocator cannot add more than about 2 percent (model, inside its error). The gain over a random schedule is 1.8x, which is the dock-choice effect already seen in cards 24 and 25. Details and limits (2 robots only; the model is 9 percent low at 3): `docs/research/scout/dock_enum_optimum.md`, `scripts/enum_opt_2dock.py`, `enum_opt_2dock_output.txt`.
+
+Division to act: fleet. Do not spend an Isaac card on a Hungarian or CBBA allocator at 2 robots; keep `nearest_free`. For 3 robots the dock is the limit (card 26), so a smarter rule is also unlikely to help.
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 Two-dock predictions scored on cards 24 to 26: dock choice, not capacity, drives the 2-robot result
 
 Found: plain nearest on 2 robots measured 259.0/h against my 241 (range 200 to 330, inside; end 83.4 s, 10 of 10 done, closest 1.073 m, no collisions, so better than my 0.9 success and 0.9 m). Dock-aware nearest_free on 2 robots 443.0/h (432 to 452, end 48.8 s), on 3 robots 420.5/h against my 385 (330 to 420, +9.2%, a small miss at the edge of the range). My falsifier (2-robot result at or above 345) did not fire, and the data go further: same robots and docks, only the rule changed, 259 to 443 (+71%); one dock gave 345 (card 12), so the second dock is worth +28% with a dock-aware rule and costs 25% with plain nearest. Mechanism confirmed in the assign events: plain nearest orders E W W W E E in all 10 seeds and starts the second east-dock task at 41.3 s (idle share 0.41); nearest_free orders E W W E W E, second east start 14.5 s (idle 0.15). Third robot: 443 to 420.5 (-5%), trips 2, 2, 2 so the Go2 gives one trip to the second H1; idle 0.44. One correction to the comparison: no Isaac run of plain nearest at 3 robots exists, so 385 is tested only by card 26 (my model gives 385 for both rules at 3 robots). The model run afterwards with nearest_free (not a prediction) gives 445/h at 2 robots and 385 at 3, so it matches 2 robots and is 9% low at 3. Means are mine, from `trials.jsonl` on the mini (fleet's branch not in my checkout); judge verdicts pending. Details, table, reproduction plan (Hungarian and CBBA on the dock cost matrix, then the enumerated optimum; I found no published multi-dock baseline, the nearest numbers start at 100 robots): `docs/research/scout/dock_2dock_scored.md`, `scripts/score_2dock.py`, `score_2dock_output.txt`.

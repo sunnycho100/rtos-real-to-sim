@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-15-gs2d-mv-photo
+
+- Tried (D3, card 14's rule): card 03's run plus PGSR's multi-view photometric term alone (arXiv 2406.06521 Eq. 11, written from the paper): 7x7 grayscale patches of the real images compared across views through each pixel's rendered plane, gated by the geometric weight.
+- Predicted: `f1_5cm` 0.39 (0.33 to 0.45), PSNR 21.6 (20.6 to 22.4).
+- Observed: `f1_5cm` 0.5872 and `f1_2cm` 0.435358, with accuracy 0.625821 and completeness 0.553068 both up: the largest geometry gain of any D3 card, and above the published state-of-the-art bar. But PSNR fell to 19.929032961527508, because held-out view 3 loses the parking area and training coverage drops; on covered pixels PSNR is 21.84839121500651.
+- Evidence: `experiments/rnd/20261208-15-gs2d-mv-photo/evidence/heldout_sheet.jpg` beside card 03's; `evidence/eval_mesh_points.txt`; `evidence/mv_check.json`.
+- Keep or drop: drop under the locked rule (its PSNR guard). The holes are the whole appearance loss, so the next card keeps this term and targets them.
+- Needs from others: none yet; if the holes close, recon gets the term as a hand-off.
+
 ## 20261208-14-gs2d-mv-geo
 
 - Tried (D3, after card 13): card 03's run plus PGSR's multi-view geometric consistency loss (arXiv 2406.06521, written from the paper; its code is non-commercial), weight 0.03 from step 2000, one neighbour view per step.

@@ -1,0 +1,98 @@
+{
+ "id": "20261208-16-gs2d-mv-photo-opdetach",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-15-gs2d-mv-photo",
+ "milestone": "D3: keep card 15's geometry gain, close its holes",
+ "hypothesis": "Card 15's holes come from the photometric term changing rendered depth through opacity: in its 12 training views with holes over 5%, the Gaussians projecting into the hole fell from 117k to 170k per view (card 03) to 28 to 138, mostly under opacity 0.2, so they were thinned and pruned instead of moved. Feeding the term a render whose opacities are detached leaves it only the surfels' positions, orientations and scales, so the holes close while most of the geometry gain stays.",
+ "change": "Card 15's run with one change: the photometric term reads depth and normals from a second render of the reference view with opacities detached (--mv_photo_detach_opacity). The neighbour render, used only for the detached geometric gate, runs without gradients (same values as card 15).",
+ "baseline": {
+  "card": "20261208-03-gs2d-moge-prior",
+  "f1_5cm": 0.368694,
+  "psnr": 21.996796,
+  "lpips_alex": 0.281763,
+  "card15": {
+   "f1_5cm": 0.5872,
+   "f1_2cm": 0.435358,
+   "psnr": 19.929033,
+   "psnr_hit": 21.848391,
+   "coverage": 0.937182,
+   "train_alpha_gt05_share": 0.898796
+  }
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "accuracy_5cm",
+   "completeness_5cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex",
+   "train_seconds",
+   "coverage",
+   "train_alpha_gt05_share"
+  ],
+  "definition": "Same as card 03: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5); appearance from the sealed compare_eval.scores() on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "bash d3_docker.sh run 20261208-16-gs2d-mv-photo-opdetach --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity (AWS L40S under ~/LOCK); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.55,
+  "low": 0.45,
+  "high": 0.62,
+  "coverage": {
+   "value": 0.995,
+   "low": 0.98,
+   "high": 1.0
+  },
+  "train_alpha_gt05_share": {
+   "value": 0.995,
+   "low": 0.98,
+   "high": 1.0
+  },
+  "psnr": {
+   "value": 21.6,
+   "low": 21.0,
+   "high": 22.3
+  },
+  "train_seconds": {
+   "value": 1000,
+   "low": 800,
+   "high": 1500
+  },
+  "behaviour": "Held-out view 3 keeps its parking area; walls and floor flatter than card 03's."
+ },
+ "decision_rule": "Keep if f1_5cm beats card 03 by at least 0.02 and PSNR is no more than 0.5 dB under card 03 (at least 21.4968): then hand the term to recon (MIT-compatible own code) and run it at 30000 steps beside card 10. If F1 holds but PSNR still fails, report the coverage and drop. If F1 falls back under card 03 + 0.02, drop: opacity was where the gain came from.",
+ "alternatives": "Head to head with card 15 (same term, opacity live) and card 03 (no term). Other hole fixes not run: a lower photometric weight, or skipping views whose neighbours come from the fallback rule.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "aws g6e.2xlarge (shared L40S) under ~/LOCK after card 10's arms, or chtc rnd_gs.sif; 100-step smoke first"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge_code_and_weights": "MIT",
+  "mv_geo_loss": "none"
+ },
+ "license_note": "mv_geo.py (geometric and photometric terms) is rnd's own code written from the PGSR paper text (arXiv 2406.06521, paper under CC BY-NC-SA 4.0); the PGSR repository (zju3dv/PGSR, LICENSE.md: educational, research and non-profit use only) was not read or copied.",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

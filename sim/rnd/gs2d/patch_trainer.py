@@ -32,7 +32,8 @@ sub("    # Distortion loss. (experimental)\n",
     "    # Multi-view geometric consistency (PGSR paper Eqs. 7-10, written from the paper; rnd card 14)\n"
     "    mv_geo_loss: bool = False\n    mv_geo_lambda: float = 0.03\n    mv_start_iter: int = 2000\n"
     "    # Multi-view photometric NCC (PGSR paper Eq. 11; rnd card 15), gated by the geometric weight\n"
-    "    mv_photo_loss: bool = False\n    mv_photo_lambda: float = 0.15\n    mv_photo_samples: int = 8192\n\n    # Distortion loss. (experimental)\n")
+    "    mv_photo_loss: bool = False\n    mv_photo_lambda: float = 0.15\n    mv_photo_samples: int = 8192\n"
+    "    mv_photo_detach_opacity: bool = False  # card 16: photometric term sees a render with opacities detached\n\n    # Distortion loss. (experimental)\n")
 
 sub("    def train(self):\n", '''    def build_priors(self):
         from moge.model.v2 import MoGeModel
@@ -137,15 +138,23 @@ sub("            loss.backward()\n", '''            if cfg.prior_loss:
                 i_r = int(image_ids[0])
                 j = mv_nb[i_r][int(torch.randint(len(mv_nb[i_r]), (1,)))]
                 c2w_n, K_n, hn, wn = mv_cams[j]
-                rn = self.stage.render(self.scene.id, camtoworlds=c2w_n[None], Ks=K_n[None], width=wn, height=hn,
-                                       sh_degree=sh_degree_to_use, near_plane=cfg.near_plane, far_plane=cfg.far_plane,
-                                       image_ids=torch.tensor([j], device=device), render_mode="RGB+ED", distloss=False)
+                with torch.set_grad_enabled(cfg.mv_geo_loss):  # photometric-only runs use the neighbour just for the detached gate
+                    rn = self.stage.render(self.scene.id, camtoworlds=c2w_n[None], Ks=K_n[None], width=wn, height=hn,
+                                           sh_degree=sh_degree_to_use, near_plane=cfg.near_plane, far_plane=cfg.far_plane,
+                                           image_ids=torch.tensor([j], device=device), render_mode="RGB+ED", distloss=False)
                 mvl, mvs, mvw = mv_geo_loss(depths[0, ..., 0], alphas[0, ..., 0], Ks[0], camtoworlds[0],
                                             rn[0][0, ..., 3], rn[1][0, ..., 0], K_n, c2w_n, with_weight=True)
                 if cfg.mv_geo_loss:
                     loss += cfg.mv_geo_lambda * mvl
                 if cfg.mv_photo_loss:
-                    mpl, mps = mv_photo_loss(mv_gray[i_r], mv_gray[j], depths[0, ..., 0], normals_r[0], mvw, Ks[0],
+                    pdep, pnrm = depths[0, ..., 0], normals_r[0]
+                    if cfg.mv_photo_detach_opacity:  # card 15 emptied regions through opacity; make the term move surfels instead
+                        sp = {k: (v.detach() if k == "opacities" else v) for k, v in self.splats.items()}
+                        rd = self.rasterize_splats(camtoworlds=camtoworlds, Ks=Ks, width=width, height=height, splats=sp,
+                                                   sh_degree=sh_degree_to_use, near_plane=cfg.near_plane, far_plane=cfg.far_plane,
+                                                   image_ids=image_ids, render_mode="RGB+ED")
+                        pdep, pnrm = rd[0][0, ..., 3], rd[2][0]
+                    mpl, mps = mv_photo_loss(mv_gray[i_r], mv_gray[j], pdep, pnrm, mvw, Ks[0],
                                              camtoworlds[0], K_n, c2w_n, n_samples=cfg.mv_photo_samples)
                     loss += cfg.mv_photo_lambda * mpl
                     mvs = {**mvs, "photo_loss": float(mpl), **mps}

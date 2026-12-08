@@ -131,3 +131,16 @@
 20261208-13-gs2d-fuse-filter
 20261208-14-gs2d-mv-geo
 20261208-15-gs2d-mv-photo
+# verified on claude/zealous-lederberg-5683c8 at 0bcc10e7 before its squash merge
+20261208-04-mapanything-rig
+20261208-05-smolvla-libero
+20261208-09-ippo-handover-closeup
+20261208-11-mapanything-intrinsics
+20261208-12-gs2d-da3-prior
+20261208-13-gs2d-fuse-filter
+20261208-14-gs2d-mv-geo
+20261208-15-gs2d-mv-photo
+20261208-16-gs2d-mv-photo-opdetach
+# verified on claude/inspiring-hawking-c04b9a at 315db6e1 before its squash merge
+20261208-13-isaac-pi05-beside
+20261208-14-isaac-yawgrasp-120hz

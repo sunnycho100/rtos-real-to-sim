@@ -1,0 +1,240 @@
+{
+ "observed": {
+  "mean_final_xy_err_m": 0.011,
+  "success_rate": 1.0,
+  "n_success": 20,
+  "mean_tcp_aim_err_m": 0.0057,
+  "mean_release_slide_m": 0.009,
+  "physics_dt_s": 0.008333,
+  "physics_steps_per_update": 2.0,
+  "judge_agree": 20,
+  "sim_updates_per_s": 38.63
+ },
+ "prediction_error": 0.002,
+ "verdict": "falsified",
+ "decision": "drop",
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+  "job": "cluster 9321484 (isaac.sub, one job, 20 seeds); dev check cluster 9321474"
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/judge.json",
+  "agree": 20,
+  "disagree_seeds": [],
+  "blind": "20 sheets shuffled under neutral names, one fresh judge"
+ },
+ "notes": "PhysX ran at 0.008333 s (2.0 steps per 60 Hz update, counted from PhysX step events; the scene default is 1/60 s, so card 10's value holds). Mean placement error 0.011 m against card 10's 0.0142 m on the same seeds, inside the predicted 0.008 to 0.017 m; the paired change is -0.0032 m with a per-seed sd of 0.0096 m, so a halved step does not move the mean by more than seed noise, and per-seed errors still rank alike (Spearman 0.564). The mechanism in the hypothesis is wrong: the cube moving after the open command (mean slide 0.009 m) is larger than where the hand was (mean aim error 0.0057 m), and final error tracks slide (Pearson 0.81) more than aim (0.582). Aim error follows release height (Pearson 0.892): the stock controller opens on a timer at the same time every seed, and on seeds 0 and 16 the fingertip was still 0.0709 and 0.0448 m above the resting cube, so those cubes fall and bounce; those two are the worst seeds in both runs. Decision drop: Isaac manip cards stay at 1/60 s (the finer step ran 38.63 updates per second against 44.69). The error is in the release, so the next levers are the stock controller's timed open (open on arrival) and the contact settings under the dropped cube. 20 of 20 succeeded; the judge agreed on 20 of 20.",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/metrics.json",
+   "sha256": "62c50deb0c9cbc37f3d85e5e9ba0280d0a30aabb1da27d7456c3c6bd6f78435c",
+   "what": "metrics with release_stats against card 10"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/judge.json",
+   "sha256": "78b89d05bde42ddc0dad00f421deff880ddd8f4cc0cd28a7123dbba9cffefe68",
+   "what": "blind judge answers, 20 sheets"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_00_sheet.jpg",
+   "sha256": "61fb697f442736c24b8cc550d68ec5e5f11fdcd6fb60488d0e1ad523ccbf4da6",
+   "what": "seed 0 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_00.mp4",
+   "sha256": "1b9a224210665259368ca4fe0d01d91a9f675d85aa161d2034ecc99428b5393f",
+   "what": "seed 0 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_01_sheet.jpg",
+   "sha256": "6bc1dc559155312a5786f2df3e6231d93b9c44eed6e9972818175d0e85d050e7",
+   "what": "seed 1 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_01.mp4",
+   "sha256": "f31985674f3e78bac084fb90ef18f8f72ed6e4cd817403c4aa2dd8b0f3a7b79f",
+   "what": "seed 1 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_02_sheet.jpg",
+   "sha256": "39b9681dec4a0bfb3e8e3f50940df110abff7b05d037808b9af65002bd69d7e4",
+   "what": "seed 2 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_02.mp4",
+   "sha256": "b8987266beb043af659509df7da5a110f51f2532b375e0a9f1e7d98aeae47ab3",
+   "what": "seed 2 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_03_sheet.jpg",
+   "sha256": "17d429030b7b5bae2e721d82bfc1831ddf3346e883396fbdb3816f23a9de8f4a",
+   "what": "seed 3 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_03.mp4",
+   "sha256": "60545151ebc46f7fe760ed6dc1ecdf99761e258fccea0c051e1aac997f452aa1",
+   "what": "seed 3 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_04_sheet.jpg",
+   "sha256": "bc789d187d236c25b35ac19def2f417d7ec2568b85e51eb1590453c9ee4bad0d",
+   "what": "seed 4 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_04.mp4",
+   "sha256": "312a2982a7e4e4c1b9c3e88a3e975e2b721b970a4dff16da5af6d479911ba0ba",
+   "what": "seed 4 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_05_sheet.jpg",
+   "sha256": "991d81862521331147e64ffd0b3bfe7985d6d9a447177efd5ca1d418d9c4a7db",
+   "what": "seed 5 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_05.mp4",
+   "sha256": "af4c0f8d9aed125cf04645780bde714b4984228996ca914a59d6793be02724bf",
+   "what": "seed 5 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_06_sheet.jpg",
+   "sha256": "bdcf036fe7fa7ebded2999bb36fd42e45261482c75db49d648c3ebed5a45db94",
+   "what": "seed 6 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_06.mp4",
+   "sha256": "f5029ae393a9a8182c73f5fe4c08358876039fc58ae8a4ad71751e1ed61b8c0c",
+   "what": "seed 6 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_07_sheet.jpg",
+   "sha256": "a6754e9009597c0fbfee7c944bd3cae5c4d7f77eef211e210797598c8cc985b4",
+   "what": "seed 7 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_07.mp4",
+   "sha256": "10711cf294651a494def4a8bdb8785427265453c118e87ffff253f1b7f2d6e53",
+   "what": "seed 7 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_08_sheet.jpg",
+   "sha256": "134893efec4a5f297e09d01557c7f3f62c3b5c5198ced510be7865bf6ba21713",
+   "what": "seed 8 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_08.mp4",
+   "sha256": "af021645e94af4d1d67102f8a075c4fe6ee985d4901882bc73dbd0d5c475a618",
+   "what": "seed 8 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_09_sheet.jpg",
+   "sha256": "e3e4344596f07a1ee406870619b5f2c92706a786d2aa6733d3ee5ba532672b68",
+   "what": "seed 9 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_09.mp4",
+   "sha256": "01b4513d861ea9c5d970dcf6f92539bee2298a061a5ed9319c69015f7042b56a",
+   "what": "seed 9 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_10_sheet.jpg",
+   "sha256": "35c5d30cac76e52db81ab40ad5c954e1fe4765c0f0c51482b4166a9e6c43899d",
+   "what": "seed 10 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_10.mp4",
+   "sha256": "49095737ef54ee2095572f28b44eee845e3dc3729a46c3d48364414920376a96",
+   "what": "seed 10 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_11_sheet.jpg",
+   "sha256": "57a9b8f2a4eee099b83be11423fad6631bff80a1869de842f268218e188023f0",
+   "what": "seed 11 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_11.mp4",
+   "sha256": "75ce30d2277a671d3408e47b28ff3bc9aa295710b62c613326d8abbf32a12039",
+   "what": "seed 11 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_12_sheet.jpg",
+   "sha256": "8002671a1c512fa43cc5c1048ffdbd0b8c6dac80ef536e0ab854d4b0d5d8356c",
+   "what": "seed 12 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_12.mp4",
+   "sha256": "1afd36f3e493c916984aedce2d365f4317ee91c0fba90737de2b5b73397ca549",
+   "what": "seed 12 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_13_sheet.jpg",
+   "sha256": "adbd2fe1afed14a7e0a54bf47b2fcafcdc65ff1d41130933e2a0d4a35ce9db90",
+   "what": "seed 13 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_13.mp4",
+   "sha256": "86c2ccac5a6cd7cf7d9b0cd4da48ca44f262e0a78db51d2fcf26ebd95bd971f4",
+   "what": "seed 13 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_14_sheet.jpg",
+   "sha256": "350f4f564f4b983a3223653d1b807e5a2fed59ef66f7abb5292946beaac6215b",
+   "what": "seed 14 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_14.mp4",
+   "sha256": "f74af0ff337fc4a5f4a57c17eb133b55c52c466a2cde50c20031f8fd1cfdc115",
+   "what": "seed 14 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_15_sheet.jpg",
+   "sha256": "fa6569a68ae3fe4171904605d760d23de18268b0c423985ee3bd3f435d228966",
+   "what": "seed 15 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_15.mp4",
+   "sha256": "1deaff9a8355e9cb29b3fce875b5d9b2162123aad57b88f9ff530758ad916bc8",
+   "what": "seed 15 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_16_sheet.jpg",
+   "sha256": "188e8ae0e9a0e1d046d861c0f4e1dabc0c63256d0231a4e5a9bbbfb0e549b5b5",
+   "what": "seed 16 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_16.mp4",
+   "sha256": "1992c07321847e1c0b172abca6953c3184680c0fbd2bfb3ba75e3b4cb8565f4e",
+   "what": "seed 16 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_17_sheet.jpg",
+   "sha256": "7d76bc5ca74cf483175bf8f193c71178f158c29b427003f2348c895ea4b48a20",
+   "what": "seed 17 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_17.mp4",
+   "sha256": "a30a7da2f109a2acb154a532c6105838cf307ade5de763e24b3514879b80c820",
+   "what": "seed 17 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_18_sheet.jpg",
+   "sha256": "7e50f0382664d077dd6bf4cc53ffc4e220bf55d6bff8a25b2f0b3dff2b19400f",
+   "what": "seed 18 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_18.mp4",
+   "sha256": "ad0603db04f038bcd8c5abcedb913231e14c989741a97fc4951f74f6e2cd0e92",
+   "what": "seed 18 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-14-isaac-yawgrasp-120hz/evidence/seed_19_sheet.jpg",
+   "sha256": "06de3c6363b937bb4ba6b85a0b7d8ff9ac254db8a54520ecae4d0840bb92f57d",
+   "what": "seed 19 contact sheet (rule-built)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-isaac-yawgrasp-120hz/seed_19.mp4",
+   "sha256": "7ee59e5f2cdad49de10fcd2d6b07d2a5b33f5a72f9619a51c129ce94a73aaac4",
+   "what": "seed 19 exterior video"
+  }
+ ]
+}

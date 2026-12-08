@@ -1,0 +1,57 @@
+{
+ "id": "20261208-14-isaac-yawgrasp-120hz",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "minilab 20261208-43-t1-timestep-error and 20261208-44-timestep-per-seed-isaac (div/minilab): MuJoCo's mean placement error crosses Isaac's 0.0142 m at a 6 to 7 ms step, but its per-seed errors do not track Isaac's",
+ "hypothesis": "Isaac's mean placement error on the yaw grasp (0.0142 m, same per seed in cards 07 and 10, so PhysX is repeatable here) comes mostly from where the stock controller has the hand when it opens, not from how the cube moves after release, so halving the PhysX step to 1/120 s changes the mean only a little.",
+ "change": "one variable: PhysX step 1/120 s (SimulationManager.set_physics_dt, checked by counting PhysX step events) instead of the scene's 1/60 s; controller, its 60 Hz updates, seeds, cameras, task and predicates as card 10. Logged per seed: the TCP position at the controller's first open command after the close, and the cube x, y, z every update from that command to the end of the hold window. Sheets are rule-built (division sheet rule), evidence only.",
+ "baseline": {
+  "card": "20261208-10-isaac-t1-yawgrasp-r2",
+  "success_rate": 0.95,
+  "mean_final_xy_err_m": 0.0142,
+  "physics_dt_s": 0.01667,
+  "note": "mean_final_xy_err_m from card 10's trials.jsonl (card 07 has the same 20 errors)"
+ },
+ "metric": {
+  "name": "mean_final_xy_err_m",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "bash submit_isaac.sh run=20261208-14-isaac-yawgrasp-120hz seeds=0-19 \"extra=--yaw-grasp --physics-hz 120\"",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.013,
+  "low": 0.008,
+  "high": 0.017,
+  "success_rate": {
+   "value": 0.95,
+   "low": 0.85,
+   "high": 1.0
+  },
+  "mean_tcp_aim_err_m": {
+   "value": 0.01,
+   "low": 0.005,
+   "high": 0.016
+  },
+  "behaviour": "the hand is already off the disc centre when the fingers open (aim error near the final error), and the cube drops a few millimetres and stays put; the outlier seeds (0, 16, 10, 3) stay the worst"
+ },
+ "decision_rule": "if mean_final_xy_err_m is at most 0.009 the step carries Isaac's offset: run later Isaac manip cards at 1/120 s. If it lands within 0.009 to 0.017 the step is not the cause: the logged aim and slide say whether the controller's aim (fix the controller's release condition) or the release itself (contact settings) holds the error. Above 0.017 the finer step made it worse: keep 1/60 s and report it.",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship. Container ecm-sim-v4.sif used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}
