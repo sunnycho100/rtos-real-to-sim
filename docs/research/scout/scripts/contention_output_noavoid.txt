@@ -1,0 +1,9 @@
+avoidance off; fitted effective speed H1 0.62, Go2 0.60
+card 07 measured end 99.8 task done [14.0, 32.6, 48.7, 65.0, 83.7, 99.8]
+card 12 measured end 62.5 task done [14.4, 23.4, 32.1, 44.8, 54.6, 62.5]
+N=1 nearest  end 100.2 s [100.0, 100.4] ok 10/10   215/h  min sep 9.00 m  task done [14.5, 32.9, 49.2, 65.5, 84.0, 100.2]
+N=2 nearest  end  62.7 s [62.4, 62.8] ok 10/10   345/h  min sep 0.71 m  task done [14.5, 22.8, 31.0, 44.6, 53.1, 62.7]
+N=2 auction  end  62.8 s [62.5, 63.1] ok 10/10   344/h  min sep 0.24 m  task done [54.8, 37.4, 19.7, 59.4, 33.6, 14.2]
+N=3 nearest  end  60.3 s [60.0, 60.7] ok 10/10   358/h  min sep 0.71 m  task done [14.5, 22.8, 28.5, 41.9, 53.3, 60.3]
+N=3 auction  end  57.2 s [54.2, 59.4] ok 10/10   378/h  min sep 0.16 m  task done [45.8, 24.7, 19.7, 51.9, 46.2, 18.5]
+python3 -W ignore contention_model.py --no-avoid  25.87s user 0.04s system 99% cpu 25.911 total

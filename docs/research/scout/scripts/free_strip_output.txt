@@ -1,0 +1,4 @@
+cells 135, area 70.4 m2, bbox x -4.21..6.79, y -6.01..10.99
+width 1.0 m: longest 10.00 m, angle 0 deg, start (x,y) = (-4.21,-3.26)
+width 1.5 m: longest 4.75 m, angle 90 deg, start (x,y) = (4.92,-4.76)
+width 2.0 m: longest 3.80 m, angle 125 deg, start (x,y) = (-1.23,-4.16)

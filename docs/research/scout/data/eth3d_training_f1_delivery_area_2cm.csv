@@ -1,0 +1,13 @@
+method,delivery_area_f1_pct,training_indoor_f1_pct
+RoFA-MVS-test,92.57,92.00
+DVP-MVS++,92.38,91.86
+SteuartSystems-ACMMP,89.84,88.31
+ACMMP,88.49,85.27
+ACMP,85.68,80.53
+AdaColmap,86.06,78.62
+PCF-MVS,88.17,80.41
+ACMM,83.40,78.13
+OpenMVS,84.79,76.82
+ACMH,82.47,70.00
+COLMAP_ROB,77.98,66.76
+TinyColmap,71.69,61.03
