@@ -1,0 +1,16 @@
+{
+  "id": "DRAFT-pi05-robocasa365-atomic",
+  "division": "manip",
+  "date": "2026-12-08",
+  "kind": "benchmark",
+  "source_card": null,
+  "hypothesis": "A released pi0.5 checkpoint fine-tuned on RoboCasa365 atomic tasks reproduces its published atomic success in our container, and beats Diffusion Policy by a wide margin, because the VLM and robot pretraining carry language grounding that a from-scratch policy lacks.",
+  "change": "policy: pi0.5 instead of Diffusion Policy, same atomic tasks, kitchens, seeds and sealed success predicate",
+  "baseline": "published Diffusion Policy atomic 15.7 (RoboCasa365 paper, via third-party summary, unverified)",
+  "metric": {"name": "robocasa365_atomic_success_rate", "script": "TODO manip: sealed wrapper around the RoboCasa success check", "command": "TODO", "scene": "RoboCasa365 target kitchens, atomic tasks", "split": "benchmark default", "n_trials": "TODO trials per task not read", "seeds": "TODO"},
+  "predicted": {"value": 0.36, "low": 0.25, "high": 0.45, "behaviour": "misses are grasp and articulated-door failures, not wrong-object picks"},
+  "decision_rule": "keep pi0.5 as the manipulation reference if within 5 points of the published 39.6 and at least 15 points above Diffusion Policy; otherwise record the gap as a version or container problem and drop",
+  "budget": {"gpu_minutes": 240, "where": "chtc"},
+  "license": "robocasa MIT, assets CC BY 4.0 (verified); pi0.5 weights unverified",
+  "sealed_sha256": {}
+}

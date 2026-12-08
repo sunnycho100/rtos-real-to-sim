@@ -1,5 +1,6 @@
 #!/bin/bash
 # Isaac Sim on AWS (runbook: AWS.md). Usage: bash sim/sunny-isaac-sim/isaac_aws.sh launch|ip|open|sync|ssh|stop|start|terminate [instance type]
+# AZ=us-east-2b picks a zone when the default has no capacity. AMI=... overrides the Marketplace lookup.
 # launch starts billing (about $2.24/hr for g6e.2xlarge); DRY=1 only checks it. Every boot schedules an auto-stop 3 hours later.
 set -eu
 export AWS_PROFILE=${AWS_PROFILE:-robot} AWS_REGION=us-east-2
@@ -26,7 +27,7 @@ shutdown -h +180 "Isaac Sim auto-stop in 3 hours. Cancel: sudo shutdown -c"
 X
 chmod +x /var/lib/cloud/scripts/per-boot/autostop.sh
 /var/lib/cloud/scripts/per-boot/autostop.sh'
-  aws ec2 run-instances ${DRY:+--dry-run} --image-id "$AMI" --instance-type "$TYPE" --count 1 \
+  aws ec2 run-instances ${DRY:+--dry-run} --image-id "$AMI" --instance-type "$TYPE" --count 1 ${AZ:+--placement AvailabilityZone=$AZ} \
     --key-name isaac-key --security-groups isaac-sim --iam-instance-profile Name=isaac-sim-dcv \
     --block-device-mappings 'DeviceName=/dev/sda1,Ebs={VolumeSize=512,VolumeType=gp3,Encrypted=true,DeleteOnTermination=true}' \
     --metadata-options HttpTokens=required,HttpEndpoint=enabled \

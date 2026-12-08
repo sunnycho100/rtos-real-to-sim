@@ -443,3 +443,8 @@ Entry format:
 - Date, by: 2026-12-08, Sunghwan
 - Decision: the main work starts on public data, not our own capture: (1) reconstruction accuracy benchmarked on ETH3D and Tanks and Temples against published numbers (recon); (2) multi-robot deployment in reconstructed scenes in Isaac Sim, started now by a fourth division, fleet (`docs/divisions/briefs/fleet.md`), instead of waiting for single-robot 80%. The WS30 walk-around capture is deferred.
 - Status: active
+
+### D46. Research and light testing run on the Mac mini under a second Claude account
+- Date, by: 2026-12-08, Sunghwan
+- Decision: two headless agents run on the Mac mini with the second account's usage: scout (literature, alternatives, benchmarks, draft cards) and minilab (small VLAs on Apple silicon, MuJoCo robustness tests, evidence checks). Each run is a fresh `claude -p` in its own worktree (`harness/mini_loop.sh`). The lead queues tasks and reads reports with `harness/mini_task.sh`, pulls their branches over SSH and merges after checks. GPU work stays on the laptop divisions.
+- Status: active

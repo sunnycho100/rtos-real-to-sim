@@ -55,20 +55,29 @@ def _close(a, b):
     return isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-6, abs_tol=1e-9)
 
 
+def _locks(root):
+    """Card ids whose lock was verified before the 2026-12-08 history squash (harness/locks.txt)."""
+    p = os.path.join(root, "harness", "locks.txt")
+    if not os.path.isfile(p):
+        return set()
+    return {ln.strip() for ln in open(p) if ln.strip() and not ln.startswith("#")}
+
+
 def card_problems(d, root=ROOT, main_ref="main"):
     rel = os.path.relpath(d, root)
     card = _load(os.path.join(d, "card.json"))
     cid = card.get("id", rel)
     out = [f"{cid}: card.json missing {k}" for k in CARD_FIELDS if k not in card]
 
+    squashed = cid in _locks(root)
     card_commits = (_git(root, "log", "--format=%H", "--", f"{rel}/card.json") or "").split()
     if not card_commits:
         out.append(f"{cid}: card.json is not committed (commit it before the run)")
-    elif len(card_commits) > 1:
+    elif len(card_commits) > 1 and not squashed:
         out.append(f"{cid}: card.json was edited after its first commit")
     m_path = os.path.join(d, "metrics.json")
     m_commits = (_git(root, "log", "--format=%H", "--", f"{rel}/metrics.json") or "").split()
-    if card_commits and m_commits:
+    if card_commits and m_commits and not squashed:
         first_m, c = m_commits[-1], card_commits[-1]
         before = subprocess.run(["git", "-C", root, "merge-base", "--is-ancestor", c, first_m]).returncode == 0
         if first_m == c or not before:

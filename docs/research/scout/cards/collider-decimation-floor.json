@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT-collider-decimation-floor",
+  "division": "recon",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Quadric decimation of the existing TSDF collider to 100k triangles keeps floor holes and 5 cm F1 within noise of the full mesh, because the walkable floor and walls are flat and carry few triangles of real information; the full mesh size comes from fine noise geometry.",
+  "change": "mesh decimation target: 100k triangles (Open3D simplify_quadric_decimation) instead of the full TSDF mesh",
+  "baseline": "the current full-resolution collider of the same twin, with its own measured floor holes and F1 at 5 cm (TODO recon: cite metrics.json of that run)",
+  "alternative": "published: 2DGS meshes of 16.4 M vertices score T&T F1 0.30 (arXiv 2506.24096 Tables 1 and 2); MILo reaches 0.47 with 4.4 M vertices but is NC",
+  "metric": {"name": "floor_holes_and_f1_5cm", "script": "TODO recon: sealed twin_pack.py floor metric and the F1 scorer", "command": "TODO", "scene": "one existing recon twin", "split": "TODO", "n_trials": 1, "seeds": "deterministic"},
+  "predicted": {"value": 0.0, "low": 0.0, "high": 0.02, "behaviour": "floor holes stay at or below 0.02 of pixels; F1 at 5 cm changes by under 0.02; also run 20k to find where it breaks"},
+  "decision_rule": "keep 100k as the default collider size if both metrics move by less than 0.02 from the full mesh; otherwise drop and report the break point",
+  "budget": {"gpu_minutes": 0, "where": "mini"},
+  "license": "Open3D MIT, no new dependency",
+  "sealed_sha256": {}
+}

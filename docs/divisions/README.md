@@ -20,6 +20,8 @@ Read or pick an idea, then write the card, then commit it, then run, then show t
 6. Add a `## <card id>` entry at the top of `reports/divisions/<division>.md`: tried, predicted, observed, evidence, keep or drop, needs from others. `python harness/check.py report reports/divisions/<division>.md` must print ok.
 7. Show, do not just state: every claim in a report points to an image or video, and robot runs go through the video judge (architecture section 5.3).
 
+**Decide from measurements and papers.** Every keep or drop rests on numbers we built and measured ourselves, read next to what the papers report. R&D keeps feeding ideas from the literature; a division that adopts an idea cites the paper in its card.
+
 **Always compare with other methods.** Every `method` card names at least one alternative method from the literature or the other divisions and runs it head to head on the same scene, split and sealed scorer when it fits the budget; if it does not fit, the card says why and cites the alternative's published number. A result reported without a comparison is a demo, not a result. R&D keeps a running list of the alternatives worth testing.
 
 A healthy loop disproves many of its own predictions. Record misses honestly; never change the scorer, the split or a sealed file to reach a bar.
@@ -32,7 +34,7 @@ A healthy loop disproves many of its own predictions. Record misses honestly; ne
 
 ## Compute
 
-- Never run heavy compute on the Mac (16 GB). MuJoCo CPU runs of a few minutes are fine there.
+- **The laptop only orchestrates.** No simulation, rendering, video encoding, contact sheets, builds or batch jobs on the laptop (it runs every Claude session and overheats). CPU work goes to the Mac mini (`ssh macmini`), GPU work to CHTC or the shared AWS L40S. Background waits poll at most once a minute. The lead watches the laptop's load and stops any division job that runs here.
 - **Compute split (D43, agreed with the ECM project 2026-12-08):**
   - **CHTC is RTOS's main GPU** (`ssh chtc`, HTCondor; RTX PRO 6000 96 GB, L40S and A100 nodes; the NVIDIA Vulkan driver was present on the probe node, so headless Isaac Sim in an Apptainer container may work: manip tests that first in M3). ECM keeps at most 2 GPU jobs there and has about 150 held jobs (leave them alone). Keep at most about 20 RTOS jobs queued at once, prefer short jobs, record each cluster id in `result.json`, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only).
   - **Colab belongs to ECM** through Dec 30 (the account allows one GPU session, `c3l4`). Do not start Colab GPU sessions.
