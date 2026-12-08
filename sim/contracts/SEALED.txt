@@ -1,0 +1,8 @@
+# Sealed eval files: change only by a lead commit on main. sha256  path
+455805d96d0f30fbc5a7c00042034dd01df7e669878a058fb058a0bea7bdb19a  harness/check.py
+93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b  sim/contracts/check_twin.py
+79b358cf564872be609433270431a1d12af5c1f50e53549d2c11fdb13bffdc5a  sim/contracts/check_cameras.py
+98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb  sim/sunny-scene-recon/colab/compare_eval.py
+ed5edcacb615e29f9e6e81f512df5a2cf8f32f3e982520bc4d29b5d7e7d09eb9  sim/sunny-scene-recon/colab/score_robot.py
+40d4b8c2f361a8f826981505590b21616481cba7f6878d1c35c6eb201f85688e  sim/sunny-scene-recon/colab/depth_check.py
+6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c  sim/sunny-scene-recon/colab/splat_vs_collider.py

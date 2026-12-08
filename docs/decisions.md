@@ -396,3 +396,31 @@ Entry format:
 - Alternatives: serve the page from inside a house, which would need a house port open to the host; poll the event files from the host.
 - Why: one page shows the whole demo with no extra service, and the houses stay isolated.
 - Status: needs review
+
+### D38. RTOS runs as three divisions that report to the lead on main
+- Date, by: 2026-12-08, Claude (lead), approved by Sunghwan
+- Decision: Reconstruction (`div/recon`), Manipulation scripted plus VLA (`div/manip`) and R&D (`div/rnd`) run as separate Claude sessions in their own worktrees. The lead holds a meeting every 3 hours (`docs/meetings/`), passes hand-offs, and is the only one that merges into `main`. Spec: `docs/superpowers/specs/2026-12-08-rtos-engineering-divisions-design.md`; architecture: `docs/architecture-v2.md`.
+- Why: Sunghwan wants many things tried at once with the research loop (read, pick, predict, run, show).
+- Status: active
+
+### D39. Photoreal manipulation runs in delivery_area with an authored table; WS30 is an authored twin
+- Date, by: 2026-12-08, Claude (lead), from Fable's architecture
+- Decision: CarDA WS30 has two fixed cameras, so no multi-view splat can be trained from it. Cycle 1 puts a table in the ETH3D delivery_area splat for photoreal manipulation and ships WS30 as authored geometry in the same twin format. R&D probes a WS30 splat route (D2); if none exists, the product needs a walk-around capture of a real station.
+- Alternatives: WS30 as the photoreal twin (not possible from its data); a new capture now (needs Sunghwan on site).
+- Status: active, revisit at the cycle 1 review
+
+### D40. Isaac Sim is a tool we run, not code we ship
+- Date, by: 2026-12-08, Claude (lead)
+- Decision: Isaac Sim 6.2 (NVIDIA Omniverse license, not open source) is allowed as the runtime for twins. Product-path code and weights stay Apache, MIT or BSD; non-commercial work is marked `NC-internal`, lives under `sim/rnd/nc/` and never merges to `main`. ETH3D twins are scoring only (`product_ok: false`).
+- Status: active
+
+### D41. Evidence harness: four files per experiment, rule-based checks
+- Date, by: 2026-12-08, Claude (lead)
+- Decision: every attempt is `experiments/<division>/<id>/` with `card.json` committed once before the run, `metrics.json` written by the eval script, `result.json`, `evidence/`. `harness/check.py` checks the lock, sealed files (`sim/contracts/SEALED.txt`), that every reported number comes from the run, and video judge agreement. `sim/contracts/check_twin.py` and `check_cameras.py` gate the recon to manipulation hand-off. Binaries live under `$RTOS_ARTIFACTS` (default: `rtos-artifacts/` in the team Drive, so Colab can reach it).
+- Why: the harness survey's picks (locked prediction cards, locked eval and evidence audit, video judging); rule-based number checks catch wrong-run numbers that model reviewers miss.
+- Status: active
+
+### D42. Compute: Colab L4 and CHTC only
+- Date, by: 2026-12-08, Sunghwan
+- Decision: no paid GPU in cycle 1. Isaac Sim on the Colab L4; MuJoCo benchmarks and VLA inference also as CHTC array jobs (CHTC has L40S and A100 nodes; the account is shared with ECM, so keep jobs modest). Lab GPUs only after asking Sunghwan.
+- Status: active
