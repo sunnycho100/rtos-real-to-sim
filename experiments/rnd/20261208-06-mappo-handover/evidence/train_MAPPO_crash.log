@@ -1,0 +1,75 @@
+/opt/IsaacLab/scripts/reinforcement_learning/skrl/train.py:15: DeprecationWarning: scripts/reinforcement_learning/skrl/train.py is deprecated. Use `./isaaclab.sh train --rl_library skrl --task <TASK>` instead. Example: `./isaaclab.sh train --rl_library skrl --task Isaac-Cartpole-v0`.
+  warnings.warn(
+[INFO]: Parsing configuration from: isaaclab_tasks.direct.shadow_hand_over.shadow_hand_over_env_cfg:ShadowHandOverEnvCfg
+[INFO]: Parsing configuration from: /opt/IsaacLab/source/isaaclab_tasks/isaaclab_tasks/direct/shadow_hand_over/agents/skrl_mappo_cfg.yaml
+The '--headless' CLI argument is deprecated. Omit '--viz' for default headless. If config visualizers are enabled and you want to force headless, use '--viz none'.
+2026-12-08T09:33:47Z [0ms] [Warning] [omni.ext.plugin] [ext: isaaclab_visualizers] Extensions config 'extension.toml' doesn't exist '/opt/IsaacLab/source/isaaclab_visualizers' or '/opt/IsaacLab/source/isaaclab_visualizers/config'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796722428.081219     178 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796722428.082069     178 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+2026-12-08T09:33:48Z [1,002ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-12-08T09:33:48Z [0ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash] A crash has occurred.  If a debugger should be attached, please set the '/crashreporter/debuggerAttachTimeoutMs' setting to a timeout in milliseconds.  This can be used to allow the crash reporter to wait for up to that long for a debugger to attach before processing or sending the crash report.
+2026-12-08T09:33:48Z [1ms] [Error] [carb.crashreporter-breakpad.plugin] [crash] failed to write .dmp to: '/opt/ecm-venv/lib/python3.12/site-packages/isaacsim/kit/data/Kit/IsaacLab/3.0/cdad57a2-7439-468e-ceff1b8c-8196cfaa.dmp'
+2026-12-08T09:33:48Z [16ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] Crash detected in pid 178 thread 198
+2026-12-08T09:33:48Z [16ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash] Crash metadata:
+2026-12-08T09:33:48Z [16ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  BuildGitlabJobID = '339414756'
+2026-12-08T09:33:48Z [16ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  CarbSdkVersion = '210.1.11+release.13746.80f6dc72.gl'
+2026-12-08T09:33:48Z [16ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  CrashTime = ''
+2026-12-08T09:33:48Z [16ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  DumpId = 'cdad57a2-7439-468e-ceff1b8c-8196cfaa'
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  GlibcVersion = '2.39'
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  LastUploadStatus = ''
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  ProductName = 'OmniverseKit'
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  PythonTracebackStatus = ''
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  RetryCount = '0'
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  StartupTime = '1796722427'
+2026-12-08T09:33:48Z [17ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  UploadSuccessful = '0'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  UptimeSeconds = ''
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  UserEmail = ''
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  UserStory = ''
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  UserStoryStatus = ''
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  Version = '110.1.2+production.326809.f9bf0dda.gl'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  appName = 'IsaacLab'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  appState = 'startup'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  appVersion = '3.0.0'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  autoloadExts = ''
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildBranch = 'production'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildCi = 'gl'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildConfig = 'release'
+2026-12-08T09:33:48Z [18ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildGitlabJobName = 'kit-build-release-linux-x86_64'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildGitlabJobStage = 'kit-build'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildGitlabPipelineID = '54503051'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildHash = 'f9bf0dda'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildMajor = '110'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildMinor = '1'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildNumber = '326809'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildPatch = '2'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  buildVersion = '110.1.2'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  commandLine = 'python /opt/IsaacLab/scripts/reinforcement_learning/skrl/train.py --task Isaac-Shadow-Hand-Over-Direct-v0 --algorithm MAPPO --headless --seed 42 --max_iterations 400'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  environmentName = 'Individual'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  experience = 'Isaac Sim'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  externalBuild = '1'
+2026-12-08T09:33:48Z [19ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  graphicsApi = 'vulkan'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  memoryStats = ''
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  portableMode = '1'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  runEnvironment = 'Individual'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  runningInContainer = '1'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  telemetrySessionId = ''
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  terminatedByAbort = '0'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  userId = 'default'
+2026-12-08T09:33:48Z [20ms] [Warning] [carb.crashreporter-breakpad.plugin] [crash]  workingDirectory = ''
+2026-12-08T09:33:48Z [20ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] Thread 198 backtrace follows:
+2026-12-08T09:33:49Z [390ms] [Fatal] [carb.crashreporter-breakpad.plugin] 000: libcarb.crashreporter-breakpad.plugin.so!google_breakpad::ExceptionHandler::SignalHandler(int, siginfo_t*, void*)+0x17d ***
+2026-12-08T09:33:49Z [425ms] [Fatal] [carb.crashreporter-breakpad.plugin] 001: libc.so.6!__sigaction+0x50 ***
+2026-12-08T09:33:49Z [571ms] [Fatal] [carb.crashreporter-breakpad.plugin] 002: libc.so.6!getenv+0x56 ***
+2026-12-08T09:33:49Z [576ms] [Fatal] [carb.crashreporter-breakpad.plugin] 003: libX11.so.6!XOpenDisplay+0x6a ***
+2026-12-08T09:33:49Z [598ms] [Fatal] [carb.crashreporter-breakpad.plugin] 009: libcarb.so!omniCoreStart+0x526f1 ***
+2026-12-08T09:33:49Z [601ms] [Fatal] [carb.crashreporter-breakpad.plugin] 010: libcarb.so!omniCoreStart+0x5a96a ***
+2026-12-08T09:33:49Z [606ms] [Fatal] [carb.crashreporter-breakpad.plugin] 011: libomni.kit.telemetry.plugin.so!std::__detail::_Compiler<std::__cxx11::regex_traits<char> >::_M_assertion()+0x45a5 ***
+2026-12-08T09:33:49Z [608ms] [Fatal] [carb.crashreporter-breakpad.plugin] 012: libomni.kit.telemetry.plugin.so!std::bad_optional_access::~bad_optional_access()+0x1573 ***
+2026-12-08T09:33:49Z [615ms] [Fatal] [carb.crashreporter-breakpad.plugin] 013: libcarb.tasking.plugin.so!std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()+0x7007 ***
+2026-12-08T09:33:49Z [626ms] [Fatal] [carb.crashreporter-breakpad.plugin] 014: libcarb.tasking.plugin.so!std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::resize(unsigned long, char)+0x10d3c ***
+2026-12-08T09:33:49Z [630ms] [Fatal] [carb.crashreporter-breakpad.plugin] 015: libcarb.tasking.plugin.so!std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::resize(unsigned long, char)+0x10d5f ***
+2026-12-08T09:33:49Z [636ms] [Fatal] [carb.crashreporter-breakpad.plugin] 016: libcarb.tasking.plugin.so!make_fcontext+0x39 ***
+2026-12-08T09:33:49Z [636ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] NOTE: *** indicates a low-confidence frame, such as when symbols cannot be found
+2026-12-08T09:33:49Z [636ms] [Fatal] [carb.crashreporter-breakpad.plugin] [crash] Warning: Breakpad failed to save crash minidump. This can be caused by a failure in the child process cloned to debug this process, or a failure to attach to this process (i.e. already being debugged).
+2026-12-08T09:33:49Z [637ms] [Warning] [carb.crashreporter-breakpad.plugin] terminating this process with exit code 139.

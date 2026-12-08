@@ -1,0 +1,36 @@
+#!/bin/bash
+# D3 2DGS runs on the shared AWS L40S in a CUDA devel container (sim/rnd/gs2d/post.sh, kernels for sm_89 only).
+#   bash d3_docker.sh build                 -> image rnd_gs:sm89 (CPU only, no lock)            ends D3_IMAGE_READY
+#   bash d3_docker.sh prep                  -> ETH3D delivery_area, MoGe-2 and AlexNet weights in ~/rnd/data (no lock)
+#   STEPS=100 bash d3_docker.sh run ID F..  -> ~/rnd/ID.tar.gz; holds ~/LOCK only while the container runs
+# Smoke first (RTOS rule): STEPS=100 with the card's exact flags must write a checkpoint and a held-out render.
+set -x
+cd ~/rnd
+DATA="-v $HOME/rnd/data/eth3d:/w/eth3d -v $HOME/rnd/data/hf:/w/hf -v $HOME/rnd/data/torch:/root/.cache/torch"
+# run.sh works in its cwd (/w/run) and expects ./eth3d and ./hf there
+RDATA="-v $HOME/rnd/data/eth3d:/w/run/eth3d -v $HOME/rnd/data/hf:/w/run/hf -v $HOME/rnd/data/torch:/root/.cache/torch"
+case $1 in
+build)
+  docker rm -f rndgs_build 2>/dev/null
+  sed 's/TORCH_CUDA_ARCH_LIST="[^"]*"/TORCH_CUDA_ARCH_LIST="8.9"/; s/MAX_JOBS=12/MAX_JOBS=8/; s/make -j12/make -j8/' post.sh > post_sm89.sh
+  docker run --name rndgs_build -v ~/rnd:/rnd nvidia/cuda:12.8.1-devel-ubuntu24.04 bash /rnd/post_sm89.sh > build_d3.log 2>&1
+  rc=$?; grep -n "RND_GS_OK\|PATCHED" build_d3.log; tail -5 build_d3.log
+  [ $rc -eq 0 ] && docker commit rndgs_build rnd_gs:sm89 && docker rm rndgs_build && echo D3_IMAGE_READY ;;
+prep)
+  mkdir -p data/eth3d data/hf data/torch
+  docker run --rm $DATA -e HF_HOME=/w/hf rnd_gs:sm89 bash -c 'export PATH=/opt/gs/bin:$PATH; cd /w/eth3d
+    [ -d delivery_area/images ] || for f in delivery_area_dslr_undistorted.7z delivery_area_dslr_scan_eval.7z; do
+      wget -q https://www.eth3d.net/data/$f && 7z x -y $f > /dev/null && rm $f; done
+    python -c "from moge.model.v2 import MoGeModel; MoGeModel.from_pretrained(\"Ruicheng/moge-2-vitl-normal\")"
+    python -c "import torchvision; torchvision.models.alexnet(weights=\"DEFAULT\")"
+    ls delivery_area; echo D3_PREP_DONE' ;;
+run)
+  ID=$2; shift 2
+  mkdir -p work_$ID && cp run.sh patch_trainer.py depth_fuse.py score.py compare_eval.py work_$ID/
+  until mkdir ~/LOCK 2>/dev/null; do sleep 30; done; echo "rnd $ID $(date)" > ~/LOCK/owner
+  docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
+    rnd_gs:sm89 bash run.sh $ID ${STEPS:-7000} "$@" > run_$ID.log 2>&1
+  rm -f ~/LOCK/owner; rmdir ~/LOCK
+  echo "aws g6e.2xlarge" > work_$ID/$ID/instance.txt; cp work_$ID/$ID.tar.gz . 2>/dev/null
+  ls work_$ID/$ID/ckpts work_$ID/$ID/heldout 2>&1 | head; tail -30 run_$ID.log ;;
+esac

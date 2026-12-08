@@ -1,10 +1,14 @@
-# Interactive build job (CHTC builds fail as batch jobs with "FATAL: no such file or directory"; manip's finding).
-# Start detached from the login: bash start_build.sh (from ~/rtos-rnd). Progress: /staging/s/$ENV(USER)/rtos/rnd_build_log.txt
-log = build.log.condor
-transfer_input_files = rnd_gs.def, build_in_job.sh
+# Batch build of rnd_gs.sif on a CHTC build node (no GPU). From ~/rtos-rnd: condor_submit build.sub
+universe = vanilla
+executable = build.sh
+transfer_input_files = post.sh
 +IsBuildJob = true
 requirements = (HasCHTCStaging == true)
-request_cpus = 12
-request_memory = 32GB
-request_disk = 60GB
+request_cpus = 16
+request_memory = 48GB
+request_disk = 80GB
+log = build.log.condor
+output = build.out
+error = build.err
+transfer_output_files = build.log, out
 queue

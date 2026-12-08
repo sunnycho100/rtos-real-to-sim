@@ -1,2 +1,0 @@
-bash build_in_job.sh > /staging/s/$(id -un)/rtos/rnd_build_log.txt 2>&1; echo BUILD_RC=$? >> /staging/s/$(id -un)/rtos/rnd_build_log.txt
-exit

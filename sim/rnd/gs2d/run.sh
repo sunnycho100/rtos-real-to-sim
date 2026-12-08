@@ -4,15 +4,24 @@
 # 1 cm TSDF, scores geometry with the ETH3D evaluator and appearance with the sealed compare_eval scores().
 # Output: RUN_ID.tar.gz (metrics.json, evidence/, logs, eval txt).
 set -x
+export PATH=/opt/gs/bin:/usr/local/bin:$PATH ETH3D_EVAL=/opt/eth3d/ETH3DMultiViewEvaluation GSPLAT_EXAMPLES=/opt/gsplat/examples UV_PYTHON_INSTALL_DIR=/opt/uv-python  # the image has no %environment (sandbox build)
 ID=$1; N=$2; shift 2; K=$((N-1)); S=$PWD
 export HF_HOME=$S/hf PYTHONUNBUFFERED=1
 nvidia-smi --query-gpu=name,memory.total --format=csv
-mkdir -p eth3d && cd eth3d
-for f in delivery_area_dslr_undistorted.7z delivery_area_dslr_scan_eval.7z; do wget -q https://www.eth3d.net/data/$f && 7z x -y $f > /dev/null && rm $f; done
+mkdir -p eth3d && cd eth3d  # skipped when the data is already there (d3_docker.sh prep mounts it)
+[ -d delivery_area/images ] || for f in delivery_area_dslr_undistorted.7z delivery_area_dslr_scan_eval.7z; do wget -q https://www.eth3d.net/data/$f && 7z x -y $f > /dev/null && rm $f; done
+cd $S
 D=$S/eth3d/delivery_area; G=$S/gs_da; W=$S/$ID
 mkdir -p $G/sparse $W $G/images_3_png/dslr_images_undistorted
 ln -s $D/dslr_calibration_undistorted $G/sparse/0; ln -s $D/images $G/images
+# the Parser insists on images_3; pointing it at the JPEGs makes it resize the originals into images_3_png (frozen gs2d_run.sh did the same)
+ln -s $D/images $G/images_3
+# gsplat 512d366 wants the official COLMAP bindings (pycolmap>=3.10); images built before this fix carry the old
+# rmbrualla fork, which fails on numpy 2 (np.uint64(-1)). The official wheel is self-contained.
+uv pip install -q --no-deps --target $S/pylib "pycolmap>=3.10.0" && export PYTHONPATH=$S/pylib:${PYTHONPATH:-}
+python -c "import pycolmap; print('pycolmap', pycolmap.__version__)"
 cp -r $GSPLAT_EXAMPLES $S/ex && python $S/patch_trainer.py $S/ex
+uv pip freeze --python /opt/gs/bin/python 2>/dev/null > $W/pip_freeze.txt; sha256sum $W/pip_freeze.txt | cut -c1-16 > $W/pip_freeze.sha
 cd $S/ex
 t=$(date +%s)
 python simple_trainer_2dgs_prior.py --data_dir $G --data_factor 3 --result_dir $W --no-normalize_world_space \
@@ -24,4 +33,4 @@ $ETH3D_EVAL --reconstruction_ply_path $W/mesh_points.ply --ground_truth_mlp_path
   --tolerances 0.02,0.05 > $W/eval_mesh_points.txt 2>&1; tail -4 $W/eval_mesh_points.txt
 python $S/score.py $W $ID $S > $W/score.log 2>&1; cat $W/score.log
 cd $S && tar czf $ID.tar.gz $ID/metrics.json $ID/evidence $ID/*.log $ID/eval_mesh_points.txt $ID/depth_selfcheck.json \
-  $ID/train_seconds.txt $ID/cfg.json $ID/stats $ID/prior_check.json 2>/dev/null; ls -la $ID.tar.gz
+  $ID/train_seconds.txt $ID/cfg.json $ID/stats $ID/prior_check.json $ID/pip_freeze.* 2>/dev/null; ls -la $ID.tar.gz

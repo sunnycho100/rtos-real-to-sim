@@ -1,0 +1,36 @@
+{
+ "observed": {
+  "ippo_steps_to_0p1": 2080.0,
+  "mappo_final_dist_goal": 0.09106287856896718,
+  "ippo_final_dist_goal": 0.021504184541602932,
+  "final_dist_delta_mappo_minus_ippo": 0.06955869402736425,
+  "mappo_env_steps_per_s": 57020.59009745195,
+  "ippo_env_steps_per_s": 63852.805092932795,
+  "peak_vram_gb": 6.3359375
+ },
+ "prediction_error": {
+  "ippo_steps_to_0p1": -20.0,
+  "final_dist_delta_mappo_minus_ippo": 0.06955869402736425
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-07-mappo-ippo-speed/evidence/learning_curves.png",
+   "sha256": "3ed73d909e56d20114191a47156454f68b157cbb219123a52685a4b0a8f5e92e",
+   "what": "dist_goal and mean episode reward against timestep for the 4 runs; IPPO (dashed) crosses 0.1 m near 2000, MAPPO (solid) stalls near 0.18 m"
+  },
+  {
+   "path": "experiments/rnd/20261208-07-mappo-ippo-speed/evidence/attempts.log",
+   "sha256": "02d2f4056bce4d5f9f1d9721afe86af29a27468b1659157bde815d259f7e291e",
+   "what": "per-arm attempts: MAPPO seed 42 crashed at Kit start once (exit 139), the retry ran"
+  }
+ ],
+ "chtc_cluster": 9321209,
+ "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "The hypothesis is falsified: MAPPO was slower, not faster. steps_ratio_mappo_over_ippo is undefined (metrics.json null) because MAPPO seed 42 never brought the 3-point mean under 0.1 m within 4000 timesteps; seed 43 crossed at 3200 against IPPO's 2000 and 2160 (per-run values in metrics.json runs). IPPO landed inside its predicted range; the final-distance delta landed far outside (prediction 0.0, high 0.010). Plausible mechanism, not tested: the centralised critic's value targets stay poor while both hands' joint reward is near zero, so MAPPO's policy gradient is noisier early; Isaac Lab's default schedule (36000 timesteps) is 9 times this budget, so MAPPO may still converge given time. The Kit start crash recurred once and the retry cleared it. The play video failed: the image has no moviepy (gymnasium RecordVideo), so the hand-off condition (a video of a completed handover) is not met; card 20261208-08 records an IPPO rollout and carries the hand-off. Recommendation for fleet: IPPO.",
+ "handoff": null
+}

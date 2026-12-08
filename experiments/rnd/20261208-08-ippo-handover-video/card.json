@@ -1,0 +1,21 @@
+{
+ "id": "20261208-08-ippo-handover-video",
+ "division": "rnd", "date": "2026-12-08", "kind": "probe", "source_card": "20261208-07-mappo-ippo-speed",
+ "requested_by": "fleet (D45): trained coordination; card 07 recommends IPPO but had no rollout video",
+ "hypothesis": "The IPPO handover policy from card 07's recipe reproduces (same seed, same budget) and its rollout shows one hand passing the object to the other, because card 07's IPPO runs brought the mean object-to-goal distance to about 0.02 m, well under the 0.1 m success distance.",
+ "change": "Card 07's IPPO seed 42 arm alone, plus a rendered play rollout with moviepy available (card 07's play step failed for lack of it).",
+ "baseline": {"card": "20261208-07-mappo-ippo-speed", "ippo_seed42_steps_to_0p1": 2000, "ippo_final_dist_goal": 0.0215},
+ "alternatives": "MAPPO, run head to head in card 07 (slower: 1 of 2 seeds crossed 0.1 m in budget).",
+ "metric": {"name": "ippo_final_dist_goal", "also": ["ippo_steps_to_0p1", "ippo_env_steps_per_s", "videos"],
+   "definition": "As card 07 (summarize_speed.py): final_dist_goal = mean of the last 3 logged Info / dist_goal points; steps_to_0p1 = first timestep with the 3-point running mean under 0.1 m.",
+   "script": "sim/rnd/mappo/summarize_speed.py", "command": "condor_submit job_mappo.sub ID=20261208-08-ippo-handover-video IT=250 TO=240 SEEDS=42 ARMS=IPPO",
+   "scene": "Isaac-Shadow-Hand-Over-Direct-v0, 2048 envs; play with 4 envs, 300 steps", "split": "training curve plus one rollout", "n_trials": 1, "seeds": [42]},
+ "predicted": {"value": 0.021, "low": 0.012, "high": 0.035,
+   "ippo_steps_to_0p1": {"value": 2000, "low": 1600, "high": 2600},
+   "behaviour": "In the rollout video the throwing hand lifts and tosses the object, the catching hand closes on it and holds it near the goal pose, in at least 3 of the 4 environments."},
+ "decision_rule": "Hand IPPO on Isaac Lab to fleet as the trained-coordination scaffold if a blind video judge, given a contact sheet of the rollout and asked whether the object goes from one hand into the other and stays there, says yes for at least one environment; otherwise drop and report.",
+ "budget": {"gpu_minutes": 8, "where": "chtc"},
+ "license": {"isaac_lab": "BSD-3-Clause", "skrl": "MIT", "moviepy": "MIT", "isaac_sim_source": "Apache-2.0"},
+ "tools": {"isaac_sim_kit_and_assets": "NVIDIA Isaac Sim materials license; a tool we run, allowed by D44"},
+ "sealed_sha256": {}
+}

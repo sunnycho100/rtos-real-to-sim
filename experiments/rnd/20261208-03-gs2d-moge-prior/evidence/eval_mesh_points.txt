@@ -1,0 +1,9 @@
+Loading reconstruction: /w/run/20261208-03-gs2d-moge-prior/mesh_points.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan1.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.224087 0.4332
+Accuracies: 0.172429 0.320908
+F1-scores: 0.194893 0.368694

@@ -1,0 +1,36 @@
+{
+ "observed": {
+  "f1_5cm": 0.119158,
+  "f1_2cm": 0.0530983,
+  "accuracy_5cm": 0.0879764,
+  "completeness_5cm": 0.184578,
+  "psnr": 20.25711949666341,
+  "lpips_alex": 0.3776886413494746,
+  "train_seconds": 546.0
+ },
+ "prediction_error": {
+  "f1_5cm": -0.330842,
+  "f1_2cm": -0.14690170000000002,
+  "psnr": -0.7428805033365897
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-02-gs2d-reset-off/evidence/heldout_sheet.jpg",
+   "sha256": "9877daa662c70b4cd29c949416e41ce18231068a48b1e2908c57792c062b47b0",
+   "what": "6 held-out views: real | 2DGS render | median depth (0 to 12 m, turbo); large near-camera floaters (dark blue) cover floor and walls in most views"
+  },
+  {
+   "path": "experiments/rnd/20261208-02-gs2d-reset-off/evidence/eval_mesh_points.txt",
+   "sha256": "71f86039aac876c324d62c775cad797ebb877ab60033b0d8b606e5a8804ddff8",
+   "what": "ETH3D multi-view evaluator output for the TSDF mesh vertices (float32 xyz)"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Geometry falsified: F1 at 5 cm 0.119 against a predicted 0.45 (low 0.30), below even 3DGRUT's 0.16; accuracy 0.088 and completeness 0.185 at 5 cm. Appearance landed in range: PSNR 20.26 (predicted 21.0, 19.5 to 22.5), LPIPS 0.378. The depth self-check passes (median depth over SfM z 0.986 centre, 0.988 edge), so the convention is right; at 1/3 resolution a 1.4% depth bias alone is 7 to 20 cm at this scene's distances. The held-out sheet shows the bigger cause: near-camera floaters in most views. With the opacity reset off (the fix for the step-3000 collapse) nothing prunes them. A 100-step smoke mesh from the same pipeline scored F1 0.142 at 5 cm (not in metrics.json), which fits floaters growing with densification. Kept as the D3 baseline per the decision rule (run complete, self-check passed). Next round on this failure: floater control without the opacity reset (MCMC densification with opacity regularization, or periodic low-opacity pruning) beside the MoGe-2 prior of card 03.",
+ "handoff": null
+}

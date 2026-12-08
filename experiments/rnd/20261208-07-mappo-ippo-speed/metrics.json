@@ -1,0 +1,67 @@
+{
+ "run_id": "20261208-07-mappo-ippo-speed",
+ "script": "sim/rnd/mappo/summarize_speed.py",
+ "scene": "Isaac-Shadow-Hand-Over-Direct-v0",
+ "split": "training curves, 2048 envs",
+ "num_envs": 2048,
+ "threshold_m": 0.1,
+ "runs": {
+  "IPPO_42": {
+   "steps_to_0p1": 2000,
+   "final_dist_goal": 0.020314911380410194,
+   "first_dist_goal": 0.28813788294792175,
+   "final_reward": 1379.3480224609375,
+   "last_timestep": 4000,
+   "env_steps_per_s": 63013.94782708678
+  },
+  "IPPO_43": {
+   "steps_to_0p1": 2160,
+   "final_dist_goal": 0.022693457702795666,
+   "first_dist_goal": 0.28630781173706055,
+   "final_reward": 1382.331787109375,
+   "last_timestep": 4000,
+   "env_steps_per_s": 64691.66235877881
+  },
+  "MAPPO_42": {
+   "steps_to_0p1": null,
+   "final_dist_goal": 0.1343469868103663,
+   "first_dist_goal": 0.2858055531978607,
+   "final_reward": 76.16815439860027,
+   "last_timestep": 4000,
+   "env_steps_per_s": 58018.2333589729
+  },
+  "MAPPO_43": {
+   "steps_to_0p1": 3200,
+   "final_dist_goal": 0.047778770327568054,
+   "first_dist_goal": 0.28873249888420105,
+   "final_reward": 570.5740152994791,
+   "last_timestep": 4000,
+   "env_steps_per_s": 56022.946835931005
+  }
+ },
+ "seeds": [
+  42,
+  43
+ ],
+ "n_trials": 4,
+ "mappo_n_runs": 2,
+ "mappo_steps_to_0p1": null,
+ "mappo_final_dist_goal": 0.09106287856896718,
+ "mappo_env_steps_per_s": 57020.59009745195,
+ "ippo_n_runs": 2,
+ "ippo_steps_to_0p1": 2080.0,
+ "ippo_final_dist_goal": 0.021504184541602932,
+ "ippo_env_steps_per_s": 63852.805092932795,
+ "final_dist_delta_mappo_minus_ippo": 0.06955869402736425,
+ "peak_vram_gb": 6.3359375,
+ "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+ "videos": [],
+ "attempts": [
+  "MAPPO 42 try 1 exit 139",
+  "MAPPO 42 try 2 exit 0",
+  "IPPO 42 try 1 exit 0",
+  "MAPPO 43 try 1 exit 0",
+  "IPPO 43 try 1 exit 0",
+  ""
+ ]
+}

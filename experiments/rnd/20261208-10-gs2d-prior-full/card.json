@@ -1,0 +1,79 @@
+{
+ "id": "20261208-10-gs2d-prior-full",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-03-gs2d-moge-prior",
+ "milestone": "D3 (full run)",
+ "hypothesis": "At full length (30k steps) the MoGe-2 prior keeps 2DGS free of floaters while photometric detail keeps improving, so geometry and appearance both rise over the 7k probe, but monocular depth limits the surface accuracy to well under the critic's F1 0.75 at 5 cm, because MoGe-2's own depth error at 5 to 15 m is several centimetres.",
+ "change": "30000 steps instead of 7000, with the prior (card 03's configuration); the alternative, the same 2DGS without the prior, runs head to head at the same length.",
+ "baseline": {
+  "card": "20261208-03-gs2d-moge-prior",
+  "f1_5cm_7k": 0.368694,
+  "psnr_7k": 21.996796,
+  "lpips_7k": 0.281763,
+  "note": "Critic's bar set in advance: F1 at 5 cm at least 0.75 and PSNR within 1 dB of 3DGRUT. Reference numbers: PatchMatch mesh F1 0.56 at 5 cm; 3DGRUT PSNR 23.0 and LPIPS 0.36 from render.py (not the sealed scorer; recon R2 re-scores it)."
+ },
+ "alternatives": "gsplat 2DGS without the prior at 30k steps, head to head in this card. 3DGRUT (recon's product splat) is compared through recon's R2 numbers, not run here. Geometry-Grounded GS (NC) stays the internal upper bound in docs/research/alternatives.md.",
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "prior_psnr",
+   "prior_lpips_alex",
+   "prior_f1_2cm",
+   "noprior_f1_5cm",
+   "noprior_psnr",
+   "delta_f1_5cm_prior_minus_noprior"
+  ],
+  "definition": "Geometry: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5). Appearance: scores() from the sealed compare_eval.py on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py per arm, combined by sim/rnd/gs2d/merge_arms.py",
+  "command": "condor_submit job.sub ID=20261208-10-prior STEPS=30000 FLAGS='<card 03 flags>'; same with ID=20261208-10-noprior and card 02 flags; python merge_arms.py",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 2,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.45,
+  "low": 0.36,
+  "high": 0.6,
+  "prior_psnr": {
+   "value": 23.0,
+   "low": 22.0,
+   "high": 24.0
+  },
+  "prior_lpips_alex": {
+   "value": 0.24,
+   "low": 0.18,
+   "high": 0.3
+  },
+  "noprior_f1_5cm": {
+   "value": 0.13,
+   "low": 0.08,
+   "high": 0.2
+  },
+  "behaviour": "Held-out renders of the prior arm look sharp, with clean depth ramps; the no-prior arm still shows near-camera floaters."
+ },
+ "decision_rule": "Pass the critic's fair test only if the prior arm's F1 at 5 cm is at least 0.75 and its PSNR is within 1 dB of 3DGRUT's sealed-scorer PSNR (recon R2); then recommend 2DGS plus the prior as one representation for looks and contact. Otherwise keep the hybrid (3DGRUT for looks, PatchMatch plus TSDF for contact) and recommend the prior only as a splat loss.",
+ "budget": {
+  "gpu_minutes": 120,
+  "where": "chtc",
+  "note": "two 30k-step arms, about 45 to 60 min each on an L40S class GPU"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge2_code": "MIT",
+  "moge-2-vitl-normal_weights": "MIT",
+  "utils3d": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "flags_prior": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss",
+ "flags_noprior": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000"
+}

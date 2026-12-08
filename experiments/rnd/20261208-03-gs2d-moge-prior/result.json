@@ -1,0 +1,53 @@
+{
+ "observed": {
+  "f1_5cm": 0.368694,
+  "f1_2cm": 0.194893,
+  "accuracy_5cm": 0.320908,
+  "completeness_5cm": 0.4332,
+  "psnr": 21.996796290079754,
+  "lpips_alex": 0.2817630072434743,
+  "train_seconds": 608.0
+ },
+ "prediction_error": {
+  "f1_5cm": -0.18130600000000002,
+  "delta_f1_5cm_vs_card02": 0.14953600000000003,
+  "psnr": 1.196796290079753
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-03-gs2d-moge-prior/evidence/heldout_sheet.jpg",
+   "sha256": "2b984b22f6ec3d7024674bf73feae54c04cfabde48ba7269c18bef10c57df191",
+   "what": "6 held-out views: real | render | median depth; the near-camera floaters of card 02 are gone, floors and walls are smooth depth ramps"
+  },
+  {
+   "path": "experiments/rnd/20261208-03-gs2d-moge-prior/evidence/eval_mesh_points.txt",
+   "sha256": "7116f0f56dd364fd7ae958264932a0228f87a39806b69bd9f64ee24e632f2c1a",
+   "what": "ETH3D evaluator output for the TSDF mesh vertices"
+  },
+  {
+   "path": "experiments/rnd/20261208-02-gs2d-reset-off/evidence/heldout_sheet.jpg",
+   "sha256": "9877daa662c70b4cd29c949416e41ce18231068a48b1e2908c57792c062b47b0",
+   "what": "the baseline (card 02) on the same views, for side-by-side reading"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "The direction held and the size was mispredicted both ways: F1 at 5 cm 0.369 is under the predicted low (0.40), but the gain over card 02 (0.119) is above the predicted delta high (0.18); PSNR rose to 22.00 from 20.26 where a small drop was expected, LPIPS fell to 0.282 from 0.378. Verdict falsified because the headline number left its range. Decision keep by the rule (F1 at least card 02 plus 0.05, PSNR not down by 1 dB). Mechanism visible in the held-out sheet: the depth prior penalises surfels in front of the true surface, so the near-camera floaters that the reset-off baseline kept never form. Prior self-check: MoGe-2 normals agree with normals from the MoGe-2 depth at median |cos| 0.996, scale to SfM median 0.979. The critic's full-run bar (F1 at 5 cm 0.75, PSNR within 1 dB of 3DGRUT) is still far off; the full D3 run (30k steps, with the prior) is next. The prior losses themselves are handed to recon for its splat (11-26 plan Task 5).",
+ "handoff": {
+  "to": "recon",
+  "ask": "Add MoGe-2 depth and normal prior losses (edge-aware log-L1 on metric MoGe-2 depth scaled to the SfM points, and 1 - |cos| on MoGe-2 normals; sim/rnd/gs2d/patch_trainer.py shows both, weights 0.2 and 0.1) to the delivery_area splat training, as the depth and normal loss of the 11-26 plan Task 5, and score splat against collider with splat_vs_collider.py.",
+  "predicted_for_division": {
+   "metric": "splat_collider_gt10cm_share",
+   "value": 0.35,
+   "low": 0.2,
+   "high": 0.55,
+   "baseline": 0.69,
+   "note": "from the 2DGS probe: floaters gone and F1 at 5 cm up 3x; 3DGRUT is a different primitive, so the range is wide"
+  },
+  "license": "MIT (MoGe code and moge-2-vitl-normal weights)"
+ }
+}
