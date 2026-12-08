@@ -1,6 +1,6 @@
 #!/bin/zsh
 # One RTOS agent on the Mac mini: a fresh headless Claude run per task, in its own worktree.
-#   start:  ssh macmini 'cd ~/jobs/rtos/repo && nohup caffeinate -i zsh harness/mini_loop.sh AGENT > ~/jobs/rtos/AGENT.log 2>&1 &'
+#   start:  ssh macmini 'cp ~/jobs/rtos/repo/harness/mini_loop.sh ~/jobs/rtos/bin/ && nohup caffeinate -i zsh ~/jobs/rtos/bin/mini_loop.sh AGENT > ~/jobs/rtos/AGENT.log 2>&1 &'
 #   stop:   ssh macmini 'touch ~/jobs/rtos/STOP.AGENT'     (or ~/jobs/rtos/STOP for all)
 # Permission: auto mode (no prompts; the classifier still blocks destructive actions), cleared by Sunghwan 2026-12-08.
 # Tasks from the lead: ~/jobs/rtos/inbox/AGENT/*.md, oldest first (harness/mini_task.sh writes them).
