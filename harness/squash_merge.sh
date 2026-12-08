@@ -10,7 +10,7 @@ trap 'git worktree remove --force "$T"' EXIT
 ids=""
 for d in "$T"/experiments/*/2*/; do
   id=$(basename "$d")
-  git diff --quiet main "$B" -- "experiments/$(basename "$(dirname "$d")")/$id" && continue  # unchanged from main (new results on an old card still get checked)
+  git diff --quiet main..."$B" -- "experiments/$(basename "$(dirname "$d")")/$id" && continue  # unchanged on the branch since it left main (new results on an old card still get checked)
   (cd "$T" && python3 harness/check.py card "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "card fails on $B: $id"; exit 1; }
   # a run must pass only if it is kept; a dropped run (e.g. judge disagreement) merges as an honest record
   keep=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('decision',''))" "$d/result.json" 2>/dev/null || true)   # a locked card not yet run has no result.json
