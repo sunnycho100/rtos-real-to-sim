@@ -5,14 +5,14 @@
 # records the verified card ids in harness/locks.txt, then commits the squash. Push stays a separate step.
 set -e
 B=$1; SUBJ=$2; BODY=${3:-}
-T=$(mktemp -d)/wt; git worktree add -q --detach "$T" "$B"
+T=$(cd "$(mktemp -d)" && pwd -P)/wt; git worktree add -q --detach "$T" "$B"   # pwd -P: macOS /var is a link to /private/var
 trap 'git worktree remove --force "$T"' EXIT
 ids=""
 for d in "$T"/experiments/*/2*/; do
   id=$(basename "$d")
   git cat-file -e "main:experiments/$(basename "$(dirname "$d")")/$id/card.json" 2>/dev/null && continue  # already on main
-  (cd "$T" && python3 harness/check.py card "$d" >/dev/null) || { echo "card fails on $B: $id"; exit 1; }
-  [ ! -f "$d/trials.jsonl" ] || (cd "$T" && python3 harness/check.py run "$d" >/dev/null) || { echo "run fails on $B: $id"; exit 1; }
+  (cd "$T" && python3 harness/check.py card "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "card fails on $B: $id"; exit 1; }
+  [ ! -f "$d/trials.jsonl" ] || (cd "$T" && python3 harness/check.py run "experiments/$(basename "$(dirname "$d")")/$id" >/dev/null) || { echo "run fails on $B: $id"; exit 1; }
   ids="$ids $id"
 done
 for r in "$T"/reports/divisions/*.md; do (cd "$T" && python3 harness/check.py report "$r" >/dev/null) || { echo "report fails: $r"; exit 1; }; done
