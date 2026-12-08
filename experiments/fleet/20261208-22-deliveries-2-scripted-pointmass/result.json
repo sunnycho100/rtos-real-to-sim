@@ -1,0 +1,79 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 513.0692,
+  "throughput_per_robot": 256.5346,
+  "min_separation_m": 0.799,
+  "collisions": 0,
+  "near_misses": 4,
+  "falls": 0,
+  "idle_share": 0.1964,
+  "mean_end_s": 42.1,
+  "judge_agree": 10
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": -1.9308,
+  "success_rate": 0.0,
+  "min_separation_m": -0.001,
+  "collisions": 0
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "summary": "Scripted nearest-first in the point-mass abstraction finishes all six deliveries on 10 of 10 sealed seeds at 513.0692 per hour (mean end 42.1 s), closest approach 0.799 m, no contact, 4 near misses (inside 0.95 m); the blind judge agrees on 10 of 10. It is the scripted arm for card 23. The same job with legged robots in Isaac Sim (card 18) runs at 345.3729 per hour, so the point masses are about 1.5 times faster: turning, gait and the arc-turn rule are what the abstraction leaves out.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_00_sheet.jpg",
+   "sha256": "1b41995614c2343df76c01ad35eaf5afe62c76513235be3af06b60a7f246ebf0",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_01_sheet.jpg",
+   "sha256": "47fb69c4d085369fa6afee7dc63fa59121048d7dfe20a18ea2cd6816edeb76fa",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_02_sheet.jpg",
+   "sha256": "b71385d6164dbeb3974aeac9b308076fbf6a7a0386666982236b3bcecc15d16c",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_03_sheet.jpg",
+   "sha256": "d7ac26707e86a2d94e35fbb71677c72f33d4b2e935062b3701ab02501cfbe925",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_04_sheet.jpg",
+   "sha256": "14faeb757cb1002b2b1a77b52353f2056aefde016b76bcd4baf1024f2abf03f4",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_05_sheet.jpg",
+   "sha256": "e57e704222b62ef45eb4e03afafda1ef94f7b3e61d0f0bea3794195a63e25f83",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_06_sheet.jpg",
+   "sha256": "56fd9791439242943914b36c37cd78590ec4ff765b8ec3e26fb04fa54ed59c53",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_07_sheet.jpg",
+   "sha256": "fcd661093a66915d8433124897c6c4f496dae4acc0f09e2e49182721d9b3eed3",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_08_sheet.jpg",
+   "sha256": "c3c8c1df3de732cae688e6fb6669436349c10d770cbab94fd48943a36e49179e",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-22-deliveries-2-scripted-pointmass/evidence/seed_09_sheet.jpg",
+   "sha256": "f09b5665aedadb3dd6419bb0487726eac52ec0802dc00dc83a5a23243b66eb04",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-22-deliveries-2-scripted-pointmass/seed_02.mp4",
+   "what": "video of the closest pass (seed 02, 0.799 m)"
+  }
+ ]
+}

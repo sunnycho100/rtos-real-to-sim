@@ -1,0 +1,63 @@
+{
+ "id": "20261208-13-isaac-pi05-beside",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-10-isaac-t1-yawgrasp-r2",
+ "hypothesis": "pi0.5 (LIBERO fine-tune, openpi policy server, JAX) and Isaac Sim 6.0.1 with the T1 Franka scene and two RTX cameras run together on one CHTC GPU, the policy closing the loop over a localhost websocket: peak GPU memory of both processes together stays under 20 GB, so a 24 GB L4 is enough for one VLA beside Isaac Sim, and the loop runs end to end on 5 episodes. Task success is expected near 0: LIBERO's cameras, 0.05 m action scale and prompts differ from this scene.",
+ "change": "policy: pi0.5 LIBERO actions (delta end-effector position, gripper sign) applied to the Isaac Franka through set_end_effector_pose every third physics update, replanning every 5 actions, against card 10's scripted yaw grasp in the same scene, seeds and sealed predicates",
+ "baseline": {
+  "card": "20261208-10-isaac-t1-yawgrasp-r2",
+  "success_rate": 0.95,
+  "note": "Isaac alone, scripted: 44.69 updates/s, 3800 MiB peak; pi0.5 alone (card 02): 8650 MiB peak, 88.6 ms per call on an L40S"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "bash submit_isaac.sh isaac_vla.sub run=20261208-13-isaac-pi05-beside seeds=0-4 ckpt=pi05_libero",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 5,
+  "seeds": [
+   0,
+   4
+  ]
+ },
+ "predicted": {
+  "value": 0.0,
+  "low": 0.0,
+  "high": 0.2,
+  "behaviour": "the arm moves in small steps under the policy, drifts or hovers near the cube without a stable grasp; the loop does not crash and every seed runs to its time limit",
+  "peak_vram_total_mib": {
+   "value": 12500,
+   "low": 10000,
+   "high": 18000
+  },
+  "policy_latency_ms_mean": {
+   "value": 110,
+   "low": 80,
+   "high": 200,
+   "note": "per call after the first (the first call includes JIT compile and is reported as policy_first_call_ms)"
+  },
+  "sim_updates_per_s": {
+   "value": 25,
+   "low": 10,
+   "high": 45
+  }
+ },
+ "decision_rule": "if all 5 seeds run end to end and peak_vram_total_mib is at most 20000 (4 GB headroom under 24 GB), report that an L4 is enough for pi0.5 beside Isaac Sim with two RTX cameras, and M6 runs the twin VLA eval this way on one GPU; if peak exceeds 20000, an L40S-class 48 GB card is required for the co-located setup; if the loop crashes, the co-location plan is not ready and the cause is the next card. Success rate is reported, not judged against.",
+ "budget": {
+  "gpu_minutes": 45,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal",
+  "openpi_code": "Apache-2.0",
+  "pi05_libero_weights": "NC-internal"
+ },
+ "license_note": "Isaac Sim is a tool we run, not code we ship. pi0.5 weights are under the Gemma Terms of Use (R&D audit D1): benchmark-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

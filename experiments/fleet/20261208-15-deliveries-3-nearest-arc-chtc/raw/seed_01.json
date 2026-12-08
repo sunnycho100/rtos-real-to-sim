@@ -1,0 +1,70 @@
+{
+ "seed": 1,
+ "backend": "isaac",
+ "allocation": "nearest",
+ "commit": "2a05ab5",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.6064535125899235,
+   "y": 2.9151391088977805,
+   "yaw": -2.550219387664401
+  },
+  {
+   "body": "go2_1",
+   "kind": "go2",
+   "x": -8.745405165858827,
+   "y": 0.6635494356031456,
+   "yaw": 0.09540892934711437
+  },
+  {
+   "body": "h1_2",
+   "kind": "h1",
+   "x": -4.131689221853868,
+   "y": -0.21724025908925162,
+   "yaw": 2.70511851083328
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 1
+  },
+  {
+   "t": 0.0,
+   "robot": 2,
+   "task": 2
+  },
+  {
+   "t": 15.5,
+   "robot": 0,
+   "task": 3
+  },
+  {
+   "t": 24.52,
+   "robot": 1,
+   "task": 4
+  },
+  {
+   "t": 30.92,
+   "robot": 2,
+   "task": 5
+  }
+ ],
+ "stalls": [],
+ "steps": 3194,
+ "sim_seconds": 63.86,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-15-deliveries-3-nearest-arc-chtc/seed_01.mp4",
+ "sheet": "experiments/fleet/20261208-15-deliveries-3-nearest-arc-chtc/evidence/seed_01_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-15-deliveries-3-nearest-arc-chtc/seed_01_traj.csv",
+ "video_top": "$RTOS_ARTIFACTS/evidence/20261208-15-deliveries-3-nearest-arc-chtc/seed_01_top.mp4",
+ "sheet_top": "experiments/fleet/20261208-15-deliveries-3-nearest-arc-chtc/evidence/seed_01_top_sheet.jpg"
+}

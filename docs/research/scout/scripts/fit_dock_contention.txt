@@ -1,0 +1,12 @@
+extra 0.0 s: vh 0.62 vg 0.65 -> end12 63.0 (meas 62.5) end14 75.4 (meas 75.7) rms 0.39 s
+extra 1.0 s: vh 0.70 vg 0.80 -> end12 64.3 (meas 62.5) end14 73.7 (meas 75.7) rms 1.89 s
+extra 2.0 s: vh 0.78 vg 1.00 -> end12 66.3 (meas 62.5) end14 72.9 (meas 75.7) rms 3.29 s
+extra 3.0 s: vh 0.78 vg 1.00 -> end12 72.3 (meas 62.5) end14 78.9 (meas 75.7) rms 7.27 s
+extra 4.0 s: vh 0.78 vg 1.00 -> end12 78.3 (meas 62.5) end14 84.9 (meas 75.7) rms 12.91 s
+
+best extra 0.0 s, H1 0.62, Go2 0.65; 10 seeds:
+N=1 nearest  end 100.2 [100.0, 100.4]  215/h sep 9.00
+N=2 nearest  end  63.0 [62.2, 63.9]  343/h sep 1.15
+N=2 auction  end  75.5 [75.2, 75.7]  286/h sep 1.11
+N=3 nearest  end  61.4 [60.6, 62.3]  352/h sep 1.15
+N=3 auction  end  64.3 [63.4, 65.1]  336/h sep 0.88

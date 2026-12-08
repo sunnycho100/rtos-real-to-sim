@@ -1,0 +1,77 @@
+{
+ "id": "20261208-22-deliveries-2-scripted-pointmass",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Scripted nearest-first in the point-mass abstraction (head straight for the next stop at top speed, wait for a dock the other robot holds, Go2 sidesteps right of an H1 ahead within 1.2 m) finishes all six deliveries on every sealed seed without contact, at about 515 deliveries per hour, so it is a fair scripted baseline for the trained policy on identical seeds in card 23.",
+ "change": "New abstraction: the grid_deliveries job (first two robots, sealed seeds and start jitter) as two point masses with the scripted controller in sim/fleet/marl/delivery_env.py, exported in run_fleet's raw and trajectory format and scored by the sealed score_fleet.py.",
+ "baseline": {
+  "card": "20261208-18-deliveries-2-arcturn-overhead-chtc",
+  "note": "same job with legged H1 + Go2 in Isaac Sim (different dynamics, not a like-for-like comparison)",
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 345.3729
+ },
+ "alternatives": "The trained policy on the same seeds and in the same abstraction is card 23; this card only measures the scripted arm.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "min_separation_m",
+   "collisions",
+   "near_misses"
+  ],
+  "script": "sim/fleet/score_fleet.py",
+  "command": "python sim/fleet/marl/train.py export experiments/fleet/20261208-22-deliveries-2-scripted-pointmass scripted --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-22-deliveries-2-scripted-pointmass --scenario sim/fleet/scenarios/grid_deliveries.json (Mac mini); sheets by sim/fleet/sheets_on_mini.sh",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "pointmass (sim/fleet/marl/delivery_env.py: two holonomic discs, H1 radius 0.3 m at up to 0.6 m/s and Go2 radius 0.35 m at up to 0.8 m/s, 5 Hz velocity actions, run_fleet's task rules: dock holds one robot, 3 s load, 1 s drop, tasks handed out in order; torch, Isaac Lab DirectMARLEnv interface, no physics engine). Rows written at 50 Hz along the straight segments the discs move on; top-down video from run_fleet's TopDown; Mac mini CPU"
+ },
+ "predicted": {
+  "value": 515,
+  "low": 500,
+  "high": 530,
+  "success_rate": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "min_separation_m": {
+   "value": 0.8,
+   "low": 0.7,
+   "high": 0.95
+  },
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 0
+  },
+  "basis": "a dev run of the same export on seeds 0 to 2 while building the env gave 513.2 per hour, 3 of 3, closest approach 0.799 m",
+  "behaviour": "The two discs alternate at the dock; the Go2 waits short of the dock while the H1 loads and steps aside when they meet."
+ },
+ "decision_rule": "keep as the scripted arm for card 23 if success_rate is 1.0 with no collisions; else fix the scripted rules in a new card before card 23 is scored",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "mac mini cpu"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

@@ -109,8 +109,12 @@ def add_to_stage(stage, twin, root="/World/twin"):
     xf.AddTransformOp().Set(Gf.Matrix4d(*twin["_T"].T.flatten().tolist()))  # USD row vectors
     app = stage.DefinePrim(f"{root}/appearance")
     app.GetReferences().AddReference(twin["appearance"]["_path"])
-    if twin["appearance"]["kind"] == "nurec_usdz":  # collider packed in the USDZ as /World/mesh (defaultPrim /World)
-        mesh_prim = stage.GetPrimAtPath(f"{root}/appearance/mesh")
+    if twin["appearance"]["kind"] == "nurec_usdz":  # collider packed in the USDZ: the first Mesh at or under a prim named mesh
+        from pxr import Usd  # (delivery_area v0 nests it at /World/gauss/mesh, ws30 at /World/mesh)
+        mesh_prim = next((p for p in Usd.PrimRange(stage.GetPrimAtPath(f"{root}/appearance"))
+                          if p.IsA(UsdGeom.Mesh) and "/mesh" in str(p.GetPath())), None)
+        if mesh_prim is None:
+            raise ValueError(f"no collider Mesh under a prim named mesh in {twin['appearance']['_path']}")
     else:
         v, f = read_ply(twin["collider"]["_path"])
         mesh = UsdGeom.Mesh.Define(stage, f"{root}/mesh")

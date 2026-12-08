@@ -1,0 +1,57 @@
+{
+ "observed": {
+  "f1_5cm": 0.353994,
+  "f1_2cm": 0.174756,
+  "accuracy_5cm": 0.34272,
+  "completeness_5cm": 0.366035,
+  "psnr": 18.190001169840496,
+  "psnr_hit": 22.825742721557617,
+  "coverage": 0.8467363150785093,
+  "lpips_alex": 0.3763971080382665,
+  "train_seconds": 542.0
+ },
+ "prediction_error": {
+  "f1_5cm": 0.02399399999999996,
+  "psnr": -3.6099988301595047,
+  "delta_f1_5cm_vs_card03": 0.025299999999999954
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-12-gs2d-da3-prior/evidence/heldout_sheet.jpg",
+   "sha256": "f8b4c6de0bcfe9b7cf5254d20021fb2080dc6339902815d6f018f3e096d514fd",
+   "what": "6 held-out views: real | render | median depth; views 2 and 3 have large empty regions (the van and the left racks), the other four match card 03"
+  },
+  {
+   "path": "experiments/rnd/20261208-03-gs2d-moge-prior/evidence/heldout_sheet.jpg",
+   "sha256": "2b984b22f6ec3d7024674bf73feae54c04cfabde48ba7269c18bef10c57df191",
+   "what": "MoGe-2 (card 03) on the same views: full coverage"
+  },
+  {
+   "path": "experiments/rnd/20261208-12-gs2d-da3-prior/evidence/eval_mesh_points.txt",
+   "sha256": "f2dc82d639aa3326a2dd32a5bb7fe2cbd2d57ca267facbf133109277bdd44647",
+   "what": "ETH3D evaluator output for the TSDF mesh vertices"
+  },
+  {
+   "path": "experiments/rnd/20261208-12-gs2d-da3-prior/evidence/prior_check.json",
+   "sha256": "09b9b7840b4c9d0f4704d787c377dc20789e0317d90bb7f0eab63558377cf9ad",
+   "what": "prior source (precomputed DA3) and its per-view SfM scale median"
+  },
+  {
+   "path": "experiments/rnd/20261208-12-gs2d-da3-prior/evidence/depth_selfcheck.json",
+   "sha256": "193dc8a28dc2d3f4ee5ebdc2ca074685a9a53b25a923aa4c0d730c7ee9ed8dbd",
+   "what": "rendered-depth self-check (pass)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-gs2d-da3-prior/20261208-12-gs2d-da3-prior.tar.gz",
+   "sha256": "f68581882c461449b1cbe0b9f7db0d86c2d781ea4d590415ea3a82dada5cd915",
+   "what": "full run package (logs, stats, cfg, pip freeze) on the shared box"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "DA3 Metric-Large as the prior removes the floaters and lifts geometry far over no prior (card 02), and lands just under MoGe-2 on geometry, as predicted; but it empties parts of the scene: held-out views 2 and 3 render with large black regions (coverage 0.77 and 0.31), so full-frame PSNR fell to 18.19, under the predicted low of 20.5, while PSNR on covered pixels (22.83) is above card 03's full-frame 22.00. Verdict falsified on the PSNR number and on the predicted behaviour (holes, not blockier walls). Decision by the card's rule: keep MoGe-2, because DA3's F1 at 5 cm does not beat card 03's by 0.03 and its PSNR is more than 0.5 dB lower. Untested reading of the holes: those regions are seen by few training views, and if DA3's depth there disagrees with the SfM-scaled depth of the rest, the prior pulls those surfels off their surface until they are pruned; MoGe-2's learned normal head and depth agree better. DA3's precompute ran on CPU in its own venv (numpy<2 pin), 44 images; its per-view scale median 0.99 shows its metric depth is close to the SfM scale. Against the published delivery_area bars (docs/research/eth3d_protocol_vs_published.md; protocols not matched): above the published 2DGS 0.24, under PGSR's 0.43."
+}

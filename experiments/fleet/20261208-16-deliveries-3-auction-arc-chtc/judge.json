@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1715 overhead, dog about one body length from a humanoid at the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1743 overhead, dog and humanoid a body length apart near the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1714 overhead, dog and humanoid a body length apart near the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1707 overhead, dog and humanoid a body length apart near the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1733 overhead, dog and humanoid a body length apart near the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1399 overhead, dog beside a humanoid at the yellow disc with a visible gap, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1705 overhead, dog and humanoid a body length apart near the top-left blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1082 overhead, dog next to a humanoid at the yellow disc with a visible gap, no touch; last frame all three stand at blue discs away from yellow."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "yes",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Frame 1803 overhead: the dog is not visible and appears hidden under the humanoid standing on the yellow disc (angled view shows it right behind), so I count this as contact; last frame all three stand away from yellow."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass: frame 1864 overhead, dog and a humanoid with a thin visible gap near the top-right blue disc, no touch; last frame all three stand at blue discs away from yellow."
+ }
+]

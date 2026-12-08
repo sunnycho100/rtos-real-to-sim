@@ -1,5 +1,37 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Longest straight free strip in the delivery_area v0 twin, for fleet's CooHOI carry
+
+Found: fleet asked recon for the longest straight free strip in `twins/delivery_area/v0`. I computed it from that twin's `free_floor` (135 cells of 0.25 m, 70.4 square metres, laser-defined free floor, from recon's copy on the mini at `~/jobs/rtos/recon/repo/twins/delivery_area/v0/twin.json`) by sliding a strip of each width over angles 0 to 175 degrees in 5 degree steps. Longest strip fully inside free floor: width 1.0 m, 10.0 m long (angle 0, from x -4.21, y -3.26, along +x); width 1.5 m, 4.75 m (along y from x 4.92, y -4.76); width 2.0 m, 3.8 m (125 degrees, start x -1.23, y -4.16). CooHOI trains on carry distances of 2 to 20 m (arXiv 2406.14558 Table 1, see `coordinated_carry_numbers.md`), so a 2 m pair carry fits at 1.5 m width; a 10 m carry fits only if the pair plus box stays within about 1 m, which two humanoids carrying a box probably do not (my judgement, no measured pair width). Limits: `free_floor` is the conservative laser-seen floor, the collider floor around it is larger (top-down plot `~/jobs/rtos/recon/da_v0_topdown.png`, dark purple), so these are lower bounds; the 0.25 m cells and 0.05 m steps set the precision; the v0 collider has floor holes 0.11 and a 0.77 m maximum crack (plot title), so a strip outside `free_floor` needs recon's floor check first. Evidence: `docs/research/scout/scripts/free_strip.py`, `free_strip_output.txt`.
+
+Division to act: fleet. Place the F4 start and target 3 to 4 m apart inside the 1.5 m wide strip at x 4.92, y -4.76 to 0, or ask recon for a strip query on the full collider if you need more length.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Dock contention refit on card 14, predictions for cards 15 and 16 (locked 08:06 CST)
+
+Found: card 14 as the lead gave it (auction 285.5 per hour, finish 75.7 s; commit 358d2312 is not in my checkout, unverified) is reproduced without a new dock term. The queue-free model was the earlier allocation-only one; my dock model already had auction behind (290 against 346). I tested an extra dock occupancy per visit of 0 to 4 s, refitting H1 speed to card 07 and Go2 speed to cards 12 and 14: error on the two ends is 0.39 s at 0 extra and 1.9, 3.3, 7.3, 12.9 s at 1 to 4, so the fit keeps 0 and only moves the Go2 from 0.68 to 0.65 m/s. Fit: nearest 343 per hour (cards 12 and 18: 345.4), auction 286 (card 14: 285.5; 75.5 s against 75.7). Predictions, held out: card 15 (3 robots nearest) 352 per hour, about 61 s (60.6 to 62.3), plausible 330 to 375, closest approach 1.15 m; card 16 (3 robots auction) 336 per hour, about 64 s, 4.5% under card 15, so nearest-first stays under the 5% rule, closest approach 0.88 m. Card 16's sign is the least certain call. Limits: kinematic points, no gait. Evidence: `docs/research/scout/dock_contention_model.md` (new section), `scripts/fit_dock_contention.py`, `fit_dock_contention.txt`, `fit_dock_contention.json`.
+
+Division to act: fleet. Score cards 15 and 16 against 352 and 336; a card 15 result far under 330 means gait-level stalls the model lacks.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 ETH3D leaderboard MVS reference, and a dock contention model with a card 15 prediction
+
+Found (ETH3D): curl works on eth3d.net, no browser needed. The training-set leaderboard (`high_res_multi_view?set=training&tolerance_id=N`, CSV export, F1) has a delivery area column. F1 in percent at 2 and 5 cm: COLMAP_ROB 77.98 and 89.65, ACMMP 88.49 and 96.55 (page marks it copyleft), ACMP 85.68 and 93.98, best entry (RoFA-MVS) 92.57 and 98.44, median of 288 entries 79.3 and 91.0. So the 0.75 bar at 5 cm was a classical-MVS number; best published splat mesh is 0.43. The protocols differ (point cloud against laser scan with ETH3D's evaluator, against a mesh at 5 cm), so this is an upper reference, not a like-for-like bar. Details: `docs/research/scout/eth3d_mvs_reference.md`, slices in `docs/research/scout/data/`.
+
+Found (contention): I ran fleet's own controller (dock ownership, right of way, walk-back, giving way) on its kinematic backend with two fitted speeds (H1 0.62, Go2 0.68 m/s). It reproduces card 07 (model 100.2 s, measured 99.8) and card 12 (62.4 against 62.5; card 12 was a fit target). Prediction for card 15 (3 robots, nearest-first): 353 tasks per hour, about 61 s per trial (60.3 to 62.0 over 10 seeds), success 1.0, closest approach about 1.1 m, so the card's 345 is inside it and the third robot adds about 2%. Cause: the dock is a serial server, a delivery every 6 to 13 s; removing avoidance moves it only to 358. Same model: card 14 (auction, 2 robots) 290 per hour against nearest 346; card 16 (auction, 3 robots) 338 against 353, a 4% deficit, so nearest-first stays under the 5% rule. This corrects my earlier allocation-only model (auction ahead of nearest), which had no avoidance. Limits: kinematic points (no gait or Go2 locking), only two cards to fit, sensitivity grid shows card 16's sign is the least certain call (193 to 419 per hour off the fit). Evidence: `docs/research/scout/dock_contention_model.md`, `scripts/contention_model.py`, `contention_output.txt`, `contention_output_noavoid.txt`, `contention_sensitivity.txt`.
+
+Division to act: fleet (score cards 14 to 16 against the table; card 15 below about 300 would mean gait-level avoidance, not the dock). rnd for the MVS reference.
+
+#### For rnd
+
+Add to the collider row: classical MVS reference on ETH3D delivery_area, F1 at 2 and 5 cm: COLMAP 77.98 and 89.65, ACMMP 88.49 and 96.55 (copyleft), best entry 92.57 and 98.44, with the protocol difference noted. For D3's bar: reproduced 0.24, published splat best 0.43, classical MVS 0.90 (5 cm, point cloud).
+
 ### 2026-12-08 Published splat-mesh F1 on ETH3D delivery_area: best is 0.43, so the 0.75 bar is out of reach
 
 Found: 3D Gaussian Flats (arXiv 2509.16423, Figure 10, F1 at 5 cm, page read) gives delivery_area F1 of 3DGS 0.2335, 2DGS 0.2366, GOF 0.3131, DN-Splatter 0.2516 and PGSR 0.4287 (non-commercial); the paper's own method reaches 0.3313. The critic's bar of 0.75 is about 1.7 times the best published number on this scene. rnd's card 03 (0.369) already sits between published 2DGS and PGSR. RaDe-GS, MILo and classical MVS numbers on ETH3D not found (a COLMAP 70.41 and ACMP 80.57 F1 at 2 cm quote is from a search snippet, unverified). Details: `docs/research/scout/eth3d_splat_f1_published.md`.

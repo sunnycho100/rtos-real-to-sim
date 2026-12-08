@@ -1,4 +1,4 @@
-"""Seeded trials of a manipulation task, with a video, a 12-frame contact sheet and a trajectory per trial.
+"""Seeded trials of a manipulation task, with a video, a 12-frame contact sheet (harness/contact_sheet.py) and a trajectory per trial.
 
   python sim/manip/run_trials.py experiments/manip/<id> --task sim/manip/tasks/pick_place_cube.json --seeds 0-19
   python sim/manip/run_trials.py experiments/manip/<id> --merge-judge     copy judge.json into trials.jsonl
@@ -17,13 +17,15 @@ import sys
 
 import mujoco
 import numpy as np
-from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+import contact_sheet  # noqa: E402  shared sheet builder (division rule: 8 even frames plus 4 at the success step)
 from controllers.scripted_panda import ScriptedPanda, pick_place  # noqa: E402
 import predicates  # noqa: E402
+from success_step import success_frame  # noqa: E402
 
 ARTIFACTS = os.environ.get("RTOS_ARTIFACTS", os.path.expanduser(
     "~/rtos-artifacts"))
@@ -77,15 +79,16 @@ def build(task, cube_xy, yaw, target_xy, cube_mass=None, grip_kp=None):
 
 
 class Recorder:
-    """Per control tick: trajectory rows, behaviour flags, video frames, and hold-window snapshots."""
+    """Per control tick: trajectory rows, behaviour flags, video frames (each with a predicate snapshot), and hold-window snapshots."""
 
     def __init__(self, robot, video_path, rest_z):
         self.r, self.m, self.d = robot, robot.m, robot.d
         self.rest_z = rest_z
+        self.video = video_path
         self.ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                     "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
                                     "-pix_fmt", "yuv420p", "-crf", "23", video_path], stdin=subprocess.PIPE)
-        self.frames, self.next_frame = [], 0.0
+        self.snaps, self.next_frame = [], 0.0
         self.traj, self.hold = [], None
         cube = self.m.joint("cube_free")
         self.qadr, self.vadr = self.m.jnt_qposadr[cube.id], self.m.jnt_dofadr[cube.id]
@@ -118,31 +121,21 @@ class Recorder:
         cube_pos, cube_vel = d.qpos[self.qadr:self.qadr + 3].copy(), d.qvel[self.vadr:self.vadr + 3].copy()
         # a drop: the cube falls fast while the gripper is commanded closed and the cube is off the table
         self.drops += bool(cube_vel[2] < -0.3 and d.ctrl[7] < 127 and cube_pos[2] > self.rest_z + 0.02)
+        tick = {"t": t, "cube_pos": cube_pos, "cube_vel": cube_vel,
+                "finger_width": float(d.qpos[7] + d.qpos[8]), "tip_pos": self.r.tip(), "others_disp": []}
         if t >= self.next_frame:
             self.r.renderer.update_scene(d, camera=self.r.cam)
-            img = self.r.renderer.render()
-            self.ff.stdin.write(img.tobytes())
-            self.frames.append((t, Image.fromarray(img).resize((W // 2, H // 2))))
+            self.ff.stdin.write(self.r.renderer.render().tobytes())
+            self.snaps.append(tick)  # snaps[i] is the state in video frame i
             self.next_frame += 1 / FPS
         if self.hold is not None:
-            self.hold.append({"t": t, "cube_pos": cube_pos, "cube_vel": cube_vel,
-                              "finger_width": float(d.qpos[7] + d.qpos[8]), "tip_pos": self.r.tip(), "others_disp": []})
+            self.hold.append(tick)
 
-    def close(self, sheet_path, traj_path, end_view):
-        """Sheet: 11 evenly spaced video frames, then end_view (a low side view of the final state) as tile 12."""
+    def close(self, sheet_path, traj_path, success_step):
+        """Sheet by rule (harness/contact_sheet.py): 8 evenly spaced video frames plus 4 around success_step (last 4 if None)."""
         self.ff.stdin.close()
         self.ff.wait()
-        self.frames.append((self.d.time, Image.fromarray(end_view).resize((W // 2, H // 2))))
-        idx = np.r_[np.linspace(0, len(self.frames) - 2, 11).round().astype(int), len(self.frames) - 1]
-        tw, th = W // 2, H // 2
-        sheet = Image.new("RGB", (4 * tw, 3 * th))
-        for k, i in enumerate(idx):
-            t, im = self.frames[i]
-            im = im.copy()
-            label = f"{k + 1}  t={t:.1f}s" + ("  end, low side view" if k == 11 else "")
-            ImageDraw.Draw(im).text((6, 4), label, fill=(255, 255, 255))
-            sheet.paste(im, ((k % 4) * tw, (k // 4) * th))
-        sheet.save(sheet_path, quality=85)
+        contact_sheet.build(self.video, sheet_path, success_step)
         with open(traj_path, "w") as f:
             f.write("t,body,x,y,z,qw,qx,qy,qz\n" + "\n".join(self.traj) + "\n")
         self.r.renderer.close()  # free the GL context per trial (OSMesa corrupts later trials otherwise; see run_lift.py)
@@ -154,7 +147,8 @@ def trial(task, seed, out_dir, art_dir, art_ref, cube_mass=None, grip_kp=None):
     rest_z = origin[2] + task["objects"]["cube"]["size_m"] / 2
     robot = ScriptedPanda(m, d)
     robot.cam.lookat[:] = origin + [0.0, 0.0, 0.1]
-    robot.cam.distance, robot.cam.azimuth, robot.cam.elevation = 1.3, 150, -60
+    # side view from -y: the cube on the disc shows under the raised hand (the old view from above the arm hid it at release)
+    robot.cam.distance, robot.cam.azimuth, robot.cam.elevation = 1.1, 90, -35
     name = f"seed_{seed:02d}"
     video, traj = os.path.join(art_dir, name + ".mp4"), os.path.join(art_dir, name + "_traj.csv")
     sheet = os.path.join(out_dir, "evidence", name + "_sheet.jpg")
@@ -169,12 +163,10 @@ def trial(task, seed, out_dir, art_dir, art_ref, cube_mass=None, grip_kp=None):
     finish = d.time
     rec.hold = []
     robot.wait(task["success"]["hold_s"])
-    top = mujoco.MjvCamera()  # low end view from the far side, under the raised hand, so the arm cannot hide the cube
-    top.lookat[:] = [*(origin[:2] + target_xy), origin[2]]
-    top.distance, top.azimuth, top.elevation = 0.6, 180, -20
-    robot.renderer.update_scene(d, camera=top)
-    rec.close(sheet, traj, robot.renderer.render())
-    preds = predicates.pick_place_cube(task, rec.hold, {"target_xy": origin[:2] + target_xy, "table_top_z": origin[2]})
+    ctx = {"target_xy": origin[:2] + target_xy, "table_top_z": origin[2]}
+    preds = predicates.pick_place_cube(task, rec.hold, ctx)
+    k = success_frame(all(preds.values()), [predicates.pick_place_cube(task, [s], ctx) for s in rec.snaps])
+    rec.close(sheet, traj, k)
     final = rec.hold[-1]["cube_pos"]
     return {
         "seed": seed, "success": all(preds.values()), "predicates": preds,

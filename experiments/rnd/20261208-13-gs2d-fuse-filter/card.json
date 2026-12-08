@@ -1,0 +1,76 @@
+{
+ "id": "20261208-13-gs2d-fuse-filter",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-03-gs2d-moge-prior",
+ "milestone": "D5 (top failure in rnd's lane: D3 geometry under the 0.43 published bar; accuracy 0.321 is the weak side of card 03's F1)",
+ "hypothesis": "Card 03's mesh loses accuracy to wrong depth at silhouettes, grazing surfaces and areas few views agree on; filtering each training view's median depth by agreement with its neighbour views before TSDF fusion removes those samples, so accuracy rises more than completeness falls and F1 at 5 cm improves, with no retraining.",
+ "change": "Fusion only, on card 03's 38 saved training-view median depth maps (same checkpoint, same 1 cm TSDF, same evaluator). Arm mv: keep a pixel only if its back-projected point lands within 1% relative depth of the depth map of at least 2 of its 4 nearest views (by camera centre). Arm grazing: drop pixels whose normal from the depth map makes |cos| under 0.25 with the ray, or whose depth jumps more than 5% to a 4-neighbour. Arm plain: no filter, must reproduce card 03 (F1 at 5 cm 0.368694) as the control.",
+ "baseline": {
+  "card": "20261208-03-gs2d-moge-prior",
+  "f1_5cm": 0.368694,
+  "f1_2cm": 0.194893,
+  "accuracy_5cm": 0.320908,
+  "completeness_5cm": 0.4332
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "accuracy_5cm",
+   "completeness_5cm",
+   "kept_share"
+  ],
+  "definition": "Per arm: ETH3D multi-view evaluator (tolerances 0.02, 0.05, scan_alignment.mlp) on the vertices of an Open3D 0.19 ScalableTSDF (1 cm voxel, 4 cm truncation) fused from card 03's 38 training-view median depth maps (alpha > 0.5) after the arm's filter. kept_share = filtered valid pixels over unfiltered valid pixels.",
+  "script": "sim/rnd/gs2d/fuse_filter.py",
+  "command": "bash sim/rnd/aws/d3_docker.sh fusefilter 20261208-13-gs2d-fuse-filter work_20261208-03-gs2d-moge-prior/20261208-03-gs2d-moge-prior/views",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses",
+  "split": "38 training views of gsplat test_every=8 (fusion uses training views only)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.41,
+  "low": 0.36,
+  "high": 0.47,
+  "arm": "mv",
+  "mv": {
+   "f1_5cm": 0.41,
+   "low": 0.36,
+   "high": 0.47,
+   "accuracy_5cm": 0.42,
+   "completeness_5cm": 0.4
+  },
+  "grazing": {
+   "f1_5cm": 0.38,
+   "low": 0.35,
+   "high": 0.42
+  },
+  "plain": {
+   "f1_5cm": 0.368694,
+   "note": "must match card 03 to 3 decimals, or the probe is void"
+  }
+ },
+ "decision_rule": "Void if plain does not reproduce card 03's F1 at 5 cm to 3 decimals. Otherwise keep the best filter if its F1 at 5 cm beats plain by at least 0.02 (then it becomes the fusion step of card 10's scoring as a reported extra and a hand-off to recon's TSDF); else drop.",
+ "alternatives": "Head to head inside the card: mv (multi-view consistency, the classical MVS fusion filter) against grazing (single-view geometric filter) against plain fusion. Training-side length is card 10; extraction from surfel centres is the third structural option, not run here.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "shared AWS box CPU in the rnd_gs:sm89 container, no GPU and no lock, nice, 4 threads",
+  "where": "aws g6e.2xlarge CPU"
+ },
+ "license": {
+  "open3d": "MIT",
+  "numpy": "BSD-3-Clause",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "gsplat": "Apache-2.0"
+ },
+ "sealed_sha256": {}
+}

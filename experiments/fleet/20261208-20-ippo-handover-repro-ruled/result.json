@@ -1,0 +1,52 @@
+{
+ "observed": {
+  "ippo_steps_to_0p1": 2000.0,
+  "ippo_final_dist_goal": 0.020314911380410194,
+  "ippo_env_steps_per_s": 63345.603639601024
+ },
+ "prediction_error": {
+  "ippo_steps_to_0p1": 0.0,
+  "ippo_final_dist_goal": 1.5e-05
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-20-ippo-handover-repro-ruled/evidence/play_seed42_sheet.jpg",
+   "sha256": "e2973c8422d12579656b81ba5ef56f89c056be072aa62324fc32d9abf851c4e5",
+   "what": "rule-built contact sheet (harness/contact_sheet.py --success-step 19): frames 11, 15, 19, 23 around the catch, 8 even frames over the rollout"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-20-ippo-handover-repro-ruled/play_seed42.mp4",
+   "sha256": "453d047b5e2a61ca1769beb62412c1e40122e554bbe4cd9176c6006ef9eed0b4",
+   "what": "play rollout, close side camera, 300 frames"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-20-ippo-handover-repro-ruled/play_dist.json",
+   "sha256": "9501baceec88d988a239e761f798a77ff375dd192252716036eedfdd55e75ad7",
+   "what": "object-to-goal distance after every play step; first under 0.1 m at index 18 = video frame 19"
+  },
+  {
+   "path": "experiments/fleet/20261208-20-ippo-handover-repro-ruled/judge.json",
+   "sha256": "a4a02566e57b91d32b78738d11db794cc04b661cd1b7795fb5f516eef9d7b09e",
+   "what": "blind video judge answer"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-20-ippo-handover-repro-ruled/pip_freeze.txt",
+   "sha256": "4b0b5899da94356aab2dbcbe9652013bed24df9635d7cd6719858a805d29d645",
+   "what": "job environment"
+  }
+ ],
+ "judge": {
+  "agree": 1,
+  "of": 1,
+  "answers": "q1 yes, q2 yes, q3 no: the ball goes from the right hand to the left hand by frame 23 and stays there to frame 299",
+  "note": "the judge took the second, unmoving sphere above the left hand to be the goal marker"
+ },
+ "notes": "Fleet's acceptance of R&D's IPPO hand-off (rnd card 09): the third independent reproduction of seed 42 (R&D twice, fleet twice) to the last digit, now with video evidence on a sheet built by rule from the play step log. IPPO in Isaac Lab (BSD-3) with skrl (MIT) is fleet's trained-coordination scaffold; next, a scripted vs IPPO-trained comparison on the delivery job. Same success frame (19) as R&D's rerun r2. Frame 0 is the black reset frame, which contact_sheet skips by rule.",
+ "chtc_clusters": [
+  9321364
+ ],
+ "critic": null,
+ "handoff": null
+}

@@ -1,0 +1,89 @@
+{
+ "run_id": "20261208-12-gs2d-da3-prior",
+ "script": "sim/rnd/gs2d/score.py",
+ "scene": "eth3d_delivery_area",
+ "split": "gsplat test_every=8: 38 train, 6 held-out",
+ "n_trials": 6,
+ "seeds": [
+  0
+ ],
+ "commit": "22993ada",
+ "f1_2cm": 0.174756,
+ "f1_5cm": 0.353994,
+ "accuracy_2cm": 0.173257,
+ "accuracy_5cm": 0.34272,
+ "completeness_2cm": 0.17628,
+ "completeness_5cm": 0.366035,
+ "psnr": 18.190001169840496,
+ "psnr_hit": 22.825742721557617,
+ "ssim": 0.7461326519648234,
+ "lpips_alex": 0.3763971080382665,
+ "coverage": 0.8467363150785093,
+ "per_view": [
+  {
+   "psnr": 23.809494018554688,
+   "psnr_hit": 23.809494018554688,
+   "ssim": 0.9306104183197021,
+   "lpips": 0.14395615458488464,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 11.868734359741211,
+   "psnr_hit": 22.3525447845459,
+   "ssim": 0.6356464624404907,
+   "lpips": 0.48185861110687256,
+   "coverage": 0.7689414054032819
+  },
+  {
+   "psnr": 9.528860092163086,
+   "psnr_hit": 26.85649871826172,
+   "ssim": 0.2787318825721741,
+   "lpips": 0.8018615245819092,
+   "coverage": 0.3121165929285794
+  },
+  {
+   "psnr": 24.922664642333984,
+   "psnr_hit": 24.922664642333984,
+   "ssim": 0.8883225321769714,
+   "lpips": 0.2832779288291931,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 18.19148826599121,
+   "psnr_hit": 18.19148826599121,
+   "ssim": 0.8726009130477905,
+   "lpips": 0.29711058735847473,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 20.81876564025879,
+   "psnr_hit": 20.821765899658203,
+   "ssim": 0.8708837032318115,
+   "lpips": 0.25031784176826477,
+   "coverage": 0.9993598921391948
+  }
+ ],
+ "gsplat_val": {
+  "psnr": 18.190753936767578,
+  "ssim": 0.7469050288200378,
+  "lpips": 0.382188081741333,
+  "num_GS": 1668096,
+  "ellipse_time": 0.021300713221232098
+ },
+ "depth_selfcheck": {
+  "centre": 0.9938341975212097,
+  "edge": 0.9987623691558838,
+  "n_centre": 14010,
+  "n_edge": 15419,
+  "train_alpha_gt05_share": 0.7333729883306721,
+  "pass": true
+ },
+ "prior_check": {
+  "prior": "precomputed:/w/run/da3",
+  "normal_frame": "opencv",
+  "normal_depth_agree": 1.0,
+  "scale_median": 0.986716240644455
+ },
+ "train_seconds": 542.0,
+ "gpu": "NVIDIA L40S"
+}

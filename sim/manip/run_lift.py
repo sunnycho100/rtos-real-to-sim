@@ -16,13 +16,15 @@ import sys
 
 import mujoco
 import numpy as np
-from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+import contact_sheet  # noqa: E402  shared sheet builder (division rule: 8 even frames plus 4 at the success step)
 from controllers.scripted_ur20 import UR20, add_ur20, lift_place  # noqa: E402
 import predicates_lift  # noqa: E402
+from success_step import success_frame  # noqa: E402
 
 ARTIFACTS = os.environ.get("RTOS_ARTIFACTS", os.path.expanduser("~/rtos-artifacts"))
 FPS, W, H = 25, 640, 480
@@ -82,13 +84,13 @@ def build(task, box_xy, yaw, target_xy):
 class Recorder:
     def __init__(self, robot, video_path, cam):
         self.r, self.m, self.d, self.cam = robot, robot.m, robot.d, cam
-        self.renderer = mujoco.Renderer(self.m, H, W)
+        self.renderer, self.video = mujoco.Renderer(self.m, H, W), video_path
         self.ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                     "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
                                     "-pix_fmt", "yuv420p", "-crf", "23", video_path], stdin=subprocess.PIPE)
         j = self.m.joint("box_free")
         self.qa, self.va = self.m.jnt_qposadr[j.id], self.m.jnt_dofadr[j.id]
-        self.frames, self.next_frame, self.traj, self.ticks, self.hold = [], 0.0, [], [], None
+        self.snaps, self.next_frame, self.traj, self.ticks, self.hold = [], 0.0, [], [], None
         self.static = {self.m.geom(n).id for n in ("table", "floor")}
         self.robot_bodies = {self.m.body(f"ur_link{i}").id for i in range(1, 7)} | {self.m.body("cup").id} | \
                             {self.m.body(f"ur_frame{i}").id for i in range(1, 7)}
@@ -101,6 +103,8 @@ class Recorder:
         self.traj.append(f"{t:.4f},box,{bp[0]:.5f},{bp[1]:.5f},{bp[2]:.5f},{bq[0]:.5f},{bq[1]:.5f},{bq[2]:.5f},{bq[3]:.5f}")
         self.traj.append(f"{t:.4f},tool,{tip[0]:.5f},{tip[1]:.5f},{tip[2]:.5f},1,0,0,0")
         self.ticks.append({"t": t, "box_pos": bp, "box_quat": bq})
+        snap = {"t": t, "box_pos": bp, "box_vel": bv, "box_quat": bq,
+                "suction_on": bool(d.ctrl[self.r.suc] > 0.5), "tool_pos": tip, "others_disp": []}
         for i in range(d.ncon):
             c = d.contact[i]
             g = {int(c.geom1), int(c.geom2)}
@@ -108,26 +112,17 @@ class Recorder:
                 self.penetration = max(self.penetration, -float(c.dist))
         if t >= self.next_frame:
             self.renderer.update_scene(d, camera=self.cam)
-            img = self.renderer.render()
-            self.ff.stdin.write(img.tobytes())
-            self.frames.append((t, Image.fromarray(img).resize((W // 2, H // 2))))
+            self.ff.stdin.write(self.renderer.render().tobytes())
+            self.snaps.append((len(self.ticks), snap))  # video frame i: ticks so far and the hold-style snapshot
             self.next_frame += 1 / FPS
         if self.hold is not None:
-            self.hold.append({"t": t, "box_pos": bp, "box_vel": bv, "box_quat": bq,
-                              "suction_on": bool(d.ctrl[self.r.suc] > 0.5), "tool_pos": tip, "others_disp": []})
+            self.hold.append(snap)
 
-    def close(self, sheet_path, traj_path, end_view):
+    def close(self, sheet_path, traj_path, success_step):
+        """Sheet by rule (harness/contact_sheet.py): 8 evenly spaced video frames plus 4 around success_step (last 4 if None)."""
         self.ff.stdin.close()
         self.ff.wait()
-        self.frames.append((self.d.time, Image.fromarray(end_view).resize((W // 2, H // 2))))
-        idx = np.r_[np.linspace(0, len(self.frames) - 2, 11).round().astype(int), len(self.frames) - 1]
-        sheet = Image.new("RGB", (4 * (W // 2), 3 * (H // 2)))
-        for k, i in enumerate(idx):
-            t, im = self.frames[i]
-            im = im.copy()
-            ImageDraw.Draw(im).text((6, 4), f"{k + 1}  t={t:.1f}s" + ("  end, low side view" if k == 11 else ""), fill=(255, 255, 255))
-            sheet.paste(im, ((k % 4) * (W // 2), (k // 4) * (H // 2)))
-        sheet.save(sheet_path, quality=85)
+        contact_sheet.build(self.video, sheet_path, success_step)
         with open(traj_path, "w") as f:
             f.write("t,body,x,y,z,qw,qx,qy,qz\n" + "\n".join(self.traj) + "\n")
         # free this trial's GL context now: under OSMesa a renderer left to the garbage collector frees its context in the
@@ -158,13 +153,10 @@ def trial(task, seed, out_dir, art_dir, art_ref, move):
     finish = d.time
     rec.hold = []
     robot.wait(task["success"]["hold_s"])
-    end = mujoco.MjvCamera()  # low view from the far side of the table, at the target
-    end.lookat[:] = [*(origin[:2] + target_xy), origin[2] + 0.1]
-    end.distance, end.azimuth, end.elevation = 1.2, 180, -15
-    rec.renderer.update_scene(d, camera=end)
-    rec.close(sheet, traj, rec.renderer.render())
     ctx = {"target_xy": origin[:2] + target_xy, "table_top_z": origin[2], "box_start_z": start_z}
     preds = predicates_lift.lift_box(task, rec.ticks, rec.hold, ctx)
+    k = success_frame(all(preds.values()), [predicates_lift.lift_box(task, rec.ticks[:n], [snap], ctx) for n, snap in rec.snaps])
+    rec.close(sheet, traj, k)
     final = rec.hold[-1]["box_pos"]
     max_lift = max(k["box_pos"][2] for k in rec.ticks) - start_z
     max_tilt = max(predicates_lift.tilt_deg(k["box_quat"]) for k in rec.ticks)

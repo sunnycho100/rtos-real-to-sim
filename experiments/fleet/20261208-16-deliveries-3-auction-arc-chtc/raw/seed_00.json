@@ -1,0 +1,70 @@
+{
+ "seed": 0,
+ "backend": "isaac",
+ "allocation": "auction",
+ "commit": "6a60b1c3",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.568911493803564,
+   "y": 2.7109360141291607,
+   "yaw": -2.5862381274949247
+  },
+  {
+   "body": "go2_1",
+   "kind": "go2",
+   "x": -9.025041709341442,
+   "y": 0.8139810717600817,
+   "yaw": 0.2662519242289258
+  },
+  {
+   "body": "h1_2",
+   "kind": "h1",
+   "x": -4.198009267269846,
+   "y": -0.12115103170480049,
+   "yaw": 2.7030350428157885
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 5
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 2
+  },
+  {
+   "t": 0.0,
+   "robot": 2,
+   "task": 1
+  },
+  {
+   "t": 14.16,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 20.68,
+   "robot": 1,
+   "task": 4
+  },
+  {
+   "t": 30.32,
+   "robot": 2,
+   "task": 3
+  }
+ ],
+ "stalls": [],
+ "steps": 3606,
+ "sim_seconds": 72.1,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-16-deliveries-3-auction-arc-chtc/seed_00.mp4",
+ "sheet": "experiments/fleet/20261208-16-deliveries-3-auction-arc-chtc/evidence/seed_00_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-16-deliveries-3-auction-arc-chtc/seed_00_traj.csv",
+ "video_top": "$RTOS_ARTIFACTS/evidence/20261208-16-deliveries-3-auction-arc-chtc/seed_00_top.mp4",
+ "sheet_top": "experiments/fleet/20261208-16-deliveries-3-auction-arc-chtc/evidence/seed_00_top_sheet.jpg"
+}

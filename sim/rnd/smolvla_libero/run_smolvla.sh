@@ -8,10 +8,16 @@ export HF_HOME=$S/hf UV_CACHE_DIR=$S/uvc UV_PYTHON_INSTALL_DIR=$S/uvpy PYTHONUNB
 # OSMesa (CPU rendering): robosuite's EGL path parses CUDA_VISIBLE_DEVICES as an integer, and CHTC sets it to a GPU UUID
 # (try 3 crashed there); remapping to an index could pick a GPU this job was not given. Recorded in versions.txt.
 export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa
-mkdir -p $S/$ID && nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | tee $S/$ID/gpu.txt
-uv venv -q --python 3.12 $S/lv && uv pip install -q --python $S/lv/bin/python "lerobot[libero,smolvla]==0.7.0" > $S/pip.log 2>&1; tail -3 $S/pip.log
-# peak GPU memory of the whole job (policy plus MuJoCo EGL), sampled every second
-( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; sleep 1; done ) > $S/vram.txt &
+mkdir -p $S/$ID
+uv venv -q --python 3.12 $S/lv && uv pip install -q --python $S/lv/bin/python "lerobot[libero,smolvla]==0.7.0" nvidia-ml-py > $S/pip.log 2>&1; tail -3 $S/pip.log
+# run 1 fell back to CPU: torch 2.15 ships CUDA 13.2 and the node's driver was 12.8 (job_smolvla.sub now asks for 13.x);
+# the image has no nvidia-smi, so GPU name and memory come from NVML; stop here rather than benchmark on the CPU again
+$S/lv/bin/python -c "import torch,pynvml as n; assert torch.cuda.is_available(); n.nvmlInit(); h=n.nvmlDeviceGetHandleByIndex(0); print(n.nvmlDeviceGetName(h), n.nvmlDeviceGetMemoryInfo(h).total//2**20, n.nvmlSystemGetDriverVersion(), sep=', ')" | tee $S/$ID/gpu.txt
+[ -s $S/$ID/gpu.txt ] || { echo NO_CUDA; exit 1; }
+# peak GPU memory of the whole job (MiB used on this GPU), sampled every second
+$S/lv/bin/python -c "
+import time,pynvml as n; n.nvmlInit(); h=n.nvmlDeviceGetHandleByIndex(0)
+while True: print(n.nvmlDeviceGetMemoryInfo(h).used//2**20, flush=True); time.sleep(1)" > $S/vram.txt &
 SAMPLER=$!
 t=$(date +%s)
 $S/lv/bin/lerobot-eval --policy.path=lerobot/smolvla_libero --env.type=libero --env.task=libero_spatial \

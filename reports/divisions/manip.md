@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-13-isaac-pi05-beside
+
+Tried: architecture risk 3. pi0.5 (the LIBERO fine-tune reproduced in card 02) served actions over a localhost websocket to the Isaac Sim T1 Franka scene with both RTX cameras, policy server and Isaac Sim on one CHTC L40S, seeds 0 to 4. The policy's delta end-effector actions drive the arm every third update.
+
+Predicted: success rate 0.0 (high 0.2), since LIBERO's cameras, action scale and prompts differ from this scene; peak GPU memory of both processes 12500 MiB (10000 to 18000); 110 ms per policy call (80 to 200); 25 updates per second (10 to 45).
+
+Observed: all 5 seeds ran end to end, 0 of 5 succeeded. Peak GPU memory 12459 MiB for both processes together (policy 8650, Isaac 3157), so pi0.5 beside Isaac Sim fits a 24 GB L4 with room to spare and an L40S is not required. Per policy call after the first, 76.3 ms mean and 77.2 ms p95; the first call (JIT compile) took 9531.8 ms. Isaac ran 36.0 updates per second with the policy in the loop, against 44.69 alone in card 10. Against scout's floors (`pi0.5 above 8 GB`, `Isaac Sim 16 GB minimum`), the policy matches and Isaac's own use in this scene is far below its stated minimum. The blind judge agreed on 5 of 5. Latency came in under the predicted range; the rest held.
+
+Evidence: contact sheets in `experiments/manip/20261208-13-isaac-pi05-beside/evidence/` (the arm moves near the cube but never grasps it), videos under `$RTOS_ARTIFACTS/evidence/20261208-13-isaac-pi05-beside/`.
+
+Decision: keep. For docs/architecture-v2.md risk 3: one 24 GB L4 runs pi0.5 beside Isaac Sim with two RTX cameras (12459 MiB measured). M6 runs the twin VLA eval this way, one GPU per job.
+
+Needs from others: none.
+
 ## 20261208-10-isaac-t1-yawgrasp-r2
 
 Tried: the rerun of card 07 (yaw-matched grasp in Isaac Sim, seeds 0 to 19) with only the evidence changed: tile 12 of each sheet looks straight down on the disc from 0.2 m with the robot hidden.
@@ -18,7 +32,7 @@ Needs from others: none.
 
 ## 20261208-12-ur20-lift-fast-r2
 
-Tried: the rerun of card 09 (T2, every travel move at 0.4 of its nominal duration, seeds 0 to 19) with the renderer closed after each trial. Same UR20 kinematic stand-in.
+Tried: the rerun of card 09 (T2, every travel move at 0.4 of its nominal duration, seeds 0 to 19) with the renderer closed after each trial. MuJoCo, same UR20 kinematic stand-in; no Isaac run.
 
 Predicted: an exact repeat, success rate 1.0 and mean time to finish 8.6 s.
 
@@ -32,7 +46,7 @@ Needs from others: none.
 
 ## 20261208-11-ur20-lift-nominal-r2
 
-Tried: the rerun of card 08 (scripted UR20 suction lift, nominal speed, seeds 0 to 19) with the renderer closed after each trial. The UR20 is a kinematic stand-in built from Universal Robots' published DH parameters, with a 16 by 10 cm vacuum pad as the suction cup, not UR's meshes or the Isaac asset.
+Tried: the rerun of card 08 (scripted UR20 suction lift, nominal speed, seeds 0 to 19) with the renderer closed after each trial, in MuJoCo (no Isaac run). The UR20 is a kinematic stand-in built from Universal Robots' published DH parameters, with a 16 by 10 cm vacuum pad as the suction cup, not UR's meshes or the Isaac asset.
 
 Predicted: an exact repeat, success rate 1.0 and mean time to finish 14.0 s.
 
@@ -40,13 +54,13 @@ Observed: 20 of 20, 14.0 s, median placement error 0.0016 m, identical to card 0
 
 Evidence: contact sheets in `experiments/manip/20261208-11-ur20-lift-nominal-r2/evidence/` (tiles 5 to 7 show the box held level at lift height), videos under `$RTOS_ARTIFACTS/evidence/20261208-11-ur20-lift-nominal-r2/`.
 
-Decision: keep. M5's bare-table half passes: 20 of 20 with videos and an agreeing judge. When the twin half comes, cross-check this model's reach against the Isaac UR20 asset.
+Decision: keep. M5's bare-table half passes: 20 of 20 with videos and an agreeing judge. This is a MuJoCo result only: the second-engine check is T2 in Isaac Sim with its UR asset (next card after the pi0.5 beside Isaac probe).
 
 Needs from others: none.
 
 ## 20261208-09-ur20-lift-fast
 
-Tried: the head-to-head for T2, every travel move at 0.4 of its nominal duration, same seeds 0 to 19 as card 08. The robot is a UR20 kinematic stand-in (Universal Robots' published DH parameters, capsule links, a vacuum pad as an adhesion actuator), not UR's meshes or the Isaac asset.
+Tried: the head-to-head for T2, every travel move at 0.4 of its nominal duration, same seeds 0 to 19 as card 08, in MuJoCo. The robot is a UR20 kinematic stand-in (Universal Robots' published DH parameters, capsule links, a vacuum pad as an adhesion actuator), not UR's meshes or the Isaac asset.
 
 Predicted: success rate 0.9 (low 0.6), mean time to finish 8.5 s.
 
@@ -60,7 +74,7 @@ Needs from others: none.
 
 ## 20261208-08-ur20-lift-nominal
 
-Tried: M5's bare-table half, the scripted UR20 suction lift for T2 at nominal speed, seeds 0 to 19, on a CHTC CPU node with software rendering. Same UR20 kinematic stand-in as card 09.
+Tried: M5's bare-table half, the scripted UR20 suction lift for T2 at nominal speed, seeds 0 to 19, in MuJoCo on a CHTC CPU node with software rendering. Same UR20 kinematic stand-in as card 09.
 
 Predicted: success rate 0.95 (low 0.8), mean time to finish 13.6 s.
 

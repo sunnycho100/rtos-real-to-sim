@@ -1,0 +1,62 @@
+[
+ {
+  "seed": 0,
+  "blind_sheet": "sheet_179.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Gripper hovers near the disc, cube stays untouched at the far left, not in the disc."
+ },
+ {
+  "seed": 1,
+  "blind_sheet": "sheet_154.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Gripper hovers beside the cube the whole time; cube stays far from the green disc and is never moved."
+ },
+ {
+  "seed": 2,
+  "blind_sheet": "sheet_126.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Arm moved around and retreated upward; cube stayed in its original spot beside the disc, never grasped."
+ },
+ {
+  "seed": 3,
+  "blind_sheet": "sheet_185.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Arm retracts upward; cube remains next to a green disc but not inside it, never grasped."
+ },
+ {
+  "seed": 4,
+  "blind_sheet": "sheet_178.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Arm retracts upward out of view; cube never moves and stays left of the disc."
+ }
+]
