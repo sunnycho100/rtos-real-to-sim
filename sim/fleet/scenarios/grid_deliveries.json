@@ -1,0 +1,19 @@
+{
+ "schema": "rtos.fleet_scenario/1",
+ "name": "grid_deliveries",
+ "about": "F3 team comparison job on the hand-off footprint (grid floor): six deliveries, each a 3 s load at the one dock (the hand-off spot) then a 1 s drop at one of three drop-offs (the old exits). Teams take the first N robots; allocation is the variable (nearest or auction). The dock holds one robot at a time.",
+ "scene": {"usd": "stock:/Isaac/Environments/Grid/default_environment.usd", "floor_z": 0.0},
+ "robots": [{"kind": "h1", "start": [-4.61, 2.78, -139]}, {"kind": "go2", "start": [-8.88, 0.72, 7]}, {"kind": "h1", "start": [-4.23, -0.19, 154]}],
+ "stations": {"dock": [-6.65, 1.01, 3.0], "dropA": [-8.56, -1.76, 1.0], "dropB": [-9.20, 3.20, 1.0], "dropC": [-4.42, 1.30, 1.0]},
+ "tasks": [{"stops": ["dock", "dropA"]}, {"stops": ["dock", "dropB"]}, {"stops": ["dock", "dropC"]}, {"stops": ["dock", "dropA"]}, {"stops": ["dock", "dropB"]}, {"stops": ["dock", "dropC"]}],
+ "allocation": "nearest",
+ "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+ "jitter": {"start_xy_m": 0.15, "start_yaw_deg": 10},
+ "time_limit_s": 180,
+ "reach_m": 0.5,
+ "controller_reach_m": 0.35,
+ "body_radius_m": {"h1": 0.3, "go2": 0.35, "anymal": 0.5},
+ "thresholds": {"fall_frac": 0.5, "near_miss_margin_m": 0.3, "idle_speed_mps": 0.1, "idle_window_s": 0.5},
+ "camera": {"eye": [-1.5, -5.0, 5.0], "target": [-6.65, 1.0, 0.3]},
+ "judge_questions": ["Do the robots keep walking between the yellow disc and the blue discs?", "Does any robot fall over or lie on the ground?", "Do any two robots touch or bump into each other?", "In the last frame, is every robot standing still away from the yellow disc?"]
+}
