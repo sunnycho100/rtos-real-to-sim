@@ -3,3 +3,4 @@
 # Exclude in require_gpus or requirements:  && (Machine != "mkhodakgpu4000.chtc.wisc.edu") && ...
 mkhodakgpu4000.chtc.wisc.edu   # 2026-12-08 manip dev-isaac-yaw-01 (driver 590)
 mrudolphgpu4001.chtc.wisc.edu  # 2026-12-08 fleet and rnd card 08 (driver 570.195.03, Vulkan 1.1 not supported)
+dbrundagegpu5000.chtc.wisc.edu # 2026-12-08 manip dev-isaac-top-02 (exit 7 on the vulkaninfo pre-flight)
