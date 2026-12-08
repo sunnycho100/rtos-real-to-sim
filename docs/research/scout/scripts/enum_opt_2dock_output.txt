@@ -1,0 +1,8 @@
+nearest_free ends [48.7 48.5 48.5 48.3 48.7 48.5 48.6 48.6 48.4 48.4] mean 48.5
+plans 5040 seconds 3022
+best   47.5 s  455/h  H1 (4, 3, 1)  Go2 (5, 2, 0)
+best   48.5 s  445/h  H1 (0, 2, 4)  Go2 (1, 3, 5)
+best   48.8 s  442/h  H1 (4, 1, 3)  Go2 (5, 0, 2)
+best   49.0 s  441/h  H1 (0, 3, 5)  Go2 (1, 2, 4)
+best   49.0 s  441/h  H1 (2, 0, 5)  Go2 (3, 1, 4)
+median 89.4 s; worst 115.6 s
