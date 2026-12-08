@@ -1,0 +1,16 @@
+{
+  "id": "DRAFT-mapanything-apache-eth3d-poses",
+  "division": "recon",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "The Apache MapAnything checkpoint reaches ETH3D pose AUC30 of at least 74.6 (the DA3-Base number), because the Apache variant trains on six of the thirteen datasets and the paper calls it still competitive with VGGT.",
+  "change": "pose model: facebook/map-anything-apache images-only, instead of VGGT-1B-Commercial",
+  "baseline": "published DA3 paper Table 2, ETH3D AUC3 / AUC30: VGGT 26.3 / 80.8, MapAnything (checkpoint unstated) 19.2 / 77.4, DA3-Base 15.1 / 74.6. Run VGGT-1B-Commercial head to head on the same scenes.",
+  "metric": {"name": "pose_auc30_eth3d", "script": "TODO recon: sealed scorer (relative pose AUC at 3 and 30 degrees, DA3 protocol)", "command": "TODO", "scene": "ETH3D multi-view scenes", "split": "TODO match the DA3 evaluation split (not read, unverified)", "n_trials": 1, "seeds": "deterministic inference"},
+  "predicted": {"value": 77.0, "low": 70.0, "high": 82.0, "behaviour": "AUC3 low (below 25) on ETH3D; fine geometry needs COLMAP refinement"},
+  "decision_rule": "keep as the product-path pose initialiser if AUC30 is at least 74.6 and within 5 points of VGGT-1B-Commercial on the same scenes; otherwise rely on COLMAP and drop feed-forward init",
+  "budget": {"gpu_minutes": 30, "where": "chtc"},
+  "license": "MapAnything code Apache-2.0, weights facebook/map-anything-apache Apache; VGGT-1B-Commercial custom (commercial except military), gated",
+  "sealed_sha256": {}
+}
