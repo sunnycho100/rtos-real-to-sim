@@ -1,0 +1,231 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "n_success": 20,
+  "mean_time_to_finish_s": 14.0,
+  "judge_agree": 14
+ },
+ "prediction_error": 0.05,
+ "verdict": "supported",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_00_sheet.jpg",
+   "sha256": "f57924e71540c27552b7b8f8eba375810e71c253ae2140c2ec51a61b0145acf0",
+   "what": "seed 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_00.mp4",
+   "sha256": "43e09ff945ea915f9f4749bfacd1b0e0751483c8d4ca7db88b72a50463717342",
+   "what": "seed 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_01_sheet.jpg",
+   "sha256": "5202cf2769352afbbb77a0e359204ce0b213e7b4711a906105356957459c9ce2",
+   "what": "seed 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_01.mp4",
+   "sha256": "368d11d7aa5d595bc352d07db372ebef69e789ff3e3c623c18b60ec732177b59",
+   "what": "seed 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_02_sheet.jpg",
+   "sha256": "b12441b6f1e76ed3c6af421cc0b95100fb590f5a044cd2632dd3655c87d18fca",
+   "what": "seed 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_02.mp4",
+   "sha256": "b867ea52e8868a6f80912a03dea0c32561a72db8460e1fb9efe9cee276f55122",
+   "what": "seed 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_03_sheet.jpg",
+   "sha256": "532d8f88c56c364a5112831127eddb4590a70bc385ca670e1c1bb4d826d42bfe",
+   "what": "seed 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_03.mp4",
+   "sha256": "9b1f52db1c7e52c8ca4945e6560c98de2e05952fc758dc7bb896687321a3b29f",
+   "what": "seed 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_04_sheet.jpg",
+   "sha256": "cadfeecc292e21f1244998e83583a0e87a42f1b0c30e16f2dae14e441d4d6a9b",
+   "what": "seed 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_04.mp4",
+   "sha256": "b10b9b70cec13d72a43faa9012c1b560c1b19f1ee200182e66a9ff9b27d4651f",
+   "what": "seed 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_05_sheet.jpg",
+   "sha256": "600f855ac0cd534e0078722f057c82fb5af555cf9537d83632d988da3edcfce0",
+   "what": "seed 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_05.mp4",
+   "sha256": "f1ec0584cd5517f76f2e00fe1181fd52c6aadfd6c0c62648e494b9bc88e245f5",
+   "what": "seed 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_06_sheet.jpg",
+   "sha256": "1464b5b45f9395bef6f273e6600d5a1f26d8b6bfdd245b06daf099a9db2982d2",
+   "what": "seed 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_06.mp4",
+   "sha256": "0387a755ba4dd2dd7d425fcd71cb42a09470679f2bbe649fd44ac1456a4ac243",
+   "what": "seed 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_07_sheet.jpg",
+   "sha256": "6bbe08492b5aad3adcd13c35f7bd14ffc980687818a682492395fb354cf0a574",
+   "what": "seed 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_07.mp4",
+   "sha256": "bc097a77c37f74b4679ce9d3582c7b763f0600c904c5d75c7406e609b7f409d6",
+   "what": "seed 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_08_sheet.jpg",
+   "sha256": "82bd71146ecb7ce4ca8d024d583b681251b6065bf7389b2b1f04cd8796dbc9bd",
+   "what": "seed 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_08.mp4",
+   "sha256": "255a5c4640d26d6aeec16d6ee14894e61310696704372f9ceeebcefdaaeb8b74",
+   "what": "seed 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_09_sheet.jpg",
+   "sha256": "41d75e7b52ee99ffe8dfd8d152b5c2aa7ef764c188a0e3ad31c89389b73f2a1e",
+   "what": "seed 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_09.mp4",
+   "sha256": "ecf614198fded48784fa5a1b1f40d6ce5d33e10f7648593bd0ca437988ffcfc8",
+   "what": "seed 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_10_sheet.jpg",
+   "sha256": "5c69461a2e3f68d75e2db100d805973d9ae570b60954f59f010dd2601712176a",
+   "what": "seed 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_10.mp4",
+   "sha256": "a314b9ac540aed59782eecf1f7dfe76ada37ac5584f2c88ad63ceefd3fec7b70",
+   "what": "seed 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_11_sheet.jpg",
+   "sha256": "9e900eec6d9645bdd51be579c5a2175691c6357e81228f214b02f8f24fbbd99e",
+   "what": "seed 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_11.mp4",
+   "sha256": "b3d76b83771507572c32d93633b9380ec458427bd999bc9c628697f7c48875ef",
+   "what": "seed 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_12_sheet.jpg",
+   "sha256": "cf171975b104ca9c6a8adb84b9d8399cb17cffcb602f9964d083fcded2757c80",
+   "what": "seed 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_12.mp4",
+   "sha256": "32961b27d6069e084fe59ac8e5a29773ebe201e10a4f98809b58d9e610766e01",
+   "what": "seed 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_13_sheet.jpg",
+   "sha256": "e4cc648b77b6c335285be60e1ec98a39dddefbfcbb6410e569a8b1415225ffb0",
+   "what": "seed 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_13.mp4",
+   "sha256": "7487482fefe395d8ffb73d066efa47819ed75c41f917e4bd53efbe0e62ed7bf2",
+   "what": "seed 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_14_sheet.jpg",
+   "sha256": "3b12c1913be16ec4ccc458013dd6412a7eb90a940e585e198ea27d946301e146",
+   "what": "seed 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_14.mp4",
+   "sha256": "10ef72e71d6da4f5467ee456236b27410646243c90c96545c5f69b82c85963c9",
+   "what": "seed 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_15_sheet.jpg",
+   "sha256": "75ddc9b8843e831ade0acb684227effd88542b69870ed50febbd583cb140a27e",
+   "what": "seed 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_15.mp4",
+   "sha256": "d51633a75368d1d080a5946ad93497571b64c4cfabd19cc6125f6a311f0a2661",
+   "what": "seed 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_16_sheet.jpg",
+   "sha256": "b26f57136a593a50d1c60eb94ed56fdd54a6b2903c573032a8f61d57455d6648",
+   "what": "seed 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_16.mp4",
+   "sha256": "451347068b08e917a65499c8d9291b3dc6368175adc8d00cde4522afd4f14b57",
+   "what": "seed 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_17_sheet.jpg",
+   "sha256": "ce39f44dbde3cff02362f8b11965e0bb848e7235082362b78523ed3bc46f5f9b",
+   "what": "seed 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_17.mp4",
+   "sha256": "135c3fb5d84d8c6edfec61f7f4b9adb388ac782e5f0bb7be202a0e989819e234",
+   "what": "seed 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_18_sheet.jpg",
+   "sha256": "d85c97d63d71bb49c9f70fa676287c0631cfb8bc088e339cd3a81e84f1cbc36e",
+   "what": "seed 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_18.mp4",
+   "sha256": "a9cacd9960e359f884ce70f719a725c8e292cf61a8d7c6df2b57bd543236922f",
+   "what": "seed 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-08-ur20-lift-nominal/evidence/seed_19_sheet.jpg",
+   "sha256": "96f2fe99b0a209d6f6d8075ab0e7374be9a82b70f0038f3db5130174b9d34303",
+   "what": "seed 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/seed_19.mp4",
+   "sha256": "a864a9088f265c4dda5c565bbc736ac6a2ce1776266ab980dee6f3fc572a09f0",
+   "what": "seed 19 video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": "CHTC CPU node, OSMesa software rendering",
+ "judge": {
+  "file": "experiments/manip/20261208-08-ur20-lift-nominal/judge.json",
+  "agree": 14,
+  "disagree_seeds": [
+   2,
+   6,
+   10,
+   14,
+   18,
+   19
+  ],
+  "blind": "40 sheets of cards 08 and 09 shuffled under neutral names, one fresh judge"
+ },
+ "notes": "Nominal speed: 20 of 20 on the predicates, mean time to finish 14.0 s, median placement error 0.0016 m, median peak tilt 0.31 degrees, no penetration. Keep blocked: the blind judge agreed on only 14 of 20, and every disagreeing sheet has corrupted rendering (noise after a few tiles, or a mirrored frozen frame) while the sim state shows a clean lift and placement. Cause, in my code: run_lift.py makes a new MuJoCo renderer per trial and never closes the old one, so under OSMesa a garbage-collected renderer frees the GL context mid-trial. Rerun as new cards with the renderer closed after each trial; the physics is deterministic, so the predicate numbers should repeat.",
+ "handoff": null
+}

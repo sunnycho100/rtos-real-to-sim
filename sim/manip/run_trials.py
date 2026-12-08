@@ -145,6 +145,7 @@ class Recorder:
         sheet.save(sheet_path, quality=85)
         with open(traj_path, "w") as f:
             f.write("t,body,x,y,z,qw,qx,qy,qz\n" + "\n".join(self.traj) + "\n")
+        self.r.renderer.close()  # free the GL context per trial (OSMesa corrupts later trials otherwise; see run_lift.py)
 
 
 def trial(task, seed, out_dir, art_dir, art_ref, cube_mass=None, grip_kp=None):

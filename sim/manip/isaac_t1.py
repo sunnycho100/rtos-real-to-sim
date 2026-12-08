@@ -22,6 +22,7 @@ ap.add_argument("--seeds", default="0-19")
 ap.add_argument("--task", default="pick_place_cube.json")
 ap.add_argument("--cameras", default="delivery_area.json")
 ap.add_argument("--predicates", default=".")
+ap.add_argument("--yaw-grasp", action="store_true", help="turn the stock controller's hand by the cube yaw (wrapped to 45 deg)")
 a = ap.parse_args()
 
 from isaacsim import SimulationApp  # noqa: E402
@@ -182,6 +183,8 @@ def main():
         app.update()
         if frame(ann_ext) is not None and frame(ann_wr) is not None:
             break
+    if frame(ann_ext) is None or frame(ann_wr) is None:
+        raise SystemExit("RTX cameras never produced a frame (Vulkan or GPU foundation failed); no seeds run")
     print(f"cameras ready after {warm + 1} updates", flush=True)
     dt = 1 / 60
     lo_s, hi_s = map(int, a.seeds.split("-"))
@@ -197,6 +200,9 @@ def main():
         tgt_w = TABLE + target_xy
         pp.reset(cube_position=cube_w, cube_orientation=np.array([math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]))
         pp.target_position = np.array([tgt_w[0], tgt_w[1], rest_z + TCP + 0.005])
+        if a.yaw_grasp:  # the stock controller asks for this every step; [0, 1, 0, 0] (wxyz) turned by the wrapped cube yaw
+            g = (yaw + math.pi / 4) % (math.pi / 2) - math.pi / 4
+            pp.robot.get_downward_orientation = lambda g=g: [0.0, math.cos(g / 2), math.sin(g / 2), 0.0]
         disc_t.Set(Gf.Vec3d(tgt_w[0], tgt_w[1], top + 0.0005))
         ext, wrist, hold, drops, t, n, empty = [], [], None, 0, 0.0, 0, 0
         t0 = time.time()
@@ -272,7 +278,7 @@ def main():
     vram = [int(r.split(",")[1]) for r in open(os.path.join(a.run, "vram_total.csv")) if r.count(",") == 1 and r.split(",")[1].strip().isdigit()] \
         if os.path.exists(os.path.join(a.run, "vram_total.csv")) else []
     m = {"run_id": run_id, "script": "sim/manip/isaac_t1.py", "task": task["task"], "scene": "bare_table_isaac",
-         "split": "report" if lo_s < 100 else "dev", "n_trials": len(trials), "seeds": [x["seed"] for x in trials],
+         "split": "report" if lo_s < 100 else "dev", "yaw_grasp": a.yaw_grasp, "n_trials": len(trials), "seeds": [x["seed"] for x in trials],
          "n_success": n_succ, "success_rate": n_succ / len(trials),
          "sim_updates_per_s": round(upd_total / wall_total, 2), "peak_vram_total_mib": max(vram, default=None),
          "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None, "physics_dt_s": round(dt, 5),

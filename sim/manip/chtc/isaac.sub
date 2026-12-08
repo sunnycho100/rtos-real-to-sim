@@ -1,5 +1,5 @@
 # Isaac Sim T1, one job per run. From ~/rtos-manip on CHTC:
-#   condor_submit isaac.sub run=<card id> seeds=0-19
+#   condor_submit isaac.sub run=<card id> seeds=0-19 [extra=--yaw-grasp]
 # Needs RT cores and a CUDA 12.8+ driver (L40, L40S, A40, RTX PRO 6000); A100 and H100 cannot render (ecm eval.sub).
 batch_name = rtos_manip_isaac
 U = $ENV(USER)
@@ -7,14 +7,16 @@ U = $ENV(USER)
 universe = container
 container_image = osdf:///chtc/staging/$SUBSTR(U,0,1)/$(U)/ecm-sim-v4.sif
 executable = isaac_job.sh
-arguments = $(run) $(seeds)
+arguments = $(run) $(seeds) $(extra)
 transfer_input_files = isaac_t1.py, gpumem.py, vulkan_user.sh, pick_place_cube.json, delivery_area.json, predicates.py
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT_OR_EVICT
 transfer_output_files = $(run)
 requirements = (HasCHTCStaging == true) && (Arch == "X86_64")
 # RT cores needed to render: A100 (8.0) and H100 (9.0) have none, so 8.6+ but not 9.0. 24 GB or more.
-require_gpus = (Capability >= 8.6) && (Capability < 9.0 || Capability >= 12.0) && (GlobalMemoryMb >= 23000)
+# Driver 590 (CUDA 13.x) nodes fail vkCreateInstance with the extracted driver (dev-isaac-yaw-01, 2026-12-08);
+# every working run was on driver 570 (CUDA 12.8). Keep to CUDA 12.x drivers until that is understood.
+require_gpus = (Capability >= 8.6) && (Capability < 9.0 || Capability >= 12.0) && (GlobalMemoryMb >= 23000) && (DriverVersion < 13.0)
 +WantGPULab = true
 +GPUJobLength = "short"
 # resumable: researcher-owned GPU nodes then run it as backfill; an evicted job just reruns (as ecm eval.sub)

@@ -2,6 +2,76 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-12-ur20-lift-fast-r2
+
+Tried: the rerun of card 09 (T2, every travel move at 0.4 of its nominal duration, seeds 0 to 19) with the renderer closed after each trial. Same UR20 kinematic stand-in.
+
+Predicted: an exact repeat, success rate 1.0 and mean time to finish 8.6 s.
+
+Observed: 20 of 20, 8.6 s, median placement error 0.0039 m, identical to card 09. Every sheet renders cleanly and the blind judge agreed on 20 of 20. Against card 11 on the same seeds, the fast profile cuts the cycle from 14.0 s to 8.6 s with no loss in success. The prediction held.
+
+Evidence: contact sheets in `experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/`.
+
+Decision: keep, as the faster T2 profile.
+
+Needs from others: none.
+
+## 20261208-11-ur20-lift-nominal-r2
+
+Tried: the rerun of card 08 (scripted UR20 suction lift, nominal speed, seeds 0 to 19) with the renderer closed after each trial. The UR20 is a kinematic stand-in built from Universal Robots' published DH parameters, with a 16 by 10 cm vacuum pad as the suction cup, not UR's meshes or the Isaac asset.
+
+Predicted: an exact repeat, success rate 1.0 and mean time to finish 14.0 s.
+
+Observed: 20 of 20, 14.0 s, median placement error 0.0016 m, identical to card 08, so the MuJoCo run is deterministic. Every sheet renders cleanly and the blind judge agreed on 20 of 20. The prediction held.
+
+Evidence: contact sheets in `experiments/manip/20261208-11-ur20-lift-nominal-r2/evidence/` (tiles 5 to 7 show the box held level at lift height), videos under `$RTOS_ARTIFACTS/evidence/20261208-11-ur20-lift-nominal-r2/`.
+
+Decision: keep. M5's bare-table half passes: 20 of 20 with videos and an agreeing judge. When the twin half comes, cross-check this model's reach against the Isaac UR20 asset.
+
+Needs from others: none.
+
+## 20261208-09-ur20-lift-fast
+
+Tried: the head-to-head for T2, every travel move at 0.4 of its nominal duration, same seeds 0 to 19 as card 08. The robot is a UR20 kinematic stand-in (Universal Robots' published DH parameters, capsule links, a vacuum pad as an adhesion actuator), not UR's meshes or the Isaac asset.
+
+Predicted: success rate 0.9 (low 0.6), mean time to finish 8.5 s.
+
+Observed: 20 of 20 on the predicates, mean time to finish 8.6 s against 14.0 s at nominal speed, median placement error 0.0039 m, median peak tilt 0.44 degrees. But the blind judge agreed on only 14 of 20, so the keep is blocked: every disagreeing sheet has corrupted rendering, not a failed lift.
+
+Evidence: contact sheets in `experiments/manip/20261208-09-ur20-lift-fast/evidence/` (seed 7's sheet shows a mirrored, frozen frame from tile 7 on), videos under `$RTOS_ARTIFACTS/evidence/20261208-09-ur20-lift-fast/`.
+
+Decision: drop, blocked by the judge rule; rerun as a new card once the rendering is fixed. On the predicates, the fast profile cuts the cycle time by more than a third at no cost in success.
+
+Needs from others: none.
+
+## 20261208-08-ur20-lift-nominal
+
+Tried: M5's bare-table half, the scripted UR20 suction lift for T2 at nominal speed, seeds 0 to 19, on a CHTC CPU node with software rendering. Same UR20 kinematic stand-in as card 09.
+
+Predicted: success rate 0.95 (low 0.8), mean time to finish 13.6 s.
+
+Observed: 20 of 20 on the predicates, mean time to finish 14.0 s, median placement error 0.0016 m, median peak tilt 0.31 degrees, no arm penetration. The blind judge agreed on only 14 of 20, and all six disagreements are sheets whose frames turn to noise after a few tiles.
+
+Evidence: contact sheets in `experiments/manip/20261208-08-ur20-lift-nominal/evidence/` (seed 6's sheet is noise from tile 3), videos under `$RTOS_ARTIFACTS/evidence/20261208-08-ur20-lift-nominal/`.
+
+Decision: drop, blocked by the judge rule. The fault is in my recorder: `run_lift.py` makes a new MuJoCo renderer per trial and never closes the old one, and under OSMesa a garbage-collected renderer frees the GL context mid-trial. Rerun as a new card with each renderer closed after its trial; the physics is deterministic, so the predicate numbers should repeat.
+
+Needs from others: none.
+
+## 20261208-07-isaac-t1-yawgrasp
+
+Tried: the head-to-head against card 06. Same Isaac Sim stack, seeds and predicates, with the stock controller's hand turned by the cube's yaw (wrapped to 45 degrees) before it grasps.
+
+Predicted: success rate 0.9 (low 0.8).
+
+Observed: the predicates give 19 of 20 (0.95) against 15 of 20 for the stock hand angle; all three cubes the stock controller never grasped are now picked. 44.27 updates per second, 3892 MiB peak. But the blind judge agreed on only 16 of 20, under the 18 needed, so `check.py run` fails and the keep is blocked. All four disagreements are cubes near the disc's edge: three the predicate passes and the judge called unclear, one the predicate fails narrowly and the judge passed.
+
+Evidence: contact sheets in `experiments/manip/20261208-07-isaac-t1-yawgrasp/evidence/` (seed 3's tile 12 shows the problem: the disc is a thin sliver from that low, distant end view), videos under `$RTOS_ARTIFACTS/evidence/20261208-07-isaac-t1-yawgrasp/`.
+
+Decision: drop, blocked by the judge rule, though the prediction held on the predicates. The fault is the evidence, not the controller: the end view cannot show whether a cube's centre is on the disc. Next card re-runs the same controller and seeds with a close top-down end view and the robot hidden for that frame; scorer, seeds and judge questions unchanged.
+
+Needs from others: none.
+
 ## 20261208-06-isaac-t1-bare
 
 Tried: M3, T1 in headless Isaac Sim 6.0.1 with NVIDIA's stock Franka pick-and-place controller and two RTX cameras (a 1280x720 exterior and a 640x480 wrist camera), on a free CHTC L40S instead of Colab or AWS. Same table layout, seeds 0 to 19 and sealed predicates as M1.

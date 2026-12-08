@@ -25,3 +25,9 @@
 20261208-11-deliveries-3-auction-chtc
 20261208-12-deliveries-2-arcturn-chtc
 20261208-13-deliveries-2-slowturn-chtc
+# verified on 31d3305 at 31d3305 before its squash merge
+20261208-07-isaac-t1-yawgrasp
+20261208-08-ur20-lift-nominal
+20261208-09-ur20-lift-fast
+20261208-11-ur20-lift-nominal-r2
+20261208-12-ur20-lift-fast-r2
