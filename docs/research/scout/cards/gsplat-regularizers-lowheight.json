@@ -1,0 +1,30 @@
+{
+  "id": "DRAFT-gsplat-regularizers-lowheight",
+  "division": "recon",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Turning on gsplat's own opacity_reg and scale_reg (permissive, built in) raises held-out LPIPS quality at low camera height without losing coverage, because penalising large low-opacity Gaussians removes the floaters that only view-dependent colour hides at training heights.",
+  "change": "simple_trainer.py --opacity_reg 0.01 --scale_reg 0.01 (instead of 0.0 and 0.0); everything else identical. Values are a starting guess, not tuned.",
+  "baseline": "same capture, same seed, default gsplat MCMC, regularisers 0. Published context only: floater papers report small gains on 3DGS (StableGS T&T PSNR 23.933 to 24.196, LPIPS 0.1697 to 0.1610; EFA-GS RWLQ PSNR 27.71 to 28.70) and none reports coverage; Nerfbusters (NeRF) lost coverage 0.896 to 0.630 for LPIPS 0.38 to 0.25.",
+  "alternative": "depth_loss (simple_trainer depth_loss true, depth_lambda 1e-2): in the source it samples depth only at sparse COLMAP points, so it is not a dense monocular-depth prior; run only if recon wants that comparison. Difix3D+ is NC-internal only.",
+  "metric": {
+    "name": "lowheight_lpips_coverage",
+    "script": "TODO recon: sealed scorer (compare_eval style) on held-out views rendered at robot camera height, reporting lpips and coverage together",
+    "command": "TODO",
+    "scene": "delivery_area splat (lpips 0.36 reference per the WS30 report)",
+    "split": "TODO: held-out views at robot height, not every-8th frames",
+    "n_trials": 1,
+    "seeds": "3 seeds"
+  },
+  "predicted": {
+    "value": -0.02,
+    "low": -0.06,
+    "high": 0.01,
+    "behaviour": "change in LPIPS (negative is better); coverage drops by at most 0.05; near zero if the scene has no floaters at that height"
+  },
+  "decision_rule": "keep if LPIPS improves by at least 0.02 and coverage falls by no more than 0.05; otherwise drop and leave regularisers at 0",
+  "budget": {"gpu_minutes": 90, "where": "CHTC"},
+  "license": "gsplat Apache-2.0 (opacity_reg_loss and scale_reg_loss are in gsplat.utils, flags in examples/simple_trainer.py, read from main)",
+  "sealed_sha256": {}
+}

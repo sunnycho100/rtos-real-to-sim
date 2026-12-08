@@ -1,0 +1,71 @@
+{
+ "seed": 7,
+ "backend": "isaac",
+ "allocation": "nearest",
+ "commit": "eba0bed",
+ "env_sha256": null,
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.5724713600186,
+   "y": 2.8991641402908725,
+   "yaw": -2.3297752003638816
+  },
+  {
+   "body": "go2_1",
+   "kind": "go2",
+   "x": -8.962437843002823,
+   "y": 0.6600498854733676,
+   "yaw": 0.2525677987262755
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 1
+  },
+  {
+   "t": 15.2,
+   "robot": 0,
+   "task": 2
+  },
+  {
+   "t": 34.02,
+   "robot": 1,
+   "task": 3
+  },
+  {
+   "t": 37.42,
+   "robot": 0,
+   "task": 4
+  }
+ ],
+ "stalls": [
+  {
+   "t": 19.4,
+   "robot": 1,
+   "body": "go2_1",
+   "x": -6.99,
+   "y": 0.97
+  },
+  {
+   "t": 37.1,
+   "robot": 1,
+   "body": "go2_1",
+   "x": -8.88,
+   "y": 3.11
+  }
+ ],
+ "steps": 9002,
+ "sim_seconds": 180.02,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-13-deliveries-2-slowturn-chtc/seed_07.mp4",
+ "sheet": "experiments/fleet/20261208-13-deliveries-2-slowturn-chtc/evidence/seed_07_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-13-deliveries-2-slowturn-chtc/seed_07_traj.csv"
+}

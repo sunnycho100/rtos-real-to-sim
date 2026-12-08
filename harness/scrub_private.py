@@ -21,7 +21,8 @@ STAGING = re.compile(r"(/staging/s/)(?![$])[a-z][a-z0-9]+(?=/)")
 def scrub_text(text, path):
     for pat, rep in RULES:
         text = pat.sub(rep, text)
-    user = "$ENV(USER)" if path.endswith(".sub") else "$USER"
+    # .sub: expanded at submit time. Elsewhere $(id -un): $USER is empty inside HTCondor jobs (lesson P54).
+    user = "$ENV(USER)" if path.endswith(".sub") else "$(id -un)"
     return STAGING.sub(lambda m: m.group(1) + user, text)
 
 
@@ -58,8 +59,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--selftest":
         assert scrub_text('A = "~/Library/CloudStorage/GoogleDrive-x@y.com/My Drive/rtos-artifacts"', "a.py") == 'A = "~/rtos-artifacts"'
         assert scrub_text("file:///staging/s/jdoe7/rtos/a.sif", "j.sub") == "file:///staging/s/$ENV(USER)/rtos/a.sif"
-        assert scrub_text("mv a /staging/s/jdoe7/rtos/", "b.sh") == "mv a /staging/s/$USER/rtos/"
-        assert scrub_text("/staging/s/$USER/rtos/", "b.sh") == "/staging/s/$USER/rtos/"
+        assert scrub_text("mv a /staging/s/jdoe7/rtos/", "b.sh") == "mv a /staging/s/$(id -un)/rtos/"
+        assert scrub_text("/staging/s/$(id -un)/rtos/", "b.sh") == "/staging/s/$(id -un)/rtos/"
         print("ok")
     else:
         sys.exit(main(sys.argv[1:]))

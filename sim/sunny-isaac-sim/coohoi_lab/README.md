@@ -75,7 +75,7 @@ With these, the free rollout from Gym's recorded state drifts 1e-2 m in body pos
 
 5. **Play the pair**: `$R $L/play.py --mode pair --episodes 100 --effort unlimited`, then a video:
    ```bash
-   $R $L/play.py --mode pair --episodes 1 --num_envs 1 --effort unlimited --video ~/workspace/coohoi_lab_pair
+   $R $L/play.py --mode pair --episodes 1 --num_envs 1 --effort unlimited --frames ~/workspace/coohoi_lab_pair
    ffmpeg -framerate 30 -i ~/workspace/coohoi_lab_pair/frame_%05d.png -c:v libx264 -pix_fmt yuv420p ~/workspace/coohoi_lab_pair.mp4
    ```
    In our scan later: add `--scene ~/robot/recon/da_world.usda --origin X Y Z` (the floor point to stand on).

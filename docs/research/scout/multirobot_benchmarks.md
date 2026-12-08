@@ -51,3 +51,17 @@ Source: arXiv 2411.07104 Table II (V): success over 50 trials and 4 seeds, Ours 
 ## Draft card (for fleet to adopt)
 
 `cards/robofactory-team-size.json` in this folder.
+
+## Addendum: RoboFactory protocol read (2026-12-08)
+
+Paper (arXiv 2503.16408 HTML, Appendix B.2 and Sec. 4.3): each Table 2 success rate uses 100 scene configurations per task; scene placement is random from a seed and replayable, but no evaluation seeds are given. A run fails if the task is not done within twice the average step count of a 20-sample warm-up. ManiSkill3 is cited without a version. Repo README: no license text in the README (the MIT comes from the LICENSE file via the GitHub API), no trial count, no ManiSkill version, eval command `bash policy/Diffusion-Policy/eval_multi.sh configs/table/lift_barrier.yaml 150 300 1 LiftBarrier-rf`. Install: Python 3.9, Vulkan, `script/download_assets.py` for the 3D assets (asset license not stated, U) and ManiSkill's RoboCasa scenes (CC BY 4.0 per RoboCasa, not re-read here). Live simulation implies SAPIEN and a GPU or Vulkan; not stated outright. Pitfall: pin the ManiSkill version yourself, since a different one can change the success rates.
+
+## Addendum: LoRR competition paper read (scout, 2026-12-08)
+
+Read the full text of Chan et al., ICAPS 2024 system demonstration (shchan13.github.io/files/ChanICAPS24.pdf, 3 pages, text extracted with macOS PDFKit) (V). It contains no throughput or leaderboard numbers, so the section 2 numbers can only come from arXiv 2404.16162 Table 1 and Table 3. What it does fix, and fleet should copy:
+
+- Model: 4-connected grid, each agent has a facing direction and per step can turn 90 degrees, wait or move forward. Online and lifelong: a new task appears when an agent finishes. Objective: total tasks finished over a fixed horizon.
+- Timeout rule: if `plan` does not return in the time limit, the simulation advances and all agents wait that step. Planning time therefore costs throughput, which is why `planTimeLimit` must match across methods.
+- Benchmarks: classical MAPF maps (Stern et al. 2019) plus two new domains, Fulfillment (warehouse) and Sortation (mail centre), with generators for layout, team size and task assignment.
+- Ranking and the 2023 leaderboard numbers are not in this paper (unverified; the search summary says each instance is scored as throughput over the best submitted throughput, not read from a primary source).
+- Submissions are open sourced as a code archive, but the archive's location was not checked.

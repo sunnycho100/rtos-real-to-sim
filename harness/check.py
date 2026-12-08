@@ -139,6 +139,9 @@ def card_problems(d, root=ROOT, main_ref="main"):
 
 def run_problems(d, root=ROOT):
     rel = os.path.relpath(d, root)
+    for need in ("metrics.json", "trials.jsonl"):  # report, don't crash (probe cards have no trials.jsonl: run check does not apply)
+        if not os.path.exists(os.path.join(d, need)):
+            return [f"{rel}: no {need}"]
     metrics = _load(os.path.join(d, "metrics.json"))
     with open(os.path.join(d, "trials.jsonl")) as f:
         trials = [json.loads(line) for line in f if line.strip()]

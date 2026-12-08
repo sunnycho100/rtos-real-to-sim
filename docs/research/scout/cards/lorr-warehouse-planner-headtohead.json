@@ -1,0 +1,16 @@
+{
+  "id": "DRAFT-lorr-warehouse-planner-headtohead",
+  "division": "fleet",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "A lifelong windowed PIBT-LNS planner (WPPL) with a guidance graph moves more tasks per step than a per-agent A* with giving way on the LoRR warehouse_small map, because decentralised A* resolves head-on conflicts by waiting and the loss grows with agent density, while PIBT priority inheritance keeps every agent moving.",
+  "change": "planner: WPPL (MAPF-LRR2023, MIT) instead of fleet's A* with giving way; same map, same task file, same step count",
+  "baseline": "fleet's A* with giving way on the same warehouse_small instance (number TODO fleet, run first)",
+  "metric": {"name": "throughput_tasks_per_step", "script": "TODO fleet: sealed scorer that reads numTaskFinished from the official output JSON and divides by simulationTime", "command": "TODO", "scene": "example_problems/warehouse.domain/warehouse_small_200.json and _400.json", "split": "fixed instance files, seed 0", "n_trials": 1, "seeds": "deterministic planner, one run per agent count"},
+  "predicted": {"value": "TODO fleet after the baseline run (no published number for warehouse_small was read; the only published figures are for the 8000-agent warehouse_large, see multirobot_benchmarks.md)", "low": null, "high": null, "behaviour": "WPPL throughput rises with agents until congestion; A* with giving way flattens earlier"},
+  "decision_rule": "keep WPPL as the alternative if it beats the A* baseline at both 200 and 400 agents; otherwise drop",
+  "budget": {"gpu_minutes": 0, "cpu_minutes": 200, "where": "macmini, 2 threads, simulationTime 2000 per run"},
+  "license": "MAPF-LRR2023 MIT (LICENSE file, API); no other new dependency; build needs boost, spdlog, eigen, libomp (check each license before the product path)",
+  "sealed_sha256": {}
+}

@@ -1,0 +1,2 @@
+{"device": "mps", "calls": 101, "load_s": 2.62, "chunk_calls": 11, "chunk_median_s": 0.292, "first_call_s": 0.417, "mean_s_per_env_step": 0.0307}
+{"device": "cpu", "calls": 31, "load_s": 2.76, "chunk_calls": 4, "chunk_median_s": 8.559, "first_call_s": 8.522, "mean_s_per_env_step": 0.857}

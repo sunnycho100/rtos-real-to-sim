@@ -1,0 +1,68 @@
+{
+ "id": "20261208-15-deliveries-3-nearest-arc-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "A third robot (a second H1) adds little to total throughput, because the single dock with its 3 s load is the bottleneck, so throughput per robot drops to about two thirds of the 2-robot team and idle share rises. All robots use the arc-turn rule of card 12 (quadrupeds keep at least 0.3 m/s forward while turning), which kept the Go2 walking in 10 of 10 seeds where the in-place pivot of card 08 locked it.",
+ "change": "Team size 3 (H1, Go2, H1) against card 12's two; allocation nearest-first; arc turns.",
+ "baseline": {
+  "card": "20261208-12-deliveries-2-arcturn-chtc",
+  "throughput_tasks_per_hour": 345.3729,
+  "throughput_per_robot": 172.6865
+ },
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "SUBVARS='vturn=0.3' bash sim/fleet/chtc/submit.sh 20261208-15-deliveries-3-nearest-arc-chtc grid_deliveries \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 3 --allocation nearest; bash sim/fleet/chtc/fetch.sh 20261208-15-deliveries-3-nearest-arc-chtc grid_deliveries",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 345,
+  "low": 250,
+  "high": 440,
+  "throughput_per_robot": {
+   "value": 115,
+   "low": 80,
+   "high": 150
+  },
+  "idle_share": {
+   "value": 0.5,
+   "low": 0.35,
+   "high": 0.7
+  },
+  "success_rate": {
+   "value": 0.9,
+   "low": 0.6,
+   "high": 1.0
+  },
+  "behaviour": "Usually one robot loads while the other two wait near the dock or at a drop-off; no contact, no STALL."
+ },
+ "decision_rule": "keep (report: the third robot is not worth buying for this job) if success_rate is at least 0.7 and collisions are 0; else drop and fix the controller",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

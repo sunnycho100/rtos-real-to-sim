@@ -21,7 +21,7 @@ for s in \\\$(seq ${SEEDS%-*} ${SEEDS#*-}); do
   echo seed \\\$s \\\$(date -u +%T) UTC env \\\$FLEET_ENV_SHA
   timeout 1200 ~/IsaacSim/python.sh sim/fleet/run_fleet.py experiments/fleet/$ID --scenario sim/fleet/scenarios/$SCEN.json \
     --backend isaac --seeds \\\$s $* > seed_\\\$s.log 2>&1; echo exit \\\$?
-  rm -rf ~/LOCK
+  rm -rf ~/LOCK; sleep 90  # give a waiting division the lock before taking it back
   grep -E 'isaac_backend|seed .* done|STALL|Error' seed_\\\$s.log | tail -5
 done
 echo FLEET_DONE

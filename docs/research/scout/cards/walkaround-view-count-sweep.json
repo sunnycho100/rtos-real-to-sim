@@ -1,0 +1,17 @@
+{
+  "id": "DRAFT-walkaround-view-count-sweep",
+  "division": "recon",
+  "date": "2026-12-08",
+  "kind": "method",
+  "source_card": null,
+  "hypothesis": "Held-out LPIPS on a room-sized scene stops improving between 100 and 200 training views and degrades sharply below 50, because the SfM initialisation and Gaussian density need enough overlap per surface, which sparse-view papers (SPC-GS at 12 views, G4Splat at 5) address only by adding geometry priors.",
+  "change": "number of training views drawn from one fixed dense scene: 200, 100, 50, 25, 12 (evenly spaced in capture order); everything else identical",
+  "baseline": "the 200-view run on the same scene, same seed, default gsplat MCMC (TODO recon: its measured PSNR and LPIPS). No published curve of quality against view count was found (docs/research/scout/walkaround_capture_size.md); protocols use 70 to 200 views, so 200 is the dense reference.",
+  "alternative": "G4Splat or SPC-GS style geometry priors at 12 views, only if the 12-view row is far below the 50-view row and budget allows; their published sparse numbers are the comparison (not read, unverified)",
+  "metric": {"name": "heldout_psnr_lpips", "script": "TODO recon: sealed scorer (sim/sunny-scene-recon/colab/compare_eval.py report path, same held-out views for every row)", "command": "TODO", "scene": "one ETH3D training scene from the low-res many-view set, or any existing recon capture with 200+ posed frames (ScanNet++ license not read, do not use before checking)", "split": "fixed held-out set of 20 views, never in any training subset", "n_trials": 1, "seeds": "3 seeds per row"},
+  "predicted": {"value": 0.0, "low": 0.0, "high": 0.0, "behaviour": "TODO recon: fill in from the 200-view baseline before the run; expected shape is flat from 200 to 100, a visible LPIPS rise at 50, a large rise at 12"},
+  "decision_rule": "the walk-around target is the smallest view count whose held-out LPIPS is within 0.02 of the 200-view row; report it to RTOS for the capture decision. If 50 is already within 0.02, a 50-view capture is enough.",
+  "budget": {"gpu_minutes": 150, "where": "chtc"},
+  "license": "gsplat Apache-2.0; ETH3D data CC BY-NC-SA 4.0 (scoring only, splats must stay out of twins/ product packs)",
+  "sealed_sha256": {"sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

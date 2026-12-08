@@ -1,5 +1,5 @@
 # Sealed eval files: change only by a lead commit on main. sha256  path
-b8c75263146d88eb0fb093241ac5c06950cad7586f1532cd511c6c56b85646c1  harness/check.py
+ce3f79d793089fba7f7c028894976bce41b7fb705f1bb8ef4012a30b4dc9e439  harness/check.py
 93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b  sim/contracts/check_twin.py
 79b358cf564872be609433270431a1d12af5c1f50e53549d2c11fdb13bffdc5a  sim/contracts/check_cameras.py
 98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb  sim/sunny-scene-recon/colab/compare_eval.py
@@ -14,3 +14,4 @@ d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c  sim/sunny-scen
 77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279  sim/fleet/score_fleet.py
 d082d6c9c9c4c6801a2a07abf36db3e40ed17f76ee1b8a4ca1281d4c68fc3f98  sim/fleet/scenarios/grid_handoff.json
 edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1  sim/fleet/scenarios/grid_deliveries.json
+98320d573c598f9af091b95613494f3d1ddfa1cde46ddfa0abe51feadeb4aa07  sim/fleet/score_coohoi.py

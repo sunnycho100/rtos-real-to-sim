@@ -9,4 +9,4 @@ echo "[build] $(( $(date +%s) - t0 ))s"; ls -la rtos_openpi.sif
 apptainer exec rtos_openpi.sif /opt/openpi/.venv/bin/python -c "import openpi, jax; print('[build] server ok', jax.__version__)"
 apptainer exec --env PYTHONPATH=/opt/openpi/packages/openpi-client/src:/opt/openpi/third_party/libero rtos_openpi.sif \
   /opt/libero-venv/bin/python -c "from libero.libero import benchmark; import robosuite, openpi_client; print('[build] client ok', robosuite.__version__)"
-mkdir -p /staging/s/$USER/rtos && mv rtos_openpi.sif /staging/s/$USER/rtos/rtos_openpi_$V.sif && ls -la /staging/s/$USER/rtos/
+mkdir -p /staging/s/$(id -un)/rtos && mv rtos_openpi.sif /staging/s/$(id -un)/rtos/rtos_openpi_$V.sif && ls -la /staging/s/$(id -un)/rtos/

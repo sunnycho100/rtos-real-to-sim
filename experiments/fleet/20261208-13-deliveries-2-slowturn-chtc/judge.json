@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "After one pass (quadruped yellow at frame 2, humanoid yellow at frame 3) the quadruped parks at the far blue disc and stays in the same spot from frame 4 to 12. The humanoid walks off to the right past the right blue disc and is at the edge of the frame, mostly out of view, by frame 12. In frame 3 the humanoid occludes the quadruped but they stand at clearly different depths."
+ }
+]

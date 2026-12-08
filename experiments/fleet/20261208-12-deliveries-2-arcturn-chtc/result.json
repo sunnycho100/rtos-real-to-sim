@@ -1,0 +1,97 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 345.3729,
+  "throughput_per_robot": 172.6865,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 1.041,
+  "collisions": 0,
+  "falls": 0,
+  "idle_share": 0.3316,
+  "mean_end_s": 62.548
+ },
+ "prediction_error": {
+  "success_rate": 0.1,
+  "throughput_tasks_per_hour": 15.373
+ },
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "79a0eae0e72464e0c4b7f08e7bcb998d6f0bfb1d2beda11777ea43930535abc9",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "84425f881e141822842fb13dcdcfa8af97cc405b8ee42fd32ea94f58c40786a3",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "4f8d1c80e00c03034b835d627f4af70f0ce4b588b5697e708acc5d4c611ee5f8",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "9ef21f5ba205126215041b90cf72e315de286b0fe5345ee47c1b4cb1b28d281e",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "86f07b6d464fd5f0090cd526e008ef33e8231831adc3e40e2d4ddd65d33e87db",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "31e19ee702b84e0bef2d2a05142ebca1de44e5c31ebeb710585d15937b5e2ceb",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "409a8d643fea8e144156ff1224ae834268cf1e7a1f71581156892863523f91c1",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "33d39b833f1e9391783c91bc5a3b9befba1cf6bf37c1d903aa23079273f6bcce",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "1c91f758df248f948984d89212c16a8b5b1e8fc418e6b5e2af78b71b7cdc6d21",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "1f8f47e4dceaaa37caf66e8515325f6dd01dbd3b8da440314ebac5ca8200cc0e",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-deliveries-2-arcturn-chtc/seed_00.mp4",
+   "sha256": "d3d5aec0385bfb6d32e158346c33358f806b41bf4a8238aa5b6742662e553a6a",
+   "what": "seed 0 video: H1 and Go2 alternate at the dock and make all six deliveries with arc turns"
+  },
+  {
+   "path": "experiments/fleet/20261208-12-deliveries-2-arcturn-chtc/judge.json",
+   "sha256": "89c94a476315a5e0a3f7862e8bd6d468796e39dd40f27966f4546375b2fd10af",
+   "what": "blind video judge answers (sheets and questions only)"
+  }
+ ],
+ "judge": {
+  "agree": 7,
+  "of": 10,
+  "disagree_seeds": [
+   1,
+   3,
+   5
+  ]
+ },
+ "chtc_clusters": [
+  9321241
+ ],
+ "critic": null,
+ "handoff": null,
+ "verdict": "supported",
+ "decision": "drop",
+ "notes": "Arc turns kept the Go2 walking in every seed; the stall detector never fired (raw stalls empty). Head to head with card 13 (slow in-place turns, 0 of 10) on the same seeds, commit and image: arc turns are the fleet's turn rule from now on (cards 14 to 16). The blind judge agreed on 7 of 10: for seeds 1, 3 and 5 it answered 'unclear' on contact because in frame 3 the Go2 is hidden behind the H1's legs from this fixed camera; the pose log gives a closest centre distance of 1.041, 1.069 and 1.067 m there against 0.65 m for contact, and the scorer counts no collision or near miss. check.py run therefore fails on judge agreement, so the card is dropped by the lead's rule (as manip's yaw card was) and rerun with an overhead camera added; the arc-turn finding stands as the pose-log result. Both arms also carry sleep threshold 0 on the articulation roots, shown to make no difference (CHTC 9321231). Card 08 is the in-place-pivot baseline (0 of 7). Commit 946f148 in raw is the pre-merge sha of the same harness.",
+ "decision_reason": "judge 7/10: occlusion from the fixed camera, pose log shows no contact (1.041 m min)"
+}
