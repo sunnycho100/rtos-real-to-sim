@@ -1,7 +1,11 @@
 # Cards whose lock (card.json committed before metrics.json) was verified by harness/check.py before the
-# 2026-12-08 history squash, which put card and metrics in one milestone commit. The original commits are kept
+# 2026-12-08 history squash or a later squash merge (each block names the branch commit it was verified on). The original commits are kept
 # in the lead's local tag pre-rewrite-main. check.py accepts the lock for these ids; every other card must
 # still show the order in git history.
 20261208-01-scripted-t1-bare
 20261208-01-ws30-v0
 20261208-01-ws30-lift-route
+# verified on claude/inspiring-hawking-c04b9a at 38bb1b1 before squash merge b9117f0
+20261208-03-t1-grip100-0p6kg
+20261208-04-t1-grip4000-0p6kg
+20261208-05-t1-grip4000-0p1kg
