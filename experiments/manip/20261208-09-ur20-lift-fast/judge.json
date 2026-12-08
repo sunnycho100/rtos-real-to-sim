@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_010.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Box lifted and held but never carried to the disc, still in the air at the end with the disc uncovered",
+  "blind_sheet": "sheet_033.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the right disc, tool clear",
+  "blind_sheet": "sheet_024.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, moved right, placed over the disc, tool clear",
+  "blind_sheet": "sheet_038.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Box lifted and held but never moved to the disc, still in the air at the end with the disc uncovered (some mirrored render tiles)",
+  "blind_sheet": "sheet_006.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, carried, set down over the left-front disc position, tool raised off",
+  "blind_sheet": "sheet_000.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the right disc, tool clear",
+  "blind_sheet": "sheet_005.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "unclear",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Tool sits on the box but the box never leaves its start spot, disc still uncovered at the end (mirrored render tiles)",
+  "blind_sheet": "sheet_008.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_030.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, carried right, placed over the disc, tool clear",
+  "blind_sheet": "sheet_039.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "no",
+   "q2": "unclear",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Box stays at its start spot beside the disc and the disc is still visible at the end (mirrored render tiles)",
+  "blind_sheet": "sheet_013.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the front disc, tool clear",
+  "blind_sheet": "sheet_025.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the front disc, tool clear",
+  "blind_sheet": "sheet_032.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "no",
+   "q2": "unclear",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Tool hovers above, box never picked, disc uncovered at the end (mirrored render tiles)",
+  "blind_sheet": "sheet_018.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted level, placed over the disc, tool clear",
+  "blind_sheet": "sheet_002.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Placed over the disc. End tile is a mirrored render glitch but the box looks seated with the tool slightly above",
+  "blind_sheet": "sheet_004.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted level, placed over the disc, tool clear",
+  "blind_sheet": "sheet_012.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_026.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Lifted and held over the disc, then frames 8 to 12 are corrupted so the placement can't be seen",
+  "blind_sheet": "sheet_015.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_031.jpg"
+ }
+]

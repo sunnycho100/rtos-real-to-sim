@@ -1,0 +1,50 @@
+{
+ "division": "manip",
+ "date": "2026-12-08",
+ "source_card": null,
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "chtc_cpu"
+ },
+ "license": {
+  "mujoco": "Apache-2.0"
+ },
+ "robot_note": "UR20 kinematic stand-in: built from Universal Robots' published UR20 DH parameters (1.75 m reach), capsule links with approximate masses, gravity-compensated position servos; suction is MuJoCo's adhesion actuator (150 N) on a 16 x 10 cm vacuum pad. Not UR's meshes and not the Isaac Sim UR20 asset; Menagerie has no UR20 and its UR10e cannot reach the sealed layout.",
+ "sealed_sha256": {
+  "sim/manip/tasks/lift_box.json": "e8deb525e8a31458eade9aa94ee1be6b8b3384dcbb8f8a10de8223e8ca690689",
+  "sim/manip/predicates_lift.py": "d7b5032f672fd934b4e41a48aabddd5e90cf84a2a976e4777f5f1983204718b8"
+ },
+ "id": "20261208-08-ur20-lift-nominal",
+ "kind": "task",
+ "hypothesis": "A scripted top-down vacuum pick on the UR20 stand-in (approach, press the pad onto the box top centre, lift 0.30 m and hold 2.5 s, carry, set down, release) passes T2 on most seeds, because the pad covers the box's centre of mass so the 2 kg box hangs level, and every box and target in the sealed layout is inside the arm's reach.",
+ "change": "first T2 run: scripted UR20 suction lift at nominal travel speed on a bare table",
+ "baseline": {
+  "card": null,
+  "note": "no earlier T2 run; dev seeds 100 to 105 placed within 0.003 m with under 0.005 m slip under the pad"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/run_lift.py",
+  "command": "condor_submit mujoco.sub run=20261208-08-ur20-lift-nominal script=run_lift.py args='--seeds 0-19 --move 1.0'",
+  "scene": "bare_table",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ],
+  "move_scale": 1.0
+ },
+ "predicted": {
+  "value": 0.95,
+  "low": 0.8,
+  "high": 1.0,
+  "mean_time_to_finish_s": {
+   "value": 13.6,
+   "low": 12.5,
+   "high": 15.0
+  },
+  "behaviour": "the box rises flat under the pad, hangs still during the hold, and is set down on the green disc"
+ },
+ "decision_rule": "keep as the T2 bare-table controller if success_rate at least 0.8 (16 of 20), the judge agrees at 90 percent and check.py run passes; else drop and fix the failing phase"
+}

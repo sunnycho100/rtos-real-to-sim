@@ -1,0 +1,52 @@
+{
+ "seed": 15,
+ "backend": "isaac",
+ "allocation": "fixed",
+ "commit": "259b82e",
+ "env_sha256": "014862c7adbb24c72ae66aa2e22f5f083809d282be4349714bca4eeb7849544c",
+ "robots": [
+  {
+   "body": "h1_0",
+   "kind": "h1",
+   "x": -4.552176989610454,
+   "y": 2.874745133400817,
+   "yaw": -2.4803199476794715
+  },
+  {
+   "body": "h1_1",
+   "kind": "h1",
+   "x": -4.366548547292875,
+   "y": -0.1685208228898807,
+   "yaw": 2.564323407118052
+  },
+  {
+   "body": "go2_2",
+   "kind": "go2",
+   "x": -8.81436858693736,
+   "y": 0.6736069512227519,
+   "yaw": 0.10716659349709062
+  }
+ ],
+ "assign": [
+  {
+   "t": 0.0,
+   "robot": 0,
+   "task": 0
+  },
+  {
+   "t": 0.0,
+   "robot": 1,
+   "task": 1
+  },
+  {
+   "t": 0.0,
+   "robot": 2,
+   "task": 2
+  }
+ ],
+ "steps": 951,
+ "sim_seconds": 19.0,
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-01-grid-handoff/seed_15.mp4",
+ "sheet": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_15_sheet.jpg",
+ "traj": "$RTOS_ARTIFACTS/evidence/20261208-01-grid-handoff/seed_15_traj.csv"
+}

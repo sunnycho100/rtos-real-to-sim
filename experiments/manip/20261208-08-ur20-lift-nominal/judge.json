@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_034.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the front disc, tool clear",
+  "blind_sheet": "sheet_023.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "unclear",
+   "q2": "unclear",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Frames corrupted after tile 2",
+  "blind_sheet": "sheet_028.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, moved right, placed over the disc, tool clear",
+  "blind_sheet": "sheet_003.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_007.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_021.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "unclear",
+   "q2": "unclear",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Frames corrupted after tile 2",
+  "blind_sheet": "sheet_009.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_016.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_036.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, carried right, placed over the disc, tool clear",
+  "blind_sheet": "sheet_011.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "unclear",
+   "q2": "unclear",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Frames corrupted after tile 1",
+  "blind_sheet": "sheet_027.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the front disc, tool clear",
+  "blind_sheet": "sheet_035.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, carried to the front disc, placed over it, tool clear",
+  "blind_sheet": "sheet_022.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_019.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "unclear",
+   "q2": "unclear",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Frames corrupted after tile 1",
+  "blind_sheet": "sheet_020.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_014.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted level, placed where the disc was, tool clear",
+  "blind_sheet": "sheet_001.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "yes",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "Lifted, placed over the disc, tool clear",
+  "blind_sheet": "sheet_037.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "unclear",
+   "q2": "unclear",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Frames corrupted after tile 1",
+  "blind_sheet": "sheet_017.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear",
+   "q4": "unclear"
+  },
+  "success_by_video": false,
+  "note": "Lifted and held level, then frames 8 to 12 are corrupted so the placement can't be seen",
+  "blind_sheet": "sheet_029.jpg"
+ }
+]

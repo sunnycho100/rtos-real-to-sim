@@ -1,0 +1,224 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "n_success": 20,
+  "mean_time_to_finish_s": 8.6,
+  "judge_agree": 20
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_00_sheet.jpg",
+   "sha256": "07fa9ecb7bf7df32cd6e1cca11a724ea849d4ce1c47200da2ebb4c0caad0ec5b",
+   "what": "seed 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_00.mp4",
+   "sha256": "19e2cc0eb0c032a0b5581cf6decb25081d396d1b6e728792f1100104e986229c",
+   "what": "seed 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_01_sheet.jpg",
+   "sha256": "163e775d5b859333ebef1a3a3f23281f5f95a7421608aca2e3537f5dc64b34c2",
+   "what": "seed 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_01.mp4",
+   "sha256": "d5b1babb48025d5739baf93b5ed276e09eed221ae3702a9beb6b9dbfaa51dad1",
+   "what": "seed 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_02_sheet.jpg",
+   "sha256": "698f6f3ef303f1f69951a87028886767ea37d7d86b9a0ccc372570a30e6390a1",
+   "what": "seed 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_02.mp4",
+   "sha256": "126d4da9e9aecc271cac7f9e2019e69e2353a64911d24303766aae46ce241d27",
+   "what": "seed 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_03_sheet.jpg",
+   "sha256": "f78c738ee48382d95d1d521dee6fdb392257eabe4e596f3465670125ed667616",
+   "what": "seed 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_03.mp4",
+   "sha256": "f440d6ace2b23e588299915a030af722e78b2b0341ec63057e786c6bbfe91066",
+   "what": "seed 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_04_sheet.jpg",
+   "sha256": "81e9a41399524449c86337f759e1c6602d9a10d3560acb045ee0181cb2d246a6",
+   "what": "seed 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_04.mp4",
+   "sha256": "517d2243e04fe9b3ba5f3cbe85813b2b059bec3a6c87021c7b19ce95520f0975",
+   "what": "seed 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_05_sheet.jpg",
+   "sha256": "b7dc1bf55aa387046623339e871bb9b4dc75ddfe3dce31ee28ef321f69486d43",
+   "what": "seed 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_05.mp4",
+   "sha256": "a194906cfee4fde136b68231fa7d7c80163ed1361c8c0b15ccdb5018a94c4c6c",
+   "what": "seed 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_06_sheet.jpg",
+   "sha256": "3ed24e377a0a9062b5f99dfcec0de65d1978bdf7363fc9cca37d83b471cc69ba",
+   "what": "seed 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_06.mp4",
+   "sha256": "3d42a26bf6a4a3766393ba27af3c613f1093872719f426dc4314bab11ea18a90",
+   "what": "seed 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_07_sheet.jpg",
+   "sha256": "7c2b0c32d0ad227edc6e8c2c391d0965cdaff6cb0d4c9249fb4598d005ffd389",
+   "what": "seed 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_07.mp4",
+   "sha256": "95bdfd9ed111e70f59addd26b9497e0a2ef6d88c60b40ae41635038fd52abe30",
+   "what": "seed 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_08_sheet.jpg",
+   "sha256": "2c96418791ceaf3105f8a695ffcafc66e2bc888ed544db737fa00df0b907e935",
+   "what": "seed 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_08.mp4",
+   "sha256": "bb15b170b6b834b88fad959c046949400b27e989d6ad58b02403686834abb991",
+   "what": "seed 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_09_sheet.jpg",
+   "sha256": "1aa2a22be1373f661060bdee8f17da08f99039ba2795d097b0e5e6dca22fce44",
+   "what": "seed 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_09.mp4",
+   "sha256": "ab72e02875eba1d147b7e61c0ce2e6ce79114644ee0688f6dcb3f5a7342aec0a",
+   "what": "seed 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_10_sheet.jpg",
+   "sha256": "d6b9fdd9b8397deadc5dcb51bb7ddc42004dfac453979e64873d2747c150476a",
+   "what": "seed 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_10.mp4",
+   "sha256": "f5e9f7e95e433df1fbf83817a5d12c83579adf775f2656a31deee362c77ca092",
+   "what": "seed 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_11_sheet.jpg",
+   "sha256": "3f7c2db70189b4f5168cbcb4335d6e822bd3743ff7a4036cf89b511bd5b8022e",
+   "what": "seed 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_11.mp4",
+   "sha256": "ad118b999a3ea5061c67a4e851d8c58e1a8f435eb20006c6e23cb031b5969dff",
+   "what": "seed 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_12_sheet.jpg",
+   "sha256": "3382acdd5bd7362eb04268e185c43ca27ee42aa4a97610e6e68889b422a4d236",
+   "what": "seed 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_12.mp4",
+   "sha256": "5b1483c5227a4690d5adcf8da7a60bd279a1f52de66eda69cee6b54dcd29bded",
+   "what": "seed 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_13_sheet.jpg",
+   "sha256": "f558584b34fb3203714c86301aa838586ac7e977a1244800947648d6026c5691",
+   "what": "seed 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_13.mp4",
+   "sha256": "c8e636e1c9b71933ca01ed6fcd01932914999837f6f6e1ddc3af45d81833c68d",
+   "what": "seed 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_14_sheet.jpg",
+   "sha256": "78923cfc8f3280d30c57145a16f00e44189a5eaf860cf44edbb62a29b964473e",
+   "what": "seed 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_14.mp4",
+   "sha256": "31af69abd08e977e8b80fd2627a458d1c59c087617da16c8fbb41c207c6cd4a1",
+   "what": "seed 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_15_sheet.jpg",
+   "sha256": "d89b5d57a99e362461a7223da584680e3a20fc6ad0e2100d024dd706fd65b771",
+   "what": "seed 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_15.mp4",
+   "sha256": "361804f23984cd7880ae4271569ce956b9aef2ad0848125c7dd8aa235ccdd207",
+   "what": "seed 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_16_sheet.jpg",
+   "sha256": "464205184e04b4648f18a8570f2a58dce2a80b08caa6e9dad4098e979eb43eea",
+   "what": "seed 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_16.mp4",
+   "sha256": "7eb7e874ac7d67de476a4c5fb2114b7b30a692c629a0512295a2f56b26a021de",
+   "what": "seed 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_17_sheet.jpg",
+   "sha256": "7df1a0cadf9f99fe22a1ecd40e82b7a3acaddf06f08b72a5fbf7a22f34d3b188",
+   "what": "seed 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_17.mp4",
+   "sha256": "af3d87f00163e25701170538561e10014b6d722f23ad66190e6dd523f68babf3",
+   "what": "seed 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_18_sheet.jpg",
+   "sha256": "0b0ed330349e16323b92962f9f6f2207c48a5bb5987ae834ec23cd9fbbe7e5ab",
+   "what": "seed 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_18.mp4",
+   "sha256": "8a59028ba2d619dee0b0bc9dfeff3608efe4a982097424412249109b08950a5f",
+   "what": "seed 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-12-ur20-lift-fast-r2/evidence/seed_19_sheet.jpg",
+   "sha256": "0df8375cfe12108803002f6b8a93c2660a4dfccf2d65b7996dd24709c6214450",
+   "what": "seed 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-12-ur20-lift-fast-r2/seed_19.mp4",
+   "sha256": "212b84f667c90c3e7eda3e92fc18e286d6d939129e6df38387b358c12f8f7f07",
+   "what": "seed 19 video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": "CHTC CPU node, OSMesa software rendering",
+ "judge": {
+  "file": "experiments/manip/20261208-12-ur20-lift-fast-r2/judge.json",
+  "agree": 20,
+  "disagree_seeds": [],
+  "blind": "40 sheets of cards 11 and 12 shuffled under neutral names, one fresh judge"
+ },
+ "notes": "Repeats card 09 exactly (20 of 20, 8.6 s mean time to finish, 0.0039 m median placement error); every sheet renders to the end. Head-to-head against card 11 on the same seeds: the 0.4x travel profile cuts the cycle from 14.0 to 8.6 s with no loss in success, placement within 0.004 m and peak tilt under half a degree. Kept as the faster T2 profile; the suction hold has margin at these accelerations.",
+ "handoff": null
+}

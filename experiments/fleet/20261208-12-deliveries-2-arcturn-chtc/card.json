@@ -1,0 +1,62 @@
+{
+ "id": "20261208-12-deliveries-2-arcturn-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Turning in an arc (the Go2 keeps at least 0.3 m/s forward while it turns toward its next stop) keeps the 6.0.1 Go2 flat-terrain policy inside the gaits it was trained on, so it never locks the way it did pivoting in place. Same job, team (H1 + Go2), allocation (nearest-first) and seeds 0 to 9 as card 08, whose Go2 locked in a splayed stance after pivoting about 2.5 rad in place at drop-off B in every seed (0 of 7, 3 of 6 deliveries each).",
+ "change": "Controller turn rule for quadrupeds: least forward speed 0.3 m/s while turning (fleet.command vturn, FLEET_VTURN=0.3); everything else as card 08 (stall detector and frame checks added to the runner, they do not change commands).",
+ "baseline": {
+  "card": "20261208-08-deliveries-2-nearest-chtc",
+  "success_rate": 0.0,
+  "tasks_done_share": 0.5
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "SUBVARS='vturn=0.3' bash sim/fleet/chtc/submit.sh 20261208-12-deliveries-2-arcturn-chtc grid_deliveries \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 2 --allocation nearest; bash sim/fleet/chtc/fetch.sh 20261208-12-deliveries-2-arcturn-chtc grid_deliveries",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 0.9,
+  "low": 0.6,
+  "high": 1.0,
+  "throughput_tasks_per_hour": {
+   "value": 330,
+   "low": 230,
+   "high": 430
+  },
+  "behaviour": "The Go2 keeps walking after each drop-off; both robots alternate at the dock until all six deliveries are made; the runner reports no STALL."
+ },
+ "decision_rule": "keep arc turns as the fleet's turn rule if success_rate is at least 0.8 and it is not below card 13's; if both reach 0.8 keep the one with higher throughput; else drop",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ },
+ "alternative": {
+  "card": "20261208-13-deliveries-2-slowturn-chtc",
+  "note": "run head to head on the same seeds, same commit and the same CHTC image"
+ }
+}

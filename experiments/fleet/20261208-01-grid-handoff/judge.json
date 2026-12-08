@@ -1,0 +1,22 @@
+[
+{"seed": 0, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Humanoids on yellow in frames 4 and 6-7; quadruped front half on yellow in frames 9-10, past it by 11. Partial occlusion in frames 3-6 (humanoid over humanoid near the disc, left humanoid in front of quadruped) but feet at different depths. Left humanoid ends in a deep crouch, still on its feet."},
+{"seed": 1, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion between the humanoids in frames 3-4 and humanoid over quadruped in frames 5-6; no contact visible."},
+{"seed": 2, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Quadruped only partly overlaps the yellow disc in frames 9-10. Occlusion in frames 3-6, no contact visible."},
+{"seed": 3, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 4, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frame 6 left humanoid overlaps the quadruped in the image but stands in front of it."},
+{"seed": 5, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 6, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 7, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frame 4 humanoids overlap in the image near the disc; depth suggests a gap."},
+{"seed": 8, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 9, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frame 5 quadruped sits just behind the left humanoid; no contact visible."},
+{"seed": 10, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 11, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frames 3-5 humanoids close and overlapping in the image near the disc; depth suggests a gap."},
+{"seed": 12, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 13, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frame 6 quadruped is hidden right behind the left humanoid's hip; closest call of the set, read as no contact from foot depth."},
+{"seed": 14, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 15, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 16, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 17, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 18, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Occlusion in frames 3-6, no contact visible."},
+{"seed": 19, "answers": {"q1": "yes", "q2": "yes", "q3": "no", "q4": "no"}, "success_by_video": true, "note": "Same sequence as seed 0. Frame 5 humanoids overlap in the image near the disc; depth suggests a gap."}
+]

@@ -1,0 +1,45 @@
+{
+ "id": "20261208-07-isaac-t1-yawgrasp",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "Turning the stock Franka controller's hand about world z by the cube's yaw (wrapped to 45 degrees) makes the fingers close square on turned cubes, so the three never-grasped seeds of card 06 are picked; the two short placements may remain because the place height and timing are unchanged.",
+ "change": "hand orientation in FrankaPickPlace: the fixed downward quaternion turned by the wrapped cube yaw (--yaw-grasp); everything else as card 06",
+ "baseline": {
+  "card": "20261208-06-isaac-t1-bare",
+  "success_rate": 0.75,
+  "note": "same seeds, cameras and predicates, stock hand angle"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "condor_submit isaac.sub run=20261208-07-isaac-t1-yawgrasp seeds=0-19 extra=--yaw-grasp",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.9,
+  "low": 0.8,
+  "high": 1.0,
+  "behaviour": "the hand visibly turns before descending; turned cubes are lifted; any remaining misses are cubes set down beside the disc"
+ },
+ "decision_rule": "keep the yaw grasp for M4 if success_rate is at least 0.8 (the M3 bar) and the judge agrees at 90 percent; else drop and port the MuJoCo scripted skills to Isaac",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship. Container ecm-sim-v4.sif used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

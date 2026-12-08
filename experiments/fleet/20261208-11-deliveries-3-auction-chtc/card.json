@@ -1,0 +1,58 @@
+{
+ "id": "20261208-11-deliveries-3-auction-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": null,
+ "hypothesis": "With three robots the auction's blindness to the dock queue costs more than with two, so it trails nearest-first again (Mac kinematic preview: 306 vs 357). Six deliveries through one dock (3 s load) to three drop-offs (1 s), the hand-off footprint on a flat grid, 10 jittered seeds.",
+ "change": "Allocation rule: auction instead of nearest-first, same team of 3, same seeds.",
+ "baseline": {
+  "card": "20261208-10-deliveries-3-nearest-chtc",
+  "note": "nearest-first, predicted 340 tasks per hour"
+ },
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/chtc/submit.sh 20261208-11-deliveries-3-auction-chtc grid_deliveries \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 3 --allocation auction; bash sim/fleet/chtc/fetch.sh 20261208-11-deliveries-3-auction-chtc grid_deliveries",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 300,
+  "low": 200,
+  "high": 400,
+  "success_rate": {
+   "value": 0.9,
+   "low": 0.6,
+   "high": 1.0
+  },
+  "behaviour": "The Go2 takes the most trips; more waiting near the dock than nearest-first."
+ },
+ "decision_rule": "keep the auction as the default allocation if its throughput beats card 10 by 5% or more with no more collisions; else keep nearest-first",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ },
+ "supersedes": "20261208-06-deliveries-3-auction"
+}

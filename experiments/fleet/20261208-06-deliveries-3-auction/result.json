@@ -1,0 +1,9 @@
+{
+ "observed": {},
+ "prediction_error": null,
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [],
+ "notes": "superseded before any seed ran: backend moved to CHTC (Isaac Sim 6.0.1, one seed per job, free) by the lead; replaced by 20261208-11-deliveries-3-auction-chtc",
+ "superseded_by": "20261208-11-deliveries-3-auction-chtc"
+}

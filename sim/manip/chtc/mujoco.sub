@@ -1,0 +1,24 @@
+# MuJoCo trials on a CHTC CPU node. Pack from the repo root and copy to ~/rtos-manip on CHTC:
+#   git rev-parse HEAD > COMMIT; git status --porcelain -- sim/manip | grep -q . && echo 1 > DIRTY || echo 0 > DIRTY
+#   COPYFILE_DISABLE=1 tar czf code_<run>.tar.gz --no-xattrs --exclude __pycache__ --exclude sim/manip/chtc COMMIT DIRTY sim/manip
+# then:
+#   condor_submit mujoco.sub run=<card id> script=run_lift.py args="--seeds 0-19"
+batch_name = rtos_manip_mujoco
+U = $ENV(USER)
+universe = container
+container_image = osdf:///chtc/staging/$SUBSTR(U,0,1)/$(U)/rtos/rtos_openpi_v1.sif
+executable = mujoco_job.sh
+arguments = $(run) $(script) $(args)
+transfer_input_files = code_$(run).tar.gz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = out_$(run).tar.gz
+request_cpus = 2
+request_memory = 6GB
+# the 9.2 GB image lands in scratch
+request_disk = 16GB
++is_resumable = true
+log = logs/$(run).log
+output = logs/$(run).out
+error = logs/$(run).err
+queue

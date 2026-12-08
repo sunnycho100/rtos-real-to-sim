@@ -1,10 +1,10 @@
 #!/bin/bash
 # One Isaac Sim T1 job inside an Isaac Sim 6.0.1 image (ecm-sim-v4.sif, read only): isaac_t1.py over a seed range.
-# usage: isaac_job.sh <run_id> <seeds a-b>     Output: the run folder.
+# usage: isaac_job.sh <run_id> <seeds a-b> [isaac_t1.py options]     Output: the run folder.
 # Resumable: on eviction HTCondor sends the run folder back (ON_EXIT_OR_EVICT) and returns it on restart;
 # isaac_t1.py skips seeds already in <run>/trials/.
 set -u
-RUN=$1; SEEDS=$2
+RUN=$1; SEEDS=$2; shift 2
 T0=$(date +%s); stamp() { echo "[$(date +%T) +$(( $(date +%s) - T0 ))s] $*"; }
 J=$PWD
 export HOME=/tmp/home OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y PRIVACY_CONSENT=Y && mkdir -p $HOME
@@ -23,7 +23,7 @@ echo "$(date -u +%FT%TZ) start on $(hostname), $(cat $RUN/gpu.txt), $(ls $RUN/tr
 cat $RUN/attempts.log
 vulkaninfo --summary 2>/dev/null | grep -m1 deviceName
 stamp "start isaac_t1"
-python isaac_t1.py $RUN --seeds $SEEDS --task pick_place_cube.json --cameras delivery_area.json --predicates . > $RUN/isaac.log 2>&1
+python isaac_t1.py $RUN --seeds $SEEDS --task pick_place_cube.json --cameras delivery_area.json --predicates . "$@" > $RUN/isaac.log 2>&1
 rc=$?; [ -s $RUN/metrics.json ] || rc=3  # Kit can exit 0 after a Python traceback
 stamp "isaac exit $rc"; grep -E "^seed|succeeded|Traceback|Error:|rtx" $RUN/isaac.log | grep -v glinterop | tail -30
 kill $VR 2>/dev/null

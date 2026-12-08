@@ -1,0 +1,52 @@
+{
+ "id": "20261208-12-ur20-lift-fast-r2",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "task",
+ "source_card": null,
+ "hypothesis": "Rerun of 20261208-09-ur20-lift-fast with each trial's renderer closed when the trial ends: the evidence now renders cleanly, and because MuJoCo on one CPU is deterministic for a fixed model, seed and controller, the predicate results repeat the earlier run exactly.",
+ "change": "recorder only: run_lift.py closes the MuJoCo renderer after each trial (card 20261208-09-ur20-lift-fast frames were corrupted under OSMesa); controller, seeds, speed and predicates unchanged",
+ "baseline": {
+  "card": "20261208-09-ur20-lift-fast",
+  "success_rate": 1.0,
+  "mean_time_to_finish_s": 8.6,
+  "note": "predicates passed, keep blocked by corrupted renders"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/run_lift.py",
+  "command": "condor_submit mujoco.sub run=20261208-12-ur20-lift-fast-r2 script=run_lift.py args='--seeds 0-19 --move 0.4'",
+  "scene": "bare_table",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ],
+  "move_scale": 0.4
+ },
+ "predicted": {
+  "value": 1.0,
+  "low": 1.0,
+  "high": 1.0,
+  "mean_time_to_finish_s": {
+   "value": 8.6,
+   "low": 8.6,
+   "high": 8.6
+  },
+  "behaviour": "every sheet renders to the end; the box rises flat, hangs still during the hold and is set down where the disc was"
+ },
+ "decision_rule": "keep (and with it the T2 bare-table controller at this speed) if success_rate equals the earlier run, the judge agrees on at least 18 of 20 and check.py run passes; a different success_rate means the run is not deterministic, which is itself the finding",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "chtc_cpu"
+ },
+ "license": {
+  "mujoco": "Apache-2.0"
+ },
+ "robot_note": "UR20 kinematic stand-in: built from Universal Robots' published UR20 DH parameters (1.75 m reach), capsule links with approximate masses, gravity-compensated position servos; suction is MuJoCo's adhesion actuator (150 N) on a 16 x 10 cm vacuum pad. Not UR's meshes and not the Isaac Sim UR20 asset; Menagerie has no UR20 and its UR10e cannot reach the sealed layout.",
+ "sealed_sha256": {
+  "sim/manip/tasks/lift_box.json": "e8deb525e8a31458eade9aa94ee1be6b8b3384dcbb8f8a10de8223e8ca690689",
+  "sim/manip/predicates_lift.py": "d7b5032f672fd934b4e41a48aabddd5e90cf84a2a976e4777f5f1983204718b8"
+ }
+}
