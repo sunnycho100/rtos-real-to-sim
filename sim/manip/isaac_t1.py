@@ -1,0 +1,287 @@
+"""T1 pick_place_cube in Isaac Sim 6.0.1, headless, with the stock Franka pick-and-place controller and two RTX cameras.
+
+  python isaac_t1.py <run_dir> --seeds 0-19 [--task pick_place_cube.json --cameras delivery_area.json --predicates DIR]
+
+Runs inside an Isaac Sim 6.0.1 container on CHTC (sim/manip/chtc/isaac_job.sh). Same table layout as
+run_trials.py: table top centre at world (0.5, 0, 0.75), robot base at (0, 0, 0.75). Cameras: franka_exterior from
+sim/manip/cameras/delivery_area.json (same frame), and a wrist camera on panda_hand.
+Controller: isaacsim.robot.experimental.manipulators.examples.franka.pick_place.FrankaPickPlace, unchanged; only the
+cube, target and robot base are placed. Writes metrics.json, trials.jsonl, evidence/ and videos/ in run_dir.
+"""
+import argparse
+import hashlib
+import json
+import math
+import os
+import sys
+import time
+
+ap = argparse.ArgumentParser()
+ap.add_argument("run")
+ap.add_argument("--seeds", default="0-19")
+ap.add_argument("--task", default="pick_place_cube.json")
+ap.add_argument("--cameras", default="delivery_area.json")
+ap.add_argument("--predicates", default=".")
+a = ap.parse_args()
+
+from isaacsim import SimulationApp  # noqa: E402
+
+app = SimulationApp({"headless": True})
+import omni.kit.app  # noqa: E402
+
+for ext in ("isaacsim.core.experimental.objects", "isaacsim.core.experimental.prims",
+            "isaacsim.robot.experimental.manipulators.examples", "omni.replicator.core"):
+    omni.kit.app.get_app().get_extension_manager().set_extension_enabled_immediate(ext, True)
+
+import numpy as np  # noqa: E402
+import omni.replicator.core as rep  # noqa: E402
+import omni.timeline  # noqa: E402
+from PIL import Image, ImageDraw  # noqa: E402
+from pxr import Gf, UsdGeom, UsdShade  # noqa: E402
+import isaacsim.core.experimental.utils.stage as stage_utils  # noqa: E402
+from isaacsim.core.experimental.objects import Cube  # noqa: E402
+from isaacsim.core.experimental.prims import GeomPrim  # noqa: E402
+from isaacsim.robot.experimental.manipulators.examples.franka.pick_place import FrankaPickPlace  # noqa: E402
+
+sys.path.insert(0, a.predicates)
+import predicates  # noqa: E402
+
+TABLE = np.array([0.5, 0.0])
+TCP = 0.1034          # panda_hand origin to fingertip centre
+FPS_EVERY = 2         # record every 2nd update: 30 fps at the default 60 Hz
+EXT_WH, WRIST_WH = (1280, 720), (640, 480)
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def sample(task, seed):  # identical draws to run_trials.sample
+    r, rnd = np.random.default_rng(seed), task["randomization"]
+    lo, hi = np.array(rnd["cube_xy_in_table"])
+    cube_xy = r.uniform(lo, hi)
+    yaw = r.uniform(*rnd["cube_yaw_rad"])
+    lo, hi = np.array(rnd["target_xy_in_table"])
+    while True:
+        target_xy = r.uniform(lo, hi)
+        if np.linalg.norm(target_xy - cube_xy) >= rnd["target_min_dist_from_cube_m"]:
+            return cube_xy, yaw, target_xy
+
+
+def look(eye, target):
+    """OpenCV camera pose (x right, y down, z forward) at eye, looking at target, world +z up."""
+    eye, target = np.asarray(eye, float), np.asarray(target, float)
+    z = (target - eye) / np.linalg.norm(target - eye)
+    x = np.cross(z, [0, 0, 1])
+    x /= np.linalg.norm(x)
+    T = np.eye(4)
+    T[:3, :3] = np.c_[x, np.cross(z, x), z]
+    T[:3, 3] = eye
+    return T
+
+
+def usd_matrix(T_cv):
+    T = np.array(T_cv, float)
+    T[:3, :3] = T[:3, :3] @ np.diag([1, -1, -1])  # OpenCV (z forward, y down) to USD (look down -z, y up)
+    return Gf.Matrix4d(*T.T.flatten().tolist())  # USD uses row vectors
+
+
+def camera(stage, path, T_cv, fx, w, h):
+    cam = UsdGeom.Camera.Define(stage, path)
+    ap_mm = 20.955
+    cam.CreateHorizontalApertureAttr(ap_mm)
+    cam.CreateVerticalApertureAttr(ap_mm * h / w)
+    cam.CreateFocalLengthAttr(fx * ap_mm / w)
+    cam.CreateClippingRangeAttr(Gf.Vec2f(0.01, 100.0))
+    xf = UsdGeom.Xformable(cam)
+    xf.ClearXformOpOrder()
+    return xf.AddTransformOp()
+
+
+def quat_to_R(q):
+    w, x, y, z = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                     [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                     [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+
+
+def frame(ann):
+    """RGB uint8 image from an rgb annotator, or None while the renderer has nothing yet."""
+    d = np.asarray(ann.get_data())
+    return d[..., :3].copy() if d.ndim == 3 and d.size else None
+
+
+def write_video(frames, path, fps):
+    import subprocess
+    h, w = frames[0].shape[:2]
+    p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
+                          "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", path],
+                         stdin=subprocess.PIPE)
+    for f in frames:
+        p.stdin.write(np.ascontiguousarray(f).tobytes())
+    p.stdin.close()
+    p.wait()
+
+
+def sheet(frames, path):
+    """11 evenly spaced video frames, then the last entry (the low end view) as tile 12."""
+    idx = np.r_[np.linspace(0, len(frames) - 2, 11).round().astype(int), len(frames) - 1]
+    tiles = [Image.fromarray(frames[i][1]).resize((320, 180)) for i in idx]
+    out = Image.new("RGB", (1280, 540))
+    for k, (i, im) in enumerate(zip(idx, tiles)):
+        ImageDraw.Draw(im).text((6, 4), f"{k + 1}  t={frames[i][0]:.1f}s" + ("  end, low side view" if k == 11 else ""),
+                                fill=(255, 255, 255))
+        out.paste(im, ((k % 4) * 320, (k // 4) * 180))
+    out.save(path, quality=85)
+
+
+def main():
+    task = json.load(open(a.task))
+    cams = {c["name"]: c for c in json.load(open(a.cameras))}
+    top = task["table"]["top_z_m"]
+    rest_z = top + task["objects"]["cube"]["size_m"] / 2
+    run_id = os.path.basename(os.path.abspath(a.run))
+    for d in ("evidence", "videos", "trials"):
+        os.makedirs(os.path.join(a.run, d), exist_ok=True)
+
+    stage = stage_utils.create_new_stage()
+    sx, sy, sz = task["table"]["size_m"]
+    Cube("/World/table", sizes=1.0, scales=[sx, sy, sz], positions=[TABLE[0], TABLE[1], top - sz / 2], colors=[0.55, 0.42, 0.3])
+    GeomPrim(paths="/World/table", apply_collision_apis=True)
+    disc = UsdGeom.Cylinder.Define(stage, "/World/target")
+    disc.CreateRadiusAttr(task["objects"]["target"]["radius_m"])
+    disc.CreateHeightAttr(0.001)
+    disc.CreateDisplayColorAttr([Gf.Vec3f(*task["objects"]["target"]["rgba"][:3])])
+    disc_xf = UsdGeom.Xformable(disc)
+    disc_t = disc_xf.AddTranslateOp()
+
+    pp = FrankaPickPlace()
+    s = task["objects"]["cube"]["size_m"]
+    pp.setup_scene(cube_initial_position=np.array([0.5, 0.0, rest_z]), cube_size=np.array([s, s, s]),
+                   target_position=np.array([0.5, 0.2, rest_z + TCP + 0.005]))
+    pp.robot.set_world_poses(positions=[0.0, 0.0, top], orientations=[1.0, 0.0, 0.0, 0.0])
+    # the stock scene binds a blue material; the task's judge questions say red: unbind it and set the display colour
+    cube_prim = stage.GetPrimAtPath("/World/Cube")
+    UsdShade.MaterialBindingAPI(cube_prim).UnbindAllBindings()
+    UsdGeom.Gprim(cube_prim).CreateDisplayColorAttr([Gf.Vec3f(*task["objects"]["cube"]["rgba"][:3])])
+    e = cams["franka_exterior"]
+    ext_op = camera(stage, "/World/exterior_cam", e["T_twin_from_cam"], e["fx"], *EXT_WH)
+    ext_op.Set(usd_matrix(e["T_twin_from_cam"]))
+    Tw = np.eye(4)  # OpenCV axes equal to the hand's: looks along hand +z, towards the fingers
+    Tw[:3, 3] = [0.06, 0.0, 0.03]
+    camera(stage, "/World/robot/panda_hand/wrist_cam", Tw, 400, *WRIST_WH).Set(usd_matrix(Tw))
+    rp_ext = rep.create.render_product("/World/exterior_cam", EXT_WH)
+    rp_wr = rep.create.render_product("/World/robot/panda_hand/wrist_cam", WRIST_WH)
+    ann_ext = rep.AnnotatorRegistry.get_annotator("rgb")
+    ann_ext.attach(rp_ext)
+    ann_wr = rep.AnnotatorRegistry.get_annotator("rgb")
+    ann_wr.attach(rp_wr)
+
+    omni.timeline.get_timeline_interface().play()
+    for warm in range(600):  # RTX annotators return empty arrays until the renderer has produced frames
+        app.update()
+        if frame(ann_ext) is not None and frame(ann_wr) is not None:
+            break
+    print(f"cameras ready after {warm + 1} updates", flush=True)
+    dt = 1 / 60
+    lo_s, hi_s = map(int, a.seeds.split("-"))
+    trials = []
+    for seed in range(lo_s, hi_s + 1):
+        done_path = os.path.join(a.run, "trials", f"seed_{seed:02d}.json")
+        if os.path.exists(done_path):  # finished before an eviction; the job restarted with the run folder
+            trials.append(json.load(open(done_path)))
+            print(f"seed {seed}: done before restart", flush=True)
+            continue
+        cube_xy, yaw, target_xy = sample(task, seed)
+        cube_w = np.array([*(TABLE + cube_xy), rest_z])
+        tgt_w = TABLE + target_xy
+        pp.reset(cube_position=cube_w, cube_orientation=np.array([math.cos(yaw / 2), 0, 0, math.sin(yaw / 2)]))
+        pp.target_position = np.array([tgt_w[0], tgt_w[1], rest_z + TCP + 0.005])
+        disc_t.Set(Gf.Vec3d(tgt_w[0], tgt_w[1], top + 0.0005))
+        ext, wrist, hold, drops, t, n, empty = [], [], None, 0, 0.0, 0, 0
+        t0 = time.time()
+        limit = int(task["time_limit_s"] / dt)
+        hold_n = int(task["success"]["hold_s"] / dt)
+        finish = None
+        while n < limit:
+            if not pp.is_done():
+                pp.forward()
+            elif finish is None:
+                finish, hold = t, []
+            app.update()
+            n += 1
+            t = n * dt
+            cpos = pp.cube.get_world_poses()[0].numpy()[0]
+            cvel = pp.cube.get_velocities()[0].numpy()[0]
+            dof, hpos, hq = pp.robot.get_current_state()
+            dof, hpos, hq = np.asarray(dof)[0], np.asarray(hpos)[0], np.asarray(hq)[0]
+            tip = hpos + quat_to_R(hq)[:, 2] * TCP
+            width = float(dof[7] + dof[8])
+            drops += bool(cvel[2] < -0.3 and width < 0.06 and cpos[2] > rest_z + 0.02 and finish is None)
+            if n % FPS_EVERY == 0:
+                fe, fw = frame(ann_ext), frame(ann_wr)
+                empty += (fe is None) + (fw is None)
+                if fe is not None:
+                    ext.append((t, fe))
+                if fw is not None:
+                    wrist.append(fw)
+            if hold is not None:
+                hold.append({"t": t, "cube_pos": cpos, "cube_vel": cvel, "finger_width": width, "tip_pos": tip, "others_disp": []})
+                if len(hold) >= hold_n:
+                    break
+        wall = time.time() - t0
+        # tile 12: the exterior camera moved for one frame to a low view from the far side, under the raised hand
+        tgt3 = np.array([tgt_w[0], tgt_w[1], top])
+        ext_op.Set(usd_matrix(look(tgt3 + [0.6 * math.cos(0.35), 0, 0.6 * math.sin(0.35)], tgt3)))
+        end = None
+        for _ in range(8):  # RTX annotator output trails the scene by a few updates: render past the move first
+            app.update()
+            end = frame(ann_ext)
+        ext.append((t, end if end is not None else ext[-1][1]))
+        ext_op.Set(usd_matrix(e["T_twin_from_cam"]))
+        for _ in range(8):  # and past the move back, so the next seed's first frames are from the exterior camera
+            app.update()
+        name = f"seed_{seed:02d}"
+        vid = os.path.join(a.run, "videos", name + ".mp4")
+        write_video([f for _, f in ext[:-1]], vid, 60 // FPS_EVERY)
+        wvid = os.path.join(a.run, "videos", name + "_wrist.mp4")
+        write_video(wrist, wvid, 60 // FPS_EVERY)
+        sh = os.path.join(a.run, "evidence", name + "_sheet.jpg")
+        sheet(ext, sh)
+        Image.fromarray(wrist[len(wrist) // 4]).save(os.path.join(a.run, "evidence", name + "_wrist.jpg"), quality=85)
+        preds = predicates.pick_place_cube(task, hold or [], {"target_xy": tgt_w, "table_top_z": top})
+        final = (hold or [{"cube_pos": cpos}])[-1]["cube_pos"]
+        trials.append({"seed": seed, "success": all(preds.values()), "predicates": preds, "steps": n,
+                       "sim_seconds": round(t, 3),
+                       "video": f"$RTOS_ARTIFACTS/evidence/{run_id}/{name}.mp4", "video_sha256": sha(vid),
+                       "wrist_video": f"$RTOS_ARTIFACTS/evidence/{run_id}/{name}_wrist.mp4",
+                       "sheet": f"experiments/manip/{run_id}/evidence/{name}_sheet.jpg", "sheet_sha256": sha(sh),
+                       "traj": None, "cube_start_in_table": [round(float(x), 4) for x in (*cube_xy, yaw)],
+                       "target_in_table": [round(float(x), 4) for x in target_xy],
+                       "final_xy_err_m": round(float(np.linalg.norm(np.asarray(final)[:2] - tgt_w)), 4),
+                       "behaviour": {"drop_ticks": drops, "time_to_finish_s": finish, "penetration": None},
+                       "empty_camera_frames": empty, "updates": n, "wall_s": round(wall, 3), "updates_per_s": round(n / wall, 2)})
+        json.dump(trials[-1], open(done_path + ".tmp", "w"))
+        os.replace(done_path + ".tmp", done_path)
+        print(f"seed {seed}: {'ok  ' if trials[-1]['success'] else 'FAIL'} err {trials[-1]['final_xy_err_m']} "
+              f"{[k for k, v in preds.items() if not v]} {n / wall:.1f} updates/s", flush=True)
+    with open(os.path.join(a.run, "trials.jsonl"), "w") as f:
+        f.write("\n".join(json.dumps(x) for x in trials) + "\n")
+    n_succ = sum(x["success"] for x in trials)
+    upd_total, wall_total = sum(x["updates"] for x in trials), sum(x["wall_s"] for x in trials)
+    vram = [int(r.split(",")[1]) for r in open(os.path.join(a.run, "vram_total.csv")) if r.count(",") == 1 and r.split(",")[1].strip().isdigit()] \
+        if os.path.exists(os.path.join(a.run, "vram_total.csv")) else []
+    m = {"run_id": run_id, "script": "sim/manip/isaac_t1.py", "task": task["task"], "scene": "bare_table_isaac",
+         "split": "report" if lo_s < 100 else "dev", "n_trials": len(trials), "seeds": [x["seed"] for x in trials],
+         "n_success": n_succ, "success_rate": n_succ / len(trials),
+         "sim_updates_per_s": round(upd_total / wall_total, 2), "peak_vram_total_mib": max(vram, default=None),
+         "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None, "physics_dt_s": round(dt, 5),
+         "cameras": {"exterior": list(EXT_WH), "wrist": list(WRIST_WH)},
+         "job_starts": sum(1 for _ in open(os.path.join(a.run, "attempts.log"))) if os.path.exists(os.path.join(a.run, "attempts.log")) else 1,
+         "median_final_xy_err_m": round(float(np.median([x["final_xy_err_m"] for x in trials])), 4)}
+    json.dump(m, open(os.path.join(a.run, "metrics.json"), "w"), indent=1)
+    print(f"{n_succ} of {len(trials)} succeeded, {m['sim_updates_per_s']} updates/s with 2 RTX cameras", flush=True)
+
+
+main()
+app.close()

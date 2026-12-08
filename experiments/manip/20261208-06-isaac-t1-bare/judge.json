@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube never grasped, stays at start far from disc",
+  "blind_sheet": "sheet_014.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "grasp missed, cube stays off disc",
+  "blind_sheet": "sheet_015.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_018.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_005.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "unclear",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube placed at edge of disc; side view shows green only on one side, end low view shows no green around cube",
+  "blind_sheet": "sheet_000.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, green visible around base",
+  "blind_sheet": "sheet_009.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper retracted open",
+  "blind_sheet": "sheet_002.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube placed next to disc, not on it",
+  "blind_sheet": "sheet_010.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc but off-center, still overlapping it in both views",
+  "blind_sheet": "sheet_016.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_011.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper open just above",
+  "blind_sheet": "sheet_012.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_008.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc, gripper open above",
+  "blind_sheet": "sheet_001.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc",
+  "blind_sheet": "sheet_006.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_007.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, slightly off-center",
+  "blind_sheet": "sheet_017.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube never picked up, stays off the disc",
+  "blind_sheet": "sheet_003.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, green visible at base in end view",
+  "blind_sheet": "sheet_004.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc",
+  "blind_sheet": "sheet_019.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube set down beside disc",
+  "blind_sheet": "sheet_013.jpg"
+ }
+]

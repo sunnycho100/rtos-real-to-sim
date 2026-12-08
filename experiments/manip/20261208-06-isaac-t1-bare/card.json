@@ -1,0 +1,55 @@
+{
+ "id": "20261208-06-isaac-t1-bare",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "task",
+ "source_card": null,
+ "hypothesis": "NVIDIA's stock Franka pick-and-place (FrankaPickPlace, Isaac Sim 6.0.1) runs headless on a CHTC L40S with a 1280x720 exterior and a 640x480 wrist RTX camera recording every second update, and places the cube on most seeds; it misses where the cube's yaw is large, because the stock controller always grasps with the same hand orientation while the cube is turned up to 45 degrees.",
+ "change": "simulator and controller: Isaac Sim 6.0.1 PhysX with the stock FrankaPickPlace, against MuJoCo with our yaw-matched scripted skills (M1); same table layout, seeds and sealed predicates",
+ "baseline": {
+  "card": "20261208-01-scripted-t1-bare",
+  "success_rate": 1.0,
+  "note": "MuJoCo, yaw-matched scripted Panda"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "condor_submit isaac.sub run=20261208-06-isaac-t1-bare seeds=0-19",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.7,
+  "low": 0.4,
+  "high": 0.95,
+  "behaviour": "the stock arm descends with a fixed hand angle; square cubes are carried and set on the disc, strongly turned ones slip or are pushed during the grasp",
+  "sim_updates_per_s": {
+   "value": 40,
+   "low": 25,
+   "high": 60
+  },
+  "peak_vram_total_mib": {
+   "value": 3800,
+   "low": 2500,
+   "high": 8000
+  }
+ },
+ "decision_rule": "keep the Isaac pipeline for M4 if sim_updates_per_s is at least 20 with both cameras, peak_vram_total_mib is at most 12000 (room for a VLA on a 24 GB GPU) and check.py run passes with the judge at 90 percent; if success_rate is under 0.8 the stock controller is not enough for M4 and the yaw-matched skills are ported to Isaac (next card)",
+ "budget": {
+  "gpu_minutes": 30,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship (architecture section 7 exception). Container ecm-sim-v4.sif from the ECM project, used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

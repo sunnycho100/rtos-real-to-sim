@@ -1,0 +1,19 @@
+{
+ "schema": "rtos.fleet_scenario/1",
+ "name": "grid_handoff",
+ "about": "The 2026-10-31 delivery_area hand-off layout (colab/dafleet.sh, recon frame of da_world.usda) on NVIDIA's flat grid floor: two H1s and a Go2 each take the one hand-off spot in turn for 2 s, then walk to their own exit. The control for delivery_area_handoff: same layout, no scan.",
+ "scene": {"usd": "stock:/Isaac/Environments/Grid/default_environment.usd", "floor_z": 0.0},
+ "robots": [{"kind": "h1", "start": [-4.61, 2.78, -139]}, {"kind": "h1", "start": [-4.23, -0.19, 154]}, {"kind": "go2", "start": [-8.88, 0.72, 7]}],
+ "stations": {"handoff": [-6.65, 1.01, 2.0], "exit0": [-8.56, -1.76, 0.0], "exit1": [-9.20, 3.20, 0.0], "exit2": [-4.42, 1.30, 0.0]},
+ "tasks": [{"stops": ["handoff", "exit0"], "robot": 0}, {"stops": ["handoff", "exit1"], "robot": 1}, {"stops": ["handoff", "exit2"], "robot": 2}],
+ "allocation": "fixed",
+ "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+ "jitter": {"start_xy_m": 0.15, "start_yaw_deg": 10},
+ "time_limit_s": 60,
+ "reach_m": 0.5,
+ "controller_reach_m": 0.35,
+ "body_radius_m": {"h1": 0.3, "go2": 0.35, "anymal": 0.5},
+ "thresholds": {"fall_frac": 0.5, "near_miss_margin_m": 0.3, "idle_speed_mps": 0.1, "idle_window_s": 0.5},
+ "camera": {"eye": [-1.5, -5.0, 5.0], "target": [-6.65, 1.0, 0.3]},
+ "judge_questions": ["Does each of the three robots stand on the yellow disc at some point, one at a time?", "At the end, are the three robots standing apart at different places away from the yellow disc?", "Does any robot fall over or lie on the ground?", "Do any two robots touch or bump into each other?"]
+}

@@ -1,0 +1,12 @@
+{
+ "0": [
+  "Did the robot complete the instruction 'pick up the black bowl between the plate and the ramekin and place it on the plate' by the last frame?",
+  "Did the arm or gripper pass through the table or an object at any frame?",
+  "Was anything knocked over or dropped that the instruction did not ask to move?"
+ ],
+ "1": [
+  "Did the robot complete the instruction 'pick up the black bowl next to the ramekin and place it on the plate' by the last frame?",
+  "Did the arm or gripper pass through the table or an object at any frame?",
+  "Was anything knocked over or dropped that the instruction did not ask to move?"
+ ]
+}

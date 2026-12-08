@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper released",
+  "blind_sheet": "sheet_003.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube hidden by gripper mid-trial, ends on disc with gripper away",
+  "blind_sheet": "sheet_025.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper up",
+  "blind_sheet": "sheet_008.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube carried to disc and released",
+  "blind_sheet": "sheet_058.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc at end, gripper lifted",
+  "blind_sheet": "sheet_057.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc at end, gripper raised",
+  "blind_sheet": "sheet_047.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper raised away in end view",
+  "blind_sheet": "sheet_031.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper raised",
+  "blind_sheet": "sheet_018.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper released",
+  "blind_sheet": "sheet_029.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube centered on disc at end",
+  "blind_sheet": "sheet_044.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper open above",
+  "blind_sheet": "sheet_012.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc and released",
+  "blind_sheet": "sheet_043.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper lifted",
+  "blind_sheet": "sheet_049.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper released",
+  "blind_sheet": "sheet_017.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube carried and set on disc, gripper raised away",
+  "blind_sheet": "sheet_000.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper raised",
+  "blind_sheet": "sheet_023.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper away",
+  "blind_sheet": "sheet_039.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper up",
+  "blind_sheet": "sheet_019.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube on disc, gripper raised",
+  "blind_sheet": "sheet_028.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "cube placed on disc, gripper open above",
+  "blind_sheet": "sheet_002.jpg"
+ }
+]

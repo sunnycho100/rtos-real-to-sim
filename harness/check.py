@@ -98,7 +98,18 @@ def card_problems(d, root=ROOT, main_ref="main"):
     if not os.path.isfile(r_path):
         return out
     if not os.path.isfile(m_path):
-        return out + [f"{cid}: result.json without metrics.json"]
+        result = _load(r_path)
+        sup = result.get("superseded_by")
+        if not sup:
+            return out + [f"{cid}: result.json without metrics.json"]
+        # A card replaced before any trial ran: no metrics, decision drop, verdict inconclusive, replacement exists.
+        sup = [sup] if isinstance(sup, str) else sup
+        missing = [x for x in sup if not glob.glob(os.path.join(root, "experiments", "*", x, "card.json"))]
+        if missing:
+            out.append(f"{cid}: superseded_by names no card: {missing}")
+        if result.get("decision") != "drop" or result.get("verdict") != "inconclusive":
+            out.append(f"{cid}: a superseded card must have decision drop and verdict inconclusive")
+        return out
     metrics, result = _load(m_path), _load(r_path)
     for k, v in (result.get("observed") or {}).items():
         if not _close(v, metrics.get(k)):
@@ -267,6 +278,18 @@ def _selfcheck():
     json.dump({"holes": 0.1}, open(os.path.join(d2, "metrics.json"), "w"))
     g("add", "-A"), g("commit", "-qm", "both")
     assert any("with or before" in p for p in card_problems(d2, root))
+    # superseded before any trial ran
+    d3 = os.path.join(root, "experiments", "recon", "20261208-03-old")
+    os.makedirs(d3)
+    json.dump(dict(card, id="20261208-03-old", sealed_sha256={}, license={"moge2": "MIT"}), open(os.path.join(d3, "card.json"), "w"))
+    g("add", "-A"), g("commit", "-qm", "old card")
+    json.dump({"verdict": "inconclusive", "decision": "drop", "superseded_by": "20261208-02-same"},
+              open(os.path.join(d3, "result.json"), "w"))
+    assert card_problems(d3, root) == [], card_problems(d3, root)
+    json.dump({"verdict": "inconclusive", "decision": "drop", "superseded_by": "nope"}, open(os.path.join(d3, "result.json"), "w"))
+    assert any("names no card" in p for p in card_problems(d3, root))
+    json.dump({"verdict": "supported", "decision": "keep"}, open(os.path.join(d3, "result.json"), "w"))
+    assert any("without metrics.json" in p for p in card_problems(d3, root))
     # NC licence
     json.dump(dict(card, license={"pgsr": "CC-BY-NC"}), open(os.path.join(d2, "card.json"), "w"))
     assert any("not Apache" in p for p in card_problems(d2, root))

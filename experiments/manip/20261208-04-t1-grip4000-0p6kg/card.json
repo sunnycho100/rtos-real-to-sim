@@ -1,0 +1,46 @@
+{
+ "division": "manip",
+ "date": "2026-12-08",
+ "source_card": "minilab 20261208-01-t1-scripted-robustness (div/minilab): 0% at cube mass 0.3, 0.6 and 1.2 kg",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "mac"
+ },
+ "license": {
+  "mujoco": "Apache-2.0",
+  "menagerie_franka_emika_panda": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ },
+ "id": "20261208-04-t1-grip4000-0p6kg",
+ "kind": "method",
+ "hypothesis": "Raising the finger servo kp from 100 to 4000 N/m makes the closed grip on a 5 cm cube hit Menagerie's 100 N tendon force cap (50 N clamping, under a real Panda's 70 N continuous grip), so friction carries a 0.6 kg cube and the M1 skills place it.",
+ "change": "finger actuator kp 100 to 4000 N/m (damping scaled to keep the ratio), forcerange unchanged at 100 N; cube 0.6 kg",
+ "baseline": {
+  "card": "20261208-03-t1-grip100-0p6kg",
+  "note": "same seeds and mass, current controller; predicted 0.0"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/run_trials.py",
+  "command": "python sim/manip/run_trials.py experiments/manip/20261208-04-t1-grip4000-0p6kg --seeds 0-19 --cube-mass-kg 0.6 --grip-kp 4000.0",
+  "scene": "bare_table",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ],
+  "cube_mass_kg": 0.6,
+  "grip_kp": 4000.0
+ },
+ "predicted": {
+  "value": 1.0,
+  "low": 0.85,
+  "high": 1.0,
+  "behaviour": "same motion as M1: the cube stays in the fingers through the carry and is set on the disc; no slip"
+ },
+ "decision_rule": "keep kp 4000 as the default grip if success_rate at least 0.9 here, 20261208-05 stays at 20 of 20 at 0.1 kg, the judge agrees on at least 18 of 20 in each, and check.py run passes; else drop"
+}

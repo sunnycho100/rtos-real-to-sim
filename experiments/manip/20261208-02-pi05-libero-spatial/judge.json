@@ -1,0 +1,442 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_016.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_017.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_031.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_039.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_001.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_038.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_012.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_014.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_018.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_007.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_035.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_022.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_025.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "Bowl on plate after a slower approach",
+  "blind_sheet": "sheet_032.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_020.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_005.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_033.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_021.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "Bowl released onto plate, a little tilted but resting on it",
+  "blind_sheet": "sheet_030.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_034.jpg"
+ },
+ {
+  "seed": 100,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_026.jpg"
+ },
+ {
+  "seed": 101,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_029.jpg"
+ },
+ {
+  "seed": 102,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_015.jpg"
+ },
+ {
+  "seed": 103,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_036.jpg"
+ },
+ {
+  "seed": 104,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_019.jpg"
+ },
+ {
+  "seed": 105,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_011.jpg"
+ },
+ {
+  "seed": 106,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_000.jpg"
+ },
+ {
+  "seed": 107,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "note": "Long episode (step 219, likely timeout); bowl still held above the plate, plate visible beneath and not covered",
+  "blind_sheet": "sheet_003.jpg"
+ },
+ {
+  "seed": 108,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_013.jpg"
+ },
+ {
+  "seed": 109,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_006.jpg"
+ },
+ {
+  "seed": 110,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_010.jpg"
+ },
+ {
+  "seed": 111,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_009.jpg"
+ },
+ {
+  "seed": 112,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_027.jpg"
+ },
+ {
+  "seed": 113,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_023.jpg"
+ },
+ {
+  "seed": 114,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_004.jpg"
+ },
+ {
+  "seed": 115,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_008.jpg"
+ },
+ {
+  "seed": 116,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_024.jpg"
+ },
+ {
+  "seed": 117,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_028.jpg"
+ },
+ {
+  "seed": 118,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_037.jpg"
+ },
+ {
+  "seed": 119,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "note": "bowl placed on the plate",
+  "blind_sheet": "sheet_002.jpg"
+ }
+]

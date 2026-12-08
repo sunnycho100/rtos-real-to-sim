@@ -1,0 +1,47 @@
+{
+ "division": "manip",
+ "date": "2026-12-08",
+ "source_card": "minilab 20261208-01-t1-scripted-robustness (div/minilab): 0% at cube mass 0.3, 0.6 and 1.2 kg",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "mac"
+ },
+ "license": {
+  "mujoco": "Apache-2.0",
+  "menagerie_franka_emika_panda": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ },
+ "id": "20261208-05-t1-grip4000-0p1kg",
+ "kind": "task",
+ "hypothesis": "The stronger grip does not hurt the light cube: at 0.1 kg the kp 4000 grip places it as the M1 grip did, because the squeeze only adds normal force and the cube is rigid.",
+ "change": "finger actuator kp 100 to 4000 N/m at the task's 0.1 kg (regression check for 20261208-04)",
+ "baseline": {
+  "card": "20261208-01-scripted-t1-bare",
+  "success_rate": 1.0,
+  "cube_mass_kg": 0.1
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/manip/run_trials.py",
+  "command": "python sim/manip/run_trials.py experiments/manip/20261208-05-t1-grip4000-0p1kg --seeds 0-19 --cube-mass-kg 0.1 --grip-kp 4000.0",
+  "scene": "bare_table",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ],
+  "cube_mass_kg": 0.1,
+  "grip_kp": 4000.0
+ },
+ "predicted": {
+  "value": 1.0,
+  "low": 0.95,
+  "high": 1.0,
+  "behaviour": "indistinguishable from M1"
+ },
+ "decision_rule": "keep (no regression) if 20 of 20 and the judge agrees on at least 18 of 20; else 20261208-04 is dropped"
+}
