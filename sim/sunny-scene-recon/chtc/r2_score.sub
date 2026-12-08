@@ -1,0 +1,20 @@
+# R2 scoring. From ~/rtos-recon on CHTC: condor_submit r2_score.sub run=<card id>
+universe = container
+container_image = rtos_recon.sif
+executable = r2_score.sh
+arguments = $(run)
+transfer_input_files = code.tgz, isaac_$(run).tar.gz, r2_in/heldout.tar.gz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = gap_$(run).tar.gz
+request_gpus = 1
+require_gpus = (Capability >= 8.0) && (Capability < 12.0)
++WantGPULab = true
++GPUJobLength = "short"
+request_cpus = 2
+request_memory = 16GB
+request_disk = 30GB
+log = logs/gap_$(run).log
+output = logs/gap_$(run).out
+error = logs/gap_$(run).err
+queue

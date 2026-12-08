@@ -1,0 +1,21 @@
+#!/bin/bash
+# SmolVLA (lerobot/smolvla_libero, Apache-2.0) on LIBERO through lerobot-eval, inside rnd_gs.sif on a CHTC GPU.
+# Usage: run_smolvla.sh RUN_ID TASK_IDS N_EPISODES   e.g. run_smolvla.sh <id> "[0,1]" 10
+set -x
+ID=$1; TIDS=$2; N=$3; S=$PWD
+export HF_HOME=$S/hf UV_CACHE_DIR=$S/uvc MUJOCO_GL=egl PYOPENGL_PLATFORM=egl PYTHONUNBUFFERED=1
+mkdir -p $S/$ID && nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader | tee $S/$ID/gpu.txt
+uv venv -q --python 3.12 $S/lv && uv pip install -q --python $S/lv/bin/python "lerobot[libero]==0.7.0" > $S/pip.log 2>&1; tail -3 $S/pip.log
+# peak GPU memory of the whole job (policy plus MuJoCo EGL), sampled every second
+( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; sleep 1; done ) > $S/vram.txt &
+SAMPLER=$!
+t=$(date +%s)
+$S/lv/bin/lerobot-eval --policy.path=lerobot/smolvla_libero --env.type=libero --env.task=libero_spatial \
+  --env.task_ids="$TIDS" --eval.batch_size=1 --eval.n_episodes=$N --env.max_parallel_tasks=1 \
+  --output_dir=$S/$ID/eval > $S/eval.log 2>&1
+echo $(( $(date +%s) - t )) > $S/eval_seconds.txt
+kill $SAMPLER
+tail -20 $S/eval.log
+mkdir -p $S/$ID && cp $S/eval.log $S/pip.log $S/vram.txt $S/eval_seconds.txt $S/$ID/
+$S/lv/bin/pip list 2>/dev/null | grep -i -E "^lerobot|^torch |^mujoco|^hf-libero|^robosuite" > $S/$ID/versions.txt
+tar czf $ID.tar.gz $ID; ls -la $ID.tar.gz

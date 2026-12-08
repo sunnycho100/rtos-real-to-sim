@@ -1,0 +1,14 @@
+# Build the recon Apptainer image on a CHTC build node (no GPU needed). Run from ~/rtos-recon on CHTC.
+universe = vanilla
+executable = build.sh
+transfer_input_files = post.sh
++IsBuildJob = true
+requirements = (HasCHTCStaging == true)
+request_cpus = 12
+request_memory = 32GB
+request_disk = 80GB
+log = build.log.condor
+output = build.out
+error = build.err
+transfer_output_files = build.log, rtos_recon.sif
+queue

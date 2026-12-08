@@ -1,0 +1,20 @@
+{
+ "id": "20261208-03-render-gap",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Part of 'the splat looked unreal in Isaac Sim' is the Isaac render path, not the splat: the NuRec particle field was trained to output display colours, and Isaac's RTX pipeline re-renders it with its own tone mapper and exposure, so the same USDZ at the same six held-out cameras scores worse in Isaac than in 3DGRUT's own renderer.",
+ "change": "the renderer only: 3DGRUT native render vs Isaac Sim 6.0.1 RTX render (default settings) of the same delivery_area v0 splat.usdz, same cameras, same photos, same sealed scorer",
+ "baseline": {"card": "20261208-02-delivery-area-v0", "note": "native held-out LPIPS from that card's metrics.json (lpips_alex)"},
+ "metric": {"name": "lpips_gap_isaac_minus_native", "script": "sim/sunny-scene-recon/colab/heldout_gap.py", "command": "condor_submit sim/sunny-scene-recon/chtc/r2_isaac.sub run=20261208-03-render-gap; condor_submit sim/sunny-scene-recon/chtc/r2_score.sub run=20261208-03-render-gap", "scene": "delivery_area", "split": "6 held-out views (every 8th photo), 2069 px", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.09, "low": 0.02, "high": 0.25,
+   "lpips_alex_native": {"value": 0.36, "low": 0.30, "high": 0.42},
+   "lpips_alex_isaac": {"value": 0.45, "low": 0.38, "high": 0.60},
+   "isaac_max_shift_px": {"value": 0, "low": 0, "high": 2},
+   "behaviour": "The Isaac column of gap_sheet.jpg is the same view but with flatter contrast and shifted brightness (tone mapping), and possibly softer detail; geometry lines up with the native render."},
+ "decision_rule": "Valid only if isaac_max_shift_px is at most 2 (else inconclusive: fix the camera conversion and rerun). If the gap is at least 0.05, R5 first fixes the Isaac render path (tone mapping, exposure, renderer mode) and re-scores; if under 0.05, R5 spends its effort on the splat itself (resolution, Gaussian cap, depth loss). Keep the measurement either way.",
+ "budget": {"gpu_minutes": 40, "where": "chtc"},
+ "license": {"Isaac Sim 6.0.1": "none"},
+ "sealed_sha256": {"sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"}
+}

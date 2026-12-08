@@ -1,0 +1,22 @@
+# R3: recon.sh with given and solved poses on one sm_89 GPU.
+# Usage (from ~/rtos-recon on CHTC): condor_submit r3.sub exp=20261208-04-one-pose-solve commit=<short sha>
+universe = container
+container_image = rtos_recon.sif
+executable = r3.sh
+arguments = $(exp)
+environment = "RTOS_COMMIT=$(commit)"
+transfer_input_files = code.tgz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = r3.tar
+request_gpus = 1
+require_gpus = (Capability == 8.9) && (GlobalMemoryMb >= 40000)
++WantGPULab = true
++GPUJobLength = "short"
+request_cpus = 12
+request_memory = 64GB
+request_disk = 80GB
+log = logs/$(exp).log
+output = logs/$(exp).out
+error = logs/$(exp).err
+queue

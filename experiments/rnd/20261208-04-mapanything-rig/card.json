@@ -1,0 +1,19 @@
+{
+ "id": "20261208-04-mapanything-rig",
+ "division": "rnd", "date": "2026-12-08", "kind": "probe", "source_card": null, "milestone": "D4",
+ "hypothesis": "MapAnything's Apache checkpoint, given only the frames of one handheld rig camera, recovers camera poses close enough to ETH3D's to seed COLMAP and recovers metric scale within a few percent, because it regresses metric geometry jointly over all views; COLMAP alone gives no metric scale, so this is the cheap scale source for phone captures.",
+ "change": "Poses and scale from MapAnything (images only, no intrinsics or poses given) instead of COLMAP; scored directly against ETH3D's rig poses.",
+ "baseline": {"card": null, "note": "COLMAP or GLOMAP on images alone has arbitrary scale (sim3_scale meaningless). Recon's pose bar for the product path is a median centre error of at most 0.03 m against given poses; a COLMAP start needs much less."},
+ "metric": {"name": "center_err_median_m", "also": ["scale_error", "sim3_scale", "center_err_rmse_m", "rot_err_median_deg", "peak_vram_gb"],
+   "definition": "Umeyama Sim3 from predicted to ETH3D camera centres; median centre error after alignment; scale_error = |s - 1|; median rotation error after the alignment rotation.",
+   "script": "sim/rnd/mapanything/ma_poses.py", "command": "condor_submit job_ma.sub ID=20261208-04-mapanything-rig NV=150 COMMIT=<sha> (run_ma.sh in rnd_gs.sif)",
+   "scene": "ETH3D delivery_area rig video (undistorted), the lowest-numbered rig camera, time order", "split": "at most 150 frames, even stride", "n_trials": 1, "seeds": [0]},
+ "predicted": {"value": 0.15, "low": 0.05, "high": 0.40,
+   "scale_error": {"value": 0.08, "low": 0.02, "high": 0.20},
+   "rot_err_median_deg": {"value": 2.0, "low": 0.5, "high": 6.0},
+   "behaviour": "The aligned top-down trajectory follows the ETH3D path closely along straight stretches and drifts at the turns."},
+ "decision_rule": "Keep and hand to recon as a COLMAP start plus metric scale if center_err_median_m is at most 0.15 and scale_error at most 0.05. If only scale_error is at most 0.05, hand over the scale use alone. Otherwise drop.",
+ "budget": {"gpu_minutes": 15, "where": "chtc"},
+ "license": {"map-anything_code": "Apache-2.0", "map-anything-apache_weights": "Apache-2.0", "uniception": "BSD-3-Clause"},
+ "sealed_sha256": {}
+}

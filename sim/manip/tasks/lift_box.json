@@ -1,0 +1,40 @@
+{
+  "schema": "rtos.task/1",
+  "task": "lift_box",
+  "robot": "ur20_suction",
+  "frame": "table: origin at the centre of the table top surface, +Z up, +X away from the robot, metres",
+  "table": {"size_m": [1.6, 1.0, 0.75], "top_z_m": 0.75},
+  "robot_base_in_table": [-1.0, 0.0, 0.0],
+  "robot_base_note": "UR20 on a pedestal beside the table edge, base flange at table top height, facing +X",
+  "objects": {
+    "box": {"size_m": [0.30, 0.20, 0.15], "mass_kg": 2.0, "friction": [0.8, 0.005, 0.0001], "rgba": [0.65, 0.45, 0.25, 1]},
+    "target": {"kind": "visual disc, no collision", "radius_m": 0.10, "rgba": [0.15, 0.7, 0.2, 1]}
+  },
+  "randomization": {
+    "rng": "numpy.random.default_rng(seed), draws in this order: box_xy, box_yaw, then target_xy until accepted",
+    "box_xy_in_table": [[-0.20, -0.20], [0.20, 0.20]],
+    "box_yaw_rad": [-1.5708, 1.5708],
+    "target_xy_in_table": [[-0.30, -0.40], [0.30, 0.40]],
+    "target_min_dist_from_box_m": 0.35
+  },
+  "success": {
+    "lift_min_height_m": 0.20,
+    "lift_hold_s": 2.0,
+    "max_tilt_deg": 15.0,
+    "evaluated": "lifted: some continuous span of at least lift_hold_s where the box centre is at least lift_min_height_m above its start and tilted under max_tilt_deg; the rest at every control tick of the final hold_s",
+    "hold_s": 1.0,
+    "box_xy_to_target_max_m": 0.10,
+    "box_resting_z_tol_m": 0.01,
+    "box_resting_max_speed_m_s": 0.02,
+    "tool_min_dist_from_box_top_m": 0.05,
+    "others_max_displacement_m": 0.02
+  },
+  "time_limit_s": 30.0,
+  "seeds": {"report": [0, 19], "dev": [100, 119]},
+  "judge_questions": [
+    "Did the arm lift the brown box clearly off the table (about a hand's height or more) and hold it up for a moment?",
+    "Did the box stay roughly level while it was held (no visible tipping)?",
+    "At the end, is the box resting flat on the table with its centre over the green target disc, and is the tool away from it?",
+    "Did the arm pass through the table or the scene, or did anything other than the box move?"
+  ]
+}

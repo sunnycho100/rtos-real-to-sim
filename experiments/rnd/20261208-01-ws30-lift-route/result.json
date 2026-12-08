@@ -1,0 +1,39 @@
+{
+ "observed": {
+  "lpips": 0.7374950448671976,
+  "coverage": 0.44052734374999997,
+  "psnr_hit": 13.38214079538981,
+  "control_lpips": 0.0841573898990949,
+  "control_coverage": 1.0
+ },
+ "prediction_error": {
+  "lpips": 0.11749504486719764,
+  "coverage": 0.040527343749999944,
+  "psnr_hit": 0.3821407953898106
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-01-ws30-lift-route/evidence/sheet_t01.jpg",
+   "sha256": "8698ce7577cd266b95ccdf79e53399976660676b28017bede60ad90eabbd30ae",
+   "what": "t=1 s: real OUT frame | IN frame lifted with MoGe-2 and rendered at the OUT pose | real IN frame"
+  },
+  {
+   "path": "experiments/rnd/20261208-01-ws30-lift-route/evidence/sheet_t25.jpg",
+   "sha256": "516896f0734e9269ea95e5cd868e0e9d25684e2ce623a0b88f4ff99e62dc7f69",
+   "what": "t=25 s: real OUT frame | IN frame lifted with MoGe-2 and rendered at the OUT pose | real IN frame"
+  },
+  {
+   "path": "experiments/rnd/20261208-01-ws30-lift-route/evidence/sheet_t40.jpg",
+   "sha256": "0fdca8e6e12f533785f76cdc91fe6b7bb0fd463cf4b6608ef2814491c7c930c6",
+   "what": "t=40 s: real OUT frame | IN frame lifted with MoGe-2 and rendered at the OUT pose | real IN frame"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "All three predictions landed inside their ranges, lpips near the top of its range. Control passed (coverage 1.0, lpips 0.084), so the gap is the viewpoint, not the pipeline. The sheets show the belt, lane lines and yellow edge strips lifted from IN land on the same pixels in the OUT view (floor scale fixed to the calibrated plane, median floor height error about 1.5 cm), while everything above the belt is black (behind or above the IN camera's view) or smeared (the carrier and door seen edge-on or from the other side). A dry run of t=25 alone was made after the card was locked to debug the fp16 setting; it gave the same t=25 numbers as the full run. Recommendation for D2: no splat route from the two fixed CarDA cameras; a photoreal WS30 twin needs a walk-around capture of a station. The floor and belt alone can be textured from the fixed cameras.",
+ "handoff": null
+}

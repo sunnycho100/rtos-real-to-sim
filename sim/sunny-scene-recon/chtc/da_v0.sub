@@ -1,0 +1,22 @@
+# delivery_area v0 on one sm_89 GPU (L40S or L40, same architecture as the Colab L4).
+# Usage (from ~/rtos-recon on CHTC): condor_submit da_v0.sub exp=20261208-02-delivery-area-v0 commit=<short sha>
+universe = container
+container_image = rtos_recon.sif
+executable = da_v0.sh
+arguments = $(exp)
+environment = "RTOS_COMMIT=$(commit)"
+transfer_input_files = code.tgz
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = out.tar
+request_gpus = 1
+require_gpus = (Capability == 8.9) && (GlobalMemoryMb >= 40000)
++WantGPULab = true
++GPUJobLength = "short"
+request_cpus = 12
+request_memory = 64GB
+request_disk = 80GB
+log = logs/$(exp).log
+output = logs/$(exp).out
+error = logs/$(exp).err
+queue

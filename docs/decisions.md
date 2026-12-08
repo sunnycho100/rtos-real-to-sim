@@ -396,3 +396,50 @@ Entry format:
 - Alternatives: serve the page from inside a house, which would need a house port open to the host; poll the event files from the host.
 - Why: one page shows the whole demo with no extra service, and the houses stay isolated.
 - Status: needs review
+
+### D38. RTOS runs as three divisions that report to the lead on main
+- Date, by: 2026-12-08, Claude (lead), approved by Sunghwan
+- Decision: Reconstruction (`div/recon`), Manipulation scripted plus VLA (`div/manip`) and R&D (`div/rnd`) run as separate Claude sessions in their own worktrees. The lead holds a meeting every 3 hours (`docs/meetings/`), passes hand-offs, and is the only one that merges into `main`. Spec: `docs/superpowers/specs/2026-12-08-rtos-engineering-divisions-design.md`; architecture: `docs/architecture-v2.md`.
+- Why: Sunghwan wants many things tried at once with the research loop (read, pick, predict, run, show).
+- Status: active
+
+### D39. Photoreal manipulation runs in delivery_area with an authored table; WS30 is an authored twin
+- Date, by: 2026-12-08, Claude (lead), from Fable's architecture
+- Decision: CarDA WS30 has two fixed cameras, so no multi-view splat can be trained from it. Cycle 1 puts a table in the ETH3D delivery_area splat for photoreal manipulation and ships WS30 as authored geometry in the same twin format. R&D probes a WS30 splat route (D2); if none exists, the product needs a walk-around capture of a real station.
+- Alternatives: WS30 as the photoreal twin (not possible from its data); a new capture now (needs Sunghwan on site).
+- Status: active, revisit at the cycle 1 review
+
+### D40. Isaac Sim is a tool we run, not code we ship
+- Date, by: 2026-12-08, Claude (lead)
+- Decision: Isaac Sim 6.2 (NVIDIA Omniverse license, not open source) is allowed as the runtime for twins. Product-path code and weights stay Apache, MIT or BSD; non-commercial work is marked `NC-internal`, lives under `sim/rnd/nc/` and never merges to `main`. ETH3D twins are scoring only (`product_ok: false`).
+- Status: active
+
+### D41. Evidence harness: four files per experiment, rule-based checks
+- Date, by: 2026-12-08, Claude (lead)
+- Decision: every attempt is `experiments/<division>/<id>/` with `card.json` committed once before the run, `metrics.json` written by the eval script, `result.json`, `evidence/`. `harness/check.py` checks the lock, sealed files (`sim/contracts/SEALED.txt`), that every reported number comes from the run, and video judge agreement. `sim/contracts/check_twin.py` and `check_cameras.py` gate the recon to manipulation hand-off. Binaries live under `$RTOS_ARTIFACTS` (default: `rtos-artifacts/` in the team Drive, so Colab can reach it).
+- Why: the harness survey's picks (locked prediction cards, locked eval and evidence audit, video judging); rule-based number checks catch wrong-run numbers that model reviewers miss.
+- Status: active
+
+### D42. Compute: Colab L4 and CHTC only
+- Date, by: 2026-12-08, Sunghwan
+- Decision: no paid GPU in cycle 1. Isaac Sim on the Colab L4; MuJoCo benchmarks and VLA inference also as CHTC array jobs (CHTC has L40S and A100 nodes; the account is shared with ECM, so keep jobs modest). Lab GPUs only after asking Sunghwan.
+- Status: active
+
+### D43. Compute split between RTOS and ECM
+- Date, by: 2026-12-08, Sunghwan, agreed with the ECM session (engr)
+- Decision: CHTC is RTOS's main GPU; ECM keeps at most 2 GPU jobs there (about 150 GPU-hours through Dec 30, worst case 250) and leaves its held jobs held. Colab (one GPU session per account) belongs to ECM through Dec 30. AWS (one g6e.2xlarge L40S at a time, 200 vCPUs CPU) is RTOS's while credits last, launched and terminated by the lead. The Mac mini (M4, 16 GB) is shared for CPU work.
+- Why: the Colab account allows one GPU session, and ECM's models fit an L4 (Cosmos3 Edge peaks at about 20 GB); RTOS needs bigger GPUs for splats and Isaac Sim, which CHTC has.
+- Supersedes: the Colab unit split in D42.
+- Status: active
+
+### D44. Custom model licenses: run them, don't ship them
+- Date, by: 2026-12-08, Claude (lead), from R&D's audit `docs/research/license_audit_2026-12.md`
+- Decision: weights under a vendor license that allows commercial use with conditions (pi0 and pi0.5 under the Gemma Terms of Use, OpenVLA and OpenVLA-OFT under the Llama 2 Community License, GR00T N1.7 under the NVIDIA Open Model License, Isaac Sim Kit and NVIDIA assets including the UR20 asset) may run inside RTOS simulations, including runs whose results reach customers. We never redistribute these weights or assets, we keep their notice files with any run package, and we follow their use policies. When two policies tie on results, prefer the cleaner license (SmolVLA, Octo, then GR00T N1.7). Non-commercial items stay internal only: GR00T N1, N1.5 and N1.6 weights, ManiSkill assets, and the NC splat methods (D40).
+- Why: all of the custom licenses allow commercial use; the risk is in redistributing weights, which a simulation service does not do.
+- Revisit if: a customer wants a trained policy or a twin delivered to run on their side (that is distribution).
+- Status: active
+
+### D45. Public-data reconstruction accuracy and multi-agent deployment come first
+- Date, by: 2026-12-08, Sunghwan
+- Decision: the main work starts on public data, not our own capture: (1) reconstruction accuracy benchmarked on ETH3D and Tanks and Temples against published numbers (recon); (2) multi-robot deployment in reconstructed scenes in Isaac Sim, started now by a fourth division, fleet (`docs/divisions/briefs/fleet.md`), instead of waiting for single-robot 80%. The WS30 walk-around capture is deferred.
+- Status: active

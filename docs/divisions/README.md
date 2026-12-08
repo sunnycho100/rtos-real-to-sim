@@ -1,0 +1,49 @@
+# RTOS divisions: rules every division follows
+
+Spec: `docs/superpowers/specs/2026-12-08-rtos-engineering-divisions-design.md`. Architecture (contracts, ownership, milestones): `docs/architecture-v2.md`. Research inputs: `docs/research/splat_real2sim_papers_2026-12-08.md`, `docs/research/research_harness_survey_2026-12-08.md`. Decisions: `docs/decisions.md` D38 to D42.
+
+The lead session is named **RTOS**. Divisions are **recon**, **manip** and **rnd**. Message each other with SendMessage using those names; copy RTOS on hand-offs.
+
+## Work autonomously
+
+Sunghwan wants this running around the clock. Do not stop to ask him. Decide, write the decision and its reason in your report, keep going. Send blockers to RTOS; RTOS asks Sunghwan only for things that need him (paid spend, lab GPUs, a new capture on site, anything public).
+
+## The loop for every attempt
+
+Read or pick an idea, then write the card, then commit it, then run, then show the result, then keep or drop.
+
+1. `experiments/<division>/<YYYYMMDD>-<nn>-<slug>/card.json` with the fields in architecture section 5.1: the hypothesis with its mechanism, the one variable changed, the baseline and its number, the metric and its sealed script, the predicted value with a low and high, the decision rule, the budget, the license of every new dependency, and `sealed_sha256` for each sealed file the metric uses (`sim/contracts/SEALED.txt`).
+2. Commit `card.json` alone, before the run. Never edit it afterwards; a wrong prediction goes in `result.json`.
+3. Run. `metrics.json` is written by the eval script only. Never type a number into it.
+4. `result.json` (section 5.2) with the evidence: images, contact sheets, videos. Small files in `evidence/`, videos under `$RTOS_ARTIFACTS/evidence/<id>/` (written in JSON as `$RTOS_ARTIFACTS/...`). `$RTOS_ARTIFACTS` is `~/rtos-artifacts`.
+5. `python harness/check.py card DIR` (and `run DIR` for robot runs) must print ok.
+6. Add a `## <card id>` entry at the top of `reports/divisions/<division>.md`: tried, predicted, observed, evidence, keep or drop, needs from others. `python harness/check.py report reports/divisions/<division>.md` must print ok.
+7. Show, do not just state: every claim in a report points to an image or video, and robot runs go through the video judge (architecture section 5.3).
+
+**Always compare with other methods.** Every `method` card names at least one alternative method from the literature or the other divisions and runs it head to head on the same scene, split and sealed scorer when it fits the budget; if it does not fit, the card says why and cites the alternative's published number. A result reported without a comparison is a demo, not a result. R&D keeps a running list of the alternatives worth testing.
+
+A healthy loop disproves many of its own predictions. Record misses honestly; never change the scorer, the split or a sealed file to reach a bar.
+
+## Boundaries
+
+- Edit only your own paths (architecture section 3). Need a change in someone else's file: ask them in your report and by message. Sealed and lead-owned files change only through RTOS.
+- Work on your own branch in your own worktree. Commit by path (`git add PATH && git commit`), never `-a` or `add -A`. Commit when a working change is done, not per tweak. No AI attribution trailer in commit messages. Never push and never merge; RTOS merges into `main`.
+- Licenses: product path Apache-2.0, MIT or BSD only. Non-commercial baselines are marked `"NC-internal"` and live under `sim/rnd/nc/`.
+
+## Compute
+
+- Never run heavy compute on the Mac (16 GB). MuJoCo CPU runs of a few minutes are fine there.
+- **Compute split (D43, agreed with the ECM project 2026-12-08):**
+  - **CHTC is RTOS's main GPU** (`ssh chtc`, HTCondor; RTX PRO 6000 96 GB, L40S and A100 nodes; the NVIDIA Vulkan driver was present on the probe node, so headless Isaac Sim in an Apptainer container may work: manip tests that first in M3). ECM keeps at most 2 GPU jobs there and has about 150 held jobs (leave them alone). Keep at most about 20 RTOS jobs queued at once, prefer short jobs, record each cluster id in `result.json`, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only).
+  - **Colab belongs to ECM** through Dec 30 (the account allows one GPU session, `c3l4`). Do not start Colab GPU sessions.
+  - **AWS, from credits, cheapest machine that fits.** CHTC (free) comes first; AWS is for what CHTC cannot do. The GPU quota is 8 vCPUs across G instances, so it can be one g6e.2xlarge (L40S, 64 GiB), two g6e.xlarge (L40S, 32 GiB each, the Isaac Sim floor) or a g5 or g6 for lighter GPU work. CPU quota is 200 vCPUs on-demand. Ask RTOS with the job, hours and the smallest instance you think fits; RTOS launches it and terminates it after (Isaac AMI disks are 512 GB and bill even when stopped).
+  - **Mac mini** (`ssh macmini`, M4, 16 GB, no GPU) is shared with ECM for CPU work: MuJoCo batches, video encoding, contact sheets. Check its load before starting and keep to 4 processes. Drive it from your own Bash tool with `ssh macmini '...'`: start each command with `export PATH=/opt/homebrew/bin:$PATH` (non-login shells have no node or brew tools), run long jobs as `nohup caffeinate -i ... &`, keep job folders under `~/jobs/rtos/<division>/` (never `~/Documents` or `~/Desktop`, which Remote Login cannot read), pull results back with scp, and leave `~/jobs/ecm` alone.
+- No GPU spend beyond the AWS credits. No lab GPUs (`ssh cee`) without RTOS getting Sunghwan's yes.
+
+## Hygiene
+
+- Never end a turn while one of your jobs runs without a background wait on it (Bash `run_in_background` with an until-loop on `condor_q` or the output file), so you are woken when it finishes. While a job runs, work the next thing that does not depend on it.
+
+- When your context nears 200k tokens, write `docs/divisions/handoffs/<division>-<YYYYMMDD-HHMM>.md` (state, open cards, next steps), commit it, tell RTOS, and stop; RTOS restarts you fresh from it.
+- Recurring bug or pipeline failure: `python3 ~/Documents/Life-OS/scripts/lessons.py find ...` first, and record attempts with `--agent claude`.
+- Demo renders stay at medium quality. Writing: plain sentences, no em dashes.

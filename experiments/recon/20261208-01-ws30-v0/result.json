@@ -1,0 +1,17 @@
+{
+ "observed": {"collider_floor_holes": 0.0, "floor_max_crack_m": 0.0, "floor_z_median_err_m": 0.002},
+ "prediction_error": {"collider_floor_holes": 0.0, "floor_max_crack_m": 0.0},
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {"path": "experiments/recon/20261208-01-ws30-v0/evidence/collider_topdown.png", "sha256": "2de282a689417ca00da363bf1ba0f46282d1c57ed36c7301390c866d46393675", "what": "collider seen from above in the twin frame, free_floor outlined, no hole cells"},
+  {"path": "experiments/recon/20261208-01-ws30-v0/evidence/side_by_side_in_36.jpg", "sha256": "bf62c3b659676153e0e3db8f116a37ce435d91360f2306c0b4e5e69d1a45fdf4", "what": "real CarDA IN camera frame next to the Isaac Sim render of the same station USD (earlier Brev run, 2026-10-31)"},
+  {"path": "twins/ws30/v0/twin.json", "what": "the twin package; check_twin.py prints ok at grade physics"}
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {},
+ "notes": "check_twin.py twins/ws30/v0 printed ok. free_floor is both walkways beside the belt minus 25 cm cells with an obstacle; the belt itself is left out because the carrier rides it. product_ok is false because layout.json heights came from Depth Anything V2 Metric Indoor Large (non-commercial); ws30/v1 swaps it.",
+ "handoff": null
+}

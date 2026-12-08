@@ -1,0 +1,19 @@
+{
+ "id": "20261208-01-scripted-t1-bare",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "task",
+ "source_card": null,
+ "hypothesis": "The vla_sim.py Panda skills (damped least squares IK, cosine joint interpolation) with the hand yaw matched to the cube yaw wrapped to 45 degrees place a 5 cm cube within 5 cm of a randomized target on a bare table, because the cube and target stay inside the arm's reach and the grasp is square to the cube faces.",
+ "change": "first T1 run: scripted Panda on a bare table, no model in the loop",
+ "baseline": {"card": null, "note": "no earlier T1 run; the same code gave 20 of 20 on dev seeds 100 to 119 during development"},
+ "metric": {"name": "success_rate", "script": "sim/manip/run_trials.py", "command": "python sim/manip/run_trials.py experiments/manip/20261208-01-scripted-t1-bare --seeds 0-19", "scene": "bare_table", "split": "report", "n_trials": 20, "seeds": [0, 19]},
+ "predicted": {"value": 0.95, "low": 0.85, "high": 1.0, "behaviour": "each video shows the arm turn its hand to the cube, lift it about 15 cm, set it on the green disc and rise away with the gripper open; no arm part sinks into the table"},
+ "decision_rule": "keep if success_rate at least 0.8 (16 of 20), the video judge agrees with the predicates on at least 18 of 20, and check.py run passes; else drop and fix the failing skill",
+ "budget": {"gpu_minutes": 0, "where": "mac"},
+ "license": {"mujoco": "Apache-2.0", "menagerie_franka_emika_panda": "Apache-2.0"},
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

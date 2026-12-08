@@ -1,0 +1,223 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "n_success": 20,
+  "judge_agree": 19
+ },
+ "prediction_error": 0.05,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_00_sheet.jpg",
+   "sha256": "375b0072065e9b4577a306870450a993e4d061727d190f326da8c2ad5e288f70",
+   "what": "seed 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_00.mp4",
+   "sha256": "09c07a26e39d7d9d9ef4b48e25ea6f688da190e6f33c93f13ecf1ed0799cddce",
+   "what": "seed 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_01_sheet.jpg",
+   "sha256": "70248d35a91823acaaf977f48d89d033bcd7ee78e147a498f861f8d538502dda",
+   "what": "seed 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_01.mp4",
+   "sha256": "8558a99522a4057361a52668012c188884dd6ae6cc7c29d1076c2aeaf5dbc60f",
+   "what": "seed 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_02_sheet.jpg",
+   "sha256": "9341a99a14d8aab0ec9b9020608d7210a08b30f60d0e7cbc07f54b7060449e54",
+   "what": "seed 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_02.mp4",
+   "sha256": "a01c446756641dad4d57f3dc9d61fba88e7b75c8757c56080ae535cb5af180f6",
+   "what": "seed 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_03_sheet.jpg",
+   "sha256": "f5433d55019e118186ea0dfed5c4666394dc946bc7f7f4885a3bc1d1f5bfab43",
+   "what": "seed 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_03.mp4",
+   "sha256": "dd61f15a7d9f0dd54d0a169f9a07dcd72bb9b7638ac0a374764645bbe8c33c1b",
+   "what": "seed 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_04_sheet.jpg",
+   "sha256": "7bb530cd0da1cd4017b0225ee6d6236ecc65711d544c65c7ce435d114377e6d9",
+   "what": "seed 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_04.mp4",
+   "sha256": "5729adb612c974d579fab81d701e62d6abb7f7147ae683763990a338db75453d",
+   "what": "seed 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_05_sheet.jpg",
+   "sha256": "d15e75eece6c3a3504e5efa3a720ea909416e823cbf28329f3342013d0b74c8a",
+   "what": "seed 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_05.mp4",
+   "sha256": "89acb56b0170796a2b6645f7db1b7df6883d758335abc754d7d6d759fe640815",
+   "what": "seed 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_06_sheet.jpg",
+   "sha256": "1d2523d3812fe3debd461bd4be412387ee9c2d1f0a6d359499c7b8014547986f",
+   "what": "seed 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_06.mp4",
+   "sha256": "1d1a7207291229e4994cf54495b2ba56da1078975071c189dfde8c56b6f355f5",
+   "what": "seed 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_07_sheet.jpg",
+   "sha256": "b0edc27b6208674f54d662012106fe80ad7e7b9a926216bc8fd74230fbc97b0e",
+   "what": "seed 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_07.mp4",
+   "sha256": "389c8dd21fa74b22fa87724808a501fdb18b01b70616994666b231501837db4a",
+   "what": "seed 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_08_sheet.jpg",
+   "sha256": "86a5c7eb7bbd9e1f54670cfc24902b0ecb5f87dcfbea36e1eccaf6afcab1aa5e",
+   "what": "seed 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_08.mp4",
+   "sha256": "3e62f7fdbd20457ad36153dde67cafb0163eb610e3d4a23dd71aea2215544911",
+   "what": "seed 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_09_sheet.jpg",
+   "sha256": "2b0128034dc7c93842e91e6c84181bdaf3f349377d09b81a7ff9aec06e55befe",
+   "what": "seed 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_09.mp4",
+   "sha256": "e1a24a6b5d4a25001d59dab71c37a617aa80e96f97627b4a283f61716f5817dd",
+   "what": "seed 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_10_sheet.jpg",
+   "sha256": "f6146a180cf778d951dffe7bc6ef012ce2020cdb8630aaf0db5b69e5d71951c9",
+   "what": "seed 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_10.mp4",
+   "sha256": "a5fd2ce69c68275a740244aed6e458978edf1ce302ebf4eb289ffa2b8236e760",
+   "what": "seed 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_11_sheet.jpg",
+   "sha256": "dde13e76ae4428efeeca51b835e69a5f411b16c65cde987225c8f60323d243b5",
+   "what": "seed 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_11.mp4",
+   "sha256": "743b7fe509fa956e95ebb3a89dbee1a774b96b57af970418b15ad0b4223a67f1",
+   "what": "seed 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_12_sheet.jpg",
+   "sha256": "6c28746f6a1fc9ca1af177c6d8f31abc170162895e9fae3d4f20e3252e15debf",
+   "what": "seed 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_12.mp4",
+   "sha256": "00ea9830c38eed3fac9575fb10d1196ad86c5483cd9f04493422f27b261b71c9",
+   "what": "seed 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_13_sheet.jpg",
+   "sha256": "a098df0e70a1c44b895284ef2666fe05ace14080fab73d9006122e607e8fe4db",
+   "what": "seed 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_13.mp4",
+   "sha256": "0fed01e84cad829cdd77f390e84e53516815bc108b7faea8e4018ecc7a6d247d",
+   "what": "seed 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_14_sheet.jpg",
+   "sha256": "cce8e5961ffa824cd0374be0c12e946bb4ee0ac36747306f224a2fb55da08105",
+   "what": "seed 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_14.mp4",
+   "sha256": "aa1bc1dd63261540337120430711c671fe8f8b8c18cb2eccc67cda89d80a0ab8",
+   "what": "seed 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_15_sheet.jpg",
+   "sha256": "19a411ae1eb387da75a8684d7967fb621a6a1943a4ac6bfd487bfce2ea5cecc3",
+   "what": "seed 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_15.mp4",
+   "sha256": "e27fc8884bdb09f744ee5ddb9bf8c00fc78ac839ec79abaf1c2b2fad060a3297",
+   "what": "seed 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_16_sheet.jpg",
+   "sha256": "4fec21d0097d1db39b11de14ef405777d6a544f3eb86371f30555ea342b187ed",
+   "what": "seed 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_16.mp4",
+   "sha256": "2a0ac79453ba774dd40b22f52ac71d239392e11a7aa6f97a62c80a56cbe83b3a",
+   "what": "seed 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_17_sheet.jpg",
+   "sha256": "c7de12c7923618e63aa64d6281d654166e8e66b983423f520f40145ba63d59b7",
+   "what": "seed 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_17.mp4",
+   "sha256": "def92917f640c8c28aebaea465dc37b108221f47e99c24a98fad2d15db41dd80",
+   "what": "seed 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_18_sheet.jpg",
+   "sha256": "f2e1d7c4f4e2ede0087b48c73a70c44111845d976319ea47eeba0716ea751bfd",
+   "what": "seed 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_18.mp4",
+   "sha256": "41f6907b1743a07be414501f18720d4b05fb7aff35d2dbabed774009b2a91e09",
+   "what": "seed 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-01-scripted-t1-bare/evidence/seed_19_sheet.jpg",
+   "sha256": "56cd6a76ba6e0e626f3bf1163b6593d660d4115ae8d39bc3769374e1f8e2cc59",
+   "what": "seed 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-scripted-t1-bare/seed_19.mp4",
+   "sha256": "e4cba26c22b6bb54408091aab540c6b9a886965205243bb540715924c0e16816",
+   "what": "seed 19 video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {
+  "file": "experiments/manip/20261208-01-scripted-t1-bare/judge.json",
+  "agree": 19,
+  "disagree_seeds": [
+   1
+  ]
+ },
+ "notes": "Predicates pass on all report seeds; no penetration, drops or joint limit hits. The judge marked seed 1 unclear because the arm hides the cube from the video camera after the grasp and the hand stays 15 cm over the cube at the end. Future runs move the video camera so the hand does not hide the target. Dev seeds 100 to 119 were used while writing the controller; report seeds 0 to 19 ran once.",
+ "handoff": null
+}

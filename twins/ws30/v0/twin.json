@@ -1,0 +1,397 @@
+{
+ "schema": "rtos.twin/1",
+ "scene": "ws30",
+ "version": "v0",
+ "created": "2026-12-08",
+ "commit": "65ccc67",
+ "grade": "physics",
+ "source": {
+  "dataset": "CarDA WS30 cycle 003",
+  "license": "CC BY 4.0",
+  "n_images": 2,
+  "poses": "given",
+  "n_registered": 2,
+  "scan": false
+ },
+ "frame": {
+  "up": "+Z",
+  "units": "m",
+  "floor_z": 0.0,
+  "recon_frame": "carda_plant",
+  "T_twin_from_recon": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "scale_source": "charuco"
+ },
+ "appearance": {
+  "kind": "authored_usd",
+  "file": "visual.usd",
+  "sha256": "9e9bc7c67b619fb136d493b9a764621b0a4cfba32424352f614150752ab88428",
+  "trainer": null,
+  "n_gaussians": null,
+  "train_res_px": null
+ },
+ "collider": {
+  "file": "collider.ply",
+  "sha256": "c1cacb9b23e277e05e5eaa2d887eaf547aab74f9ea13742fa1c41867f3eab438",
+  "method": "authored prims (ws30_station.py) as triangles, faces split to 0.25 m",
+  "voxel_m": null,
+  "triangles": 409086,
+  "prim": "/World/mesh",
+  "frame": "recon"
+ },
+ "mujoco": null,
+ "bbox_m": [
+  [
+   -12.0,
+   -10.1,
+   -0.049
+  ],
+  [
+   32.0,
+   15.9,
+   2.75
+  ]
+ ],
+ "free_floor": [
+  [
+   [
+    0.5,
+    0.4
+   ],
+   [
+    19.0,
+    0.4
+   ],
+   [
+    19.0,
+    0.65
+   ],
+   [
+    0.5,
+    0.65
+   ]
+  ],
+  [
+   [
+    0.5,
+    0.65
+   ],
+   [
+    17.25,
+    0.65
+   ],
+   [
+    17.25,
+    0.9
+   ],
+   [
+    0.5,
+    0.9
+   ]
+  ],
+  [
+   [
+    17.5,
+    0.65
+   ],
+   [
+    19.0,
+    0.65
+   ],
+   [
+    19.0,
+    0.9
+   ],
+   [
+    17.5,
+    0.9
+   ]
+  ],
+  [
+   [
+    0.5,
+    0.9
+   ],
+   [
+    17.25,
+    0.9
+   ],
+   [
+    17.25,
+    1.15
+   ],
+   [
+    0.5,
+    1.15
+   ]
+  ],
+  [
+   [
+    17.5,
+    0.9
+   ],
+   [
+    19.0,
+    0.9
+   ],
+   [
+    19.0,
+    1.15
+   ],
+   [
+    17.5,
+    1.15
+   ]
+  ],
+  [
+   [
+    0.5,
+    1.15
+   ],
+   [
+    19.0,
+    1.15
+   ],
+   [
+    19.0,
+    1.4
+   ],
+   [
+    0.5,
+    1.4
+   ]
+  ],
+  [
+   [
+    0.5,
+    1.4
+   ],
+   [
+    19.0,
+    1.4
+   ],
+   [
+    19.0,
+    1.65
+   ],
+   [
+    0.5,
+    1.65
+   ]
+  ],
+  [
+   [
+    0.5,
+    4.03
+   ],
+   [
+    19.0,
+    4.03
+   ],
+   [
+    19.0,
+    4.28
+   ],
+   [
+    0.5,
+    4.28
+   ]
+  ],
+  [
+   [
+    0.5,
+    4.28
+   ],
+   [
+    19.0,
+    4.28
+   ],
+   [
+    19.0,
+    4.53
+   ],
+   [
+    0.5,
+    4.53
+   ]
+  ],
+  [
+   [
+    0.5,
+    4.53
+   ],
+   [
+    19.0,
+    4.53
+   ],
+   [
+    19.0,
+    4.78
+   ],
+   [
+    0.5,
+    4.78
+   ]
+  ],
+  [
+   [
+    0.5,
+    4.78
+   ],
+   [
+    17.25,
+    4.78
+   ],
+   [
+    17.25,
+    5.03
+   ],
+   [
+    0.5,
+    5.03
+   ]
+  ],
+  [
+   [
+    17.5,
+    4.78
+   ],
+   [
+    19.0,
+    4.78
+   ],
+   [
+    19.0,
+    5.03
+   ],
+   [
+    17.5,
+    5.03
+   ]
+  ],
+  [
+   [
+    0.5,
+    5.03
+   ],
+   [
+    14.75,
+    5.03
+   ],
+   [
+    14.75,
+    5.28
+   ],
+   [
+    0.5,
+    5.28
+   ]
+  ],
+  [
+   [
+    15.5,
+    5.03
+   ],
+   [
+    19.0,
+    5.03
+   ],
+   [
+    19.0,
+    5.28
+   ],
+   [
+    15.5,
+    5.28
+   ]
+  ],
+  [
+   [
+    0.5,
+    5.28
+   ],
+   [
+    14.75,
+    5.28
+   ],
+   [
+    14.75,
+    5.53
+   ],
+   [
+    0.5,
+    5.53
+   ]
+  ],
+  [
+   [
+    15.5,
+    5.28
+   ],
+   [
+    19.0,
+    5.28
+   ],
+   [
+    19.0,
+    5.53
+   ],
+   [
+    15.5,
+    5.53
+   ]
+  ]
+ ],
+ "validated_cameras": [],
+ "metrics": {
+  "collider_floor_holes": 0.0,
+  "floor_max_crack_m": 0.0,
+  "floor_z_median_err_m": 0.002
+ },
+ "known_issues": [
+  "Authored geometry, not a reconstruction: boxes and cylinders sized from two fixed ZED 2 views.",
+  "Heights were measured with Depth Anything V2 Metric Indoor Large (non-commercial); ws30/v1 swaps it for MoGe-2 or DA3 Metric-Large.",
+  "The door carrier is frozen at its t = 0 pose; ws30_station.py moves it along the belt for clips.",
+  "visual.usd is the station file with cameras CAMERA_IN30 and CAMERA_OUT30; the collider is not packed into it, load collider.ply as /World/mesh.",
+  "Sizes the video does not show are guesses (layout.json says which)."
+ ],
+ "licenses": [
+  {
+   "item": "CarDA dataset (video, calibration)",
+   "license": "CC BY 4.0"
+  },
+  {
+   "item": "Depth Anything V2 Metric Indoor Large (heights in layout.json)",
+   "license": "CC-BY-NC-4.0"
+  },
+  {
+   "item": "ws30_station.py, layout.json (ours)",
+   "license": "none"
+  }
+ ],
+ "product_ok": false
+}
