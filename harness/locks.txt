@@ -71,3 +71,8 @@
 20261208-19-ippo-handover-repro
 20261208-20-ippo-handover-repro-ruled
 20261208-21-coohoi-pair-flat-home4p2-aws
+# verified on claude/zealous-lederberg-5683c8 at 7dd64138 before its squash merge
+20261208-04-mapanything-rig
+20261208-09-ippo-handover-closeup
+20261208-11-mapanything-intrinsics
+20261208-12-gs2d-da3-prior

@@ -11,11 +11,11 @@ Columns: **ours** marks the current pick. **License** class per `license_audit_2
 | **ours v0:** PatchMatch depth, Open3D 0.19 TSDF at 2 cm, `fill_cracks.py` | OK (COLMAP BSD, Open3D MIT) | | ours: within 5 cm of laser 0.88, no surface on 0.30 of pixels before fill | recon R1 |
 | PatchMatch mesh (COLMAP fusion + mesher) | OK | S | ours: F1 0.56 at 5 cm on delivery_area (critic note) | reference |
 | Prior-filled TSDF (MoGe-2 where PatchMatch is empty) | OK (MIT) | M | none yet | recon R4 |
-| Same with DA3 Metric-Large as the prior | OK (Apache) | S | DA3 paper reports gains over VGGT, mostly for the NC Giant model (U) | candidate card for recon R4 head to head |
+| Same with DA3 Metric-Large as the prior | OK (Apache) | S | DA3 paper reports gains over VGGT, mostly for the NC Giant model (U); as a 2DGS prior it emptied parts of the scene (card 12) | low priority after card 12 |
 | nvblox TSDF instead of Open3D TSDF (NVIDIA NuRec's mesh step) | OK (Apache, verified) | S | none on ETH3D | candidate card for recon |
 | gsplat 2DGS median depth + TSDF, reset off, 7k steps | OK (Apache) | S | ours: F1 0.119 at 5 cm (floaters), card 02 | rnd D3 baseline |
 | same + MoGe-2 depth and normal prior losses | OK (MIT) | S | ours: F1 0.369 at 5 cm, PSNR 22.00, LPIPS 0.282, card 03 | handed to recon as a splat loss; full run card 10 |
-| same + DA3 Metric-Large depth prior | OK (Apache) | S | pending, card 12 | rnd |
+| same + DA3 Metric-Large depth prior | OK (Apache) | S | ours: F1 0.354 at 5 cm, PSNR 18.19 (holes in 2 of 6 held-out views), card 12 | dropped: MoGe-2 stays |
 | GS2Mesh (stereo pairs rendered from the splat, stereo net, TSDF) | own code Apache, needs Inria 3DGS: NC | M | ECCV 2024 (numbers not re-read) | internal only |
 | Geometry-Grounded GS | NC (Inria) | M | T&T F1 0.60 vs PGSR 0.52, GOF 0.46, 2DGS 0.30 | internal upper bound, one run |
 | PGSR, plus monocular depth (ReVeal's PGSR-D) | NC | M | T&T F1 0.52; ReVeal: best real-to-sim agreement (no number on abstract) | internal only |
@@ -89,6 +89,6 @@ Published numbers are LIBERO Spatial / Object / Goal / Long unless noted (source
 
 1. fleet: MAPPO vs IPPO on Isaac Lab handover (rnd probe, in preparation).
 2. recon: nvblox TSDF vs Open3D TSDF on the same PatchMatch depth (S).
-3. recon: DA3 Metric-Large vs MoGe-2 as the R4 prior (S).
+3. recon: DA3 Metric-Large vs MoGe-2 as the R4 prior (S). Lower after card 12: as a 2DGS prior DA3 lost coverage where MoGe-2 kept it.
 4. manip: GR00T N1.7-LIBERO beside pi0.5 and SmolVLA on the same LIBERO sample (S).
 5. manip: mink IK vs the current skill IK once T1 runs in the cluttered twin (S).

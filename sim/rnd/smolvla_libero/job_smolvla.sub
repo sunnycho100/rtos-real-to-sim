@@ -7,7 +7,8 @@ arguments = "$(ID) $(TIDS) $(N)"
 transfer_output_files = $(ID).tar.gz
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
-requirements = (HasCHTCStaging == true)
+# torch 2.15 (lerobot 0.7.0) needs a CUDA 13 driver
+requirements = (HasCHTCStaging == true) && (CUDADriverVersion >= 13.0) && (Arch == "X86_64")
 request_gpus = 1
 require_gpus = (Capability >= 8.0) && (GlobalMemoryMb >= 23000)
 +WantGPULab = true

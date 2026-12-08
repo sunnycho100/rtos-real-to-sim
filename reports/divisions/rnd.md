@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-12-gs2d-da3-prior
+
+- Tried (D3, second prior): card 03's 2DGS run with Depth Anything 3 Metric-Large (Apache) in place of MoGe-2 as the depth and normal prior, normals taken from its depth.
+- Predicted: `f1_5cm` 0.33 (0.20 to 0.45), PSNR 21.8 (20.5 to 22.8), a little under MoGe-2.
+- Observed: `f1_5cm` 0.354, inside its range and just under card 03; PSNR 18.19, under its range, because held-out views 2 and 3 render with large empty regions (coverage 0.77 and 0.31). On covered pixels PSNR is 22.83.
+- Evidence: `experiments/rnd/20261208-12-gs2d-da3-prior/evidence/heldout_sheet.jpg` beside card 03's sheet: the van and the left racks are missing.
+- Keep or drop: drop under the card's rule; MoGe-2 stays the prior. Against the published delivery_area bars (protocols not matched, `docs/research/eth3d_protocol_vs_published.md`): above the 2DGS reproduction bar, under the state-of-the-art bar.
+- Needs from others: none.
+
 ## 20261208-09-ippo-handover-closeup
 
 - Tried: card 08's IPPO handover (seed 42, 250 iterations) with the rollout filmed close up: one env, side camera next to both hands, on a CHTC L40.
