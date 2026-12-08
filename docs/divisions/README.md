@@ -31,12 +31,16 @@ A healthy loop disproves many of its own predictions. Record misses honestly; ne
 ## Compute
 
 - Never run heavy compute on the Mac (16 GB). MuJoCo CPU runs of a few minutes are fine there.
-- **Colab units are scarce.** On 2026-12-08 the account had 118 compute units and an L4 costs about 2.7 units an hour: about 43 L4-hours for everyone. Cycle 1 split: recon 50 units, manip 35, rnd 15, 18 held by RTOS. Check `colab usage` before starting a session, put `colab_units` used in every `result.json`, stop your session the moment a job ends (`colab stop`), and never leave an idle L4 running. Anything that can run headless in a container goes to CHTC first. Another project's session (`c3l4`) may be running: leave it alone.
-- Colab L4 through the `colab` CLI. Name your session after your division (`recon`, `manip`, `rnd`). Do not stop another division's session. RTOS assigns L4 priority at each meeting (Recon days 1 to 4, Manipulation days 5 to 7; R&D probes are 15 minutes and yield). Pull results to `$RTOS_ARTIFACTS` before a session ends; a result that was not pulled did not happen.
-- CHTC through `ssh chtc` (HTCondor; L40S and A100 GPU nodes). The account is shared with another project: keep at most about 20 jobs queued at once, prefer short jobs, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only). Assume CHTC cannot run Isaac Sim until you have tested it.
-- No paid GPU. No lab GPUs (`ssh cee`) without RTOS getting Sunghwan's yes.
+- **Compute split (D43, agreed with the ECM project 2026-12-08):**
+  - **CHTC is RTOS's main GPU** (`ssh chtc`, HTCondor; RTX PRO 6000 96 GB, L40S and A100 nodes; the NVIDIA Vulkan driver was present on the probe node, so headless Isaac Sim in an Apptainer container may work: manip tests that first in M3). ECM keeps at most 2 GPU jobs there and has about 150 held jobs (leave them alone). Keep at most about 20 RTOS jobs queued at once, prefer short jobs, record each cluster id in `result.json`, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only).
+  - **Colab belongs to ECM** through Dec 30 (the account allows one GPU session, `c3l4`). Do not start Colab GPU sessions.
+  - **AWS, from credits, cheapest machine that fits.** CHTC (free) comes first; AWS is for what CHTC cannot do. The GPU quota is 8 vCPUs across G instances, so it can be one g6e.2xlarge (L40S, 64 GiB), two g6e.xlarge (L40S, 32 GiB each, the Isaac Sim floor) or a g5 or g6 for lighter GPU work. CPU quota is 200 vCPUs on-demand. Ask RTOS with the job, hours and the smallest instance you think fits; RTOS launches it and terminates it after (Isaac AMI disks are 512 GB and bill even when stopped).
+  - **Mac mini** (`ssh macmini`, M4, 16 GB, no GPU) is shared with ECM for CPU work: MuJoCo batches, video encoding, contact sheets. Check its load before starting and keep to 4 processes.
+- No GPU spend beyond the AWS credits. No lab GPUs (`ssh cee`) without RTOS getting Sunghwan's yes.
 
 ## Hygiene
+
+- Never end a turn while one of your jobs runs without a background wait on it (Bash `run_in_background` with an until-loop on `condor_q` or the output file), so you are woken when it finishes. While a job runs, work the next thing that does not depend on it.
 
 - When your context nears 200k tokens, write `docs/divisions/handoffs/<division>-<YYYYMMDD-HHMM>.md` (state, open cards, next steps), commit it, tell RTOS, and stop; RTOS restarts you fresh from it.
 - Recurring bug or pipeline failure: `python3 ~/Documents/Life-OS/scripts/lessons.py find ...` first, and record attempts with `--agent claude`.

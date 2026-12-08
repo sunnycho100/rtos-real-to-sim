@@ -424,3 +424,10 @@ Entry format:
 - Date, by: 2026-12-08, Sunghwan
 - Decision: no paid GPU in cycle 1. Isaac Sim on the Colab L4; MuJoCo benchmarks and VLA inference also as CHTC array jobs (CHTC has L40S and A100 nodes; the account is shared with ECM, so keep jobs modest). Lab GPUs only after asking Sunghwan.
 - Status: active
+
+### D43. Compute split between RTOS and ECM
+- Date, by: 2026-12-08, Sunghwan, agreed with the ECM session (engr)
+- Decision: CHTC is RTOS's main GPU; ECM keeps at most 2 GPU jobs there (about 150 GPU-hours through Dec 30, worst case 250) and leaves its held jobs held. Colab (one GPU session per account) belongs to ECM through Dec 30. AWS (one g6e.2xlarge L40S at a time, 200 vCPUs CPU) is RTOS's while credits last, launched and terminated by the lead. The Mac mini (M4, 16 GB) is shared for CPU work.
+- Why: the Colab account allows one GPU session, and ECM's models fit an L4 (Cosmos3 Edge peaks at about 20 GB); RTOS needs bigger GPUs for splats and Isaac Sim, which CHTC has.
+- Supersedes: the Colab unit split in D42.
+- Status: active

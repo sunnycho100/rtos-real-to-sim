@@ -6,3 +6,5 @@
 ed5edcacb615e29f9e6e81f512df5a2cf8f32f3e982520bc4d29b5d7e7d09eb9  sim/sunny-scene-recon/colab/score_robot.py
 40d4b8c2f361a8f826981505590b21616481cba7f6878d1c35c6eb201f85688e  sim/sunny-scene-recon/colab/depth_check.py
 6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c  sim/sunny-scene-recon/colab/splat_vs_collider.py
+fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1  sim/manip/tasks/pick_place_cube.json
+a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42  sim/manip/predicates.py
