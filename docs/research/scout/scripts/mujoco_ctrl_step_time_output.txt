@@ -1,0 +1,1 @@
+{'scene': '/Users/sunny/jobs/rtos/wt-minilab/sim/menagerie/franka_emika_panda/scene.xml', 'ngeom': 82, 'ms_per_control_step': 0.24}

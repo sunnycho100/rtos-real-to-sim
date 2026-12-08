@@ -27,3 +27,27 @@ Date 2026-12-08. For minilab. Nothing was run; all numbers are from the sources 
 - Fine-tuning is out of reach on the mini (docs: about 4 hours for 20k steps on one A100).
 
 Sources: https://huggingface.co/lerobot/smolvla_base, https://huggingface.co/docs/lerobot/smolvla, https://huggingface.co/docs/lerobot/libero, https://pypi.org/project/mlx-smolvla/, https://discuss.huggingface.co/t/mlx-smolvla-smolvla-checkpoint-execution-and-validation-on-apple-silicon/179927, https://huggingface.co/tokimoa/smolvla-mlx, https://github.com/huggingface/lerobot/issues/2374
+
+## Addendum 2026-12-08: rollouts per hour on the M4 mini, from measured inference and a bracketed sim cost
+
+Measured on the mini (M4, 16 GB, ECM running alongside), `lerobot/smolvla_libero` (chunk 50, `n_action_steps` 10, `num_steps` 10, two 256x256 cameras, random inputs, no rendering). Script `scripts/smolvla_rollout_timing.py`, output `scripts/smolvla_rollout_timing_output.txt`, 101 calls on MPS and 31 on CPU:
+
+| Device | One forward pass (per 10 env steps) | Mean per env step | Load |
+|---|---|---|---|
+| MPS | 0.292 s median (first call 0.42 s) | 30.7 ms | 2.6 s |
+| CPU | 8.56 s median | 857 ms | 2.8 s |
+
+This agrees with minilab card `20261208-02-smolvla-mps-speed` (MPS 0.395 s per chunk with the base checkpoint, CPU 12.8 s; the gap is load from ECM and 10 against 50 action steps). MPS is about 29 times faster than CPU. Minilab card 16 shows 2 to 3 denoising steps cut the pass to 0.21 s offline (closed loop untested), so MPS has about 30 percent of headroom left.
+
+Sim cost is not measured. LIBERO does not install on the mini through LeRobot (docs: Linux only), and nothing here renders. As a floor, a physics-only Panda scene (stock Menagerie, 25 `mj_step` per control step, `scripts/mujoco_ctrl_step_time.py`) costs 0.24 ms per control step, so physics is negligible and the sim cost is robosuite Python overhead plus two camera renders. No published per-step figure found (a search turned up none; StarVLA trace quotes about 0.4 ms per render, one secondary source, unverified). I bracket it at 10 to 50 ms per env step and say so; the true value is the one number a LIBERO smoke on the mini would settle.
+
+Episode caps from LeRobot `sim/integrations/libero.py`: spatial 280, object 280, goal 300, libero_10 520 steps, control 20 Hz. Rollouts per hour, assuming every episode runs to its cap (worst case; successes end earlier, so real rates are somewhat higher), one process:
+
+| Suite | MPS, sim 10 ms | MPS, sim 50 ms | CPU (either) |
+|---|---|---|---|
+| Spatial (280) | 328 per hour | 162 per hour | 14 to 15 per hour |
+| libero_10 (520) | 177 per hour | 87 per hour | 8 per hour |
+
+Answer for 100+ episodes per policy: **inference fits on the mini through MPS** (100 Spatial episodes take about 0.3 to 0.6 h, 150 take 0.5 to 0.9 h; all four suites at 100 each about 2 to 4 h). **CPU does not fit**: 100 Spatial episodes take about 7 h and libero_10 about 12 h, and it would block ECM. The gate is not speed but whether LIBERO (robosuite, MuJoCo, an offscreen renderer) installs and renders on arm64 macOS; that is unverified, and until a smoke episode runs, the plan is CHTC. The pi0.5 reference stays on CHTC either way (no MPS number read for it). Memory: 3.45 GB per process (minilab card 02), so one MPS process beside ECM is fine; parallel MPS processes share one GPU and I did not test whether they scale.
+
+Pairs with `libero_trial_power_output.txt`: 100 per policy gives power about 0.8 against SmolVLA at 87, 150 at 90.

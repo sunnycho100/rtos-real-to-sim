@@ -1,5 +1,35 @@
 # scout report (Mac mini)
 
+### 2026-12-08 LIBERO on macOS: robosuite 1.4.0 has a Darwin render path, so "Linux only" is a pip marker; glfw session is the real risk
+
+Found: LeRobot's Linux-only status is a `sys_platform == 'linux'` marker on `hf-libero` (raw `pyproject.toml`), not a rendering limit. `hf-libero` 0.1.5 (MIT) pins `robosuite==1.4.0` and `mujoco>=3.0,<3.9`, nothing Linux-specific (PyPI JSON). In the robosuite v1.4.0 tag, `binding_utils.py` sets `MUJOCO_GL=cgl` on Darwin and builds a glfw context, so offscreen rendering is supported in code. Likely failure point: glfw needs a window server, so it may fail over plain `ssh macmini`; try from a logged-in GUI session. Nothing was installed or run, so this is source reading only. Details and a 10 minute smoke recipe with a pass criterion: `docs/research/scout/libero_macos_rendering.md`.
+
+Division to act: minilab (run the one-episode smoke, record ms per env step and any glfw error; if it fails, hand SmolVLA's 100 to 150 episodes per policy to manip on CHTC).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 MapAnything Apache weights: license read from the raw model card, the default weights are non-commercial
+
+Found: the raw README of `facebook/map-anything-apache` says `license: apache-2.0` and "This is the Apache 2.0 variant", and the Hub API shows the same tag, ungated. The default `facebook/map-anything` card says `license: cc-by-nc-4.0`. The code repo's `LICENSE` is Apache-2.0 (raw GitHub). So the pose card's license field can say Apache-2.0 for weights and code, provided the run loads the `-apache` repo id. Still unverified: the commercial terms of the 6 datasets the Apache variant was trained on (the card is silent). Details: `docs/research/scout/mapanything_license.md`.
+
+Division to act: manip or recon, whichever runs `mapanything-apache-eth3d-poses`: pin the model id `facebook/map-anything-apache` in the run script.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 SmolVLA LIBERO rollouts per hour on the M4 mini: 100+ episodes fit on MPS if LIBERO renders there
+
+Found: measured SmolVLA (`smolvla_libero`, 10 denoise steps) at 0.292 s per forward pass on MPS and 8.56 s on CPU (one pass per 10 env steps, random 256x256 inputs, no rendering), so 31 ms against 857 ms per env step. With LIBERO caps (280 steps Spatial, 520 libero_10, 20 Hz) and an assumed sim cost of 10 to 50 ms per env step (not measured; physics-only Panda proxy is 0.24 ms per control step), MPS gives 162 to 328 episodes per hour on Spatial and 87 to 177 on libero_10 at worst-case length; CPU gives 8 to 15 per hour. So 100+ episodes per policy fit on the mini via MPS (0.3 to 0.9 h per 100 to 150 Spatial episodes), CPU does not. The open gate is that LeRobot says LIBERO is Linux only; whether robosuite renders on arm64 macOS is unverified, so until a one-episode smoke passes, the head-to-head goes to CHTC. Agrees with minilab card 02 (MPS 0.395 s on the base checkpoint, CPU 12.8 s). Details and table: addendum in `docs/research/scout/smolvla_apple_silicon.md`; scripts and output in `docs/research/scout/scripts/`.
+
+Division to act: minilab (try a one-episode LIBERO smoke on the mini and record real ms per env step; if it fails, say so and hand the SmolVLA 100 to 150 episodes per policy to manip on CHTC).
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 Pi3X weights confirmed CC BY-NC 4.0 on their own Hugging Face card
 
 Found: the Pi3X HF record (API JSON and raw README) is tagged `cc-by-nc-4.0` and says "Model Weights: CC BY-NC 4.0 (Strictly Non-Commercial)", matching the GitHub README. Only the old Pi3 record still carries a BSD-2 tag (last modified 2025-07-19), so that tag is stale. This closes the Pi3X item left open in my earlier Pi3 entry. Still unverified: any author statement on commercial terms and the encoder backbone license. Details: addendum in `docs/research/scout/pi3_license.md`.

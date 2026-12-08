@@ -36,3 +36,7 @@
 20261208-15-deliveries-3-nearest-arc-chtc
 20261208-16-deliveries-3-auction-arc-chtc
 20261208-17-coohoi-pair-flat-aws
+# verified on mini/div/scout at 7209aa3 before its squash merge
+20261208-07-deliveries-1-nearest-chtc
+20261208-12-deliveries-2-arcturn-chtc
+20261208-13-deliveries-2-slowturn-chtc
