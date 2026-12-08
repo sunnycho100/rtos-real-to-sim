@@ -1,0 +1,61 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "tasks_done_share": 0.5,
+  "throughput_tasks_per_hour": 60.0
+ },
+ "prediction_error": {
+  "success_rate": -0.95
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "d0e0666dcc265d2d85d4435d9943de2212fc6c464abf95aa86a26e86556059c8",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "3ea082f645fdbb9f7e4c9bfa5cad1eeb260fe52a44ee8650f333b13acb104b9a",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "dea6448ac966f2de1733ab7751b40a70640162caf179d66a4613e48e3f6262f4",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "2735f5fc5ffc929c4778f048f86c04acc58702c9979c026d834aeb50466d5ab9",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "9886c053acdab72dce9beda751c525cad55a05eeb2dfcc9d29d1c37b24f90f2d",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "8823593255585e740ab7921eba183e6b94713475743ec460a966c5f44f4471f8",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "experiments/fleet/20261208-08-deliveries-2-nearest-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "e194a0ee5f477dcd6916def73cc49fd3789f9a1564d9ff82bacfe21525b07295",
+   "what": "contact sheet seed ed: the Go2 stops on the far blue disc (drop-off B) and never moves again"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-08-deliveries-2-nearest-chtc/seed_00.mp4",
+   "sha256": "3725d127f08d3a8e10e58712dd14fbad5bda5d0e76f1051214c29c01036bab70",
+   "what": "seed 0 video: from about 30 s the Go2 holds a splayed stance with a rear leg stretched out while it is commanded to turn at 0.8 rad/s"
+  }
+ ],
+ "notes": "Harness defect, not a team-size result. In every seed the Go2 delivers once, then after its 1 s still dwell at drop-off B pivots about 2.5 rad in place toward the dock and locks in a splayed stance for the rest of the 180 s trial (pose unchanged to 1 cm and 0.01 rad while commanded wz 0.8). It holds the dock claim, so the H1 waits for the dock and only 3 of 6 deliveries are made. Not PhysX sleep: a dev run with sleep and stabilization threshold 0 on both articulation roots froze the same way (CHTC 9321231). Seeds 5, 7, 9 never produced frames (CUDA 13 driver nodes and mrudolphgpu4001 cannot start Vulkan) and wrote no trial; the runner now requires frames and the job is pinned to driver < 13. Seeds here ran at commit e932b90, before the rebase onto main (same code). The stall detector in run_fleet.py (commanded to move 3 s, pose unchanged) now flags this class of failure. Replacement cards come after the dev runs pick a fix (arc turns vs slower turns).",
+ "chtc_clusters": [
+  9321207
+ ],
+ "judge": null,
+ "critic": null,
+ "handoff": null
+}

@@ -1,0 +1,63 @@
+{
+ "id": "20261208-08-deliveries-2-nearest-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Adding the Go2 to the H1 raises total throughput by well under 2x, because both robots queue for the single dock (3 s load each), so throughput per robot drops below the lone H1's. Six deliveries through one dock (3 s load) to three drop-offs (1 s), the hand-off footprint on a flat grid, 10 jittered seeds.",
+ "change": "Team size 2 (H1 + Go2) against card 07's single H1; allocation nearest-first.",
+ "baseline": {
+  "card": "20261208-07-deliveries-1-nearest-chtc",
+  "note": "predicted 220 tasks per hour for one H1"
+ },
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/chtc/submit.sh 20261208-08-deliveries-2-nearest-chtc grid_deliveries \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 2 --allocation nearest; bash sim/fleet/chtc/fetch.sh 20261208-08-deliveries-2-nearest-chtc grid_deliveries",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 340,
+  "low": 260,
+  "high": 430,
+  "throughput_per_robot": {
+   "value": 170,
+   "low": 130,
+   "high": 215
+  },
+  "success_rate": {
+   "value": 0.95,
+   "low": 0.8,
+   "high": 1.0
+  },
+  "behaviour": "H1 and Go2 alternate at the dock; one waits a few seconds while the other loads; no contact."
+ },
+ "decision_rule": "keep (report the scaling) if success_rate is at least 0.8 and collisions are 0; else drop and fix the controller",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ },
+ "supersedes": "20261208-03-deliveries-2-nearest"
+}

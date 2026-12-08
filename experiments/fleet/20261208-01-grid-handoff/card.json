@@ -1,0 +1,72 @@
+{
+ "id": "20261208-01-grid-handoff",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "The 2026-10-31 three-robot hand-off (2 H1 + Go2 take one spot in turn for 2 s, then walk to their own exits) finishes in nearly every jittered seed on a flat floor in Isaac Sim, because the fleet controller lets only one robot own the spot at a time and the layout keeps the robots more than a metre apart; this is F1's harness check and the no-scan control for F2.",
+ "change": "Harness and seeds: one Colab run in the scan becomes 20 seeds (starts jittered 0.15 m and 10 degrees) on NVIDIA's flat grid with run_fleet.py and the pose-only scorer.",
+ "baseline": {
+  "card": null,
+  "note": "2026-10-31 Colab dafleet.mp4 in the delivery_area scan, one run: all three arrived (last 22.2 s), closest 1.09 m, no falls (docs/simulations.md)"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/aws_run.sh start 20261208-01-grid-handoff grid_handoff 0-19; bash sim/fleet/aws_run.sh fetch 20261208-01-grid-handoff grid_handoff",
+  "scene": "grid_handoff",
+  "split": "seeds",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "backend": "isaac (Isaac Sim 6.1 RobotPolicyRunner, stock H1 and Go2 flat-terrain policies, AWS L40S)"
+ },
+ "predicted": {
+  "value": 0.95,
+  "low": 0.85,
+  "high": 1.0,
+  "mean_end_s": {
+   "value": 19.0,
+   "low": 16.0,
+   "high": 24.0
+  },
+  "min_separation_m": {
+   "value": 0.95,
+   "low": 0.7,
+   "high": 1.1
+  },
+  "behaviour": "Each sheet shows the robots stepping onto the yellow disc one after another and ending apart at the three blue discs, nobody on the ground."
+ },
+ "decision_rule": "keep (harness accepted, grid control for F2) if success_rate is at least 0.85, no falls, and the video judge agrees on at least 18 of 20; else drop and fix the controller before F2 and F3",
+ "budget": {
+  "gpu_minutes": 70,
+  "where": "aws"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_handoff.json": "d082d6c9c9c4c6801a2a07abf36db3e40ed17f76ee1b8a4ca1281d4c68fc3f98"
+ }
+}

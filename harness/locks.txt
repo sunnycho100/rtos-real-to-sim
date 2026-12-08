@@ -11,3 +11,17 @@
 20261208-05-t1-grip4000-0p1kg
 # verified on claude/inspiring-hawking-c04b9a at 1858f1e before its squash merge
 20261208-06-isaac-t1-bare
+# verified on b902e5e at b902e5e before its squash merge
+20261208-01-grid-handoff
+20261208-02-deliveries-1-nearest
+20261208-03-deliveries-2-nearest
+20261208-04-deliveries-2-auction
+20261208-05-deliveries-3-nearest
+20261208-06-deliveries-3-auction
+20261208-07-deliveries-1-nearest-chtc
+20261208-08-deliveries-2-nearest-chtc
+20261208-09-deliveries-2-auction-chtc
+20261208-10-deliveries-3-nearest-chtc
+20261208-11-deliveries-3-auction-chtc
+20261208-12-deliveries-2-arcturn-chtc
+20261208-13-deliveries-2-slowturn-chtc

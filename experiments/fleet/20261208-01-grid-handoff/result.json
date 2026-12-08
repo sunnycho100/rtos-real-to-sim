@@ -1,0 +1,170 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "mean_end_s": 18.728,
+  "min_separation_m": 1.015,
+  "collisions": 0,
+  "falls": 0,
+  "throughput_tasks_per_hour": 576.734,
+  "idle_share": 0.2109
+ },
+ "prediction_error": {
+  "success_rate": 0.05,
+  "mean_end_s": -0.272,
+  "min_separation_m": 0.065
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_00_sheet.jpg",
+   "sha256": "8a3920870d068977edcccbf1d9f41565aa66701e7dee1d04f1e2d180e9f000d2",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_01_sheet.jpg",
+   "sha256": "254d7c789c381e266a1c3ae18c77c7bb3ef0b309d95d1a47f0bc7bbf337ce95c",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_02_sheet.jpg",
+   "sha256": "72a11a7606b7422edaf3bd28491d027ff80b7d0d7b94275a4a93cd4668991d78",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_03_sheet.jpg",
+   "sha256": "12ceaf8b7ca1ad1f73c42c63a48068462d6c4d18a5c58b3bb867ca0267288fa3",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_04_sheet.jpg",
+   "sha256": "13227cb7f41b95dbcf31f336bc05cb01e002b01b8c26cbcec550b936a86cb1ec",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_05_sheet.jpg",
+   "sha256": "a4046cd9f1a0533df31878ca9494e51ae58634a5ec863fd5daadbc609e6d23f8",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_06_sheet.jpg",
+   "sha256": "3d72b633965cb445c52cf0ca44fa9ef4165908aa1ca6f80382e9f2154055b89d",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_07_sheet.jpg",
+   "sha256": "7ccbef52f58cf44ca816f87c83d71e51d19ee8a6ad755864a6d73d6ae663f2ff",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_08_sheet.jpg",
+   "sha256": "9898de544d2c9e3220221d812ba63094548ddc9d7def3d12711585361092cb17",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_09_sheet.jpg",
+   "sha256": "959abe386bbb1d719509daf5b205d12113394b3d645b40bd0b5dc0ff3dcf4c1d",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_10_sheet.jpg",
+   "sha256": "3396599761f3ab88127719359c7e3374d3165a9eddbedf5a9128c823e9a978e2",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_11_sheet.jpg",
+   "sha256": "1658abc7f37baada24ce958f2675f5d8aa32a4691ddc3a4fb40d58d318644336",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_12_sheet.jpg",
+   "sha256": "f2e6a4792605120bbcefcfc17230e3508279097906514f18cc07c095e9a18ec0",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_13_sheet.jpg",
+   "sha256": "da6e1417b366c71b45313ca01384bac4b547d2aa05322c2049ee3a04b6f82b7e",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_14_sheet.jpg",
+   "sha256": "dfbb1fd47f792d786280d0efd665f8405ca4e31c43d6dd4242a097c4b689854a",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_15_sheet.jpg",
+   "sha256": "2fe6671424134bd32a7ff27bb1d4b0d3e1a5baa00ce74f68786144539346f257",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_16_sheet.jpg",
+   "sha256": "343d1cf37d531548cd17afb6884218b42ba4e4da86b5a0bc6874b3b9f5effe96",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_17_sheet.jpg",
+   "sha256": "5a9269d7c3fb7deff0030908daa9fe0bad2b3162a875aa294c55c95ae8f9c551",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_18_sheet.jpg",
+   "sha256": "73fc8cfd48da5328916c10f5fb8b6e1e8f761c7d855777c55f835a700f2c7ad1",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/evidence/seed_19_sheet.jpg",
+   "sha256": "e78c5b77532d36718a2ab96b3d1ae71c8fbf017d3f99c0d7e8ed047afed348e6",
+   "what": "contact sheet seed ed"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-grid-handoff/seed_00.mp4",
+   "sha256": "bc254251e73b97b585cfcc25151bfe802aa6828cff7fd53e77815235f2aab5aa",
+   "what": "seed 0 video, 960x540 at 25 fps"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-01-grid-handoff/seed_13.mp4",
+   "sha256": "a19977b80d34fc44cafb108beda34da47c4826924bd7da3705729a3bd36d1945",
+   "what": "seed 13 video, 960x540 at 25 fps (the judge's closest contact call, frame 6)"
+  },
+  {
+   "path": "experiments/fleet/20261208-01-grid-handoff/judge.json",
+   "sha256": "69e65d1d8da1159d693ef82b06f2b56cda93c3ccd79947e93a1f76c8235e5fbb",
+   "what": "blind video judge answers per seed (sheets and questions only)"
+  }
+ ],
+ "judge": {
+  "agree": 20,
+  "of": 20,
+  "disagree_seeds": [],
+  "note": "one fresh Claude subagent saw only the 20 sheets and the scenario's four judge questions; softest calls: the Go2 crosses the yellow disc between sampled frames 10 and 11, and seed 13 frame 6 has the Go2 hidden behind an H1"
+ },
+ "rerun": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "why": "all 13 seeds of the first pass (0 to 12, every one 3 of 3 tasks, 18.8 to 19.5 s) started between 08:47 and 09:45 UTC, while another division's Isaac Lab install sat in the shared ~/.local and Isaac Sim's python imports that site first, so their library versions are not the card's backend. They were stopped, kept on the AWS box as ~/fleet/20261208-01-grid-handoff_window_0847_0945, and not used. All 20 seeds here ran with PYTHONNOUSERSITE=1; each raw/seed_NN.json carries env_sha256 (pip freeze sha256), the same value for every seed. The first rerun seed started at 09:37 UTC, inside the window, but with the user site switched off ~/.local cannot reach it."
+ },
+ "notes": "Backend Isaac Sim 6.1 RobotPolicyRunner on the shared AWS L40S, one seed per process under ~/LOCK. Commit 259b82e in raw is the pre-rebase sha of the same harness (div/fleet was rebased onto main for sealing). Harness check passed: the 6.1 runner has no Go2 freeze here, because every task needs its robot to reach its exit after the 2 s dwell and all 60 tasks were done. Faster than the 2026-10-31 single run in the scan (last robot 22.2 s): flat grid floor, and the runner ends the trial when the last task is done.",
+ "colab_session": null,
+ "critic": null,
+ "handoff": null
+}

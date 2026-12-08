@@ -28,7 +28,7 @@ def priority(starts, goals):
     return [order.index(i) for i in range(len(trip))]
 
 
-def command(pose, goal, higher, vmax, lower=(), wmax=0.8, reach=0.3, clearance=1.2, vaway=0.4, holonomic=True):
+def command(pose, goal, higher, vmax, lower=(), wmax=0.8, reach=0.3, clearance=1.2, vaway=0.4, holonomic=True, vturn=0.0):
     """Body-frame (vx, vy, wz) for a robot at pose (x, y, yaw) heading to goal (x, y).
     higher and lower: (x, y) of the other robots, by priority. No robot walks forward into another within
     `clearance` in front of it. While a higher-priority robot is that close, this one backs and sidesteps away
@@ -36,16 +36,19 @@ def command(pose, goal, higher, vmax, lower=(), wmax=0.8, reach=0.3, clearance=1
     even when parked at its goal. The top-priority robot never moves aside, so the fleet cannot all stall.
     holonomic=False (H1): no vy, no reversing. Trained command ranges in the 6.2 assets' env yaml files:
     H1 vx 0..1, vy 0, wz -1..1; Go2 and ANYmal -1..1 on all three; Spot vx -2..3, vy -1.5..1.5, wz -2..2.
-    The defaults here (vmax 0.6, vaway 0.4, wmax 0.8) sit inside all of them."""
+    The defaults here (vmax 0.6, vaway 0.4, wmax 0.8) sit inside all of them. vturn: least forward speed while turning
+    toward a goal (arc instead of pivot); a Go2 pivoting about 2.5 rad in Isaac Sim 6.0.1 locked in a splayed stance."""
     x, y, yaw = pose
     c, s = math.cos(yaw), math.sin(yaw)
-    blocked, away = False, np.zeros(2)
+    blocked, away, right_busy, left_busy = False, np.zeros(2), False, False
     for k, (ox, oy) in enumerate(list(higher) + list(lower)):
         rx, ry = ox - x, oy - y
         d = math.hypot(rx, ry)
         if d < clearance:
             ahead, left = c * rx + s * ry, -s * rx + c * ry  # body frame
-            blocked |= ahead > 0.3 * d  # inside a ~145 degree cone ahead
+            blocked |= ahead > 0.3 * d or (d < 0.9 and ahead > 0)  # ~145 degree cone, the whole front half when close
+            right_busy |= left < -0.2
+            left_busy |= left > 0.2
             if k < len(higher):
                 away -= np.array([ahead, left]) / max(d, 1e-6) + np.array([0.0, 0.5])
     dx, dy = goal[0] - x, goal[1] - y
@@ -54,12 +57,19 @@ def command(pose, goal, higher, vmax, lower=(), wmax=0.8, reach=0.3, clearance=1
     err = math.atan2(math.sin(err), math.cos(err))
     wz = 0.0 if dist < reach else max(-wmax, min(wmax, 1.5 * err))
     # turn in place when facing away; slow near the goal but not below what a walking policy tracks
-    vx = 0.0 if blocked or dist < reach else vmax * max(0.0, math.cos(err)) * min(1.0, max(dist, 0.4))
+    vx = 0.0 if blocked or dist < reach else max(vturn, vmax * max(0.0, math.cos(err)) * min(1.0, max(dist, 0.4)))
     vy = 0.0
-    if away.any():
+    if away.any() and holonomic:  # an H1 cannot back or sidestep: it only stops (blocked) and turns (below)
         vx, vy = vaway * away / np.linalg.norm(away)
         if blocked:
             vx = min(vx, 0.0)  # stepping away must not walk into whoever is in front
+    if blocked and dist >= reach:
+        # keep right: step (or, an H1, turn) right instead of waiting, to the left if a robot is on the right; two
+        # robots face to face otherwise both wait forever, since an H1 cannot step aside (2026-12-08 fleet F1)
+        if holonomic and not away.any() and not (right_busy and left_busy):
+            vy = (0.6 if right_busy else -0.6) * vaway
+        elif not holonomic:
+            wz = (0.5 if right_busy and not left_busy else -0.5) * wmax
     if not holonomic:
         vx, vy = max(vx, 0.0), 0.0
     return np.asarray([vx, vy, wz], np.float32)
