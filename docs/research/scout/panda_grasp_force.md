@@ -111,3 +111,13 @@ The earlier "no PDF tool" blocker is gone: a 3-line Swift script (`import PDFKit
 - Franka Hand manual R50010 v1.2 EN, chapter 5.1 (extracted line 234): "Grasping (continuous) force adjustable [N] 30-70", travel 80 mm, 50 mm/s per finger. No peak row anywhere in the 36 pages (grep "force", "140"). Section 11 says the "up" key makes the Hand "grasp with its holding force". It does not say total or per finger.
 - Older Panda datasheet (https://www.generationrobots.com/media/panda-franka-emika-datasheet.pdf, Hand block): "continuous force: 70 N, maximum force: 140 N, travel 80 mm (50 mm/s per finger), weight ~ 0.7 kg". So 140 N is a real figure from Franka Emika's old datasheet, now verified at the source, but it is absent from the current manual. "Per finger" appears only on the speed.
 Still unverified: total versus per finger. Treat 30 to 70 N as the design range and 140 N as an old-datasheet burst figure.
+
+## Addendum 5: total versus per finger, libfranka header (2026-12-08)
+
+Checked `include/franka/gripper.h` on libfranka main (raw GitHub): `grasp(width, speed, force, ...)` documents `force` only as "Grasping force in [N]". `gripper_state.h` has no force field. So neither the manual (30 to 70 N continuous) nor libfranka says whether the figure is total or per finger; it stays unverified. A reading of "total squeeze" is the cautious one for our model (kp 4000 asks about 80 N total, so it is above 70 if total and below if per finger). A force-controlled pull test on hardware, or Franka support, is the only way to close it.
+
+## Addendum 6: a force-gauge measurement says the commanded force is the force at the pads (2026-12-08)
+
+Source: arXiv 2602.10013 (TF-Gripper paper), HTML version, section "Comparison with the Franka Hand at high forces". They command 32 N and 35 N on a Franka Hand and "measure the fingertip force with the same force gauge, with 10 repetitions per setting (Table V)"; the Franka Hand reads "about 1 N below the command". They also state the Hand "cannot apply forces below 30 N", citing Franka's spec. The gauge sits between the pads, so it reads what the object feels, the squeeze each pad applies to it (equal and opposite). So the commanded 30 to 70 N is the squeeze on the object, not a sum to be halved. Not read: Table V values themselves (I read the sentence only), and the paper does not say which gauge or whether one finger or both were instrumented, so this is strong but not conclusive.
+
+Effect on the Menagerie comparison: the stock model squeezes about 2 N on the object against a real 30 N minimum. Friction payload is then roughly 2 x mu x N / g, so compare squeeze with squeeze. manip's kp 4000 gives about 80 N, above the 70 N continuous rating; kp 2500 to 3000 stays under it (Addendum 5).

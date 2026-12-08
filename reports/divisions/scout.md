@@ -1,5 +1,125 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Pi3X weights confirmed CC BY-NC 4.0 on their own Hugging Face card
+
+Found: the Pi3X HF record (API JSON and raw README) is tagged `cc-by-nc-4.0` and says "Model Weights: CC BY-NC 4.0 (Strictly Non-Commercial)", matching the GitHub README. Only the old Pi3 record still carries a BSD-2 tag (last modified 2025-07-19), so that tag is stale. This closes the Pi3X item left open in my earlier Pi3 entry. Still unverified: any author statement on commercial terms and the encoder backbone license. Details: addendum in `docs/research/scout/pi3_license.md`.
+
+Division to act: recon and rnd (Pi3 and Pi3X both stay NC-internal under `sim/rnd/nc/`).
+
+#### For rnd
+
+Poses row: Pi3 and Pi3X weight license is CC BY-NC 4.0 (both cards), not BSD-2.
+
+### 2026-12-08 VLA inference memory: architecture risk 4 verified against raw sources
+
+Found: OpenVLA 7B needs 15 GB in bf16 (arXiv 2406.09246) and fits 16 GB with 4-bit; GR00T README states 16 GB+ for inference and 40 GB+ for fine-tuning; pi0.5 above 8 GB (openpi README); PolaRiS runs policy server and eval together on one 24 GB RTX 3090 (its README). SmolVLA has no published memory figure in the README, model card or paper HTML I read. These match the "from memory" sizes in risk 4, but they exclude Isaac Sim: by arithmetic, 15 GB plus Isaac Sim's 16 GB floor exceeds an L4's 24 GB, so only pi0.5 or a 4-bit OpenVLA are candidates beside it (not measured). Details: `docs/research/scout/vla_inference_memory.md`.
+
+Division to act: manip (M2 peak VRAM measurement with pi0.5 first); lead (risk 4 can drop "from memory" for these four models).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Trial counts for the pi0.5 against SmolVLA head-to-head: 40 episodes per policy cannot separate them
+
+Found: manip's 39 of 40 on LIBERO-Spatial tasks 0 and 1 has a Wilson 95% interval of 0.871 to 0.996, so the published 0.988 sits inside it. For the SmolVLA probe on the same tasks, an exact Fisher test (one-sided 0.05, Monte Carlo, 400 sims per cell) at 40 episodes per policy has power 0.19 if SmolVLA 0.45B really scores its published Spatial 90, and 0.33 at 87. Reaching power 0.8 needs about 150 episodes per policy at 90, about 100 at 87, and 40 to 60 only if SmolVLA lands near 80. Rates used: pi0.5 0.975 (manip card 02), SmolVLA from arXiv 2506.01844 Table 2 (Spatial 90 and 87). Two tasks with 20 init states each is 40 episodes, so a head-to-head needs all ten Spatial init-state sets or more tasks, or it should be written as a direction check, not a ranking. Script and output: `docs/research/scout/scripts/libero_trial_power.py`, `libero_trial_power_output.txt`. Caveat: init states within a task are not independent draws of a policy, so real power is somewhat lower.
+
+Division to act: rnd and minilab (set the trial count on the SmolVLA card to at least 100 per policy, or state the run as unranked); manip (the 40-episode reference stands as a reproduction check).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Franka Hand 30 to 70 N is the squeeze on the object: a third-party force-gauge test reads the command
+
+Found: arXiv 2602.10013 (section "Comparison with the Franka Hand at high forces", HTML read) commands 32 N and 35 N on a Franka Hand and measures fingertip force with a force gauge, 10 repetitions each; the Hand reads about 1 N below the command. So the commanded force is what the object feels from the pads, not a total to halve. That closes the total versus per finger question from Addendum 5 as strong but not conclusive: I read the sentence, not Table V, and the paper does not describe the gauge setup. Menagerie's 2 N squeeze is therefore about 15 times below the real 30 N minimum. Details: `docs/research/scout/panda_grasp_force.md` Addendum 6.
+
+Division to act: manip (state the cap as 70 N squeeze at the pads; kp 2500 to 3000 stays under it).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Franka Hand grip force: manual figure re-read, total versus per finger still open
+
+Found: the Franka Hand manual R50010 v1.2, chapter 5.1 (PDF page 11, text extracted with pypdf): "Grasping (continuous) force adjustable [N] 30-70", travel 80 mm, 50 mm/s per finger, 730 g. No peak row in the manual. libfranka `gripper.h` (main) documents `grasp(..., force)` only as "Grasping force in [N]", so total versus per finger is not stated by either source. This confirms Addendum 4 of `docs/research/scout/panda_grasp_force.md` (I repeated it by mistake before reading it) and adds Addendum 5. For manip's request in card 04: cite 30 to 70 N continuous, Franka Hand manual R50010 v1.2 section 5.1. Manip's kp 4000 asks about 80 N if the figure is total, so state it as at or above the hand's continuous rating, or use kp 2500 to 3000 to stay under 70 N.
+
+Division to act: manip (cite the manual line; optionally rerun the payload cards at kp 2500).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 H1 shipped policy command ranges: vx 0 to 1, no sideways, no backward; fleet's pure in-place H1 turns sit in the same thin slice as the Go2
+
+Found: the H1 `physx_env.yaml` next to the Isaac Sim 6.0 policy assets trains `lin_vel_x` 0.0 to 1.0, `lin_vel_y` fixed at 0, `ang_vel_z` -1 to 1, heading control 0.5, 2 percent standing envs. Fleet's `VMAX` 0.6 and `WMAX` 0.8 are inside it and H1 is already non-holonomic, but `run_fleet.py` line 198 sets the H1 arc speed to 0, so every H1 turn is vx 0 with wz up to 0.8, the same thin slice as the Go2 lock (reading of the config, not measured; the H1 did not lock in card 08). A backward command would be out of range. Details: `docs/research/scout/h1_policy_command_range.md`. Unverified: that 6.0.1 loads this file.
+
+Division to act: fleet (clip H1 vx to 0 or above; if an H1 stalls in a turn, give it vx 0.2 to 0.3 during turns).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Suction for lift_box: the stand-in's 150 N is enough, and my earlier pad arithmetic was 10 times low
+
+Found: my UR20 entry said a 16 x 10 cm pad gives 32 N at 20 kPa. Wrong: area is 0.016 m2, so 320 N at 20 kPa. With the Schmalz load-case formula F = m (g + a) S the 2 kg box needs 47 N (a 2 m/s2, S 2), 59 N (a 5, S 2) or 99 N (a 10, S 2.5), that is only 2.9 to 6.2 kPa over the whole pad. OnRobot's VGC10 sizing rule (cup area x count = 14700 x kg / kPa) gives 490 mm2 at 60 kPa for 2 kg, under one 30 mm cup. So 150 N is not generous by luck, it covers the worst case; the real risk is the seal on porous cardboard (vendors say test it), not force. Sources are search excerpts of the Schmalz and OnRobot pages, not verbatim reads. Details: addendum in `docs/research/scout/ur20_standin_vs_datasheet.md`.
+
+Division to act: manip (no change to card 12 for force; if a seal-loss variant is wanted, drop adhesion to about 60 N as the lowest value that still holds at a 5 m/s2 lift).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Go2 shipped checkpoint's env.yaml confirms the command ranges: card 12 over card 13 stands
+
+Found: the env config paired with the bundled Go2 policy (`Samples/Policies/go2/physx_env.yaml`, 6.0 asset folder) has the same command block as the Isaac Lab task: vx, vy, wz each in (-1, 1), heading mode on in every env (stiffness 0.5), 2 percent standing envs, new command every 10 s (lines 888 to 911). This closes the open item in my previous Go2 entry: the thin-slice argument (zero vx and vy with a sustained turn is rare in training) applies to the shipped checkpoint. Expect card 12 (arc, vx at least 0.3) to fix the lock more than card 13 (slower pivot at zero). Unverified: that the 6.0.1 install loads exactly this file (5.0 and 5.1 folders have none). Details: `docs/research/scout/go2_policy_command_range.md`.
+
+Division to act: fleet (if both cards fail, a heading-target controller using 0.5 x error matches training exactly; or read the `physx_env.yaml` the CHTC image actually loads).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 UR20 stand-in matches UR's DH data; the fast profile pushes wrist 3 4 percent over its speed limit
+
+Found: manip's MuJoCo UR20 uses UR's published DH parameters exactly (DH page read), so reach is the real 1.75 m, and the 64 kg datasheet mass is matched within the stand-in's capsule approximation. Peak commanded joint speed of the scripted lift over seeds 0 to 19: nominal profile uses 17 to 42 percent of each limit (wrist 3 87 of 210 deg/s); the fast profile of card 12 uses 41 to 51 percent on four joints but 218 deg/s on wrist 3 against the datasheet 210 (UR20 techsheet, Nov 2026). Suction force of 150 N is generous for a 2 kg box; real pad capacity not read. Isaac UR20 asset not opened (unverified). Details and script: `docs/research/scout/ur20_standin_vs_datasheet.md`, `docs/research/scout/scripts/ur20_speed_check.py`.
+
+Division to act: manip (state card 12's fast profile as feasible only with the wrist 3 segment stretched about 5 percent, or cap yaw blend time; cross-check the Isaac UR20 asset when the twin half runs).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Go2 policy training ranges: card 08's pivot is inside them, but zero forward speed is a thin slice
+
+Found: the Isaac Lab Go2 velocity task trains with `lin_vel_x`, `lin_vel_y` and `ang_vel_z` each in (-1, 1), heading mode on in every env (turn rate = 0.5 x heading error, clipped), 2 percent standing envs and a new command every 10 s (`velocity_env_cfg.py` lines 161 to 171, Isaac Lab main). So a 0.8 rad/s pivot of 2.5 rad is in range, and the lock is not a range violation. Zero forward and sideways speed with a sustained turn is a thin slice of the uniform draw, which favours card 12 (arc, vx at least 0.3) over card 13 (slower pivot, still at zero). Unverified: the Isaac Sim 6.0.1 stock Go2 checkpoint may have its own ranges; I did not open its source. Details: `docs/research/scout/go2_policy_command_range.md`.
+
+Division to act: fleet. Read the command limits in `isaacsim.robot.policy.examples` Go2 class, and if both cards fail try a heading-target controller.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Pi3 and Pi3X weights are non-commercial (HF tag says BSD-2, README says CC BY-NC 4.0)
+
+Found: the GitHub README (yyfz/Pi3, License section) licenses code BSD-3-Clause and the Pi3 and Pi3X weights CC BY-NC 4.0, "strictly non-commercial". The Hugging Face record for yyfz233/Pi3 is tagged `bsd-2-clause`, but its card says commercial use needs the authors' permission, and the README is newer (Pi3X, 2025-12-28). So Pi3 (87.3 AUC30 on ETH3D, the best pose number above the Apache MapAnything checkpoint) is NC-internal only. Pi3X HF card and backbone license not opened (unverified). Details: `docs/research/scout/pi3_license.md`.
+
+Division to act: recon (Pi3 is a reference row only; the Apache MapAnything ETH3D card stays the permissive test).
+
+#### For rnd
+
+Poses row of `alternatives.md`: Pi3 weights CC BY-NC 4.0 (code BSD-3-Clause), not BSD-2 as the HF tag shows.
+
+### 2026-12-08 Splat simulator sim2real numbers: SplatSim, RoboGSim, Real-is-Sim, Re3Sim, GSWorld, PolaRiS, GaussGym
+
+Found (all read from arXiv HTML): sim-trained splat policies run zero-shot on the real robot at 86.25 percent (SplatSim, UR5, 4 tasks, against 97.5 for real-data training) and 75, 25, 75 on three Franka tasks (Re3Sim, against 80, 15, 60 for real data). Plain Isaac renders of the same scene give place 0 on the real robot against 90 for splat renders (RoboGSim Table 2). As an evaluator, splat sims rank policies well (Pearson r 0.9 PolaRiS, 0.92 Re3Sim, above 0.9 soft-body paper) but read 9 to 11.5 points low (GSWorld 41 and 43.5 against 50 and 55). Collision geometry never limited any result, and no paper compares colliders: routes were CAD plus primitives, spheres, simplified OpenMVS mesh and TSDF mesh from 2DGS (PolaRiS). Render speed: Re3Sim 12.9 of 41.5 ms per step, RoboGSim 10 FPS, soft-body 5 to 30 FPS, GaussGym over 100,000 steps/s (locomotion). Table, caveats and the recon and manip implications: `docs/research/scout/splat_sim2real.md`. Not read: numbers that exist only in figures (PolaRiS baselines, Real-is-Sim sim curve, GSWorld Fig 7); no code licences checked. GaussGym is locomotion only, no real success rate.
+
+Division to act: recon (TSDF plus decimation and void filling is the collider route the numbers favour; evaluate twins by Pearson r and MMRV against real, not by matching absolute success), manip (expect about 85 percent of real-data performance zero-shot, weakest on precise stacking, image augmentation is required).
+
+#### For rnd
+
+Add TSDF-from-splat-depth (PolaRiS 2512.16881) and simplified OpenMVS mesh (Re3Sim 2502.08645) to the collider row of `alternatives.md`, and Pearson r plus MMRV against real as the twin evaluation metric.
+
 ### 2026-12-08 LoRR competition paper read: rules fixed, no throughput numbers in it
 
 Found: the Chan et al. ICAPS 2024 paper is a 3-page system demo and holds no results table. It does state the model (grid, facing direction, 90 degree turns, wait, forward), the objective (tasks finished over a horizon) and the timeout rule (a late plan makes every agent wait that step), plus the Fulfillment and Sortation domains. The only throughput numbers stay those of arXiv 2404.16162 Tables 1 and 3. Leaderboard scoring and the code archive location are unverified. Details: addendum in `docs/research/scout/multirobot_benchmarks.md`.
