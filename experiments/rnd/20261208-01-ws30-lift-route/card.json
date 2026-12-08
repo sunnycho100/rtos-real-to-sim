@@ -1,0 +1,33 @@
+{
+  "id": "20261208-01-ws30-lift-route",
+  "division": "rnd",
+  "date": "2026-12-08",
+  "kind": "probe",
+  "source_card": null,
+  "milestone": "D2",
+  "hypothesis": "A WS30 splat route exists only if one fixed camera's pixels, lifted to 3D with metric monocular depth and scale fixed to the calibrated floor, already predict the opposite camera's view; the IN and OUT ZED 2 cameras face each other across the belt, so the door's outer face, everything behind the IN camera and the upper half of the OUT view are never seen by IN, and we expect most of the OUT view to stay empty or wrong.",
+  "change": "Novel view: IN-camera frame lifted with MoGe-2 depth and rendered at the OUT camera pose, against the real OUT frame at the same time step.",
+  "baseline": {"card": null, "note": "No WS30 novel-view number exists. Reference: delivery_area 3DGRUT from 38 photos scores lpips 0.36 on held-out views; that is the bar a two-camera route would have to match.", "lpips_reference": 0.36},
+  "control": "Self-reprojection: the OUT frame lifted with its own MoGe-2 depth and rendered back at the OUT pose. Must reach coverage at least 0.95 and lpips at most 0.10, or the run is inconclusive (pipeline bug).",
+  "metric": {
+    "name": "lpips",
+    "also": ["coverage", "psnr_hit", "psnr", "ssim"],
+    "definition": "Same as scores() in sim/sunny-scene-recon/colab/compare_eval.py: torchmetrics LPIPS alex normalize=True on the full frame with unrendered pixels black; psnr_hit over rendered pixels; coverage = share of OUT pixels that received a point. Averaged over the time steps.",
+    "script": "sim/rnd/ws30_route/lift_render.py",
+    "command": "python sim/rnd/ws30_route/lift_render.py IN_MP4 OUT_MP4 cameras_ws30.json experiments/rnd/20261208-01-ws30-lift-route --times 1 25 40",
+    "scene": "CarDA WS30 cycle 003 (xsens_003_WS30_2023_10_04, cropped IN and OUT mp4, 1647 frames each, 30 fps)",
+    "split": "time steps 1, 25, 40 s",
+    "n_trials": 3,
+    "seeds": [1, 25, 40]
+  },
+  "predicted": {
+    "value": 0.62, "low": 0.50, "high": 0.75,
+    "coverage": {"value": 0.40, "low": 0.25, "high": 0.60},
+    "psnr_hit": {"value": 13.0, "low": 10.0, "high": 16.0},
+    "behaviour": "The OUT-view render shows the floor and belt in the lower half; the door area carries IN-side texture (inner panel and the worker) where the real OUT frame shows the door's outer face; the upper half and the area behind the IN camera (desks, calibration board) stay black."
+  },
+  "decision_rule": "Route exists (keep, hand to recon) if mean lpips at most 0.36 and mean coverage at least 0.80 with the control passing; otherwise drop the route and recommend a walk-around capture of a station. Control failing makes the verdict inconclusive.",
+  "budget": {"gpu_minutes": 0, "where": "mac", "note": "6 single-image MoGe-2 inferences on MPS, a few minutes; no Colab units"},
+  "license": {"moge2_code": "MIT", "moge-2-vitl-normal_weights": "MIT", "utils3d": "MIT", "torchmetrics": "Apache-2.0", "carda_data": "none"},
+  "sealed_sha256": {}
+}

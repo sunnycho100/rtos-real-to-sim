@@ -1,0 +1,110 @@
+{
+ "run_id": "20261208-01-ws30-lift-route",
+ "script": "sim/rnd/ws30_route/lift_render.py",
+ "commit": "34cdc4f7eedb64cf661abbea8a1ddd138e7b9780",
+ "scene": "carda_ws30_cycle003",
+ "split": "t=1,25,40",
+ "n_trials": 3,
+ "seeds": [
+  1.0,
+  25.0,
+  40.0
+ ],
+ "input_sha256": {
+  "xsens_003_WS30_2023_10_04_in_camera_cropped.mp4": "daf984ecad859c108db45ea4f86922c68b90902bceb368cd8b737e493c59e343",
+  "xsens_003_WS30_2023_10_04_out_camera_cropped.mp4": "b218d6037a53cbb80fa6ae9fd4bb78b51ad60870fc73c7c937760fb92a0764e3",
+  "cameras_ws30.json": "f5d3fbab17294b3a290fd26a5029990a895989d5afdedf90503ed53c2a1eb0cc"
+ },
+ "lpips": 0.7374950448671976,
+ "control_lpips": 0.0841573898990949,
+ "coverage": 0.44052734374999997,
+ "control_coverage": 1.0,
+ "psnr_hit": 13.38214079538981,
+ "control_psnr_hit": 21.529399236043293,
+ "psnr": 8.774341583251953,
+ "control_psnr": 21.529399236043293,
+ "ssim": 0.16400126616160074,
+ "control_ssim": 0.7762306729952494,
+ "per_time": {
+  "1": {
+   "route": {
+    "psnr": 8.845584869384766,
+    "psnr_hit": 13.566337585449219,
+    "ssim": 0.17932702600955963,
+    "lpips": 0.7289363741874695,
+    "coverage": 0.44939236111111114
+   },
+   "control": {
+    "psnr": 21.604206085205078,
+    "psnr_hit": 21.604206085205078,
+    "ssim": 0.7794134020805359,
+    "lpips": 0.08469413220882416,
+    "coverage": 1.0
+   }
+  },
+  "25": {
+   "route": {
+    "psnr": 8.800785064697266,
+    "psnr_hit": 13.598480224609375,
+    "ssim": 0.16627907752990723,
+    "lpips": 0.7281646728515625,
+    "coverage": 0.44348849826388886
+   },
+   "control": {
+    "psnr": 21.491697311401367,
+    "psnr_hit": 21.491697311401367,
+    "ssim": 0.7756174206733704,
+    "lpips": 0.08472558110952377,
+    "coverage": 1.0
+   }
+  },
+  "40": {
+   "route": {
+    "psnr": 8.676654815673828,
+    "psnr_hit": 12.98160457611084,
+    "ssim": 0.1463976949453354,
+    "lpips": 0.755384087562561,
+    "coverage": 0.428701171875
+   },
+   "control": {
+    "psnr": 21.492294311523438,
+    "psnr_hit": 21.492294311523438,
+    "ssim": 0.773661196231842,
+    "lpips": 0.08305245637893677,
+    "coverage": 1.0
+   }
+  }
+ },
+ "depth_scale": {
+  "in_1": {
+   "scale": 0.9012230559874859,
+   "floor_px": 113751,
+   "floor_z_abs_median_m": 0.015427704168546885
+  },
+  "out_1": {
+   "scale": 0.8830682368678866,
+   "floor_px": 105786,
+   "floor_z_abs_median_m": 0.008197849347625574
+  },
+  "in_25": {
+   "scale": 0.9013632090223795,
+   "floor_px": 113751,
+   "floor_z_abs_median_m": 0.014518766931763682
+  },
+  "out_25": {
+   "scale": 0.9335233964164555,
+   "floor_px": 105796,
+   "floor_z_abs_median_m": 0.011997804709630966
+  },
+  "in_40": {
+   "scale": 0.9221790925120302,
+   "floor_px": 113751,
+   "floor_z_abs_median_m": 0.014679250964041435
+  },
+  "out_40": {
+   "scale": 0.9249049666507829,
+   "floor_px": 105791,
+   "floor_z_abs_median_m": 0.010386237259162767
+  }
+ }
+}

@@ -1,0 +1,10 @@
+# Interactive build job (CHTC builds fail as batch jobs with "FATAL: no such file or directory"; manip's finding).
+# Start detached from the login: bash start_build.sh (from ~/rtos-rnd). Progress: /staging/s/$ENV(USER)/rtos/rnd_build_log.txt
+log = build.log.condor
+transfer_input_files = rnd_gs.def, build_in_job.sh
++IsBuildJob = true
+requirements = (HasCHTCStaging == true)
+request_cpus = 12
+request_memory = 32GB
+request_disk = 60GB
+queue

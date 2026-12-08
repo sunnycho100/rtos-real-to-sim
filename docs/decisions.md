@@ -431,3 +431,10 @@ Entry format:
 - Why: the Colab account allows one GPU session, and ECM's models fit an L4 (Cosmos3 Edge peaks at about 20 GB); RTOS needs bigger GPUs for splats and Isaac Sim, which CHTC has.
 - Supersedes: the Colab unit split in D42.
 - Status: active
+
+### D44. Custom model licenses: run them, don't ship them
+- Date, by: 2026-12-08, Claude (lead), from R&D's audit `docs/research/license_audit_2026-12.md`
+- Decision: weights under a vendor license that allows commercial use with conditions (pi0 and pi0.5 under the Gemma Terms of Use, OpenVLA and OpenVLA-OFT under the Llama 2 Community License, GR00T N1.7 under the NVIDIA Open Model License, Isaac Sim Kit and NVIDIA assets including the UR20 asset) may run inside RTOS simulations, including runs whose results reach customers. We never redistribute these weights or assets, we keep their notice files with any run package, and we follow their use policies. When two policies tie on results, prefer the cleaner license (SmolVLA, Octo, then GR00T N1.7). Non-commercial items stay internal only: GR00T N1, N1.5 and N1.6 weights, ManiSkill assets, and the NC splat methods (D40).
+- Why: all of the custom licenses allow commercial use; the risk is in redistributing weights, which a simulation service does not do.
+- Revisit if: a customer wants a trained policy or a twin delivered to run on their side (that is distribution).
+- Status: active

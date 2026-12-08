@@ -1,0 +1,19 @@
+{
+ "id": "20261208-05-smolvla-libero",
+ "division": "rnd", "date": "2026-12-08", "kind": "benchmark", "source_card": null,
+ "requested_by": "manip (SmolVLA is its fallback VLA for the twin, architecture risk 4)",
+ "hypothesis": "lerobot/smolvla_libero (Apache-2.0, fine-tuned from smolvla_base on lerobot/libero) reproduces the published SmolVLA LIBERO-Spatial level through LeRobot's own evaluator on a CHTC GPU with a small memory footprint, because it is the same 0.45B architecture evaluated by its authors' tooling; it differs from the paper's model, which was trained from the VLM, so a gap of a few points is expected.",
+ "change": "First run of SmolVLA in our harness: lerobot-eval, LIBERO-Spatial tasks 0 and 1, 10 episodes each, batch 1, default seed, all 20 rollouts recorded.",
+ "baseline": {"card": null, "published_libero_spatial": 90, "published_avg": 87.3, "source": "arXiv 2506.01844 Table 2, 10 trials per task, one action per inference; that model was trained from the VLM, not from smolvla_base"},
+ "metric": {"name": "success_rate", "also": ["peak_vram_gb", "eval_seconds", "per_task_success"],
+   "script": "sim/rnd/smolvla_libero/package.py (reads lerobot-eval eval_info.json)",
+   "command": "condor_submit job_smolvla.sub ID=20261208-05-smolvla-libero TIDS=[0,1] N=10; then python sim/rnd/smolvla_libero/package.py RUN_DIR experiments/rnd/20261208-05-smolvla-libero",
+   "scene": "LIBERO-Spatial (lerobot 0.7.0, hf-libero), MuJoCo EGL", "split": "tasks 0 and 1, 10 episodes each", "n_trials": 20, "seeds": "lerobot-eval default start seed, +1 per rollout"},
+ "predicted": {"value": 0.80, "low": 0.60, "high": 0.95,
+   "peak_vram_gb": {"value": 3.0, "low": 1.5, "high": 6.0},
+   "behaviour": "Most rollouts pick the black bowl and place it on the plate in one smooth motion; failures are near-misses (bowl dropped at the plate edge or a missed first grasp), not wild arm motion."},
+ "decision_rule": "Hand to manip as a verified twin-fallback VLA if success_rate is at least 0.70 and the blind video judge agrees with LIBERO's success on at least 18 of 20; otherwise report the gap and drop.",
+ "budget": {"gpu_minutes": 15, "where": "chtc", "rollouts": 20},
+ "license": {"lerobot": "Apache-2.0", "smolvla_libero_weights": "Apache-2.0", "hf-libero": "MIT", "mujoco": "Apache-2.0"},
+ "sealed_sha256": {}
+}

@@ -1,0 +1,114 @@
+"""Write simple_trainer_2dgs_prior.py next to gsplat's simple_trainer_2dgs.py (gsplat 512d366): adds --prior_loss,
+DN-Splatter-style monocular prior losses from MoGe-2 (MIT) on the 2DGS trainer.
+
+  python patch_trainer.py $GSPLAT_EXAMPLES
+
+Prior per training view, built once before training: MoGe-2 depth and normals at the training resolution with the
+view's own focal length, depth scaled to metric by the median ratio to that view's SfM points (camera z), normals
+rotated to world (gsplat's 2DGS normals and depth_to_normal are world frame). Losses (DN-Splatter, Turkulainen et al.):
+  depth:  mean over prior-valid pixels of exp(-|grad I|) * log(1 + |ED - D_prior|)      (ED = rendered expected z-depth)
+  normal: mean over prior-valid pixels of 1 - |n_render . n_prior|                       (sign-free)
+A self-check prints the median |cos| between the prior normals and normals from the prior's own depth; it picks the
+MoGe normal frame (OpenCV or OpenGL) that agrees, and fails loudly if neither does.
+"""
+import sys
+from pathlib import Path
+
+ex = Path(sys.argv[1])
+s = (ex / "simple_trainer_2dgs.py").read_text()
+
+
+def sub(old, new, count=1):
+    global s
+    assert s.count(old) == count, (old, s.count(old))
+    s = s.replace(old, new)
+
+
+sub("    # Distortion loss. (experimental)\n",
+    "    # Monocular prior losses from MoGe-2 (rnd patch)\n    prior_loss: bool = False\n"
+    "    prior_depth_lambda: float = 0.2\n    prior_normal_lambda: float = 0.1\n\n    # Distortion loss. (experimental)\n")
+
+sub("    def train(self):\n", '''    def build_priors(self):
+        from moge.model.v2 import MoGeModel
+        from gsplat.utils import depth_to_normal
+        dev = self.device
+        model = MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(dev).eval()
+        p, out, scales, agree = self.parser, {}, [], {"opencv": [], "opengl": []}
+        for i in range(len(self.trainset)):
+            d = self.trainset[i]
+            img = d["image"].float().to(dev) / 255.0
+            h, w = img.shape[:2]
+            K = d["K"].numpy()
+            fov_x = math.degrees(2 * math.atan(w / (2 * K[0, 0])))
+            with torch.no_grad():
+                r = model.infer(img.permute(2, 0, 1), fov_x=fov_x)
+            dep, nrm = r["depth"].float(), r["normal"].float()
+            msk = r["mask"].bool() & torch.isfinite(dep) & (dep > 0)
+            c2w = d["camtoworld"].numpy()
+            w2c = np.linalg.inv(c2w)
+            name = p.image_names[self.trainset.indices[i]]
+            pts = p.points[p.point_indices[name]]
+            pc = pts @ w2c[:3, :3].T + w2c[:3, 3]
+            u = np.floor(pc[:, 0] / pc[:, 2] * K[0, 0] + K[0, 2]).astype(int)
+            v = np.floor(pc[:, 1] / pc[:, 2] * K[1, 1] + K[1, 2]).astype(int)
+            ok = (pc[:, 2] > 0) & (u >= 0) & (u < w) & (v >= 0) & (v < h)
+            dm, mm = dep.cpu().numpy(), msk.cpu().numpy()
+            ok[ok] &= mm[v[ok], u[ok]]
+            s = float(np.median(pc[ok, 2] / dm[v[ok], u[ok]]))
+            dep = dep * s
+            R = torch.tensor(c2w[:3, :3], dtype=torch.float32, device=dev)
+            c2w_t = torch.tensor(c2w, dtype=torch.float32, device=dev)
+            Kt = torch.tensor(K, dtype=torch.float32, device=dev)
+            n_dep = depth_to_normal(dep[..., None], c2w_t, Kt)  # world
+            cand = {"opencv": nrm @ R.T, "opengl": (nrm * torch.tensor([1.0, -1.0, -1.0], device=dev)) @ R.T}
+            inner = msk.clone()
+            inner[:2], inner[-2:], inner[:, :2], inner[:, -2:] = False, False, False, False
+            for k, nw in cand.items():
+                agree[k].append(float((nw * n_dep).sum(-1).abs()[inner].median()))
+            out[i] = [dep, cand, msk]
+            scales.append(s)
+            print(f"prior view {i} {name} scale {s:.3f} sfm pts {int(ok.sum())} valid {float(msk.float().mean()):.2f}", flush=True)
+        frame = max(agree, key=lambda k: np.median(agree[k]))
+        a = float(np.median(agree[frame]))
+        print(f"PRIOR_SELFCHECK normal frame {frame}: median |cos| vs normals from prior depth {a:.3f} "
+              f"(other {float(np.median(agree['opengl' if frame == 'opencv' else 'opencv'])):.3f}); "
+              f"scale median {np.median(scales):.3f} min {min(scales):.3f} max {max(scales):.3f}", flush=True)
+        assert a > 0.6, "prior normals do not agree with prior depth in either frame"
+        for i in out:
+            out[i][1] = out[i][1][frame]
+        del model
+        torch.cuda.empty_cache()
+        self.prior_check = {"normal_frame": frame, "normal_depth_agree": a, "scale_median": float(np.median(scales))}
+        return out
+
+    def train(self):
+''')
+
+sub("        # Training loop.\n",
+    "        priors = self.build_priors() if cfg.prior_loss else None\n"
+    "        if priors is not None:\n"
+    "            json.dump(self.prior_check, open(f\"{cfg.result_dir}/prior_check.json\", \"w\"))\n\n        # Training loop.\n")
+
+sub('render_mode="RGB+ED" if cfg.depth_loss else "RGB+D",',
+    'render_mode="RGB+ED" if (cfg.depth_loss or cfg.prior_loss) else "RGB+D",')
+
+sub("            if renders.shape[-1] == 4:\n",
+    "            normals_r = normals  # [1, H, W, 3] world, before the normal-consistency block reshapes it\n"
+    "            if renders.shape[-1] == 4:\n")
+
+sub("            loss.backward()\n", '''            if cfg.prior_loss:
+                pd, pn, pm = priors[int(image_ids[0])]
+                gray = pixels[0].mean(-1)
+                g = torch.zeros_like(gray)
+                g[:, :-1] += (gray[:, 1:] - gray[:, :-1]).abs()
+                g[:-1, :] += (gray[1:, :] - gray[:-1, :]).abs()
+                ed = depths[0, ..., 0]
+                pdl = (torch.exp(-g) * torch.log1p((ed - pd).abs()))[pm].mean()
+                pnl = (1 - (normals_r[0] * pn).sum(-1).abs())[pm].mean()
+                loss += cfg.prior_depth_lambda * pdl + cfg.prior_normal_lambda * pnl
+
+            loss.backward()
+''')
+
+(ex / "simple_trainer_2dgs_prior.py").write_text(s)
+print("WROTE", ex / "simple_trainer_2dgs_prior.py")

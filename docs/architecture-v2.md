@@ -291,9 +291,12 @@ Rule: the product path uses only Apache-2.0, MIT or BSD code and weights. Anythi
 | DA3 Small, Base, Metric-Large | Apache-2.0 (verified) | Allowed, second prior |
 | COLMAP, GLOMAP | BSD-3 | Product path |
 | Open3D 0.19, MuJoCo, robosuite, LIBERO code, Menagerie Panda and UR models | MIT, Apache or BSD | Product path; D1 confirms each |
-| Isaac Sim 6.2 | NVIDIA Omniverse license, not open source | A tool we run, not code we ship. An explicit exception; the lead records it in `docs/decisions.md` |
-| openpi (pi0, pi0.5), SmolVLA | Apache-2.0 from memory | D1 verifies code and weights |
-| OpenVLA, GR00T weights | Unverified (OpenVLA's language base and NVIDIA's model license need reading) | Benchmark only until D1 clears them |
+| Isaac Sim 6.2 | Source Apache-2.0; Kit SDK, models and textures (incl. the UR20 asset) under NVIDIA's Additional Software and Materials License (audit 2026-12-08) | A tool we run, not code we ship (D40, D44) |
+| openpi code; pi0, pi0.5 weights | Code Apache-2.0; weights under the Gemma Terms of Use (audit) | Run, never redistribute, keep the notice (D44) |
+| SmolVLA, Octo | Apache-2.0 or MIT (audit) | Product path, preferred VLAs on license |
+| OpenVLA, OpenVLA-OFT weights | MIT tag but Llama 2 Community License from the base (audit) | Run, never redistribute (D44) |
+| GR00T N1.7 weights | NVIDIA Open Model License, commercial allowed (audit) | Run, never redistribute (D44); the GR00T to use |
+| GR00T N1, N1.5, N1.6 weights; ManiSkill assets | Non-commercial (audit) | Internal baselines only |
 | ETH3D delivery_area, kicker | CC BY-NC-SA 4.0 from memory | **Scoring only.** Twins built from it get `product_ok: false` and do not appear in customer material |
 | CarDA | CC BY 4.0 | Usable with credit (`finish.py` already prints it) |
 | Depth Anything V2 Metric Indoor Large | Non-commercial per the 11-26 plan's exclusion list | **Found in the product path today:** `ws30_station/colab_depth.py` measured the WS30 heights with it. Recon replaces it with MoGe-2 or DA3 Metric-Large when it rebuilds `ws30/v1` |

@@ -1,0 +1,68 @@
+{
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": null,
+ "milestone": "D3",
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex"
+  ],
+  "definition": "Geometry: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5). Appearance: scores() from the sealed compare_eval.py on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "condor_submit job.sub ID=<id> STEPS=7000 FLAGS='<flags>' (sim/rnd/gs2d/run.sh in rnd_gs.sif)",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "id": "20261208-02-gs2d-reset-off",
+ "hypothesis": "gsplat 2DGS trains stably on delivery_area once the opacity reset is off (the overnight run collapsed at the first reset, step 3000), and its surfels with normal-consistency and distortion losses give a median depth that fuses into a mesh far closer to the laser scan than 3DGRUT's splat geometry (F1 0.16 at 5 cm), because surfels have a well-defined surface where 3D Gaussians do not.",
+ "change": "gsplat 2DGS (opacity reset off, normal and distortion losses, 7k steps, 1/3 resolution) instead of 3DGRUT; this has never been scored to the end.",
+ "baseline": {
+  "card": null,
+  "note": "3DGRUT splat geometry on delivery_area: F1 0.07 at 2 cm and 0.16 at 5 cm; 3DGRUT PSNR 23.0 (render.py, not the sealed scorer). PatchMatch mesh F1 at 5 cm 0.56 (critic note).",
+  "f1_5cm_3dgrut": 0.16,
+  "f1_2cm_3dgrut": 0.07,
+  "psnr_3dgrut": 23.0,
+  "f1_5cm_patchmatch": 0.56
+ },
+ "predicted": {
+  "value": 0.45,
+  "low": 0.3,
+  "high": 0.6,
+  "f1_2cm": {
+   "value": 0.2,
+   "low": 0.1,
+   "high": 0.32
+  },
+  "psnr": {
+   "value": 21.0,
+   "low": 19.5,
+   "high": 22.5
+  },
+  "behaviour": "Held-out renders are slightly soft but complete; the median-depth images show a flat ground plane and building facades with clean edges, empty only in the sky."
+ },
+ "decision_rule": "Keep as the D3 baseline if the run completes and the depth self-check passes (median depth over SfM z within 0.05 of 1 at centre and edge); otherwise drop and debug the pipeline before card 03 is read.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000"
+}

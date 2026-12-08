@@ -1,0 +1,72 @@
+{
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": null,
+ "milestone": "D3",
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex"
+  ],
+  "definition": "Geometry: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5). Appearance: scores() from the sealed compare_eval.py on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "condor_submit job.sub ID=<id> STEPS=7000 FLAGS='<flags>' (sim/rnd/gs2d/run.sh in rnd_gs.sif)",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge2_code": "MIT",
+  "moge-2-vitl-normal_weights": "MIT",
+  "utils3d": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "id": "20261208-03-gs2d-moge-prior",
+ "hypothesis": "Adding DN-Splatter-style monocular prior losses (edge-aware log-L1 on MoGe-2 metric depth scaled to the SfM points, and a normal cosine loss on MoGe-2 normals) pulls the 2DGS surfels onto the true surfaces in weakly textured and sparsely seen regions, raising F1 at 5 cm without costing appearance, because 38 photos leave the photometric loss under-constrained there and the prior supplies dense geometry.",
+ "change": "Card 02's run plus --prior_loss (depth lambda 0.2, normal lambda 0.1, MoGe-2 moge-2-vitl-normal).",
+ "baseline": {
+  "card": "20261208-02-gs2d-reset-off",
+  "note": "same batch, same flags otherwise"
+ },
+ "predicted": {
+  "value": 0.55,
+  "low": 0.4,
+  "high": 0.68,
+  "f1_2cm": {
+   "value": 0.26,
+   "low": 0.14,
+   "high": 0.38
+  },
+  "psnr": {
+   "value": 20.8,
+   "low": 19.3,
+   "high": 22.3
+  },
+  "delta_f1_5cm_vs_card02": {
+   "value": 0.1,
+   "low": 0.03,
+   "high": 0.18
+  },
+  "behaviour": "Median-depth images look flatter on the ground and walls with fewer speckles than card 02's; held-out renders look about the same."
+ },
+ "decision_rule": "Keep the prior (use it in the full D3 run) if f1_5cm is at least card 02's plus 0.05 and psnr drops by under 1 dB against card 02; else drop the prior and run the full D3 run without it. The full-run bar stays as set in advance: F1 at 5 cm at least 0.75 and PSNR within 1 dB of 3DGRUT.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss"
+}
