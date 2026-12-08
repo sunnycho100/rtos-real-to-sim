@@ -10,7 +10,8 @@ TYPE=${2:-g6e.2xlarge}  # fallback: g6e.xlarge (32 GiB RAM, light scenes only)
 ID() { aws ec2 describe-instances --filters Name=tag:Name,Values=isaac-sim \
   Name=instance-state-name,Values=pending,running,stopping,stopped \
   --query 'Reservations[].Instances[].InstanceId' --output text; }
-IP() { aws ec2 describe-instances --instance-ids $(ID) --query 'Reservations[].Instances[].PublicIpAddress' --output text; }
+IP() { [ -n "${ISAAC_IP:-}" ] && { echo "$ISAAC_IP"; return; }   # set on hosts without the AWS CLI (the Mac mini)
+  aws ec2 describe-instances --instance-ids $(ID) --query 'Reservations[].Instances[].PublicIpAddress' --output text; }
 RSYNC() { rsync -az --exclude __pycache__ -e "ssh -i $KEY -o StrictHostKeyChecking=accept-new" --rsync-path="mkdir -p robot && rsync" "$@"; }
 
 case ${1:-} in
