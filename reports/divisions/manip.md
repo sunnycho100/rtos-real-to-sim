@@ -2,6 +2,48 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-05-t1-grip4000-0p1kg
+
+Tried: the stronger grip (finger servo kp 4000 N/m) on the task's own 0.1 kg cube, seeds 0 to 19, to check it breaks nothing.
+
+Predicted: success rate 1.0 (low 0.95).
+
+Observed: 20 of 20, median final error 0.0039 m, the same as M1. The blind judge agreed on 20 of 20. The prediction held.
+
+Evidence: one contact sheet per seed in `experiments/manip/20261208-05-t1-grip4000-0p1kg/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-05-t1-grip4000-0p1kg/`.
+
+Decision: keep (no regression).
+
+Needs from others: none.
+
+## 20261208-04-t1-grip4000-0p6kg
+
+Tried: the one variable minilab's robustness card pointed at, the grasp. Menagerie's Panda finger servo has kp 100 N/m on the finger tendon, so closed on a 5 cm cube it pushes with only a few newtons (card 03 has the figure). Raised kp to 4000 N/m, which makes the grip hit Menagerie's own 100 N force cap (about 50 N of clamping, under a real Panda's 70 N continuous grip). Cube 0.6 kg, seeds 0 to 19, against card 20261208-03 on the same seeds.
+
+Predicted: success rate 1.0 (low 0.85).
+
+Observed: 20 of 20 where the current grip placed none, median final error 0.003 m, same timing as M1 (9.3 s). The blind judge agreed on 20 of 20. The prediction held.
+
+Evidence: contact sheets in `experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/` (compare any seed with the same seed in card 03), videos under `$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/`.
+
+Decision: keep. kp 4000 is the grip for every later T1 card, passed with `--grip-kp 4000`; `run_trials.py` keeps Menagerie's value as its default so M1's command still reproduces M1.
+
+Needs from others: minilab, the cliff search can rerun with `--grip-kp 4000` to find where the new grip stops; scout, a real Panda's grip force figure to cite.
+
+## 20261208-03-t1-grip100-0p6kg
+
+Tried: the comparison arm for card 04, the M1 controller unchanged with a 0.6 kg cube, seeds 0 to 19.
+
+Predicted: success rate 0.0 (high 0.1).
+
+Observed: 0 of 20. The cube slips out just after the lift and ends near where it started (median final error 0.2288 m). The blind judge also saw 0 of 20, so the judge caught real failures, not only successes. The drop counter in `trials.jsonl` stayed at zero because the cube slips from low height, slower than its 0.3 m/s trigger; that counter needs fixing.
+
+Evidence: contact sheets in `experiments/manip/20261208-03-t1-grip100-0p6kg/evidence/` (tiles 6 and 7 show the slip), videos under `$RTOS_ARTIFACTS/evidence/20261208-03-t1-grip100-0p6kg/`.
+
+Decision: keep as the comparison arm; it confirms minilab's cliff on the report seeds.
+
+Needs from others: none.
+
 ## 20261208-01-scripted-t1-bare
 
 Tried: M1, scripted Franka Panda on T1 `pick_place_cube` on a bare table in MuJoCo, seeds 0 to 19, no model in the loop. Skills from `sim/vla_sim.py` with the hand turned to the cube yaw.

@@ -1,0 +1,223 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "n_success": 20,
+  "judge_agree": 20
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_00_sheet.jpg",
+   "sha256": "ed7aa90c5ada14d055fc1a44116835082457a0ca77642af46046fc9dbf27188c",
+   "what": "seed 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_00.mp4",
+   "sha256": "745ee1f1290c4b3f34c9f9af052e51a59b682ae7fd162062ec7318667922921f",
+   "what": "seed 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_01_sheet.jpg",
+   "sha256": "e11082ebbb33072d426218d95e2e89f13b6959f0e1db20abb645ce17c095451d",
+   "what": "seed 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_01.mp4",
+   "sha256": "e548c2bc8678b57fa21356864fa58e31ea62d8cdf870bf5fbaa002c9eafb41b7",
+   "what": "seed 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_02_sheet.jpg",
+   "sha256": "889837b276b0e3e976994ac50a8008bbc0ecd62fec28e82935516d2fc50382e4",
+   "what": "seed 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_02.mp4",
+   "sha256": "2e3ca0c90090bf9be5ec381d0422d661a576fb4e49bda09fac6caf6eea89559b",
+   "what": "seed 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_03_sheet.jpg",
+   "sha256": "8dc8a608b00ff587fd5f8d2c5f3ba1c3d23f76d05a432ee4dd33ab2cd88f5982",
+   "what": "seed 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_03.mp4",
+   "sha256": "2aa3baff5996cceecc6678b669732e270a48e59a24cba06d2ef1ad398145ca67",
+   "what": "seed 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_04_sheet.jpg",
+   "sha256": "8dff3fb6d68e114589f0fbbe26a9cdda406471c223023641aad1a8434ae076fb",
+   "what": "seed 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_04.mp4",
+   "sha256": "180bf6ea35d5e6ad59f7ba14da07deda937b342b8cc4711f2030af6121a87ec6",
+   "what": "seed 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_05_sheet.jpg",
+   "sha256": "846ac8a37621b1abf9f4e05cab15bcb3a637ca8dce3692d45a781587ff8230c8",
+   "what": "seed 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_05.mp4",
+   "sha256": "c1440d3ca993e8349bde97ad0aae7522b41e2f5bf7e6247615cc7bba7adcd2f2",
+   "what": "seed 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_06_sheet.jpg",
+   "sha256": "e2dba1ff1e2a8f7630fc9a1cb5b9905fdc7c1e736e3093b0290c21db27e7384a",
+   "what": "seed 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_06.mp4",
+   "sha256": "2a429808cd637b4f1245d5161eeaea08e208e69552226efbcc465f52ab06202e",
+   "what": "seed 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_07_sheet.jpg",
+   "sha256": "06925cd3426cc5eb0bf3c29f2351ff8f0500f71d0d876b3a5b0e8d3c075ac9d0",
+   "what": "seed 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_07.mp4",
+   "sha256": "00084ed79d727715900bef79609507f2846100d968971bc6f7cd10b07a27a821",
+   "what": "seed 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_08_sheet.jpg",
+   "sha256": "850c93e3ffced87dc3e0219a5ccd244932e833994b3e8710d3bc4f9a3bc5ee5b",
+   "what": "seed 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_08.mp4",
+   "sha256": "ad4cea887ecb47a82f87f0e0c64ae02a96fadc350c6b1b7362352692f9577c90",
+   "what": "seed 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_09_sheet.jpg",
+   "sha256": "7d1f0cc45d62d26cfa5f6be6b7edee7161b0e1ed65f336899fa1858c0e1f4a6d",
+   "what": "seed 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_09.mp4",
+   "sha256": "bd1cedd9cf70ab3e3a29f192b5f9823af6c999d4e8f30a0eff4b92b9c180ad7c",
+   "what": "seed 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_10_sheet.jpg",
+   "sha256": "696143650d508b0566e93cb7274cd800220e13a466817eddd5927cb1f2edcd52",
+   "what": "seed 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_10.mp4",
+   "sha256": "fa5f67d93933950a395b1d1d302e1971ac7ba7787b665144f6639e0c42de15db",
+   "what": "seed 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_11_sheet.jpg",
+   "sha256": "044a7f40764276640e9d6abdbd73113b3704a80057c152b00516cd8a7437e473",
+   "what": "seed 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_11.mp4",
+   "sha256": "332ac08d11c5b1732037cf29a3ed62a9daf1986e29db2cdee81db191f1c9c24f",
+   "what": "seed 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_12_sheet.jpg",
+   "sha256": "ac507f4359926facc857377dd2c94eb92c61352d7ff3ca4df2bfbbea589f5086",
+   "what": "seed 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_12.mp4",
+   "sha256": "f564ee4925121c3a4c0cefbc84e856252a7fb398529e04624ee36b9fd0b1870c",
+   "what": "seed 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_13_sheet.jpg",
+   "sha256": "c4a2beeee88cd1ce0f183360d5749a2e51054124e6d4ef205d19cec5fd5c86f3",
+   "what": "seed 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_13.mp4",
+   "sha256": "5b807bc056ef58e761861495608d569635800ed6cc810c47061115fe459dd4bc",
+   "what": "seed 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_14_sheet.jpg",
+   "sha256": "6e7c072a4cac6af64dfe4d1068cb5fbee5bc3deab7746724141d9e700cc9f7d5",
+   "what": "seed 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_14.mp4",
+   "sha256": "b7381e6d79c40db14cec3a2f4c4eee4b19f2148a298c12a414fd437d61952fdb",
+   "what": "seed 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_15_sheet.jpg",
+   "sha256": "22c5ebc9dc394ec582aaa7143f3ea32cce098db63ff6b4a01ec16f7aa252057c",
+   "what": "seed 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_15.mp4",
+   "sha256": "fdf59e68e72980ab29c19d74540db9e994f72e147009ee04888584d2f411c1a6",
+   "what": "seed 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_16_sheet.jpg",
+   "sha256": "b9a3e356f4e1c3fe01a83dae54b2fa2d38249e7878db42e10f6cbb213ccd6797",
+   "what": "seed 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_16.mp4",
+   "sha256": "0d47e72f9334fb1352427b62e7bc6465e0bc35f9dc44440f0cd9fa0112cf0108",
+   "what": "seed 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_17_sheet.jpg",
+   "sha256": "b0f8e3e6e494218cf51e4a3f173e41f03380c31a3cf61aba4498c402e22fa064",
+   "what": "seed 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_17.mp4",
+   "sha256": "3ea426bfdfe0fdd19d764785fa3c6455c66e86724dbaf00019b66db68d5808d2",
+   "what": "seed 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_18_sheet.jpg",
+   "sha256": "6be5cd69b60cf4e31f0de411fc9fdad4729436a3feb4fb3a3656cd1057f29305",
+   "what": "seed 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_18.mp4",
+   "sha256": "703106470cabea71e2077a3e7483c94350cd38ac39b315fc63507bc3cc755bcf",
+   "what": "seed 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-04-t1-grip4000-0p6kg/evidence/seed_19_sheet.jpg",
+   "sha256": "3f4103433bb4a9ba82abe0be04828b17bc439f7ced2c1dcc9ff5db369c897979",
+   "what": "seed 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-04-t1-grip4000-0p6kg/seed_19.mp4",
+   "sha256": "edd702095ae3c951c143a72639d09202750dfb4fba802b6201ff55b7d0f6d6e2",
+   "what": "seed 19 video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": "Mac laptop, MuJoCo CPU (before the laptop-orchestrates-only rule)",
+ "judge": {
+  "file": "experiments/manip/20261208-04-t1-grip4000-0p6kg/judge.json",
+  "agree": 20,
+  "disagree_seeds": [],
+  "blind": "60 sheets of cards 03, 04, 05 shuffled under neutral names across two fresh judges"
+ },
+ "notes": "Finger servo kp 4000 N/m (tendon force capped at Menagerie's 100 N, 50 N clamping on a 5 cm cube) carries the 0.6 kg cube on all 20 seeds where kp 100 placed none; same motion and timing as M1. Kept as the standard grip for later T1 cards, passed explicitly with --grip-kp 4000; run_trials keeps Menagerie's 100 as its default so M1's command reproduces M1.",
+ "handoff": null
+}

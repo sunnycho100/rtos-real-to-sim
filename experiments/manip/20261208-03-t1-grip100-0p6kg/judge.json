@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped en route, ends off disc",
+  "blind_sheet": "sheet_005.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped in transit near t=6.2s, ends off disc while gripper goes to disc empty",
+  "blind_sheet": "sheet_045.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped near t=6.2s, ends left of disc",
+  "blind_sheet": "sheet_053.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube still in gripper and lifted above the table beside the disc at end",
+  "blind_sheet": "sheet_026.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube lost after lift, rests away from disc",
+  "blind_sheet": "sheet_006.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped mid-transport, disc empty at end",
+  "blind_sheet": "sheet_052.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped during transport, ends far from disc; arm goes to empty disc",
+  "blind_sheet": "sheet_001.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped near start, disc empty at end",
+  "blind_sheet": "sheet_015.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped short of disc near t=6.2s, ends behind it",
+  "blind_sheet": "sheet_056.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube slipped out near pick spot, arm places nothing on disc",
+  "blind_sheet": "sheet_004.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped en route, rests away from disc",
+  "blind_sheet": "sheet_016.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped right after lift, stays beside start; disc empty",
+  "blind_sheet": "sheet_014.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped in transit, ends to the right of disc",
+  "blind_sheet": "sheet_055.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped mid-transport, disc empty in end view",
+  "blind_sheet": "sheet_048.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped near t=6.2s, ends far from disc",
+  "blind_sheet": "sheet_059.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped near t=6.2s, ends beside disc",
+  "blind_sheet": "sheet_050.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped during carry, ends off disc",
+  "blind_sheet": "sheet_011.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped around t=6.2s, ends beside the disc",
+  "blind_sheet": "sheet_032.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped short of disc",
+  "blind_sheet": "sheet_009.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "cube dropped near pick spot, disc empty",
+  "blind_sheet": "sheet_020.jpg"
+ }
+]
