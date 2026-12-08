@@ -1,0 +1,75 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "n_success": 20,
+  "peak_vram_gb": 2.02734375,
+  "eval_seconds": 368.0
+ },
+ "prediction_error": {
+  "success_rate": 0.19999999999999996,
+  "peak_vram_gb": -0.97265625
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-05-smolvla-libero/evidence/judge.json",
+   "sha256": "3c897976f7df87aef8ed5dfeef5718a88511de02d78b48d998728eeb0ef6a9af",
+   "what": "blind judge on the 20 rule-built sheets: 19 yes, 1 unclear (t1 ep07)"
+  },
+  {
+   "path": "experiments/rnd/20261208-05-smolvla-libero/evidence/libero_spatial_t1_ep07.jpg",
+   "sha256": "f8fc6506db52e05d1b8ff768443ded9d6804e705eddb405dd661bf84cc2b6845",
+   "what": "the unclear rollout: bowl grasped by the rim, still tilted in the gripper with its edge on the plate when LIBERO reports success"
+  },
+  {
+   "path": "experiments/rnd/20261208-05-smolvla-libero/evidence/libero_spatial_t0_ep00.jpg",
+   "sha256": "625d85e33d254c215e0d01f0692496c516dec639e40f9e1b3b03fbd9b7400db7",
+   "what": "a typical success sheet (task 0)"
+  },
+  {
+   "path": "experiments/rnd/20261208-05-smolvla-libero/trials.jsonl",
+   "sha256": "5d8cd76e4788703017b64219ef09230a512fba55c571deeaba99893bc206680b",
+   "what": "per-rollout success, frame count, sheet and video sha"
+  },
+  {
+   "path": "experiments/rnd/20261208-05-smolvla-libero/evidence/run1_cpu_metrics.json",
+   "sha256": "197104e9bd90d7e38b4d71cadae5b99193bed83cb9443d69d9a4c22bc6b3ffd9",
+   "what": "run 1 (CHTC 9321333): same 20 rollouts with the policy on CPU, also 20 of 20, 3490 s"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-05-smolvla-libero/libero_spatial_t1_ep07.mp4",
+   "sha256": "a9c6d27250ca1b7a8b8e67c56d99189512a63131850f8abe3572529c2998a40e",
+   "what": "video of the unclear rollout; all 20 videos are in the same folder"
+  }
+ ],
+ "instance": "chtc NVIDIA L40S (driver 590.48.01), manip's rtos_openpi_v1.sif",
+ "chtc_cluster": [
+  9321333,
+  9321365
+ ],
+ "colab_units": 0,
+ "judge": {
+  "agreement_with_libero": "19 of 20",
+  "unclear": [
+   "libero_spatial_t1_ep07"
+  ],
+  "file": "experiments/rnd/20261208-05-smolvla-libero/evidence/judge.json",
+  "sheets": "harness/contact_sheet.py, success step = last frame (lerobot-eval ends a batch-1 rollout when LIBERO reports success)"
+ },
+ "critic": null,
+ "notes": "SmolVLA (lerobot/smolvla_libero) through lerobot-eval 0.7.0 succeeded on all 20 LIBERO-Spatial rollouts (tasks 0 and 1, 10 each), above the predicted high of 0.95, so the verdict is falsified on the number; the direction (it reproduces the published level) held. Peak GPU memory 2.03 GB as NVML reports it for the whole GPU, of which about 0.6 GB was in use before the eval; eval 368 s for 20 rollouts with OSMesa rendering. Run 1 (cluster 9321333) had the policy on CPU because lerobot 0.7.0 installs torch 2.15 with CUDA 13.2 and that node had a 12.8 driver (lesson P56); it also scored 20 of 20 in 3490 s, so the success holds on both devices. Run 2 asked for a CUDA 13 driver, checked torch saw the GPU and sampled memory through NVML. Blind judge on rule-built sheets agrees on 19 of 20; t1 ep07 is unclear: the bowl was taken by the rim and LIBERO counted success while it was still tilted in the gripper with its edge on the plate, and every rollout ends before a release because lerobot-eval stops at the success signal. Decision keep by the card's rule (success at least 0.70, judge agreement at least 18 of 20): handed to manip as the verified fallback VLA. Only 2 of the 10 Spatial tasks were run, so the per-suite number is not reproduced yet.",
+ "handoff": {
+  "to": "manip",
+  "ask": "Use lerobot/smolvla_libero (Apache-2.0) as the twin-fallback VLA. Recipe: lerobot[libero,smolvla]==0.7.0 in a uv venv on a CUDA 13 driver node (CUDADriverVersion >= 13.0), MUJOCO_GL=osmesa, lerobot-eval with --rename_map mapping observation.images.image and image2 to camera1 and camera2; scripts in sim/rnd/smolvla_libero (run_smolvla.sh, job_smolvla.sub, package.py). Caveat: LIBERO's success predicate can fire while the bowl is still in the gripper (t1 ep07), so for twin tasks add a release-and-settle check before counting success.",
+  "predicted_for_division": {
+   "metric": "success_rate on all 10 LIBERO-Spatial tasks x 10 episodes in manip's harness",
+   "value": 0.9,
+   "low": 0.8,
+   "high": 0.98,
+   "baseline": 0.9,
+   "note": "published SmolVLA Spatial 90 (arXiv 2506.01844, a model trained from the VLM); ours was 20 of 20 on tasks 0 and 1 only; peak GPU memory about 2 GB"
+  },
+  "license": "Apache-2.0 (lerobot code and smolvla_libero weights), MIT (hf-libero), Apache-2.0 (MuJoCo)"
+ }
+}

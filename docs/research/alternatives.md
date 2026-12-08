@@ -50,7 +50,7 @@ Published numbers are LIBERO Spatial / Object / Goal / Long unless noted (source
 | Method | License | Cost | Published | Card or status |
 |---|---|---|---|---|
 | **ours first:** pi0.5 (openpi `pi05_libero`, `pi05_droid`) | Custom (Gemma, D44) | S | 98.8 / 98.2 / 98.0 / 92.4, avg 96.85 | manip M2 (85fb13c) |
-| SmolVLA (`lerobot/smolvla_libero`) | OK | S | paper model 90 / 96 / 92 / 71, avg 87.3 | rnd 20261208-05 running, for manip (fallback VLA) |
+| SmolVLA (`lerobot/smolvla_libero`) | OK | S | paper model 90 / 96 / 92 / 71, avg 87.3; ours: 20 of 20 on Spatial tasks 0 and 1, 2.03 GB peak, card 05 | handed to manip (fallback VLA) |
 | GR00T N1.7 (`-LIBERO`, `-DROID`) | Custom (NVIDIA Open Model, D44) | S | LIBERO 195, 197, 195, 189 of 200; RoboLab DROID 412 of 4800 | candidate card for manip |
 | OpenVLA-OFT | Custom (Llama 2, D44) | S | 97.6 / 98.4 / 97.9 / 94.5, avg 97.1 (A100) | manip third |
 | Octo 1.5 | OK | S | v1.0 fine-tuned 78.9 / 85.7 / 84.6 / 51.1 | low priority (old JAX pin) |

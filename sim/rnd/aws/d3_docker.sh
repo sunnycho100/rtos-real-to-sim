@@ -31,6 +31,16 @@ da3prep)  # DA3 Metric-Large depth for every delivery_area image, on CPU (no GPU
     [ -x /d/da3venv/bin/python ] || { uv venv -q --python 3.12 /d/da3venv && uv pip install -q --python /d/da3venv/bin/python torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu && uv pip install -q --python /d/da3venv/bin/python "git+https://github.com/ByteDance-Seed/Depth-Anything-3.git@3d835ec1a5802d64a8b8b15f817a1ab54809bfe4"; }
     uv pip install -q --python /d/da3venv/bin/python addict  # imported by depth_anything_3, not declared
     nice /d/da3venv/bin/python /d/da3_prior.py /d/eth3d/delivery_area/images /d/da3 2>&1 | tail -3' ;;
+fusefilter)  # card 13: CPU only (no GPU, no lock): filter saved depth maps, fuse, ETH3D-evaluate each arm, score
+  ID=$2; V=$3; mkdir -p ff_$ID && cp fuse_filter.py ff_$ID/
+  docker run --rm --cpus 4 -e OMP_NUM_THREADS=4 -v ~/rnd/ff_$ID:/w/ff -v ~/rnd/$V:/w/views:ro -v $HOME/rnd/data/eth3d:/w/eth3d:ro rnd_gs:sm89 bash -c "
+    export PATH=/opt/gs/bin:/usr/local/bin:\$PATH; cd /w/ff; python fuse_filter.py selftest || exit 1
+    for a in plain mv grazing; do nice python fuse_filter.py fuse \$a /w/views /w/ff > fuse_\$a.log 2>&1 || exit 1
+      /opt/eth3d/ETH3DMultiViewEvaluation --reconstruction_ply_path \$a/mesh_points.ply \
+        --ground_truth_mlp_path /w/eth3d/delivery_area/dslr_scan_eval/scan_alignment.mlp --tolerances 0.02,0.05 > \$a/eval.txt 2>&1
+      tail -1 \$a/eval.txt; done
+    python fuse_filter.py score /w/ff $ID > score.log 2>&1; tail -4 score.log; echo FF_DONE" > ff_$ID.log 2>&1
+  tail -6 ff_$ID.log ;;
 run)
   ID=$2; shift 2
   mkdir -p work_$ID && cp run.sh patch_trainer.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/

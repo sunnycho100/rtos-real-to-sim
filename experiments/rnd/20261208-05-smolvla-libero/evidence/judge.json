@@ -1,0 +1,109 @@
+{
+ "judge": "blind, sheets only",
+ "per_rollout": {
+  "libero_spatial_t0_ep00": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep00": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep01": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep01": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep02": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep02": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep03": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep03": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep04": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep04": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep05": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep05": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep06": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep06": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep07": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep07": {
+   "success_by_video": "unclear",
+   "bowl_on_plate_at_end": "unclear",
+   "note": "Correct bowl, but grasped by the rim and carried tilted on its side; last frame shows it still gripped at a steep angle with its lower edge on the plate, not resting flat. Longest rollout (141 frames). Nothing fell."
+  },
+  "libero_spatial_t0_ep08": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep08": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  },
+  "libero_spatial_t0_ep09": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Middle bowl (between plate and ramekin) picked; lowered onto plate centre, gripper still closed on it in last frame; nothing fell."
+  },
+  "libero_spatial_t1_ep09": {
+   "success_by_video": "yes",
+   "bowl_on_plate_at_end": "yes",
+   "note": "Back-left bowl (next to ramekin) picked; lowered onto plate, gripper still closed on it in last frame; other bowl untouched, nothing fell."
+  }
+ },
+ "n_yes": 19,
+ "n_no": 0,
+ "n_unclear": 1,
+ "rendering_problems": "none: no black or corrupt frames; all tiles render the agent view right side up"
+}

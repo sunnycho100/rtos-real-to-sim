@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-05-smolvla-libero
+
+- Tried (manip's request): SmolVLA, `lerobot/smolvla_libero` (Apache), through lerobot-eval on LIBERO-Spatial tasks 0 and 1, 10 rollouts each, on a CHTC L40S.
+- Predicted: success 0.8 (0.6 to 0.95), peak GPU memory 3.0 GB (1.5 to 6.0).
+- Observed: 20 of 20 successes, above the range; peak GPU memory 2.03 GB as NVML reports it for the whole GPU; 368 s for the 20 rollouts. A first run had the policy on CPU (torch for CUDA 13 on an older driver) and also scored 20 of 20.
+- Evidence: `experiments/rnd/20261208-05-smolvla-libero/evidence/judge.json`: the blind judge on rule-built sheets agrees on 19, and marks one unclear, where the bowl is still tilted in the gripper when LIBERO counts success (`evidence/libero_spatial_t1_ep07.jpg`); videos under `$RTOS_ARTIFACTS/evidence/20261208-05-smolvla-libero/`.
+- Keep or drop: keep, handed to manip as the verified fallback VLA, with the CUDA 13 driver requirement and a release-and-settle check for twin success. Only 2 of the 10 Spatial tasks were run.
+- Needs from others: none.
+
 ## 20261208-12-gs2d-da3-prior
 
 - Tried (D3, second prior): card 03's 2DGS run with Depth Anything 3 Metric-Large (Apache) in place of MoGe-2 as the depth and normal prior, normals taken from its depth.
