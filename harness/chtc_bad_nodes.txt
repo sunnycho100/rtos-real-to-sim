@@ -1,0 +1,5 @@
+# CHTC GPU nodes where Isaac Sim's Vulkan/RTX fails to start with the extracted user-space driver (cameras give no
+# frames). Node-specific, not a driver version rule. Every Isaac submit file excludes these; report new ones to RTOS.
+# Exclude in require_gpus or requirements:  && (Machine != "mkhodakgpu4000.chtc.wisc.edu") && ...
+mkhodakgpu4000.chtc.wisc.edu   # 2026-12-08 manip dev-isaac-yaw-01 (driver 590)
+mrudolphgpu4001.chtc.wisc.edu  # 2026-12-08 fleet and rnd card 08 (driver 570.195.03, Vulkan 1.1 not supported)
