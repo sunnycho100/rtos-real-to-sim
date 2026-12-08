@@ -34,7 +34,7 @@ A healthy loop disproves many of its own predictions. Record misses honestly; ne
 
 ## Compute
 
-- Never run heavy compute on the Mac (16 GB). MuJoCo CPU runs of a few minutes are fine there.
+- **The laptop only orchestrates.** No simulation, rendering, video encoding, contact sheets, builds or batch jobs on the laptop (it runs every Claude session and overheats). CPU work goes to the Mac mini (`ssh macmini`), GPU work to CHTC or the shared AWS L40S. Background waits poll at most once a minute. The lead watches the laptop's load and stops any division job that runs here.
 - **Compute split (D43, agreed with the ECM project 2026-12-08):**
   - **CHTC is RTOS's main GPU** (`ssh chtc`, HTCondor; RTX PRO 6000 96 GB, L40S and A100 nodes; the NVIDIA Vulkan driver was present on the probe node, so headless Isaac Sim in an Apptainer container may work: manip tests that first in M3). ECM keeps at most 2 GPU jobs there and has about 150 held jobs (leave them alone). Keep at most about 20 RTOS jobs queued at once, prefer short jobs, record each cluster id in `result.json`, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only).
   - **Colab belongs to ECM** through Dec 30 (the account allows one GPU session, `c3l4`). Do not start Colab GPU sessions.
