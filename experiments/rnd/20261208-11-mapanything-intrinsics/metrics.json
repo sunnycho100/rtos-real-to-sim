@@ -1,0 +1,25 @@
+{
+ "center_err_median_m": 0.194244039855513,
+ "center_err_rmse_m": 0.2225491632644379,
+ "center_err_p90_m": 0.36150177732541555,
+ "sim3_scale": 0.613379080002996,
+ "scale_error": 0.386620919997004,
+ "rot_err_median_deg": 1.2063670657655006,
+ "gt_path_length_m": 11.500044117510262,
+ "run_id": "20261208-11-mapanything-intrinsics",
+ "script": "sim/rnd/mapanything/ma_poses.py",
+ "commit": "17d14ca",
+ "scene": "eth3d_delivery_area_rig",
+ "split": "rig camera 0, every 2 frame(s)",
+ "n_trials": 1,
+ "seeds": [
+  0
+ ],
+ "n_views": 119,
+ "camera_id": 0,
+ "stride": 2,
+ "peak_vram_gb": 37.86236619949341,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "model": "facebook/map-anything-apache",
+ "inputs": "images + intrinsics"
+}

@@ -1,6 +1,6 @@
 # Alternatives worth testing, per component (running list)
 
-Owner: rnd. Started 2026-12-08; updated whenever a card closes or a new method turns up. Every `method` card names at least one row from its component here and runs it head to head (README rule, 2026-12-08).
+Owner: rnd. Started 2026-12-08, measured rows added the same day; updated whenever a card closes or a new method turns up. Every `method` card names at least one row from its component here and runs it head to head (README rule, 2026-12-08).
 
 Columns: **ours** marks the current pick. **License** class per `license_audit_2026-12.md` and D44 (OK = Apache, MIT or BSD; Custom = allowed in our sims under D44; NC = internal only; none = no LICENSE file, internal only). **Cost** is the cheapest honest test on our compute (CHTC GPU, Mac mini CPU): S = one probe of at most 15 GPU minutes or 20 rollouts, M = a few GPU hours, L = a day or more. **Published** is the source's own number on its own benchmark unless marked "ours"; "U" = unverified. **Card** names the rnd card that tests it, or the division it is handed to.
 
@@ -13,7 +13,9 @@ Columns: **ours** marks the current pick. **License** class per `license_audit_2
 | Prior-filled TSDF (MoGe-2 where PatchMatch is empty) | OK (MIT) | M | none yet | recon R4 |
 | Same with DA3 Metric-Large as the prior | OK (Apache) | S | DA3 paper reports gains over VGGT, mostly for the NC Giant model (U) | candidate card for recon R4 head to head |
 | nvblox TSDF instead of Open3D TSDF (NVIDIA NuRec's mesh step) | OK (Apache, verified) | S | none on ETH3D | candidate card for recon |
-| gsplat 2DGS median depth + TSDF | OK (Apache) | S | 2DGS T&T F1 0.30 (Geometry-Grounded GS table) | rnd 20261208-02, -03 (D3) |
+| gsplat 2DGS median depth + TSDF, reset off, 7k steps | OK (Apache) | S | ours: F1 0.119 at 5 cm (floaters), card 02 | rnd D3 baseline |
+| same + MoGe-2 depth and normal prior losses | OK (MIT) | S | ours: F1 0.369 at 5 cm, PSNR 22.00, LPIPS 0.282, card 03 | handed to recon as a splat loss; full run card 10 |
+| same + DA3 Metric-Large depth prior | OK (Apache) | S | pending, card 12 | rnd |
 | GS2Mesh (stereo pairs rendered from the splat, stereo net, TSDF) | own code Apache, needs Inria 3DGS: NC | M | ECCV 2024 (numbers not re-read) | internal only |
 | Geometry-Grounded GS | NC (Inria) | M | T&T F1 0.60 vs PGSR 0.52, GOF 0.46, 2DGS 0.30 | internal upper bound, one run |
 | PGSR, plus monocular depth (ReVeal's PGSR-D) | NC | M | T&T F1 0.52; ReVeal: best real-to-sim agreement (no number on abstract) | internal only |
@@ -34,7 +36,8 @@ Columns: **ours** marks the current pick. **License** class per `license_audit_2
 | Method | License | Cost | Published / ours | Card or status |
 |---|---|---|---|---|
 | **ours:** given poses, else COLMAP `global_mapper` | OK (BSD-3) | | ours: handheld geometry F1 0.38 and 0.54 vs tripod DSLR 0.78 and 0.88 (splat report) | recon R3 |
-| MapAnything (`map-anything-apache`) | OK (Apache, verified) | S | paper benchmarks; metric scale | rnd 20261208-04 (D4) |
+| MapAnything (`map-anything-apache`), images only | OK (Apache, verified) | S | ours: centre error 0.409 m, scale error 0.40 on the ETH3D rig, card 04 | dropped |
+| MapAnything with known intrinsics | OK | S | ours: centre error 0.194 m, rotation 1.2 degrees, scale error still 0.39, card 11 | relative path only; scale from a marker |
 | DA3 Base or Metric-Large (any-view poses and rays) | OK | S | +44.3% pose accuracy over VGGT, likely the NC Giant (U) | next D4 head to head |
 | VGGT-1B-Commercial | Custom (gated) | S | Co3D AUC@30 90.37 (README) | after D4 if MapAnything misses |
 | GLOMAP | OK | S | | recon uses COLMAP's global mapper already |
@@ -47,7 +50,7 @@ Published numbers are LIBERO Spatial / Object / Goal / Long unless noted (source
 | Method | License | Cost | Published | Card or status |
 |---|---|---|---|---|
 | **ours first:** pi0.5 (openpi `pi05_libero`, `pi05_droid`) | Custom (Gemma, D44) | S | 98.8 / 98.2 / 98.0 / 92.4, avg 96.85 | manip M2 (85fb13c) |
-| SmolVLA (`lerobot/smolvla_libero`) | OK | S | paper model 90 / 96 / 92 / 71, avg 87.3 | rnd 20261208-05, for manip (fallback VLA) |
+| SmolVLA (`lerobot/smolvla_libero`) | OK | S | paper model 90 / 96 / 92 / 71, avg 87.3 | rnd 20261208-05 running, for manip (fallback VLA) |
 | GR00T N1.7 (`-LIBERO`, `-DROID`) | Custom (NVIDIA Open Model, D44) | S | LIBERO 195, 197, 195, 189 of 200; RoboLab DROID 412 of 4800 | candidate card for manip |
 | OpenVLA-OFT | Custom (Llama 2, D44) | S | 97.6 / 98.4 / 97.9 / 94.5, avg 97.1 (A100) | manip third |
 | Octo 1.5 | OK | S | v1.0 fine-tuned 78.9 / 85.7 / 84.6 / 51.1 | low priority (old JAX pin) |
@@ -72,8 +75,8 @@ Published numbers are LIBERO Spatial / Object / Goal / Long unless noted (source
 |---|---|---|---|---|
 | **ours today:** scripted fleet demos (`demos/fleet.py`, `navmap.py`) | ours | | | fleet |
 | Reservation table on the occupancy grid + one shared locomotion policy per robot type (coordination doc, section F) | ours + Isaac policies | S | none | fleet baseline |
-| Isaac Lab `DirectMARLEnv` with skrl MAPPO (`Isaac-Shadow-Handover-Direct`) | OK (Isaac Lab BSD-3, skrl MIT) | S to M | handover trains in about 30 min on a DGX Spark (U) | rnd probe card for fleet (MAPPO vs IPPO head to head) |
-| Same task with skrl IPPO | OK | S | | the head-to-head arm of that card |
+| Isaac Lab `DirectMARLEnv` with skrl MAPPO (`Isaac-Shadow-Handover-Direct`) | OK (Isaac Lab BSD-3, skrl MIT) | S to M | ours: 1 of 2 seeds reached 0.1 m in 4000 timesteps (3200), final 0.091 m, card 07 | slower than IPPO |
+| Same task with skrl IPPO | OK | S | ours: 2 of 2 seeds reached 0.1 m (2000, 2160), final 0.022 m, card 07; reproduced exactly, card 08 | recommended to fleet; video card 09 |
 | HARL (HAPPO, HATRPO) | OK (MIT) | M | SMAC, MAMuJoCo (paper) | not in Isaac Lab; later |
 | on-policy MAPPO (the original) | OK (MIT) | M | MAPPO paper: SMAC, MPE, Hanabi | reference implementation |
 | LLM task allocator (SMART-LLM pattern, LaMMA-P PDDL) | SMART-LLM and LaMMA-P: no license, copy the pattern only | S | AI2-THOR (papers) | candidate fleet card over the reservation-table baseline |

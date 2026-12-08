@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "q3 judged from overhead view; closest approaches (both robots near the yellow disc, and passing near a blue disc) show a clear gap. Final frames: dog stands on the lower-left blue disc and humanoid stands about a cell away, both off the yellow disc and unchanged over the last 4 frames."
+ }
+]

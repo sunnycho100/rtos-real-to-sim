@@ -1,0 +1,56 @@
+{
+ "id": "20261208-20-ippo-handover-repro-ruled",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-19-ippo-handover-repro",
+ "hypothesis": "The IPPO handover run fleet reproduced in card 19 (0.1 m at timestep 2000, final 0.0203 m) also shows the pass on video when the contact sheet is anchored on the first play step with the object under 0.1 m from the goal, because card 19's judge miss came from the sheet's event frames sitting at the end of the rollout, long after the catch.",
+ "change": "Evidence only: R&D's updated job (patch_play.py logs the object-to-goal distance per play step; trap keeps the output on an exit-7 retry), and the contact sheet built by harness/contact_sheet.py with --success-step at the first frame under 0.1 m; training, seed and iterations as card 19.",
+ "baseline": {
+  "card": "20261208-19-ippo-handover-repro",
+  "ippo_steps_to_0p1": 2000.0,
+  "ippo_final_dist_goal": 0.0203,
+  "judge": "no (sheet anchored on the last frame)"
+ },
+ "alternatives": "MAPPO was run head to head by R&D (rnd card 07: 1 of 2 seeds crossed 0.1 m in budget, IPPO 2 of 2); not rerun here, this card only checks the hand-off.",
+ "metric": {
+  "name": "ippo_steps_to_0p1",
+  "also": [
+   "ippo_final_dist_goal",
+   "ippo_env_steps_per_s"
+  ],
+  "definition": "As rnd card 07 (summarize_speed.py): steps_to_0p1 = first timestep with the 3-point running mean of Info / dist_goal under 0.1 m; final_dist_goal = mean of the last 3 logged points.",
+  "script": "sim/fleet/ippo/summarize_speed.py",
+  "command": "condor_submit sim/fleet/ippo/job_mappo.sub ID=20261208-20-ippo-handover-repro-ruled IT=250 TO=240 SEEDS=42 ARMS=IPPO (from ~/rtos-fleet/ippo); python harness/contact_sheet.py VIDEO SHEET --success-step K, K = 1 + first index of play_dist.json dist_after_step under 0.1",
+  "scene": "Isaac-Shadow-Hand-Over-Direct-v0, 2048 envs, ecm-sim-v4.sif (Isaac Sim 6.0.1, Isaac Lab v3.0.0-beta2), skrl 2.1.2",
+  "split": "training curve, seed 42",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 2000,
+  "low": 1800,
+  "high": 2400,
+  "ippo_final_dist_goal": {
+   "value": 0.0203,
+   "low": 0.015,
+   "high": 0.03
+  },
+  "judge": "yes",
+  "behaviour": "The rule-built sheet shows the right hand tossing the object and the left hand catching and holding it over the goal."
+ },
+ "decision_rule": "keep (IPPO accepted as fleet's trained-coordination scaffold) if steps_to_0p1 is within 1800 to 2400, final_dist_goal within 0.015 to 0.03 and the blind judge says yes on the rule-built sheet; else drop",
+ "budget": {
+  "gpu_minutes": 20,
+  "where": "chtc"
+ },
+ "license": {
+  "Isaac Lab": "BSD-3-Clause",
+  "skrl 2.1.2": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/fleet/ippo/summarize_speed.py": "621fd5ce01f270c1607b771d3be6e6979939d2c9df71f3c00064b21168f34281"
+ }
+}

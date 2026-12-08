@@ -1,5 +1,67 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Published splat-mesh F1 on ETH3D delivery_area: best is 0.43, so the 0.75 bar is out of reach
+
+Found: 3D Gaussian Flats (arXiv 2509.16423, Figure 10, F1 at 5 cm, page read) gives delivery_area F1 of 3DGS 0.2335, 2DGS 0.2366, GOF 0.3131, DN-Splatter 0.2516 and PGSR 0.4287 (non-commercial); the paper's own method reaches 0.3313. The critic's bar of 0.75 is about 1.7 times the best published number on this scene. rnd's card 03 (0.369) already sits between published 2DGS and PGSR. RaDe-GS, MILo and classical MVS numbers on ETH3D not found (a COLMAP 70.41 and ACMP 80.57 F1 at 2 cm quote is from a search snippet, unverified). Details: `docs/research/scout/eth3d_splat_f1_published.md`.
+
+Division to act: rnd, when setting the bar for the full-length D3 run.
+
+#### For rnd
+
+Replace the 0.75 bar with: reproduced at 0.24, state of the art at 0.43 (F1 at 5 cm, delivery_area), after checking your protocol against the paper's.
+
+### 2026-12-08 openpi polaris bucket is open, and a no-GPU check of the delivery allocation gap
+
+Found (bucket): `gs://openpi-assets` reads anonymously. The JSON API listing of `checkpoints/polaris/` returns 200 with five checkpoints (`paligemma_binning_droid_jointpos_polaris`, `pi05_droid_jointpos_polaris`, `pi0_droid_jointpos_100k_polaris`, `pi0_droid_jointpos_polaris`, `pi0_fast_droid_jointpos_polaris`), 216 objects in all. There is no license, readme or notice object in that prefix (checked by name over the full listing), and none at the bucket root (only `checkpoints/`, `droid/`, `testdata/`, `tokenizers/`). So the weights carry no license statement in the bucket; the openpi repo's Apache-2.0 covers the code, and the weight terms stay unverified. Do not use these weights on the product path until the lead settles that. I did not download any weights.
+
+Found (allocation): on fleet's sealed `grid_deliveries.json` I fitted one effective speed per robot kind to the per-task completion times of card 07 (1 H1) and card 12 (H1 + Go2): H1 0.43 m/s and Go2 0.33 m/s, against the runner's nominal 0.6 and 0.8. The Go2 comes out slower than the H1, so the arc-turn Go2 is not the fast robot the auction assumes. The model matches card 07 to within 2 s per task and card 12 within 2 s except one task (7 s off). It then enumerates every assignment and order of the six tasks (720, 5,040 and 20,160 schedules for 1, 2, 3 robots) and compares them with the runner's own nearest-first and auction:
+
+| robots | nearest | auction | optimal | gap nearest | gap auction |
+|---|---|---|---|---|---|
+| 1 | 98.8 s, 219/h | 96.2 s, 225/h | 96.2 s, 225/h | 2.7% | 0.0% |
+| 2 (H1 + Go2) | 63.4 s, 341/h | 60.0 s, 360/h | 56.5 s, 382/h | 12.1% | 6.1% |
+| 3 (H1, Go2, H1) | 40.8 s, 529/h | 40.5 s, 534/h | 39.7 s, 544/h | 2.8% | 1.9% |
+
+Prediction for cards 14 to 16: the allocator can win at most about 12% on two robots and about 3% on three, so the head-to-head gaps will be small and most likely inside the 10-seed noise (card 12 end times span 61.6 to 63.7 s, about 3%). Auction should be a little better than nearest, not worse, on two robots (360 vs 341 per hour), which is the opposite of the "auction trails nearest" hypothesis in cards 14 and 16 (they cite a kinematic preview of 293 vs 359 and 306 vs 357). The model only reproduces that sign if the Go2 is faster than fitted. Sensitivity (`alloc_gap_sensitivity.txt`): scaling the fitted speeds by 0.7 to 2 moves the two-robot gap to 5 to 12% for nearest and 0 to 22% for auction, and the three-robot gap to 0 to 19% and 1 to 13%, so the sign of nearest against auction is not stable. The three-robot model also predicts 529 per hour, far above card 15's 345 (dock bottleneck); the model has no collision avoidance, no walk-back rule and no dock queueing beyond one robot at a time, so that is where real contention would show up. The dock's load time alone only floors the makespan near 18 s, which is not binding here. Unverified: effective speeds come from two cards, no trajectories were available on this machine (`~/rtos-artifacts` has no fleet evidence).
+
+Evidence: `docs/research/scout/scripts/alloc_gap.py`, `alloc_gap_output.txt`, `alloc_gap_output.json`, `alloc_gap_sensitivity.txt`. Cards 14 to 16 are already committed, so this does not change them; it goes into their results as the model's prediction.
+
+Division to act: fleet. Read cards 14 to 16 against the table; a three-robot result near 345 per hour would mean the dock or avoidance, not allocation, is the limit.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Task allocation alternatives to nearest-first: published gaps start at 50 robots, so F3 at 1 to 3 robots probably gains nothing
+
+Found: no paper compares greedy, Hungarian and CBBA in one makespan table. The closest, MRTA-RM (arXiv 2506.07293 Table 3, warehouse, 20 instances per cell), shows Greedy 0 percent success at 100 and 300 robots and Hungarian 10 to 40 percent against 95 for MRTA-RM, with Hungarian makespan 8.27 to 14.52 s against 4.02 to 6.43 s; the "success" includes collision-free routing, and its code license is not stated. Open-source CBBA exists under MIT (`kasperg3/trajallocpy`, `keep9oing/consensus-based-bundle-algorithm`, license field only). At fleet's 1 to 3 robots and 6 deliveries I expect no allocation gap (my judgement, not measured). Suggested check, no GPU: enumerate all assignments on fleet's travel-time matrix and compare the optimum with nearest-first. Details: `docs/research/scout/task_allocation_alternatives.md`.
+
+Division to act: fleet (run the enumeration check before spending a card on Hungarian or CBBA).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 PolaRiS release read: code and scenes MIT, but the splat renderer is Inria non-commercial, and it needs Isaac Sim 5.1
+
+Found: `arhanjain/PolaRiS` LICENSE is MIT and the Hub dataset `owhan/PolaRiS-Hub` (6 DROID scenes plus `nvidia_droid`, under 2 GB, ungated) is tagged MIT. The vendored `diff-surfel-rasterization` and `simple-knn` carry the Inria and MPII Gaussian-Splatting license ("non-commercially", research and evaluation only, raw LICENSE.md), so the renderer is NC-internal. `isaaclab==2.3.0` pins `isaacsim==5.1.0.*`, so it will not run in our 6.0.1 container. Five co-trained checkpoints (10 percent sim, 90 percent DROID, 1k steps) are on `gs://openpi-assets/checkpoints/polaris/`; their license is unstated (pi0.5 base is Gemma). The paper gives r 0.9 as the target, with no per-scene success table in text. Nothing was run. Details, smoke steps and pass criterion: `docs/research/scout/polaris_repro.md`.
+
+Division to act: recon (or rnd) for a CHTC smoke on DROID-FoodBussing in a separate Isaac Sim 5.1 environment; use it as the evaluation reference for splat twins, not as product code.
+
+#### For rnd
+
+In the splat sim2real row add: PolaRiS code and Hub MIT, renderer Inria NC, Isaac Sim 5.1 pinned.
+
+### 2026-12-08 RoboFactory two-agent reproduction plan and CooHOI comparison
+
+Found: pin `mani_skill==3.0.0b12` (in `robofactory/requirements.txt`, with torch 2.6.0, zarr 2.18.2, Python 3.9; the root `setup.py` is unpinned and the README points at a root requirements file that does not exist). Repo MIT (LICENSE read). First task: LiftBarrier-rf, DP at 150 demos 58% (Table 2; Table 3 gives the same 58 for the default separate-policy local-view setup), 2-agent average 27.5, one cell has a standard error of about 5 points at 100 scenes. Compute from the paper: 300 epochs, about 5 h per policy on one RTX 4090, one policy per agent, so about 10 GPU hours for Lift Barrier. Paper Table 4 gives the scripted planner's own data-generation success (Lift Barrier 97.5, Three Robots Stack Cube 98.9, Take Photo 88.2), so my earlier line that no scripted baseline is published was wrong; the draft card's bar should be that, not only DP. CooHOI (F4) tests humanoid walking and carrying under shared load from state with reinforcement learning (89.54% success, 3.86 cm), RoboFactory tests synchronised lifting from pixels with imitation learning and a team-size axis; the two numbers are not comparable. Unverified: whether `generate_data.py` needs an OpenAI key, asset licenses, commit hash, data-generation time. Details, commands, pitfalls: `docs/research/scout/robofactory_repro.md`.
+
+Division to act: fleet (first gate: install at the pin on CHTC, run `run_task.py` smoke, then 150 demos and one DP per agent, about 10 to 12 GPU hours). Ask RTOS before any paid GPT-4o data generation.
+
+#### For rnd
+
+In the multi-robot row for RoboFactory add: pin `mani_skill==3.0.0b12`, DP 2-agent 150 demos 27.5 average (Lift Barrier 58), scripted data-generation success 97.5 on Lift Barrier.
+
 ### 2026-12-08 LIBERO on macOS: robosuite 1.4.0 has a Darwin render path, so "Linux only" is a pip marker; glfw session is the real risk
 
 Found: LeRobot's Linux-only status is a `sys_platform == 'linux'` marker on `hf-libero` (raw `pyproject.toml`), not a rendering limit. `hf-libero` 0.1.5 (MIT) pins `robosuite==1.4.0` and `mujoco>=3.0,<3.9`, nothing Linux-specific (PyPI JSON). In the robosuite v1.4.0 tag, `binding_utils.py` sets `MUJOCO_GL=cgl` on Darwin and builds a glfw context, so offscreen rendering is supported in code. Likely failure point: glfw needs a window server, so it may fail over plain `ssh macmini`; try from a logged-in GUI session. Nothing was installed or run, so this is source reading only. Details and a 10 minute smoke recipe with a pass criterion: `docs/research/scout/libero_macos_rendering.md`.

@@ -1,7 +1,7 @@
 #!/bin/bash
 # CooHOI pair-carry trials (F4) on the shared AWS Isaac Sim 6.1 box with Isaac Lab v3.0.0, one seed per process.
 #   bash sim/fleet/aws_coohoi.sh start <card id> <seeds a-b> [play.py args, e.g. --scene X --origin X Y Z]
-#   bash sim/fleet/aws_coohoi.sh fetch <card id>       pull into the card and $RTOS_ARTIFACTS, then score
+#   bash sim/fleet/aws_coohoi.sh fetch <card id>       pull into the card and $RTOS_ARTIFACTS, score, build sheets
 # Python packages: the frozen copy ~/fleet/userbase (+ ~/fleet/IsaacLab) of the rnd install, never the live one; each
 # seed logs its pip freeze sha256. ~/LOCK is taken per seed for the GPU part only. Never touches the box's shutdown timer.
 set -eu
@@ -40,5 +40,6 @@ fetch)
   mkdir -p "experiments/fleet/$ID" "$A/evidence/$ID/logs"
   cp -R $T/experiments/fleet/$ID/. experiments/fleet/$ID/
   cp $T/art/$ID/* "$A/evidence/$ID/"; cp $T/*.log "$A/evidence/$ID/logs/"
-  python3 sim/fleet/score_coohoi.py experiments/fleet/$ID ;;
+  python3 sim/fleet/score_coohoi.py experiments/fleet/$ID
+  bash sim/fleet/sheets_on_mini.sh $ID ;;
 esac

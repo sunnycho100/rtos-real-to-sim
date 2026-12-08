@@ -26,13 +26,15 @@ def sub(old, new, count=1):
 
 sub("    # Distortion loss. (experimental)\n",
     "    # Monocular prior losses from MoGe-2 (rnd patch)\n    prior_loss: bool = False\n"
-    "    prior_depth_lambda: float = 0.2\n    prior_normal_lambda: float = 0.1\n\n    # Distortion loss. (experimental)\n")
+    "    prior_depth_lambda: float = 0.2\n    prior_normal_lambda: float = 0.1\n"
+    "    prior_dir: str = \"\"  # precomputed depth (<stem>.npz, key depth); normals then come from that depth\n\n    # Distortion loss. (experimental)\n")
 
 sub("    def train(self):\n", '''    def build_priors(self):
         from moge.model.v2 import MoGeModel
         from gsplat.utils import depth_to_normal
         dev = self.device
-        model = MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(dev).eval()
+        pdir = self.cfg.prior_dir
+        model = None if pdir else MoGeModel.from_pretrained("Ruicheng/moge-2-vitl-normal").to(dev).eval()
         p, out, scales, agree = self.parser, {}, [], {"opencv": [], "opengl": []}
         for i in range(len(self.trainset)):
             d = self.trainset[i]
@@ -40,10 +42,18 @@ sub("    def train(self):\n", '''    def build_priors(self):
             h, w = img.shape[:2]
             K = d["K"].numpy()
             fov_x = math.degrees(2 * math.atan(w / (2 * K[0, 0])))
-            with torch.no_grad():
-                r = model.infer(img.permute(2, 0, 1), fov_x=fov_x)
-            dep, nrm = r["depth"].float(), r["normal"].float()
-            msk = r["mask"].bool() & torch.isfinite(dep) & (dep > 0)
+            if pdir:  # precomputed depth (DA3), resized to the training resolution; normals derived from it below
+                stem = os.path.splitext(os.path.basename(self.parser.image_names[self.trainset.indices[i]]))[0]
+                raw = torch.tensor(np.load(os.path.join(pdir, stem + ".npz"))["depth"].astype(np.float32), device=dev)
+                dep = F.interpolate(raw[None, None], size=(h, w), mode="bilinear", align_corners=False)[0, 0]
+                msk = torch.isfinite(dep) & (dep > 0)
+                msk[:2], msk[-2:], msk[:, :2], msk[:, -2:] = False, False, False, False  # depth_to_normal pads borders with 0
+                nrm = None
+            else:
+                with torch.no_grad():
+                    r = model.infer(img.permute(2, 0, 1), fov_x=fov_x)
+                dep, nrm = r["depth"].float(), r["normal"].float()
+                msk = r["mask"].bool() & torch.isfinite(dep) & (dep > 0)
             c2w = d["camtoworld"].numpy()
             w2c = np.linalg.inv(c2w)
             name = p.image_names[self.trainset.indices[i]]
@@ -60,11 +70,15 @@ sub("    def train(self):\n", '''    def build_priors(self):
             c2w_t = torch.tensor(c2w, dtype=torch.float32, device=dev)
             Kt = torch.tensor(K, dtype=torch.float32, device=dev)
             n_dep = depth_to_normal(dep[..., None], c2w_t, Kt)  # world
-            cand = {"opencv": nrm @ R.T, "opengl": (nrm * torch.tensor([1.0, -1.0, -1.0], device=dev)) @ R.T}
+            if nrm is None:  # no normal head: the prior normal is the normal of the prior depth, already world frame
+                cand = {"opencv": n_dep[0] if n_dep.dim() == 4 else n_dep, "opengl": n_dep[0] if n_dep.dim() == 4 else n_dep}
+            else:
+                cand = {"opencv": nrm @ R.T, "opengl": (nrm * torch.tensor([1.0, -1.0, -1.0], device=dev)) @ R.T}
             inner = msk.clone()
             inner[:2], inner[-2:], inner[:, :2], inner[:, -2:] = False, False, False, False
+            nd = n_dep[0] if n_dep.dim() == 4 else n_dep
             for k, nw in cand.items():
-                agree[k].append(float((nw * n_dep).sum(-1).abs()[inner].median()))
+                agree[k].append(float((nw * nd).sum(-1).abs()[inner].median()))
             out[i] = [dep, cand, msk]
             scales.append(s)
             print(f"prior view {i} {name} scale {s:.3f} sfm pts {int(ok.sum())} valid {float(msk.float().mean()):.2f}", flush=True)
@@ -78,7 +92,7 @@ sub("    def train(self):\n", '''    def build_priors(self):
             out[i][1] = out[i][1][frame]
         del model
         torch.cuda.empty_cache()
-        self.prior_check = {"normal_frame": frame, "normal_depth_agree": a, "scale_median": float(np.median(scales))}
+        self.prior_check = {"prior": "precomputed:" + pdir if pdir else "moge-2-vitl-normal", "normal_frame": frame, "normal_depth_agree": a, "scale_median": float(np.median(scales))}
         return out
 
     def train(self):

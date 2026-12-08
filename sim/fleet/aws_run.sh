@@ -35,5 +35,6 @@ fetch)
   cp -R $T/experiments/fleet/$ID/. experiments/fleet/$ID/
   cp $T/art/$ID/* "$A/evidence/$ID/"; mkdir -p "$A/evidence/$ID/logs"; cp $T/*.log "$A/evidence/$ID/logs/"
   mv experiments/fleet/$ID/logs/* "$A/evidence/$ID/logs/" 2>/dev/null; rmdir experiments/fleet/$ID/logs 2>/dev/null  # Kit logs stay out of git
-  python3 sim/fleet/score_fleet.py experiments/fleet/$ID --scenario sim/fleet/scenarios/$SCEN.json ;;
+  python3 sim/fleet/score_fleet.py experiments/fleet/$ID --scenario sim/fleet/scenarios/$SCEN.json
+  bash sim/fleet/sheets_on_mini.sh $ID ;;
 esac

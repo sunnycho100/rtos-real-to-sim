@@ -1,0 +1,31 @@
+{
+ "observed": {
+  "center_err_median_m": 0.4090424323368732,
+  "scale_error": 0.4017027346908506,
+  "sim3_scale": 0.5982972653091494,
+  "rot_err_median_deg": 5.779651073837667,
+  "center_err_rmse_m": 0.44229660763877304,
+  "peak_vram_gb": 24.69530153274536
+ },
+ "prediction_error": {
+  "center_err_median_m": 0.2590424323368732,
+  "scale_error": 0.3217027346908506,
+  "rot_err_median_deg": 3.779651073837667
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-04-mapanything-rig/evidence/trajectory.png",
+   "sha256": "511b4aa0d0ee0ce9836fa0ca9684cb5621208434027695f413e9a089c55fe2f8",
+   "what": "top-down: ETH3D rig poses (black) and MapAnything centres after Sim3 alignment (red); shape followed, frame-to-frame jitter and drift at the turn"
+  }
+ ],
+ "chtc_cluster": 9321317,
+ "gpu": "NVIDIA L40S",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Images only (no intrinsics), 119 frames of rig camera 0 over an 11.5 m path. Median centre error after Sim3 0.409 m (predicted 0.15, high 0.40); scale error 0.40 (predicted 0.08, high 0.20): MapAnything's metric distances came out 1.67 times too long; rotation 5.8 degrees, inside its range. Neither hand-off condition holds, so no hand-off: COLMAP stays the pose source and MapAnything is not a scale source on this input. Ran in manip's rtos_openpi_v1.sif image with a fresh torch 2.9.1 cu128 venv (rnd_gs.sif was rebuilding); peak 24.7 GB on an L40S. Plausible causes, not tested: the rig frames are 0.4 MP grayscale, and without intrinsics the model must also guess the focal length, which couples directly into metric scale. Next round: the same frames with the rig's known intrinsics given to MapAnything (a phone capture has them from EXIF or a one-time calibration).",
+ "handoff": null
+}

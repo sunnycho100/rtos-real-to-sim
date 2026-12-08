@@ -94,12 +94,24 @@ def _markers(stage, stations):
         UsdGeom.Xformable(c).AddTranslateOp().Set(Gf.Vec3d(x, y, 0.01))
 
 
-def _camera(stage, eye, target):
-    cam = UsdGeom.Camera.Define(stage, "/World/fleet_cam")
+def _camera(stage, eye, target, path="/World/fleet_cam", up=(0, 0, 1)):
+    cam = UsdGeom.Camera.Define(stage, path)
     cam.CreateFocalLengthAttr(18.0)
-    view = Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye), Gf.Vec3d(*target), Gf.Vec3d(0, 0, 1))
+    view = Gf.Matrix4d().SetLookAt(Gf.Vec3d(*eye), Gf.Vec3d(*target), Gf.Vec3d(*up))
     UsdGeom.Xformable(cam).AddTransformOp().Set(view.GetInverse())
-    return "/World/fleet_cam"
+    return path
+
+
+def _overhead(scen, robots):
+    """Eye straight above the work area (stations and starts), high enough to see all of it: the judge's second view,
+    where one robot cannot hide behind another (lead ruling 2026-12-08 on card 12's occlusion)."""
+    pts = [s[:2] for s in scen["stations"].values()] + [(r["x"], r["y"]) for r in robots]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    # 18 mm lens on the default 20.955 mm aperture at 16:9: tan of half the view is 0.582 across, 0.327 up and down;
+    # the image's up is +y. 2 m margin so a robot walking past an outer station stays in frame
+    sx, sy = max(xs) - min(xs) + 4.0, max(ys) - min(ys) + 4.0
+    return (cx, cy, max(6.0, sx / (2 * 0.582), sy / (2 * 0.327))), (cx, cy, 0.0)
 
 
 def _no_sleep(stage, robots):
@@ -144,6 +156,10 @@ def run_isaac(scen, robots, fleet, seed):
     rp = rep.create.render_product(_camera(stage, cam["eye"], cam["target"]), (W, H))
     rgb = rep.AnnotatorRegistry.get_annotator("rgb")
     rgb.attach([rp])
+    eye, target = _overhead(scen, robots)
+    rp_top = rep.create.render_product(_camera(stage, eye, target, "/World/fleet_cam_top", up=(0, 1, 0)), (W, H))
+    rgb_top = rep.AnnotatorRegistry.get_annotator("rgb")
+    rgb_top.attach([rp_top])
     cmds = [np.zeros(3, np.float32) for _ in bots]
     state = {"tick": 0, "ready": False, "failed": None}
     rows = []
@@ -176,13 +192,17 @@ def run_isaac(scen, robots, fleet, seed):
         app.update()
     print(f"[isaac_backend] sleep off on {_no_sleep(stage, robots)} articulation roots for {len(robots)} robots", flush=True)
     omni.timeline.get_timeline_interface().play()
-    frames, limit = [], scen["time_limit_s"]
+    frames, frames_top, frame_t, limit = [], [], [], scen["time_limit_s"]
     while app.is_running():
         app.update()
         t = state["tick"] * PHYS_DT
         img = rgb.get_data()
         if state["ready"] and img is not None and getattr(img, "size", 0):
             frames.append(Image.fromarray(np.asarray(img)[:, :, :3]))
+            frame_t.append(round(t, 3))
+            top = rgb_top.get_data()
+            if top is not None and getattr(top, "size", 0):
+                frames_top.append(Image.fromarray(np.asarray(top)[:, :, :3]))
         if state["failed"]:
             print("[isaac_backend] policy step failed:", state["failed"], flush=True)
             break
@@ -197,9 +217,9 @@ def run_isaac(scen, robots, fleet, seed):
     omni.timeline.get_timeline_interface().stop()
     SimulationManager.deregister_callback(cb)
     want = t / RENDER_DT
-    assert rows and len(frames) >= 0.8 * want, \
-        f"trajectory {len(rows)} rows, frames {len(frames)} of about {want:.0f}: {state['failed']}"
-    return rows, frames
+    assert rows and len(frames) >= 0.8 * want and len(frames_top) >= 0.8 * want, \
+        f"trajectory {len(rows)} rows, frames {len(frames)} and overhead {len(frames_top)} of about {want:.0f}: {state['failed']}"
+    return rows, frames, frames_top, frame_t
 
 
 def close():

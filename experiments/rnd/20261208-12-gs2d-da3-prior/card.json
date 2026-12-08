@@ -1,0 +1,72 @@
+{
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-03-gs2d-moge-prior",
+ "milestone": "D3 (second prior)",
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex"
+  ],
+  "definition": "Geometry: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5). Appearance: scores() from the sealed compare_eval.py on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "PRIOR_MODEL=da3 bash d3_docker.sh run 20261208-12-gs2d-da3-prior <card 03 flags> (or condor_submit job.sub ... PRIOR_MODEL=da3)",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "budget": {
+  "gpu_minutes": 20,
+  "where": "aws g6e.2xlarge (shared L40S) or chtc, whichever frees first; 100-step smoke first"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "utils3d": "MIT",
+  "depth_anything_3_code": "Apache-2.0",
+  "DA3METRIC-LARGE_weights": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "id": "20261208-12-gs2d-da3-prior",
+ "hypothesis": "A second monocular prior, Depth Anything 3 Metric-Large (Apache), also removes the 2DGS floaters and lifts geometry over the no-prior baseline, but somewhat less than MoGe-2, because its normal target has to come from finite differences of its own depth instead of a learned normal head, so the prior choice rests on two measured options.",
+ "change": "Card 03's run with the prior source swapped: DA3 Metric-Large depth (precomputed per image in its own venv, resized to the training resolution, scaled per view to the SfM points like MoGe-2) and normals from that depth; same weights 0.2 and 0.1.",
+ "baseline": {
+  "card": "20261208-03-gs2d-moge-prior",
+  "f1_5cm": 0.368694,
+  "psnr": 21.996796,
+  "lpips_alex": 0.281763,
+  "noprior_card": "20261208-02-gs2d-reset-off",
+  "noprior_f1_5cm": 0.119158
+ },
+ "predicted": {
+  "value": 0.33,
+  "low": 0.2,
+  "high": 0.45,
+  "psnr": {
+   "value": 21.8,
+   "low": 20.5,
+   "high": 22.8
+  },
+  "delta_f1_5cm_vs_card03": {
+   "value": -0.04,
+   "low": -0.15,
+   "high": 0.05
+  },
+  "behaviour": "Held-out depth maps show no near-camera floaters, like card 03, with slightly blockier normals on the walls."
+ },
+ "decision_rule": "Prefer DA3 over MoGe-2 as the prior only if its f1_5cm beats card 03's by at least 0.03 with PSNR no more than 0.5 dB lower; otherwise keep MoGe-2. Either way the comparison goes into docs/research/alternatives.md.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss",
+ "alternatives": "MoGe-2 (card 03) is the head-to-head row; no prior (card 02) the floor."
+}

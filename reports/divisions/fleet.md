@@ -2,6 +2,48 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-14-deliveries-2-auction-arc-chtc
+
+Tried: the allocation head-to-head for two robots. Same job, team (H1 + Go2), seeds, arc turns and CHTC image as card 12, but tasks are assigned by a sequential single-item auction at t=0 (each round, the task and robot with the earliest straight-line finish time) instead of nearest-first. Two cameras, as in the overhead rerun of card 12.
+
+Predicted: throughput 300 tasks per hour (220 to 380), success rate 0.9; keep the auction only if it beats card 12 by 5% or more.
+
+Observed: 10 of 10 succeeded, but throughput was 285.5 tasks per hour (142.7 per robot) against nearest-first's 345.4 on the same seeds. Mean finish was 75.7 s, later than nearest-first. The auction gives the faster Go2 more trips but ignores the queue at the single dock, so the robots wait there longer. They also pass closer: 5 near misses, closest approach 0.822 m, no collision; nearest-first had neither. The blind video judge agreed on 10 of 10, judging contact from the overhead view. The throughput prediction held; the auction lost the head-to-head.
+
+Evidence: an angled and an overhead contact sheet per seed in `experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/`, both videos per seed under `$RTOS_ARTIFACTS/evidence/20261208-14-deliveries-2-auction-arc-chtc/`, judge answers in `judge.json`.
+
+Decision: drop the auction. Nearest-first stays the fleet's allocation rule. The scout's no-GPU model also caps any plan's gain over nearest-first near 12% for two robots.
+
+Needs from others: none.
+
+## 20261208-18-deliveries-2-arcturn-overhead-chtc
+
+Tried: card 12 rerun exactly (H1 + Go2, nearest-first, arc turns, seeds 0 to 9, CHTC Isaac Sim 6.0.1), plus a second rendered camera straight overhead whose contact sheet the judge also sees. This is the lead's fix for card 12, where the judge could not rule out contact through the angled view.
+
+Predicted: success rate 1.0 (0.8 to 1.0), throughput 345 tasks per hour, judge agreement 10 of 10 (at least 9).
+
+Observed: 10 of 10 succeeded, throughput 345.4 tasks per hour (172.7 per robot), closest approach 1.041 m, 0 collisions, 0 falls, mean finish 62.5 s. Every number matches card 12, so the run is deterministic on these seeds. The blind video judge agreed on 10 of 10, judging contact from the overhead view. The prediction held. Arc turns are now the fleet's turn rule with video evidence.
+
+Evidence: an angled and an overhead contact sheet per seed in `experiments/fleet/20261208-18-deliveries-2-arcturn-overhead-chtc/evidence/`, both videos per seed under `$RTOS_ARTIFACTS/evidence/20261208-18-deliveries-2-arcturn-overhead-chtc/`, judge answers in `judge.json`.
+
+Decision: keep.
+
+Needs from others: none.
+
+## 20261208-17-coohoi-pair-flat-aws
+
+Tried: F4's flat-floor baseline. CooHOI's published two-humanoid box carry (the `TwoAgent.pth` checkpoint, no retraining) through the coohoi_lab port, now on Isaac Sim 6.1 with Isaac Lab v3.0.0 on the AWS L40S (the Isaac Lab in the CHTC image is a beta without the launcher the port needs). 20 seeds, one episode each, with a video and contact sheet per seed, scored by the sealed `sim/fleet/score_coohoi.py` with CooHOI's own rule (box within 0.2 m of the target).
+
+Predicted: success rate 0.85 (0.65 to 1.0), mean box-to-target distance 0.1 m. Baseline: the Brev port's 0.88 over 32 episodes on Isaac Sim 6.2.
+
+Observed: 17 of 20 succeeded (success rate 0.85), mean box-to-target 0.0959 m, mean lift 1.035 m, 1 early termination. The prediction held, and the port lost nothing moving to Isaac Sim 6.1. All three failures are near misses: the box ended just past the threshold, tilted with one end still held. The blind video judge agreed on 18 of 20 and caught all three of those. It disagreed on seed 7 (inside the threshold, but one humanoid lifts its end again after setting it down) and seed 12 (box on target, but a humanoid fell). CooHOI's rule ignores falls, so its success rate counts seed 12; fleet should report falls beside it.
+
+Evidence: one contact sheet per seed in `experiments/fleet/20261208-17-coohoi-pair-flat-aws/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-17-coohoi-pair-flat-aws/` (seeds 7 and 12 are the disagreements), judge answers in `judge.json`. The frame capture used here dropped frames to black on this box. The packer held the previous frame, so some sheets repeat a frame; counts per seed are in `result.json`. Later cards take frames from a replicator annotator, and the packer refuses a seed above 1% black.
+
+Decision: keep. Next is the same carry in the delivery_area twin, with a floor marker at the target that only the camera sees.
+
+Needs from others: recon, `twins/delivery_area/v0` and its longest straight free strip.
+
 ## 20261208-12-deliveries-2-arcturn-chtc
 
 Tried: the fix for card 08's Go2 lock, head to head with card 13 on the same seeds. Same job and team (H1 + Go2, nearest-first, CHTC Isaac Sim 6.0.1), but quadrupeds turn in an arc, keeping at least 0.3 m/s forward while turning, instead of pivoting in place.

@@ -1,0 +1,38 @@
+{
+ "protocol": "two blind Claude subagents; each saw only one contact sheet and five questions; neither saw metrics, predictions or the other's answer",
+ "judge_1": {
+  "sheet": "evidence/rollout_sheet.jpg (12 frames evenly spaced over 300, the harness default)",
+  "answers": {
+   "hands_and_object_visible": "yes",
+   "object_reaches_other_hand": "no: object at the left-side hand in every frame from 27 to 299",
+   "held_in_receiving_hand_at_end": "no",
+   "object_falls": "no",
+   "rendering_problem": "yes: frame 0 black, frames 27 to 299 nearly static"
+  },
+  "success_by_video": "no"
+ },
+ "judge_2": {
+  "sheet": "evidence/rollout_first_second.jpg (frames 1 to 27, cropped), chosen by rnd after seeing that the pass happens before frame 27",
+  "answers": {
+   "hands_and_object_visible": "yes",
+   "object_moves_between_hands": "yes: on the right hand frames 1 to 15, crosses at 18, on the left from 21",
+   "held_in_receiving_hand_at_end": "yes: in the left palm over the goal marker in frames 24 and 27",
+   "object_falls": "no",
+   "rendering_problem": "no"
+  },
+  "success_by_video": "yes"
+ },
+ "reading": "The two answers agree on what each sheet shows: the whole pass lasts under one second at the start (frames 1 to 21), so the evenly spaced sheet, whose second frame is 27, cannot show it.",
+ "judge_3_deciding": {
+  "sheet": "evidence/rollout_rule_sheet.jpg, built by harness/contact_sheet.py with success_step 19: frames 1, 11, 15, 19, 23, 44, 86, 129, 171, 214, 256, 299; the success step is the first video frame where the logged object-to-goal distance of rerun 20261208-09r2 is under 0.1 m (evidence/r2_play_dist.json), so no frame was picked by eye",
+  "answers": {
+   "hands_and_object_visible": "yes",
+   "object_moves_between_hands": "yes: at the right hand in frame 1, crossing by 11 to 19, at the left hand by 23",
+   "held_in_receiving_hand_at_end": "yes: in the left hand's cupped fingers over the target from 44 to 299",
+   "object_falls": "no",
+   "rendering_problem": "no"
+  },
+  "success_by_video": "yes"
+ },
+ "deciding": "judge_3 (division rule of main 9fb4acd: rule-built sheet); judges 1 and 2 kept for the record"
+}

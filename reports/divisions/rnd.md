@@ -2,6 +2,33 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-09-ippo-handover-closeup
+
+- Tried: card 08's IPPO handover (seed 42, 250 iterations) with the rollout filmed close up: one env, side camera next to both hands, on a CHTC L40.
+- Predicted: final object-to-goal distance 0.0203 m, 0.1 m at timestep 2000, a full pass visible in the video.
+- Observed: 0.0203 m and timestep 2000 again (third identical run); the video shows the right hand toss the object and the left hand catch and hold it over the goal marker, all in the first second.
+- Evidence: `experiments/rnd/20261208-09-ippo-handover-closeup/evidence/rollout_rule_sheet.jpg` (deciding sheet), `evidence/r2_play_dist.json`, `evidence/judge.json`, `evidence/rollout_first_second.jpg`; the video is in `$RTOS_ARTIFACTS/evidence/20261208-09-ippo-handover-closeup/`.
+- Keep or drop: keep, handed to fleet: IPPO in Isaac Lab as the trained-coordination scaffold. Deciding verdict: a third blind judge said yes on a sheet built by `harness/contact_sheet.py` from a rerun whose play step logged the goal distance per step, so the event frames come from the success predicate, not from viewing. Earlier verdicts kept: no on the evenly spaced sheet (the pass ends before its second frame), yes on a sheet picked after viewing.
+- Needs from others: RTOS, a harness change: contact sheets should add frames dense around the moment the success predicate first turns true, or short events are invisible to the judge.
+
+## 20261208-11-mapanything-intrinsics
+
+- Tried (round after D4): card 04's 119 rig frames again, now with ETH3D's pinhole intrinsics passed to MapAnything.
+- Predicted: median centre error 0.25 m (0.08 to 0.45), scale error 0.10 (0.02 to 0.30), rotation 3.0 degrees.
+- Observed: centre error 0.194 m and rotation 1.21 degrees, both inside their ranges and better than card 04; scale error 0.387, unchanged from card 04 and far outside its range (Sim3 scale 0.613). The reference is metric: its rig cameras sit a few centimetres apart (evidence file).
+- Evidence: `experiments/rnd/20261208-11-mapanything-intrinsics/evidence/trajectory.png` beside card 04's; `evidence/gt_scale_check.txt`.
+- Keep or drop: drop under the rule. What carries over: with intrinsics, MapAnything gives a good relative path to seed COLMAP, but not metric scale on this footage; scale has to come from a marker or a known object.
+- Needs from others: none.
+
+## 20261208-04-mapanything-rig
+
+- Tried (D4): MapAnything's Apache checkpoint on the ETH3D delivery_area rig video, images only, 119 frames of one rig camera, poses scored against ETH3D's after a Sim3 alignment.
+- Predicted: median centre error 0.15 m (0.05 to 0.40), scale error 0.08 (0.02 to 0.20), rotation 2.0 degrees.
+- Observed: median centre error 0.409 m, scale error 0.402 (its metres too long: Sim3 scale 0.598), rotation 5.78 degrees; peak 24.7 GB of GPU memory.
+- Evidence: `experiments/rnd/20261208-04-mapanything-rig/evidence/trajectory.png`: the path shape is right, with jitter of tens of centimetres per frame and drift at the turn.
+- Keep or drop: drop. No hand-off; COLMAP stays the pose source and MapAnything is no scale source on this input. Next round gives it the known intrinsics, which a phone capture has.
+- Needs from others: none.
+
 ## 20261208-03-gs2d-moge-prior
 
 - Tried (D3, step two): card 02's 2DGS run plus DN-Splatter-style prior losses from MoGe-2 (edge-aware log-L1 on metric depth scaled to the SfM points, weight 0.2; normal cosine, weight 0.1), same split, scorer and box.

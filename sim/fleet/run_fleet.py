@@ -7,8 +7,9 @@ contact sheet and a trajectory per trial. Score afterwards with the sealed score
 
 Backends: `isaac` steps the stock RL walking policies in Isaac Sim (inside the CHTC container, sim/fleet/chtc/);
 `kin` integrates the same velocity commands as points (Mac, for tests and for checking a scenario before GPU time;
-never reported as a robot result). Writes <dir>/raw/seed_NN.json, <dir>/evidence/seed_NN_sheet.jpg and, under
-$RTOS_ARTIFACTS/evidence/<id>/, seed_NN.mp4 and seed_NN_traj.csv.
+never reported as a robot result). Writes <dir>/raw/seed_NN.json (with the sim time of every video frame) and, under
+$RTOS_ARTIFACTS/evidence/<id>/, seed_NN.mp4 (and seed_NN_top.mp4 on Isaac) and seed_NN_traj.csv. Contact sheets are
+built after scoring by make_sheets.py with harness/contact_sheet.py (division rule), on the Mac mini.
 
 Controller (same for both backends, 50 Hz): each robot works through its tasks; a task is a list of station stops,
 each held for its dwell. A station holds one robot at a time: a robot leaves for its next stop only once it owns it,
@@ -234,7 +235,7 @@ class TopDown:
         pts = [s[:2] for s in scen["stations"].values()] + [(r["x"], r["y"]) for r in robots]
         lo, hi = np.min(pts, 0) - 1.5, np.max(pts, 0) + 1.5
         self.lo, self.scale = lo, size / max(hi - lo)
-        self.frames, self.every = [], int(round(1 / 25 / CTRL_DT)) or 1
+        self.frames, self.frame_t, self.every = [], [], int(round(1 / 25 / CTRL_DT)) or 1
         self.n = 0
 
     def px(self, x, y):
@@ -258,6 +259,7 @@ class TopDown:
             d.line([cx, cy, cx + rr * math.cos(p[2]), cy - rr * math.sin(p[2])], fill=(0, 0, 0), width=2)
         d.text((6, 6), f"t {t:5.1f} s", fill=(0, 0, 0))
         self.frames.append(im)
+        self.frame_t.append(round(t, 3))
 
 
 def write_video(frames, path, fps=25):
@@ -270,20 +272,6 @@ def write_video(frames, path, fps=25):
         p.stdin.write(f.convert("RGB").tobytes())
     p.stdin.close()
     assert p.wait() == 0, f"ffmpeg failed on {path}"
-
-
-def write_sheet(frames, path, n=12, cols=4, width=320):
-    """12 evenly spaced frames, last frame included, tiled 4 by 3, each labelled with its index."""
-    from PIL import Image, ImageDraw
-    idx = np.linspace(0, len(frames) - 1, n).round().astype(int)
-    tiles = [frames[i].convert("RGB").resize((width, int(width * frames[i].size[1] / frames[i].size[0]))) for i in idx]
-    w, h = tiles[0].size
-    sheet = Image.new("RGB", (cols * w, -(-n // cols) * h), (255, 255, 255))
-    for k, tile in enumerate(tiles):
-        ImageDraw.Draw(tile).text((4, h - 14), f"{k + 1}/{n}", fill=(255, 255, 0))
-        sheet.paste(tile, ((k % cols) * w, (k // cols) * h))
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    sheet.save(path, quality=85)
 
 
 def write_traj(rows, path):
@@ -303,10 +291,10 @@ def run_seed(out, scen, seed, backend, n_robots, allocation, frames_dir=None):
     if backend == "kin":
         cam = TopDown(scen, robots)
         rows = run_kin(scen, robots, fleet, cam)
-        frames = cam.frames
+        frames, frames_top, frame_t = cam.frames, None, cam.frame_t  # the kin video is already top-down
     else:
         from isaac_backend import run_isaac  # imports Isaac Sim; only inside the container
-        rows, frames = run_isaac(scen, robots, fleet, seed)
+        rows, frames, frames_top, frame_t = run_isaac(scen, robots, fleet, seed)
     vid_rel = f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}.mp4"
     traj_rel = f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}_traj.csv"
     sheet_rel = os.path.relpath(os.path.join(out, "evidence", f"{tag}_sheet.jpg"), ROOT)
@@ -314,11 +302,16 @@ def run_seed(out, scen, seed, backend, n_robots, allocation, frames_dir=None):
     base = os.path.join(art, rid) if art else os.path.join(ARTIFACTS, "evidence", rid)
     write_video(frames, os.path.join(base, f"{tag}.mp4"))
     write_traj(rows, os.path.join(base, f"{tag}_traj.csv"))
-    write_sheet(frames, os.path.join(out, "evidence", f"{tag}_sheet.jpg"))
+    top = {}
+    if frames_top:  # second view for the video judge: straight overhead, so no robot hides behind another
+        write_video(frames_top, os.path.join(base, f"{tag}_top.mp4"))
+        top = {"video_top": f"$RTOS_ARTIFACTS/evidence/{rid}/{tag}_top.mp4",
+               "sheet_top": os.path.relpath(os.path.join(out, "evidence", f"{tag}_top_sheet.jpg"), ROOT)}
     commit = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     raw = {"seed": seed, "backend": backend, "allocation": allocation, "commit": commit or os.environ.get("FLEET_COMMIT"),
            "env_sha256": os.environ.get("FLEET_ENV_SHA"), "robots": robots, "assign": fleet.events, "stalls": fleet.stalls, "steps": len(rows) // len(robots),
-           "sim_seconds": round(rows[-1][0], 2), "video": vid_rel, "sheet": sheet_rel, "traj": traj_rel}
+           "sim_seconds": round(rows[-1][0], 2), "video": vid_rel, "sheet": sheet_rel, "traj": traj_rel, **top,
+           "frame_t": frame_t}  # sim time of every video frame: make_sheets.py anchors the sheet on the success frame
     os.makedirs(os.path.join(out, "raw"), exist_ok=True)
     with open(os.path.join(out, "raw", f"{tag}.json"), "w") as f:
         json.dump(raw, f, indent=1)
@@ -366,6 +359,7 @@ def _selfcheck():
         for s in scen["seeds"]:
             raw = run_seed(out, scen, s, "kin", None, alloc)
             assert not raw["stalls"], raw["stalls"]  # points always follow their commands
+            assert len(raw["frame_t"]) > 100 and raw["frame_t"] == sorted(raw["frame_t"]), "one sim time per frame"
             raw["traj"] = os.path.join(d, "run", f"seed_{s:02d}_traj.csv")
             raw["video"] = os.path.join(d, "run", f"seed_{s:02d}.mp4")
             json.dump(raw, open(os.path.join(out, "raw", f"seed_{s:02d}.json"), "w"))

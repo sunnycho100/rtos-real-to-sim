@@ -1,0 +1,54 @@
+{
+ "id": "20261208-19-ippo-handover-repro",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-09-ippo-handover-closeup",
+ "hypothesis": "R&D's IPPO result on Isaac Lab's two-agent Shadow Hand handover is reproducible from fleet's own copy of the job: seed 42 reaches a 0.1 m object-to-goal distance near timestep 2000 and ends near 0.0203 m, because the run is deterministic in this image (R&D reproduced it three times to the last digit); this is fleet's acceptance of IPPO as the scaffold for a trained delivery policy.",
+ "change": "Who runs it: fleet's copy of sim/rnd/mappo (run_mappo.sh, job_mappo.sub with only the batch name changed, gpumem.py, summarize_speed.py) on CHTC, IPPO arm only, seed 42, 250 iterations, as in rnd card 09.",
+ "baseline": {
+  "card": "20261208-09-ippo-handover-closeup",
+  "ippo_final_dist_goal": 0.0203,
+  "ippo_steps_to_0p1": 2000
+ },
+ "alternatives": "MAPPO was run head to head by R&D (rnd card 07: 1 of 2 seeds crossed 0.1 m in budget, IPPO 2 of 2); not rerun here, this card only checks the hand-off.",
+ "metric": {
+  "name": "ippo_steps_to_0p1",
+  "also": [
+   "ippo_final_dist_goal",
+   "ippo_env_steps_per_s"
+  ],
+  "definition": "As rnd card 07 (summarize_speed.py): steps_to_0p1 = first timestep with the 3-point running mean of Info / dist_goal under 0.1 m; final_dist_goal = mean of the last 3 logged points.",
+  "script": "sim/fleet/ippo/summarize_speed.py",
+  "command": "condor_submit sim/fleet/ippo/job_mappo.sub ID=20261208-19-ippo-handover-repro IT=250 TO=240 SEEDS=42 ARMS=IPPO (from ~/rtos-fleet/ippo)",
+  "scene": "Isaac-Shadow-Hand-Over-Direct-v0, 2048 envs, ecm-sim-v4.sif (Isaac Sim 6.0.1, Isaac Lab v3.0.0-beta2), skrl 2.1.2",
+  "split": "training curve, seed 42",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 2000,
+  "low": 1800,
+  "high": 2400,
+  "ippo_final_dist_goal": {
+   "value": 0.0203,
+   "low": 0.015,
+   "high": 0.03
+  },
+  "behaviour": "The play video shows one hand passing the object into the other hand, which holds it near the goal."
+ },
+ "decision_rule": "keep (IPPO accepted as fleet's trained-coordination scaffold; next a scripted vs IPPO-trained card on the delivery job) if steps_to_0p1 is within 1800 to 2400 and final_dist_goal within 0.015 to 0.03; else drop and diff against R&D's run",
+ "budget": {
+  "gpu_minutes": 20,
+  "where": "chtc"
+ },
+ "license": {
+  "Isaac Lab": "BSD-3-Clause",
+  "skrl 2.1.2": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/fleet/ippo/summarize_speed.py": "621fd5ce01f270c1607b771d3be6e6979939d2c9df71f3c00064b21168f34281"
+ }
+}

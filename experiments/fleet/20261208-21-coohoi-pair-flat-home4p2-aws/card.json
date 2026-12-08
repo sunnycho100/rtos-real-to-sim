@@ -1,0 +1,71 @@
+{
+ "id": "20261208-21-coohoi-pair-flat-home4p2-aws",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": null,
+ "hypothesis": "Starting CooHOI's two humanoids 8.4 m apart instead of 10 m (the delivery_area twin's straight free strip is 8.85 m) leaves the flat-floor pair carry near F4a's 0.85, because the policy walks to the box from wherever it starts; this is the flat control for F4b, so the twin's effect can be read on its own.",
+ "change": "One variable against F4a: humanoid start x = -4.2 and +4.2 (play.py --home 4.2) instead of -5 and +5; same seeds, checkpoint, physics, effort. Evidence changes only: frames from a replicator annotator (no black frames), a camera-only red disc at the target, sheets by harness/contact_sheet.py anchored on the episode's end.",
+ "baseline": {
+  "card": "20261208-17-coohoi-pair-flat-aws",
+  "success_rate": 0.85,
+  "early_terminations": 1
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_coohoi.py",
+  "command": "bash sim/fleet/aws_coohoi.sh start 20261208-21-coohoi-pair-flat-home4p2-aws 0-19 --home 4.2; bash sim/fleet/aws_coohoi.sh fetch 20261208-21-coohoi-pair-flat-home4p2-aws",
+  "scene": "Isaac Lab ground plane, CooHOI's 2 x 0.5 x 0.5 m box, humanoids starting at x = -5 and +5",
+  "split": "seeds",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (frozen copy of the rnd install on the AWS L40S), CooHOI TwoAgent.pth at commit 3183d99, --effort unlimited, dt 1/120 x 4",
+  "also": [
+   "early_terminations (fell or kicked), reported beside success_rate",
+   "mean_box_to_target_m"
+  ]
+ },
+ "predicted": {
+  "value": 0.85,
+  "low": 0.65,
+  "high": 1.0,
+  "early_terminations": {
+   "value": 1,
+   "low": 0,
+   "high": 4
+  },
+  "behaviour": "Each sheet shows the pair walking a shorter way to the box, lifting it together and setting it down on or near the red disc."
+ },
+ "decision_rule": "keep as F4b's flat control if success_rate is at least 0.7 and the judge agrees on at least 18 of 20; else drop and report how the shorter start changes the carry before running the twin",
+ "budget": {
+  "gpu_minutes": 60,
+  "where": "aws"
+ },
+ "license": {
+  "CooHOI TwoAgent.pth (repository has no license file)": "NC-internal"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_coohoi.py": "98320d573c598f9af091b95613494f3d1ddfa1cde46ddfa0abe51feadeb4aa07"
+ }
+}

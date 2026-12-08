@@ -1,0 +1,31 @@
+# Fleet copy of rnd's MAPPO/IPPO job (sim/rnd/mappo, rnd card 20261208-09 hand-off), unchanged but for the batch name.
+# From ~/rtos-fleet/ippo on CHTC: condor_submit job_mappo.sub ID=<card id> IT=250 TO=240 SEEDS=42 ARMS=IPPO
+# Usage: condor_submit job_mappo.sub ID=<card id> IT=400 TO=300   (from ~/rtos-rnd on CHTC)
+# Rendering the play video needs RT cores and a CUDA 12.8+ driver (as manip's isaac.sub: no A100 or H100).
+batch_name = rtos_fleet_ippo_$(ID)
+universe = container
+container_image = osdf:///chtc/staging/s/$ENV(USER)/ecm-sim-v4.sif
+executable = run_mappo.sh
+arguments = "$(ID) $(IT) $(TO) '$(SEEDS)' '$(ARMS)'"
+transfer_input_files = summarize_speed.py, vulkan_user.sh, gpumem.py, patch_play.py
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = $(ID).tar.gz
+requirements = (HasCHTCStaging == true) && (Arch == "X86_64") && (TARGET.Machine =!= "mkhodakgpu4000.chtc.wisc.edu") && (TARGET.Machine =!= "mrudolphgpu4001.chtc.wisc.edu") && (TARGET.Machine =!= MachineAttrMachine1) && (TARGET.Machine =!= MachineAttrMachine2) && (TARGET.Machine =!= MachineAttrMachine3)
+require_gpus = (Capability >= 8.6) && (Capability < 9.0 || Capability >= 12.0) && (GlobalMemoryMb >= 23000) && (DriverVersion < 13.0)
+# known-bad Vulkan nodes excluded and exit 7 retried elsewhere (manip isaac.sub pattern)
+job_machine_attrs = Machine
+job_machine_attrs_history_length = 4
+max_retries = 3
+retry_until = (ExitCode =!= 7)
++WantGPULab = true
++is_resumable = true
++GPUJobLength = "short"
+request_gpus = 1
+request_cpus = 4
+request_memory = 32GB
+request_disk = 40GB
+log = out/$(ID).log
+output = out/$(ID).out
+error = out/$(ID).err
+queue

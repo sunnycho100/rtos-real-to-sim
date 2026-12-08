@@ -1,0 +1,5 @@
+ETH3D delivery_area rig_calibration_undistorted/images.txt: camera centres of the 4 rig cameras at each of 237 timestamps
+(computed on the Mac mini, 2026-12-08). Median distance between cameras at the same timestamp:
+(0, 1) 0.0599 m   (0, 2) 0.0159 m   (0, 3) 0.0620 m   (1, 2) 0.0621 m   (1, 3) 0.0162 m   (2, 3) 0.0600 m
+Constant rig baselines of a few centimetres: the ground-truth poses are metric, so the Sim3 scale of about 0.6 is
+MapAnything's, not a unit problem in the reference.

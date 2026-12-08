@@ -29,13 +29,18 @@ ap.add_argument("--origin", type=float, nargs=3, default=(0.0, 0.0, 0.0), metava
 ap.add_argument("--frames", help="folder for env 0's viewport frames (frame_00000.png ...); not --video, which Isaac Lab 3.0's launcher claims for MoviePy recording")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", help="write the episode rows as JSON here (sim/fleet/coohoi_pack.py reads it)")
+ap.add_argument("--home", type=float, help="pair: humanoids start at x = -HOME and +HOME (CooHOI: 5) for floors without 11 m")
 add_launcher_args(ap)
 args = ap.parse_args()
 if args.frames:
     # headless + enable_cameras loads isaaclab.python.headless.rendering.kit, which keeps a Kit viewport to capture
     args.enable_cameras = True
 
+import coohoi_env  # noqa: E402
 from coohoi_env import CoohoiEnv, make_cfg  # noqa: E402
+
+if args.home:  # read by _humanoid (spawn) and _reset_idx (every reset), as play_scene.py --home
+    coohoi_env.HOME_X.update(left=-args.home, right=args.home)
 from joint_map import coohoi_root  # noqa: E402
 from policy import CoohoiActor  # noqa: E402
 
@@ -53,15 +58,36 @@ def main():
         env = CoohoiEnv(cfg)
         pi = CoohoiActor.load(ckpt, env.device)
         obs, _ = env.reset()
+        # env 0's layout in world coordinates, so a scan's floor under the box start and the target can be checked
+        o = env.origin[0]
+        layout = {"box_start_xy": [round(v, 3) for v in (env.box.data.root_pos_w.torch[0, :2]).tolist()],
+                  "target_xy": [round(v, 3) for v in (env.tar_pos[0, :2] + o[:2]).tolist()],
+                  "humanoid_start_x_from_origin": [coohoi_env.HOME_X["left"], coohoi_env.HOME_X["right"]],
+                  "origin_xyz": [round(v, 3) for v in o.tolist()]}
         # quaternion-order check: after an identity-yaw reset the left thigh must sit on +y of the pelvis
         p = env.bodies(env.possible_agents[0])[0]
         dy = p[:, env.jmap.gym_bodies.index("left_thigh"), 1] - p[:, 0, 1]
         assert (dy > 0).all(), f"left thigh not on +y of the pelvis after reset ({dy.tolist()}): quaternion order?"
         if args.frames:
+            import omni.replicator.core as rep
             from isaaclab_physx.renderers.isaac_rtx_renderer_utils import ensure_isaac_rtx_render_update
             from isaaclab_physx.renderers.kit_viewport_utils import set_kit_renderer_camera_view
-            from omni.kit.viewport.utility import capture_viewport_to_file, get_active_viewport
+            from omni.kit.viewport.utility import get_active_viewport
+            from PIL import Image
+            from pxr import Gf, UsdGeom
             os.makedirs(args.frames, exist_ok=True)
+            # target marker for the video judge: a flat disc of CooHOI's 0.2 m success radius, render only (no collision)
+            stage = env.sim.stage
+            disc = UsdGeom.Cylinder.Define(stage, "/World/coohoi_target")
+            disc.CreateRadiusAttr(0.2), disc.CreateHeightAttr(0.005), disc.CreateAxisAttr("Z")
+            disc.CreateDisplayColorAttr([(0.95, 0.15, 0.1)])
+            tx, ty, _ = (env.tar_pos[0] + env.origin[0]).tolist()
+            UsdGeom.Xformable(disc).AddTranslateOp().Set(Gf.Vec3d(tx, ty, env.origin[0, 2].item() + 0.003))
+            # frames from a replicator annotator on the viewport camera, read after each step's render; the async
+            # capture_viewport_to_file wrote 5 to 19% black frames on the AWS box (card 20261208-17)
+            rgb = rep.AnnotatorRegistry.get_annotator("rgb")
+            rgb.attach([rep.create.render_product(get_active_viewport().camera_path, (1280, 720))])
+            empty = 0
         done, rows, frame = 0, [], 0
         print(f"[play] {args.mode}: {ckpt}, {args.num_envs} envs, dt {cfg.sim.dt:.5f} x {cfg.decimation}, effort {args.effort}")
         while done < args.episodes and env.sim.is_running():
@@ -78,20 +104,21 @@ def main():
                 x, y, _ = (env.box.data.root_pos_w.torch[0]).tolist()
                 set_kit_renderer_camera_view((x, y - CAM_BACK, CAM_UP), (x, y, LOOK_Z))  # follows the box
                 ensure_isaac_rtx_render_update(force=True)
-                capture_viewport_to_file(get_active_viewport(), os.path.join(args.frames, f"frame_{frame:05d}.png"))
-                frame += 1
+                img = rgb.get_data()
+                if img is None or not getattr(img, "size", 0):
+                    empty += 1
+                else:
+                    Image.fromarray(img[:, :, :3]).save(os.path.join(args.frames, f"frame_{frame:05d}.png"))
+                    frame += 1
         if args.frames:
-            import omni.kit.app
-
-            for _ in range(10):  # captures are written asynchronously; let the last ones land
-                omni.kit.app.get_app().update()
+            print(f"[play] {empty} steps without an image")
             print(f"[play] {frame} frames in {args.frames}; mp4: ffmpeg -framerate 30 -i {args.frames}/frame_%05d.png "
                   f"-c:v libx264 -pix_fmt yuv420p {args.frames}.mp4")
         if args.out:
             import json
             with open(args.out, "w") as f:
                 json.dump([{"success": bool(r[0]), "box_to_target_m": round(r[1], 4), "max_box_height_m": round(r[2], 4),
-                            "early_termination": bool(r[3])} for r in rows], f)
+                            "early_termination": bool(r[3]), **layout} for r in rows], f)
         if rows:
             n = len(rows)
             print(f"[play] {n} episodes: success rate {sum(r[0] for r in rows) / n:.2f}, mean final distance "

@@ -1,0 +1,148 @@
+{
+ "observed": {
+  "throughput_tasks_per_hour": 285.4905,
+  "success_rate": 1.0,
+  "throughput_per_robot": 142.7452,
+  "min_separation_m": 0.822,
+  "near_misses": 5,
+  "collisions": 0,
+  "falls": 0,
+  "idle_share": 0.2922,
+  "mean_end_s": 75.668
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": -14.5095
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "decision_reason": "the auction delivers 17% less per hour than nearest-first on the same seeds (285.5 vs 345.4, card 12 and its rerun 18), so nearest-first stays the fleet's allocation; the rule needed a 5% gain to keep the auction",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "b5d8f97e471a6a74fee633aada2094a2622dcfd0db94e8313ad417d83f2b511b",
+   "what": "angled contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "dc7b168c03ac9bb4f83ae25b59f55ce1431a67e0539f065ba2e98e5f79ac0c0f",
+   "what": "overhead contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "e490a7d0491a40715e61f6073a4c4d06a37808eddde2b350b2a8e0eb11207cf0",
+   "what": "angled contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "cd8bb121622f5257d1c5345d518f4010d9c42f828d29ea550946331cacddfa2b",
+   "what": "overhead contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "9322ba85810549b244cf6331191e1cc1e962d29798d58402625e286e1b3e239e",
+   "what": "angled contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "8701d73faf002147c3174afba1320d302fdeb1bccbc761b6381db64bf6259dbc",
+   "what": "overhead contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "0458c01c9db24f5d73a0acde526ae71e8a742d6fd1de022656fa65a82596eae9",
+   "what": "angled contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "ddb29fa0f5ab8f103479cc8c2b8ccc718b82ed9c847066e1b9e233ef1cb1609d",
+   "what": "overhead contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "7c806143f85b154d51408642f2cafbb80417c7539d7b914deb766b3becda5d5f",
+   "what": "angled contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "b9dd814dda0d23e3fe6fe974a65aaf3cfeff08e4ea8420d330bca3d121a597b1",
+   "what": "overhead contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "6fc35b7d7b6b09c3b3f0ef4b92f26ed2269cebfa21521aee9ce38fa3b6e4bbe3",
+   "what": "angled contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "aff56d6da069d5782bfbdb03520f4fb511d89932cd0a3b08d0a5e230c715a0ce",
+   "what": "overhead contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "abd383b91ccdfa3e3a239f20f2b5b4293a98894bafddcf063fb74a167fa830b2",
+   "what": "angled contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "f43a44f4af822da93535022a7663221cff695ee7fce105f79b724bf585a81f02",
+   "what": "overhead contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "2b5f495ff7a72b6ef2327c0a3848b6a57f393d4f245689c92cf4e823862de6a7",
+   "what": "angled contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "1304eee8a67d642f23f372df16a038bcbfa0d4b8e88b7facdb3afcce90ee27d3",
+   "what": "overhead contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "f5935aedfb2a2cf2baad1c50005113d54894634d74008724e25fc7c592a0e308",
+   "what": "angled contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "79ad9c7ebb6d6cc985b81e54efa672dc25dc9b92c24464f19460611a0ac52d14",
+   "what": "overhead contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "355d472f3aa50c849361a2eec9692fde011584c06e8237de9d261a7cc6c7ef3d",
+   "what": "angled contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "c6b9d6f53a54d02a0324c40f230e22b81a22f2c926870ff3485d00ae839ff20c",
+   "what": "overhead contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-deliveries-2-auction-arc-chtc/seed_00.mp4",
+   "sha256": "ab6288e8ce4e7987d89b949b887594417e1f6340350288d17ae9b0b089579216",
+   "what": "seed 0 video, angled camera"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-deliveries-2-auction-arc-chtc/seed_00_top.mp4",
+   "sha256": "69236d7e4f40e55971a9995db9061a2a2ba178a63bfeb328f2ef5a1a7e17a7c0",
+   "what": "seed 0 video, overhead camera"
+  },
+  {
+   "path": "experiments/fleet/20261208-14-deliveries-2-auction-arc-chtc/judge.json",
+   "sha256": "8fc0ddbd237020302a2409f895c9d65947ee8a9799b7b65bfc1709c129e5c3f0",
+   "what": "blind video judge answers (both sheets per seed)"
+  }
+ ],
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "note": "contact judged from the overhead view"
+ },
+ "notes": "Head to head with card 12 (and its exact rerun, card 18): same team, seeds, arc turns, image. The auction plans all six deliveries at t=0 from straight-line times and gives the faster Go2 more trips, but it ignores the queue at the one dock, so robots wait there longer: finish 75.7 s against 62.5 s. It also brings the robots closer (5 near misses within 0.3 m of contact, closest 0.822 m, against none and 1.041 m with nearest-first), with no collision. The scout's no-GPU model (docs/research/scout) puts the best possible plan at most about 12% above nearest-first with two robots, so the auction's loss is not something a better auction would turn into a large gain. Sheets follow the 8 even plus 4 end frames rule as run_fleet implemented it before the switch to harness/contact_sheet.py (the event is the last frame, where these trials stop). One single-camera seed of this card from before the overhead camera is archived on CHTC and not used. Cluster 9321311 was the single-camera submission, removed after one seed.",
+ "chtc_clusters": [
+  9321350
+ ],
+ "critic": null,
+ "handoff": null
+}

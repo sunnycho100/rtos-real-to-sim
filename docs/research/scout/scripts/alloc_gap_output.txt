@@ -1,0 +1,9 @@
+fitted effective speed: H1 0.430 m/s, Go2 0.325 m/s (runner nominal 0.6 and 0.8)
+card 07 measured per-task done [14.0, 32.6, 48.7, 65.0, 83.7, 99.8] model [16.5, 34.5, 49.9, 65.3, 83.4, 98.8]
+card 12 measured per-task done [14.4, 23.4, 32.1, 44.8, 54.6, 62.5] model [16.5, 21.7, 31.9, 44.3, 47.3, 63.4]
+N=1: nearest 98.8s (219/h)  auction 96.2s (225/h)  optimal 96.2s (225/h)  gap nearest 2.7%  auction 0.0%  [720 schedules]
+   nearest [[0, 1, 2, 3, 4, 5]]  auction [[2, 5, 1, 4, 0, 3]]  optimal [[0, 1, 2, 4, 5, 3]]
+N=2: nearest 63.4s (341/h)  auction 60.0s (360/h)  optimal 56.5s (382/h)  gap nearest 12.1%  auction 6.1%  [5040 schedules]
+   nearest [[0, 2, 4], [1, 3, 5]]  auction [[5, 4, 3], [2, 1, 0]]  optimal [[0, 1, 3], [4, 2, 5]]
+N=3: nearest 40.8s (529/h)  auction 40.5s (534/h)  optimal 39.7s (544/h)  gap nearest 2.8%  auction 1.9%  [20160 schedules]
+   nearest [[0, 3], [1, 5], [2, 4]]  auction [[5, 0], [2, 4], [1, 3]]  optimal [[1, 0], [2, 4], [3, 5]]
