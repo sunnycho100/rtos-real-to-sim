@@ -10,7 +10,8 @@ times top speed, 5 Hz. Task rules as run_fleet: six deliveries, each a 3 s load 
 the first robot within 0.35 m owns it until it leaves) then a 1 s drop at its drop-off; tasks are handed out in order
 (nearest-first, since every task starts at the dock). Episode ends when all six are delivered, or at 180 s.
 Reward (shared by the team): +1 per delivery, +0.3 per finished load, -0.5 per step while the two are closer than
-0.65 m (their radii, the scorer's contact), -0.002 per step; plus each agent's own progress toward its next stop.
+0.65 m (their radii, the scorer's contact), -0.002 per step; plus progress_w (default 0.1) times each agent's own
+progress toward its next stop in metres.
 """
 import math
 import os
@@ -35,8 +36,8 @@ class DeliveryEnv:
     possible_agents = ["h1_0", "go2_1"]
     agents = possible_agents
 
-    def __init__(self, num_envs=1024, device="cpu", jitter=0.15):
-        self.num_envs, self.device, self.jitter = num_envs, torch.device(device), jitter
+    def __init__(self, num_envs=1024, device="cpu", jitter=0.15, progress_w=0.1):
+        self.num_envs, self.device, self.jitter, self.progress_w = num_envs, torch.device(device), jitter, progress_w
         n, d = num_envs, self.device
         self.dock = torch.tensor(LAYOUT["dock"][:2], device=d)
         self.drops = torch.tensor([p[:2] for p in LAYOUT["drops"]], device=d)
@@ -152,7 +153,7 @@ class DeliveryEnv:
         progress = d0 - (tgt0 - self.pos).norm(dim=-1)  # toward the stop held at the start of the step
         terminated = self.done >= 6
         truncated = (self.t >= T_MAX - 1e-6) & ~terminated
-        rewards = {n: rew + 0.1 * progress[:, k].clamp(-1, 1) for k, n in enumerate(self.possible_agents)}
+        rewards = {n: rew + self.progress_w * progress[:, k].clamp(-1, 1) for k, n in enumerate(self.possible_agents)}
         extras = {"sep": sep, "done_tasks": self.done.clone(), "t": self.t.clone(), "terminated": terminated.clone()}
         ended = (terminated | truncated).nonzero().flatten()
         obs_before = None

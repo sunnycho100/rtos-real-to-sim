@@ -1,7 +1,7 @@
 """IPPO on the point-mass delivery env with card 20's skrl settings, and the export that puts a policy's rollouts in
 front of the sealed fleet scorer next to scripted nearest-first, on the sealed grid_deliveries seeds.
 
-  python sim/fleet/marl/train.py train OUT --timesteps 60000 --num-envs 2048 --seed 42 --device cuda [--entropy 0.01]
+  python sim/fleet/marl/train.py train OUT --timesteps 60000 --num-envs 2048 --seed 42 --device cuda [--entropy 0.01] [--progress 1.0]
   python sim/fleet/marl/train.py export CARD_DIR scripted|CHECKPOINT [--seeds 0-9]
 
 export writes, as run_fleet.py does: CARD_DIR/raw/seed_NN.json, and seed_NN.mp4 plus seed_NN_traj.csv under
@@ -38,7 +38,7 @@ def make_runner(env, seed, timesteps, out, entropy=None):
 
 def train(a):
     torch.manual_seed(a.seed)
-    env = DeliveryEnv(num_envs=a.num_envs, device=a.device)
+    env = DeliveryEnv(num_envs=a.num_envs, device=a.device, progress_w=a.progress)
     env.gen.manual_seed(a.seed)
     make_runner(env, a.seed, a.timesteps, os.path.abspath(a.out), a.entropy).run("train")
 
@@ -107,6 +107,7 @@ if __name__ == "__main__":
     t.add_argument("--seed", type=int, default=42)
     t.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     t.add_argument("--entropy", type=float, default=None, help="override agent.entropy_loss_scale (card 20: 0.0)")
+    t.add_argument("--progress", type=float, default=0.1, help="weight of the per-agent progress reward (cards 23-30: 0.1)")
     e = sub.add_parser("export")
     e.add_argument("card")
     e.add_argument("policy")

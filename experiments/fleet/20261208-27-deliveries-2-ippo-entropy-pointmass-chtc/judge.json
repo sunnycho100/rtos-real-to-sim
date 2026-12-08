@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": false,
+  "note": "Both robots are visible only in the first two frames (t 0.0 and 0.1 s) near dropB/dropC area and then vanish from view for the rest of the run; last frame shows no robots at all."
+ }
+]

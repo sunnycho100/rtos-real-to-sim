@@ -1,0 +1,80 @@
+{
+ "id": "20261208-28-coohoi-pair-strip-flat-aws",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-21-coohoi-pair-flat-home4p2-aws",
+ "hypothesis": "With box and target placed along a straight 1.2 m wide strip (the delivery_area v0.3 strip's shape and 4.96 degree heading) instead of CooHOI's layouts in every direction, the flat-floor pair carry stays near F4a's 0.85, because axial layouts are a subset of CooHOI's own random training layouts (angles near 0 or 180 degrees) and stay in distribution; this is F4b's flat control on identical seeds and layouts.",
+ "change": "Layout only, against card 21 (CooHOI's layout, humanoids at x = -4.2 and +4.2): play.py --strip 4.96 0.6 4.45 puts the box start 0.5 to 2 m and the target 1.5 to 4 m further along the strip axis, both at least 0.3 m inside the strip's sides and ends (strip.py, self-checked), the whole layout turned to the strip heading; humanoids at -4.1 and +4.1 along the axis (0.35 m inside the strip ends). Ground plane, same checkpoint, physics, effort and seeds as card 21. Each humanoid's max distance off the strip centreline is logged per episode.",
+ "baseline": {
+  "card": "20261208-21-coohoi-pair-flat-home4p2-aws",
+  "note": "CooHOI-layout flat control (still running when this card was locked)",
+  "f4a_card": "20261208-17-coohoi-pair-flat-aws",
+  "f4a_success_rate": 0.85
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_coohoi.py",
+  "command": "bash sim/fleet/aws_coohoi.sh start 20261208-28-coohoi-pair-strip-flat-aws 0-19 --home 4.1 --strip 4.96 0.6 4.45; bash sim/fleet/aws_coohoi.sh fetch 20261208-28-coohoi-pair-strip-flat-aws",
+  "scene": "Isaac Lab ground plane, CooHOI's 2 x 0.5 x 0.5 m box, strip-aligned layout (play.py --strip 4.96 0.6 4.45), humanoids at -4.1 and +4.1 along the strip axis",
+  "split": "seeds",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (frozen copy of the rnd install on the AWS L40S), CooHOI TwoAgent.pth at commit 3183d99, --effort unlimited, dt 1/120 x 4",
+  "also": [
+   "early_terminations (fell or kicked), reported beside success_rate",
+   "mean_box_to_target_m",
+   "each humanoid's max distance off the strip centreline per seed (raw episode.max_off_centreline_m)"
+  ]
+ },
+ "predicted": {
+  "value": 0.8,
+  "low": 0.55,
+  "high": 1.0,
+  "early_terminations": {
+   "value": 2,
+   "low": 0,
+   "high": 5
+  },
+  "seeds_with_a_humanoid_beyond_0p6_m_of_centreline": {
+   "value": 8,
+   "low": 2,
+   "high": 16
+  },
+  "basis": "no dev run of the strip layout; F4a's 0.85 on CooHOI layouts, and a carry along one line should be no harder, but the humanoids swing sideways to reach and lift the box ends",
+  "behaviour": "Both humanoids walk along the strip line to the box ends, lift it together and carry it along the line to the red disc."
+ },
+ "decision_rule": "keep as F4b's strip-aligned flat control if success_rate is at least 0.6 and the judge agrees on at least 18 of 20; report how many seeds had a humanoid beyond 0.6 m of the centreline (those would leave the twin strip); else drop and report what the axial layout changes",
+ "budget": {
+  "gpu_minutes": 120,
+  "where": "aws (shared L40S, ~/LOCK per seed)"
+ },
+ "license": {
+  "CooHOI TwoAgent.pth (repository has no license file)": "NC-internal"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_coohoi.py": "98320d573c598f9af091b95613494f3d1ddfa1cde46ddfa0abe51feadeb4aa07"
+ },
+ "alternatives": "Card 21 (CooHOI's own layout, same seeds) is the in-distribution reference; the v0.3 strip card that follows runs these same layouts and seeds in the twin."
+}

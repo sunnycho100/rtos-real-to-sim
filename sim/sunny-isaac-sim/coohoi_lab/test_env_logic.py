@@ -207,6 +207,29 @@ env.episode_length_buf[:] = env.max_episode_length - 1
 assert env.max_episode_length == 600 and env._get_dones()[1]["right"].all()
 print("pair env logic ok (BFS permutation, reset ranges, obs, PD targets, terminations)")
 
+# ---- strip-aligned pair layout (play.py --strip): every box, target and humanoid start inside the strip ----
+import coohoi_env as ce  # noqa: E402
+import strip as st  # noqa: E402
+yaw, hw, hl = math.radians(5.0), 0.6, 4.45
+ce.STRIP, home = (yaw, hw, hl), dict(ce.HOME_X)
+ce.HOME_X.update(left=-4.1, right=4.1)
+envs = CoohoiEnv(make_cfg("pair", 512, 1.0))
+envs._reset_idx(torch.arange(512))
+bs = envs.box_state()
+along = lambda xy: st.rotate(xy, -yaw)  # noqa: E731  world -> strip frame
+for name, xy in (("box", bs[:, :2]), ("target", envs.tar_pos[:, :2]), ("left", envs.bodies("left")[0][:, 0, :2]),
+                 ("right", envs.bodies("right")[0][:, 0, :2])):
+    f = along(xy)
+    assert (f[:, 1].abs() <= hw - st.MARGIN + 1e-5).all() and (f[:, 0].abs() <= hl - st.MARGIN + 1e-5).all(), name
+assert ((bs[:, :2].norm(dim=-1) >= 0.5 - 1e-3) & (bs[:, :2].norm(dim=-1) <= 2.0 + 1e-5)).all()
+td = (envs.tar_pos[:, :2] - bs[:, :2]).norm(dim=-1)
+assert ((td >= 1.5 - 1e-5) & (td <= 4.0 + 1e-5)).all()
+assert ((ob.calc_heading(bs[:, 3:7]) - yaw).abs() <= math.pi / 8 + 1e-5).all(), "box yaw turned with the strip"
+assert torch.allclose(along(envs.bodies("left")[0][:, 0, :2])[:, 0], torch.tensor(-4.1), atol=1e-4)
+ce.STRIP = None
+ce.HOME_X.clear(); ce.HOME_X.update(home)
+print("strip layout ok (box, target and starts inside the strip, CooHOI distances, turned to the strip heading)")
+
 # ---- single env ----
 env1 = CoohoiEnv(make_cfg("single", 32, 0.8, origin=(3.0, -2.0, 0.4)))
 env1._reset_idx(torch.arange(32))

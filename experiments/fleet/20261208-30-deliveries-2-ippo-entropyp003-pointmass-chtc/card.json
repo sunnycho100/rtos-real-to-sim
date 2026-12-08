@@ -1,0 +1,90 @@
+{
+ "id": "20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-27-deliveries-2-ippo-entropy-pointmass-chtc",
+ "hypothesis": "Between card 23 (no entropy bonus: action spread collapsed to 0.002, no deliveries) and card 27 (bonus 0.01: spread pinned at skrl's cap of 7.39, seed 42 no deliveries, seed 43 five of six), a bonus of 0.003 keeps the spread open without swamping the roughly 0.01-per-step task reward, so the locked seed 42 policy makes at least half the deliveries. Dose pair with card 29 (0.001).",
+ "change": "One setting against card 27: agent.entropy_loss_scale 0.003 instead of 0.01 (train.py --entropy 0.003); env, reward, timesteps (100000 x 2048 envs), training seeds 42, 43, 44 (one CHTC job each, in parallel), evaluation (seed 42 final checkpoint, deterministic actions, sealed seeds 0 to 9) and scorer as cards 23 and 27.",
+ "baseline": {
+  "card": "20261208-27-deliveries-2-ippo-entropy-pointmass-chtc",
+  "seed42_tasks_done_share": 0.0,
+  "seed43_tasks_done_share": 0.8333,
+  "seed44_tasks_done_share": 0.1667,
+  "no_bonus_card": "20261208-23-deliveries-2-ippo-pointmass-chtc",
+  "scripted_card": "20261208-22-deliveries-2-scripted-pointmass",
+  "scripted_throughput_tasks_per_hour": 513.0692
+ },
+ "alternatives": "The other dose (card 29), the bonus at 0.01 (card 27) and at 0 (card 23); scripted nearest-first on identical seeds (card 22). Training seeds 43 and 44 reported beside 42. Scout's ceiling says a trained policy can at best tie scripted within about 3%, so the aim is a trained policy that works at all.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "tasks_done_share",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/marl/submit.sh 20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc_s<S> 100000 2048 '<S>' '--entropy 0.003' for S in 42 43 44; on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc <seed 42 agent_100000.pt> --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (sim/fleet/marl/delivery_env.py: two holonomic discs, H1 radius 0.3 m at up to 0.6 m/s and Go2 radius 0.35 m at up to 0.8 m/s, 5 Hz velocity actions, run_fleet's task rules: dock holds one robot, 3 s load, 1 s drop, tasks handed out in order; torch, Isaac Lab DirectMARLEnv interface, no physics engine). Rows written at 50 Hz along the straight segments the discs move on; top-down video from run_fleet's TopDown; training on a CHTC GPU, evaluation on the Mac mini CPU"
+ },
+ "predicted": {
+  "value": 40,
+  "low": 0,
+  "high": 500,
+  "success_rate": {
+   "value": 0.1,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "tasks_done_share": {
+   "value": 0.3,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 3
+  },
+  "policy_std_at_end": {
+   "value": 2.0,
+   "low": 0.05,
+   "high": 7.39
+  },
+  "basis": "no dev run; interpolation between card 23's collapse and card 27's cap, wide because one training seed decides",
+  "behaviour": "The discs move between dock and drop-offs on most seeds, with wobble from the remaining action noise."
+ },
+ "decision_rule": "Keep entropy 0.003 for trained fleet cards if seed 42's tasks_done_share is at least 0.5 (if both doses pass, the one with the higher share); trained beats scripted only if faster on at least 7 of 10 seeds with no more collisions, else scripted stays. If neither dose reaches 0.5, the next card is reward density (a shaped progress term toward the current task's target), before walls.",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "chtc (three jobs in parallel)"
+ },
+ "license": {
+  "skrl": "MIT",
+  "ippo_cfg.yaml (Isaac Lab)": "BSD-3-Clause"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

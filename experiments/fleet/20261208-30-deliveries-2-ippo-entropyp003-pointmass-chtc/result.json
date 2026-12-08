@@ -1,0 +1,140 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 0.0,
+  "tasks_done_share": 0.0,
+  "min_separation_m": 0.543,
+  "collisions": 119,
+  "near_misses": 1096,
+  "idle_share": 0.1998,
+  "mean_end_s": 179.98
+ },
+ "prediction_error": {
+  "tasks_done_share": -0.3,
+  "throughput_tasks_per_hour": -40.0
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "tasks_done_share": 0.3333,
+   "success_rate": 0.0
+  },
+  "44": {
+   "tasks_done_share": 0.0,
+   "success_rate": 0.0
+  }
+ },
+ "training": {
+  "chtc_clusters_first": 9321513,
+  "pip_freeze_sha": "c60c620ba50e6a70",
+  "policy_std_h1_by_kstep": {
+   "42": [
+    [
+     1,
+     1.045
+    ],
+    [
+     51,
+     3.899
+    ],
+    [
+     100,
+     3.734
+    ]
+   ],
+   "43": [
+    [
+     1,
+     0.919
+    ],
+    [
+     51,
+     0.482
+    ],
+    [
+     100,
+     0.29
+    ]
+   ],
+   "44": [
+    [
+     1,
+     1.254
+    ],
+    [
+     51,
+     0.0563
+    ],
+    [
+     100,
+     0.0253
+    ]
+   ]
+  },
+  "episode_length_steps": 900
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": []
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "decision_reason": "seed 42 tasks_done_share 0.0 (rule: at least 0.5); neither dose passes",
+ "notes": "At 0.003 the seeds split: seed 42's spread blows up toward the cap (3.7), seed 43 holds near 0.3 and seed 44 collapses. The locked seed 42 policy drives both discs to the dock and parks them side by side (119 collision entries, closest 0.543 m); seed 43 makes a third of the deliveries, seed 44 none. No entropy dose tried (0, 0.001, 0.003, 0.01) gives a working policy on the locked seed: the bonus is a knife-edge on this sparse reward. Per the dose rule, the next card is reward density (card 31, progress weight 1.0 with no bonus), then walls. The env is batched torch with Isaac Lab's DirectMARLEnv interface through skrl's multi-agent wrapper, not a PhysX scene.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "fa97f315c527f768d8e1cee40841c4b02d6ae67d717f26ea15b67801cfdca9e2",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "a0083bcd9fcaf6e2f0c8e0e028a0fb37636b3c6b6e1273a0b7e634e860a5a65a",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "a4a0d27c59f0d921e7d3b887dd7d4b56612cb768bc17c998cca2dd92d556225a",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "f5a5b8b8d2e1f4036558acf32bfe819f44d3e57b7e77068380b8f96e3ae55144",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "b3d32428b253ce38e11ae40e59c32d38751bb02a6cccc4f07d1b951ca6bc1fad",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "eacd61ed0d207a571abdfa119a57d29c000e0da16ec576da49c3ed7af8b581f5",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "17e74d24f23f308518b35dc1c1b70113c1a5cf5e79eedb4530d4d0a566e32ae8",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "662162ecb982992ce923fd916fb536afe06edda9d51310b1a38623a3ccb8617d",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "1edf50b39ee6cdfbaad10bc22f6b629950170fc0d0824392b480551e171fdbb6",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "8d6ca493a5e441851f2343e230a8e8ab21c253ea16b230ae58aff025798dd21f",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}
