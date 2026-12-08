@@ -1,0 +1,27 @@
+#!/bin/sh
+# Lead only: squash-merge a division branch into main as one milestone commit, keeping the lock evidence.
+#   sh harness/squash_merge.sh BRANCH "Milestone subject" "Body"
+# Checks every card, run and report on the branch first (where card-before-metrics order is visible in git),
+# records the verified card ids in harness/locks.txt, then commits the squash. Push stays a separate step.
+set -e
+B=$1; SUBJ=$2; BODY=${3:-}
+T=$(mktemp -d)/wt; git worktree add -q --detach "$T" "$B"
+trap 'git worktree remove --force "$T"' EXIT
+ids=""
+for d in "$T"/experiments/*/2*/; do
+  id=$(basename "$d")
+  git cat-file -e "main:experiments/$(basename "$(dirname "$d")")/$id/card.json" 2>/dev/null && continue  # already on main
+  (cd "$T" && python3 harness/check.py card "$d" >/dev/null) || { echo "card fails on $B: $id"; exit 1; }
+  [ ! -f "$d/trials.jsonl" ] || (cd "$T" && python3 harness/check.py run "$d" >/dev/null) || { echo "run fails on $B: $id"; exit 1; }
+  ids="$ids $id"
+done
+for r in "$T"/reports/divisions/*.md; do (cd "$T" && python3 harness/check.py report "$r" >/dev/null) || { echo "report fails: $r"; exit 1; }; done
+(cd "$T" && python3 harness/scrub_private.py --check >/dev/null) || { echo "personal paths on $B"; exit 1; }
+git merge --squash -q "$B"
+if [ -n "$ids" ]; then
+  echo "# verified on $B at $(git rev-parse --short "$B") before its squash merge" >> harness/locks.txt
+  for i in $ids; do echo "$i" >> harness/locks.txt; done
+  git add harness/locks.txt
+fi
+git commit -q -m "$SUBJ" ${BODY:+-m "$BODY"}
+echo "merged $B as $(git rev-parse --short HEAD); locks:$ids"
