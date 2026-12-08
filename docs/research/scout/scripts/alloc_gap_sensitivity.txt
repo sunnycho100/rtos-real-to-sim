@@ -1,0 +1,7 @@
+sensitivity: gap vs optimal (%) nearest/auction, speeds scaled from the fit (vh 0.430, vg 0.325)
+H1 x1 Go2 x1: N=2 12.1/6.1 (opt 382/h)  N=3 2.8/1.9 (opt 544/h)
+H1 x0.8 Go2 x1: N=2 5.6/0.0 (opt 352/h)  N=3 0.0/6.6 (opt 489/h)
+H1 x1.2 Go2 x1: N=2 8.1/13.1 (opt 414/h)  N=3 10.7/1.2 (opt 599/h)
+H1 x1 Go2 x0.7: N=2 8.2/21.7 (opt 342/h)  N=3 18.8/7.5 (opt 500/h)
+H1 x1 Go2 x1.3: N=2 5.2/0.0 (opt 425/h)  N=3 0.7/6.8 (opt 570/h)
+H1 x1 Go2 x2.0: N=2 8.4/10.7 (opt 495/h)  N=3 6.1/13.3 (opt 604/h)
