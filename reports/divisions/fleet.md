@@ -2,6 +2,34 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-20-ippo-handover-repro-ruled
+
+Tried: card 19 rerun with R&D's updated job (the object-to-goal distance logged on every play step), and the contact sheet built by `harness/contact_sheet.py` anchored on the first frame under 0.1 m. Training, seed 42 and iterations as card 19.
+
+Predicted: 0.1 m reached at timestep 2000 (1800 to 2400), final distance 0.0203 m (0.015 to 0.03), and a blind judge yes on the rule-built sheet.
+
+Observed: 0.1 m at timestep 2000, final 0.0203 m. Card 19 and R&D's two runs gave the same numbers to the last digit. The object first comes within 0.1 m of the goal at video frame 19. On the sheet anchored there, the blind judge answered yes: the right hand passes the ball and the left hand holds it to the end. The prediction held.
+
+Evidence: `experiments/fleet/20261208-20-ippo-handover-repro-ruled/evidence/play_seed42_sheet.jpg`, the rollout video and per-step distance log under `$RTOS_ARTIFACTS/evidence/20261208-20-ippo-handover-repro-ruled/`, judge answer in `judge.json`.
+
+Decision: keep. IPPO in Isaac Lab is accepted as fleet's trained-coordination scaffold. Next is a scripted vs IPPO-trained comparison on the delivery job.
+
+Needs from others: none.
+
+## 20261208-19-ippo-handover-repro
+
+Tried: fleet's acceptance of R&D's IPPO hand-off. R&D's job, copied into `sim/fleet/ippo/`, trains IPPO on Isaac Lab's two-hand Shadow Hand handover, seed 42, on CHTC.
+
+Predicted: 0.1 m reached at timestep 2000 (1800 to 2400), final distance 0.0203 m (0.015 to 0.03).
+
+Observed: 0.1 m at timestep 2000, final 0.0203 m, matching R&D to the last digit. The blind video judge said no. My sheet anchored its four end frames on the rollout's last frame, but the pass is over in under a second and the rollout runs on after the catch, so the judge saw only the ball sitting in the receiving hand.
+
+Evidence: `experiments/fleet/20261208-19-ippo-handover-repro/evidence/play_seed42_sheet.jpg` and the rollout video under `$RTOS_ARTIFACTS/evidence/20261208-19-ippo-handover-repro/`.
+
+Decision: drop on the judge, numbers kept. Rerun as the next card with the sheet anchored on the success frame. Fleet now builds every sheet with `harness/contact_sheet.py`.
+
+Needs from others: none.
+
 ## 20261208-14-deliveries-2-auction-arc-chtc
 
 Tried: the allocation head-to-head for two robots. Same job, team (H1 + Go2), seeds, arc turns and CHTC image as card 12, but tasks are assigned by a sequential single-item auction at t=0 (each round, the task and robot with the earliest straight-line finish time) instead of nearest-first. Two cameras, as in the overhead rerun of card 12.
