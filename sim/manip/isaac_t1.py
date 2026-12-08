@@ -28,6 +28,7 @@ ap.add_argument("--yaw-grasp", action="store_true", help="turn the stock control
 ap.add_argument("--policy", default=None, help="host:port of an openpi policy server; it drives the arm instead of the stock controller")
 ap.add_argument("--policy-s", type=float, default=15.0, help="seconds of policy control per episode before the hold window")
 ap.add_argument("--prompt", default="pick up the red cube and place it on the green disc")
+ap.add_argument("--physics-hz", type=int, default=None, help="PhysX steps per second (default: the scene's own); control and video stay at 60 Hz updates")
 a = ap.parse_args()
 
 from isaacsim import SimulationApp  # noqa: E402
@@ -41,12 +42,14 @@ for ext in ("isaacsim.core.experimental.objects", "isaacsim.core.experimental.pr
 
 import numpy as np  # noqa: E402
 import omni.replicator.core as rep  # noqa: E402
+import omni.physx  # noqa: E402
 import omni.timeline  # noqa: E402
 from PIL import Image  # noqa: E402
 from pxr import Gf, UsdGeom, UsdShade  # noqa: E402
 import isaacsim.core.experimental.utils.stage as stage_utils  # noqa: E402
 from isaacsim.core.experimental.objects import Cube  # noqa: E402
 from isaacsim.core.experimental.prims import GeomPrim  # noqa: E402
+from isaacsim.core.simulation_manager import SimulationManager  # noqa: E402
 from isaacsim.robot.experimental.manipulators.examples.franka.pick_place import FrankaPickPlace  # noqa: E402
 
 sys.path.insert(0, a.predicates)
@@ -215,6 +218,26 @@ def main():
     ann_wr = rep.AnnotatorRegistry.get_annotator("rgb")
     ann_wr.attach(rp_wr)
 
+    print(f"scene physics dt {SimulationManager.get_physics_dt()}", flush=True)
+    if a.physics_hz:
+        SimulationManager.set_physics_dt(1 / a.physics_hz)
+        print(f"physics dt set to {SimulationManager.get_physics_dt()}", flush=True)
+    steps = []  # the dt of every PhysX step, as PhysX reports it: the step actually used, not the one asked for
+    step_sub = omni.physx.get_physx_interface().subscribe_physics_step_events(steps.append)  # noqa: F841 kept alive
+    # release logging: the update of the controller's first open command after a close (width-based if it never calls these)
+    rel = {"n_now": 0, "closed": False, "n": None, "src": None}
+    _close, _open = pp.robot.close_gripper, pp.robot.open_gripper
+
+    def close_g(*x, **k):
+        rel["closed"] = True
+        return _close(*x, **k)
+
+    def open_g(*x, **k):
+        if rel["closed"] and rel["n"] is None:
+            rel["n"], rel["src"] = rel["n_now"], "command"
+        return _open(*x, **k)
+    pp.robot.close_gripper, pp.robot.open_gripper = close_g, open_g
+
     omni.timeline.get_timeline_interface().play()
     for warm in range(600):  # RTX annotators return empty arrays until the renderer has produced frames
         app.update()
@@ -254,8 +277,11 @@ def main():
         limit = int(task["time_limit_s"] / dt)
         hold_n = int(task["success"]["hold_s"] / dt)
         finish = None
+        rel.update(closed=False, n=None, src=None)
+        lifted, wmin, at_open, trace, s0 = False, 1.0, None, [], len(steps)
         plan = collections.deque() if a.policy else None
         while n < limit:
+            rel["n_now"] = n
             if a.policy:
                 if finish is None and t >= a.policy_s:
                     finish, hold = t, []
@@ -291,6 +317,15 @@ def main():
             tip = hpos + quat_to_R(hq)[:, 2] * TCP
             width = float(dof[7] + dof[8])
             drops += bool(cvel[2] < -0.3 and width < 0.06 and cpos[2] > rest_z + 0.02 and finish is None)
+            if rel["n"] is None and finish is None:  # fallback: the fingers part by 2 mm after the cube was lifted
+                lifted |= bool(cpos[2] > rest_z + 0.02)
+                wmin = min(wmin, width) if lifted else wmin
+                if lifted and width > wmin + 0.002:
+                    rel["n"], rel["src"] = n, "width"
+            if rel["n"] is not None:
+                if at_open is None:
+                    at_open = (t, tip.copy(), cpos.copy())
+                trace.append([round(t, 4), *(round(float(v), 4) for v in cpos)])
             tick = {"t": t, "cube_pos": cpos, "cube_vel": cvel, "finger_width": width, "tip_pos": tip, "others_disp": []}
             if n % FPS_EVERY == 0:
                 fe, fw = frame(ann_ext), frame(ann_wr)
@@ -316,6 +351,14 @@ def main():
         preds = predicates.pick_place_cube(task, hold or [], ctx)
         contact_sheet.build(vid, sh, success_frame(all(preds.values()), [predicates.pick_place_cube(task, [k], ctx) for k in snaps]))
         final = (hold or [{"cube_pos": cpos}])[-1]["cube_pos"]
+        st = steps[s0:]
+        release = None if at_open is None else {
+            "src": rel["src"], "t": round(at_open[0], 4),
+            "tcp_at_open": [round(float(v), 4) for v in at_open[1]], "cube_at_open": [round(float(v), 4) for v in at_open[2]],
+            "cube_rest": [round(float(v), 4) for v in final],
+            "tcp_aim_err_m": round(float(np.linalg.norm(at_open[1][:2] - tgt_w)), 4),
+            "slide_m": round(float(np.linalg.norm(np.asarray(final)[:2] - at_open[1][:2])), 4),
+            "trace_t_x_y_z": trace}
         trials.append({"seed": seed, "success": all(preds.values()), "predicates": preds, "steps": n,
                        "sim_seconds": round(t, 3),
                        "video": f"$RTOS_ARTIFACTS/evidence/{run_id}/{name}.mp4", "video_sha256": sha(vid),
@@ -325,7 +368,8 @@ def main():
                        "target_in_table": [round(float(x), 4) for x in target_xy],
                        "final_xy_err_m": round(float(np.linalg.norm(np.asarray(final)[:2] - tgt_w)), 4),
                        "behaviour": {"drop_ticks": drops, "time_to_finish_s": finish, "penetration": None},
-                       "empty_camera_frames": empty, "black_frames": int(sum(f.max() < 10 for f in ext)), "updates": n, "wall_s": round(wall, 3), "updates_per_s": round(n / wall, 2)})
+                       "release": release,
+                       "physics_steps": len(st), "physics_dt_s": round(float(np.median(st)), 6) if st else None, "empty_camera_frames": empty, "black_frames": int(sum(f.max() < 10 for f in ext)), "updates": n, "wall_s": round(wall, 3), "updates_per_s": round(n / wall, 2)})
         json.dump(trials[-1], open(done_path + ".tmp", "w"))
         os.replace(done_path + ".tmp", done_path)
         print(f"seed {seed}: {'ok  ' if trials[-1]['success'] else 'FAIL'} err {trials[-1]['final_xy_err_m']} "
@@ -340,7 +384,8 @@ def main():
          "split": "report" if lo_s < 100 else "dev", "yaw_grasp": a.yaw_grasp, "policy": "openpi " + a.policy if a.policy else None, "n_trials": len(trials), "seeds": [x["seed"] for x in trials],
          "n_success": n_succ, "success_rate": n_succ / len(trials),
          "sim_updates_per_s": round(upd_total / wall_total, 2), "peak_vram_total_mib": max(vram, default=None),
-         "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None, "physics_dt_s": round(dt, 5),
+         "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None, "physics_dt_s": float(np.median([x["physics_dt_s"] for x in trials if x.get("physics_dt_s")] or [dt])),
+         "physics_steps_per_update": round(sum(x.get("physics_steps", 0) for x in trials) / upd_total, 3),
          "cameras": {"exterior": list(EXT_WH), "wrist": list(WRIST_WH)},
          # the first call includes the policy's JIT compile: reported apart, left out of mean and p95
          "policy_first_call_ms": round(latency[0], 1) if latency else None,
@@ -348,7 +393,12 @@ def main():
          "policy_latency_ms_p95": round(float(np.percentile(latency[1:], 95)), 1) if len(latency) > 1 else None,
          "policy_calls": len(latency), "peak_vram_by_process_mib": vram_by_process(a.run),
          "job_starts": sum(1 for _ in open(os.path.join(a.run, "attempts.log"))) if os.path.exists(os.path.join(a.run, "attempts.log")) else 1,
-         "median_final_xy_err_m": round(float(np.median([x["final_xy_err_m"] for x in trials])), 4)}
+         "median_final_xy_err_m": round(float(np.median([x["final_xy_err_m"] for x in trials])), 4),
+         "mean_final_xy_err_m": round(float(np.mean([x["final_xy_err_m"] for x in trials])), 4)}
+    r = [x["release"] for x in trials if x.get("release")]
+    m.update({"n_release_logged": len(r), "release_src": sorted({x["src"] for x in r}),
+              "mean_tcp_aim_err_m": round(float(np.mean([x["tcp_aim_err_m"] for x in r])), 4) if r else None,
+              "mean_release_slide_m": round(float(np.mean([x["slide_m"] for x in r])), 4) if r else None})
     json.dump(m, open(os.path.join(a.run, "metrics.json"), "w"), indent=1)
     print(f"{n_succ} of {len(trials)} succeeded, {m['sim_updates_per_s']} updates/s with 2 RTX cameras", flush=True)
 

@@ -141,3 +141,6 @@
 20261208-14-gs2d-mv-geo
 20261208-15-gs2d-mv-photo
 20261208-16-gs2d-mv-photo-opdetach
+# verified on claude/inspiring-hawking-c04b9a at 315db6e1 before its squash merge
+20261208-13-isaac-pi05-beside
+20261208-14-isaac-yawgrasp-120hz
