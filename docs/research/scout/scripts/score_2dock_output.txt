@@ -1,0 +1,8 @@
+clearance 1.2 | nearest      | 2 robots: end  89.5  241/h  min sep 1.16  unfinished 0
+clearance 1.2 | nearest      | 3 robots: end  56.1  385/h  min sep 1.16  unfinished 0
+clearance 1.2 | nearest_free | 2 robots: end  48.5  445/h  min sep 1.16  unfinished 0
+clearance 1.2 | nearest_free | 3 robots: end  56.1  385/h  min sep 1.16  unfinished 0
+clearance 1.5 | nearest      | 2 robots: end  92.2  234/h  min sep 1.47  unfinished 0
+clearance 1.5 | nearest      | 3 robots: end  56.2  384/h  min sep 1.47  unfinished 0
+clearance 1.5 | nearest_free | 2 robots: end  49.7  434/h  min sep 1.46  unfinished 0
+clearance 1.5 | nearest_free | 3 robots: end  56.2  384/h  min sep 1.47  unfinished 0

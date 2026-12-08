@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 2042 overhead (dog beside humanoid at the dock, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1554 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1953 overhead (dog and humanoid beside the dock, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1591 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1613 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1602 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1615 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1607 overhead (dog at dock, humanoid to its right, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1587 overhead (humanoid at dock, dog below it, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no",
+   "q4": "yes"
+  },
+  "success_by_video": true,
+  "note": "Closest pass frame 1607 overhead (dog at dock, humanoid to its right, visible gap, no contact); last frame both stopped on blue discs away from yellow."
+ }
+]

@@ -1,0 +1,87 @@
+{
+ "id": "20261208-14-gs2d-mv-geo",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-03-gs2d-moge-prior",
+ "milestone": "D3, after card 13: the geometry error is in the trained surface, so the next lever is a training loss",
+ "hypothesis": "Card 03's 2DGS surface is spread over centimetres to decimetres (card 13's tolerance sweep). PGSR's multi-view geometric consistency term ties each view's rendered surface to its neighbours' and tightens it, so accuracy and F1 at 5 cm rise at 7000 steps with appearance about unchanged; PGSR's own ablation on Tanks and Temples shows the geometric term alone (no photometric term) lifting F1 from 0.32 to 0.39.",
+ "change": "Card 03's run with one addition: the multi-view geometric consistency loss of PGSR (arXiv 2406.06521, Eqs. 7-10), weight 0.03 (the paper's lambda_4), from step 2000 (when 2DGS's normal loss starts; the paper gives no start step), one random neighbour per step from PGSR's neighbour rule (at most 8 views within 30 degrees and 0.01 to 1.5 m, sorted by angle). Phi is the forward-backward reprojection error in pixels through both rendered depths, weight exp(-phi) below 1 px, else 0. The photometric NCC term is not added (one variable).",
+ "baseline": {
+  "card": "20261208-03-gs2d-moge-prior",
+  "f1_5cm": 0.368694,
+  "f1_2cm": 0.194893,
+  "accuracy_5cm": 0.320908,
+  "completeness_5cm": 0.4332,
+  "psnr": 21.996796,
+  "lpips_alex": 0.281763,
+  "train_seconds": 608.0
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "accuracy_5cm",
+   "completeness_5cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex",
+   "train_seconds"
+  ],
+  "definition": "Same as card 03: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5); appearance from the sealed compare_eval.scores() on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "bash d3_docker.sh run 20261208-14-gs2d-mv-geo --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_geo_loss (AWS L40S under ~/LOCK, after card 10's arms); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50 so the term runs",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.4,
+  "low": 0.34,
+  "high": 0.46,
+  "accuracy_5cm": {
+   "value": 0.36,
+   "low": 0.31,
+   "high": 0.43
+  },
+  "psnr": {
+   "value": 21.8,
+   "low": 20.8,
+   "high": 22.6
+  },
+  "train_seconds": {
+   "value": 1000,
+   "low": 750,
+   "high": 1500
+  },
+  "behaviour": "Held-out depth maps as smooth as card 03's with sharper wall and floor edges; mv_check.json shows the share of valid pixels under 1 px rising over training."
+ },
+ "decision_rule": "Keep if f1_5cm beats card 03 by at least 0.02 with PSNR no more than 0.5 dB lower: then the photometric NCC term is the next card on top of it, and the loss goes to recon as a hand-off for its splat. Otherwise drop the geometric term, and the next card tests the photometric term alone (card 13 says the wrong surface is consistent across views, which a purely geometric term may not move).",
+ "alternatives": "Head to head with card 03 (same run without the term). The photometric NCC term (PGSR Eq. 11) and PGSR's unbiased plane depth are the other two pieces, left out to keep one variable; card 10 (30000 steps, no term) is the training-length lever run beside it.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_geo_loss",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "aws g6e.2xlarge (shared L40S) under ~/LOCK after card 10's arms, or chtc rnd_gs.sif; 100-step smoke first"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge_code_and_weights": "MIT",
+  "mv_geo_loss": "none"
+ },
+ "license_note": "mv_geo.py is rnd's own code written from the PGSR paper text (arXiv 2406.06521, paper under CC BY-NC-SA 4.0); the PGSR repository (zju3dv/PGSR, LICENSE.md: educational, research and non-profit use only) was not read or copied.",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

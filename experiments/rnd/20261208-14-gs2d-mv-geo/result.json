@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "f1_5cm": 0.354803,
+  "f1_2cm": 0.186392,
+  "accuracy_5cm": 0.30602,
+  "completeness_5cm": 0.422088,
+  "psnr": 21.186562538146973,
+  "lpips_alex": 0.28063616901636124,
+  "train_seconds": 841.0
+ },
+ "prediction_error": {
+  "f1_5cm": -0.04519700000000004,
+  "accuracy_5cm": -0.05397999999999997,
+  "psnr": -0.613437461853028,
+  "delta_f1_5cm_vs_card03": -0.013891000000000042
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-14-gs2d-mv-geo/evidence/mv_check.json",
+   "sha256": "d667a78087fc031a4ab69d70ae7aa86e12e090c8d929b284249a6e7400e7c7d1",
+   "what": "the term at work: share of valid pixels under 1 px forward-backward error 0.43 at step 2000, 0.78 to 0.99 after step 3500; median error 1.35 px down to 0.02 to 0.24 px"
+  },
+  {
+   "path": "experiments/rnd/20261208-14-gs2d-mv-geo/evidence/heldout_sheet.jpg",
+   "sha256": "032dba8063e730c2256961dc827b21288e1c488d5cb8a9fe22cc9ca008586211",
+   "what": "6 held-out views: geometry as smooth as card 03's; view 5 (the large door) renders washed out, the main PSNR loss"
+  },
+  {
+   "path": "experiments/rnd/20261208-14-gs2d-mv-geo/evidence/eval_mesh_points.txt",
+   "sha256": "4a0fbc8e00aca7562c5ffbd0a6af61dca54f0c5db06f6c2c7caaa9683c96573b",
+   "what": "ETH3D evaluator output for the TSDF mesh vertices"
+  },
+  {
+   "path": "experiments/rnd/20261208-03-gs2d-moge-prior/evidence/heldout_sheet.jpg",
+   "sha256": "2b984b22f6ec3d7024674bf73feae54c04cfabde48ba7269c18bef10c57df191",
+   "what": "card 03, the same run without the term"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-14-gs2d-mv-geo/20261208-14-gs2d-mv-geo.tar.gz",
+   "sha256": "915172b10753a470f3b18b6a2f63568239b9b66b717111f9984baa63827f2a66",
+   "what": "full run package (logs, stats, cfg, pip freeze)"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "The term worked as built and did not help. Rendered depths became consistent across neighbour views (median forward-backward error from 1.35 px at its first step to about 0.1 px), yet F1 at 5 cm fell to 0.355 from card 03's 0.369 (accuracy 0.306, completeness 0.422) and PSNR fell 0.81 dB to 21.19, under the predicted range, mostly from a washed-out large door in held-out view 5. This is the result card 13 pointed to: the 2DGS surface is already consistent across views and wrong, so a purely geometric agreement term has nothing to fix and costs appearance. Training took 841 s, inside the predicted range. Drop by the card's rule. Next by the same rule: PGSR's photometric NCC term alone (Eq. 11), which ties the surface to image evidence instead of to the other renders. The smoke run was rerun once because its log only wrote every 250 steps; the loss code did not change. Against the published delivery_area bars (protocols not matched): above the 2DGS reproduction bar, under the state-of-the-art bar."
+}

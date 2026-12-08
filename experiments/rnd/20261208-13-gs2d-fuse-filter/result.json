@@ -1,0 +1,45 @@
+{
+ "observed": {
+  "f1_5cm": 0.360808,
+  "gain_over_plain": -0.007886000000000004
+ },
+ "prediction_error": {
+  "f1_5cm_mv": -0.08990799999999999,
+  "f1_5cm_grazing": -0.019191999999999987,
+  "f1_5cm_plain_vs_card03": 0.0
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/eval_plain.txt",
+   "sha256": "ab5136cab39ac5e6ac32a90420c4f50685352d852edca5dfc800e71b1a2f274a",
+   "what": "control: plain fusion, identical to card 03 (F1 at 5 cm 0.368694)"
+  },
+  {
+   "path": "experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/eval_mv.txt",
+   "sha256": "37af967418746f5deec7fe1edf53f8d4a9b40b5c8245dc950107b2dbcda394e3",
+   "what": "multi-view consistency arm: keeps 52% of pixels, accuracy unchanged, completeness down"
+  },
+  {
+   "path": "experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/eval_grazing.txt",
+   "sha256": "1750002085df8d3c462ea2008487a8bebfab88f52d91d94cc5762c99db92c3a1",
+   "what": "grazing and edge arm: keeps 78% of pixels, accuracy up 0.006, completeness down 0.031"
+  },
+  {
+   "path": "experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/tolerance_sweep_plain.txt",
+   "sha256": "03d396b27f17bbebac83aff51f0bee12a0b0ff3c7bccdb59284c59e7cac1e470",
+   "what": "diagnostic after the card: card 03 mesh at tolerances 1, 2, 5, 10, 20, 50 cm; accuracy rises smoothly (0.10 to 0.87), no step"
+  },
+  {
+   "path": "experiments/rnd/20261208-13-gs2d-fuse-filter/evidence/tolerance_sweep_eth3d_sfm_points.txt",
+   "sha256": "24393749493d8bfda27e406e77c92943011e767b1b1fae4182b7d1996633652a",
+   "what": "alignment control: ETH3D's own sparse SfM points score accuracy 0.79 at 2 cm and 0.89 at 5 cm against the same scan, so frames and evaluator are aligned"
+  }
+ ],
+ "instance": "aws g6e.2xlarge CPU (container, no GPU, no lock)",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Plain fusion reproduced card 03 exactly, so the probe is valid. Both filters lower F1 at 5 cm: multi-view consistency 0.320 (kept 52% of depth pixels), grazing and edge 0.361 (kept 78%). The mechanism the card assumed is wrong: dropping the pixels neighbour views disagree with leaves accuracy where it was (0.314 against 0.321), so the inaccurate surface is consistent across views, not view noise or silhouette spill. Diagnostic run after the card (not a card metric): accuracy of card 03's mesh grows smoothly with tolerance, 0.17 at 2 cm, 0.32 at 5 cm, 0.48 at 10 cm, 0.66 at 20 cm, 0.87 at 50 cm, while ETH3D's own SfM points reach 0.79 at 2 cm against the same scan. So the error is not a frame offset; the trained 2DGS surface itself is spread over centimetres to decimetres. The fix belongs on the training side: longer training (card 10, queued) and a multi-view geometric consistency loss in the style of PGSR are the next candidates, not fusion filters. Drop by the card's rule (no filter beats plain by 0.02)."
+}

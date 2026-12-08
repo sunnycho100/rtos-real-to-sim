@@ -1,0 +1,73 @@
+{
+ "id": "20261208-24-deliveries-2dock-2-nearest-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-15-deliveries-3-nearest-arc-chtc",
+ "hypothesis": "With a second dock, plain nearest-first with two robots (H1, Go2) gets slower than at one dock (345.3729 per hour, card 18), because it hands a robot the task whose dock is nearest even while the other robot holds that dock: the robot waits or retreats home while the free dock sits idle.",
+ "change": "Scenario only: the sealed two-dock scenario (grid_deliveries plus dock2, three tasks per dock) with card 18's controller and runner unchanged (nearest, arc turns, two cameras). This is the plain-nearest arm for card 25.",
+ "baseline": {
+  "card": "20261208-18-deliveries-2-arcturn-overhead-chtc",
+  "scene": "grid_deliveries (one dock)",
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 345.3729
+ },
+ "alternatives": "Head to head with nearest_free on the same seeds in card 25.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "idle_share"
+  ],
+  "script": "sim/fleet/score_fleet.py",
+  "command": "SUBVARS='vturn=0.3' bash sim/fleet/chtc/submit.sh 20261208-24-deliveries-2dock-2-nearest-chtc grid_deliveries_2dock \"0-0 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9\" --robots 2 --allocation nearest; bash sim/fleet/chtc/fetch.sh 20261208-24-deliveries-2dock-2-nearest-chtc grid_deliveries_2dock",
+  "scene": "grid_deliveries_2dock",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "isaac (Isaac Sim 6.0.1 in ecm-sim-v4.sif, per-robot flat-terrain policy classes for the stock H1 and Go2, arc turns (vturn 0.3), two rendered cameras, CHTC GPU with RT cores, one seed per job)"
+ },
+ "predicted": {
+  "value": 256,
+  "low": 200,
+  "high": 320,
+  "success_rate": {
+   "value": 0.9,
+   "low": 0.6,
+   "high": 1.0
+  },
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 1
+  },
+  "behaviour": "A robot walks to the dock the other one holds and waits or backs off, while the other dock stays empty.",
+  "dev_evidence": "Kinematic dev evidence (Mac mini, run_fleet kin backend, seeds 0 to 9, all 10 of 10, no contact; points follow commands exactly): one dock, nearest 353.8 per hour with 2 robots and 355.1 with 3 (Isaac gave 345.3729 and 346.3943 on those seeds, about 0.975 of kinematic); two docks, nearest 262.7 with 2 robots and 406.6 with 3; two docks, nearest_free 350.2 with 2 and 406.6 with 3. Isaac predictions below are kinematic times 0.975. Scout's refit of the dock model had not landed when this card was locked."
+ },
+ "decision_rule": "keep as the plain-nearest arm for card 25 if success_rate is at least 0.7; report its throughput against card 18 either way",
+ "budget": {
+  "gpu_minutes": 100,
+  "where": "chtc"
+ },
+ "license": {
+  "new dependencies": "none"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries_2dock.json": "1cde9450bce415c0ff287dd621b38dbbff3a6b484c1ffbe45f9f3709e09324de"
+ }
+}

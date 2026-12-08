@@ -106,7 +106,7 @@ class Fleet:
             self.queue = [[k for k, t in enumerate(self.tasks) if t["robot"] == i] for i in range(n)]
         elif allocation == "auction":
             self.queue = auction(robots, self.tasks, self.st)
-        elif allocation == "nearest":
+        elif allocation in ("nearest", "nearest_free"):
             self.queue = [[] for _ in range(n)]
         else:
             raise ValueError(allocation)
@@ -144,8 +144,11 @@ class Fleet:
     def _next_task(self, i, pos, t):
         if self.queue[i]:
             k = self.queue[i].pop(0)
-        elif self.alloc == "nearest" and self.open:
-            k = min(sorted(self.open), key=lambda k: math.dist(pos[:2], self.st[self.tasks[k]["stops"][0]][:2]))
+        elif self.alloc in ("nearest", "nearest_free") and self.open:
+            pool = sorted(self.open)
+            if self.alloc == "nearest_free":  # skip tasks whose first stop another robot holds, unless every one is held
+                pool = [k for k in pool if self.owner.get(self.tasks[k]["stops"][0], i) == i] or pool
+            k = min(pool, key=lambda k: math.dist(pos[:2], self.st[self.tasks[k]["stops"][0]][:2]))
             self.open.discard(k)
         else:
             return
@@ -325,7 +328,7 @@ def main():
     ap.add_argument("--seeds", default=None, help="e.g. 0-19; default the scenario's seeds")
     ap.add_argument("--backend", default="kin", choices=["kin", "isaac"])
     ap.add_argument("--robots", type=int, default=None, help="use the first N robots of the scenario")
-    ap.add_argument("--allocation", default=None, choices=["fixed", "nearest", "auction"])
+    ap.add_argument("--allocation", default=None, choices=["fixed", "nearest", "nearest_free", "auction"])
     a = ap.parse_args()
     scen = json.load(open(a.scenario))
     seeds = seeds_arg(a.seeds) if a.seeds else scen["seeds"]
@@ -355,7 +358,7 @@ def _selfcheck():
     json.dump(scen, open(sp, "w"))
     import score_fleet
     out = os.path.join(d, "run")
-    for alloc in ("fixed", "nearest", "auction"):
+    for alloc in ("fixed", "nearest", "nearest_free", "auction"):
         for s in scen["seeds"]:
             raw = run_seed(out, scen, s, "kin", None, alloc)
             assert not raw["stalls"], raw["stalls"]  # points always follow their commands
@@ -366,6 +369,13 @@ def _selfcheck():
         m = score_fleet.score(out, sp)
         assert m["n_success"] == 2 and m["tasks_done_share"] == 1.0, (alloc, m)
         assert m["min_separation_m"] > 0.65, (alloc, m)  # the station queue keeps them apart
+    two = dict(scen, stations=dict(scen["stations"], pick2=[-2.0, 0.0, 1.0]),
+               tasks=[{"stops": ["pick", "d1"]}, {"stops": ["pick2", "d2"]}])
+    for alloc, want in (("nearest", 1), ("nearest_free", 0)):  # robot 1 holds pick2, the nearer pick for robot 0
+        f = Fleet(two, sample_robots(two, 0), alloc)
+        f.owner["pick2"] = 1
+        f._next_task(0, (-3.0, 0.0, 0.0), 0.0)
+        assert f.cur[0] == want, (alloc, f.cur)
     f = Fleet(scen, sample_robots(scen, 0), "fixed")  # a robot whose pose never changes while told to walk
     frozen = [(-3.0, 1.5, 0.0), (-3.0, -1.5, 0.0)]
     for k in range(250):

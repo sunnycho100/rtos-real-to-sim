@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 1027 top (dog and a humanoid a body-length apart, no contact); last frame 1796/1796: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 950 top (dog and a humanoid a body-length apart, no contact); last frame 1662/1662: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 983 top (dog and a humanoid a body-length apart, no contact); last frame 1719/1719: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 984 top (dog and a humanoid a body-length apart, no contact); last frame 1722/1722: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 1011 top (dog and a humanoid a body-length apart, no contact); last frame 1769/1769: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 989 top (dog and a humanoid a body-length apart, no contact); last frame 1730/1730: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 1010 top (dog and a humanoid a body-length apart, no contact); last frame 1767/1767: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 971 top (dog and a humanoid a body-length apart, no contact); last frame 1699/1699: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 974 top (dog and a humanoid a body-length apart, no contact); last frame 1704/1704: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "Closest pass is frame 975 top (dog and a humanoid a body-length apart, no contact); last frame 1706/1706: all three robots sit on blue discs away from yellow, but the dog lies sprawled on the ground."
+ }
+]

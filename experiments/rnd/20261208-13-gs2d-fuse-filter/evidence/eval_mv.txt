@@ -1,0 +1,9 @@
+Loading reconstruction: mv/mesh_points.ply
+Loading scan: /w/eth3d/delivery_area/dslr_scan_eval/scan1.ply
+Loading scan: /w/eth3d/delivery_area/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.164873 0.32603
+Accuracies: 0.175094 0.314367
+F1-scores: 0.16983 0.320092

@@ -1,7 +1,7 @@
 """IPPO on the point-mass delivery env with card 20's skrl settings, and the export that puts a policy's rollouts in
 front of the sealed fleet scorer next to scripted nearest-first, on the sealed grid_deliveries seeds.
 
-  python sim/fleet/marl/train.py train OUT --timesteps 60000 --num-envs 2048 --seed 42 --device cuda
+  python sim/fleet/marl/train.py train OUT --timesteps 60000 --num-envs 2048 --seed 42 --device cuda [--entropy 0.01]
   python sim/fleet/marl/train.py export CARD_DIR scripted|CHECKPOINT [--seeds 0-9]
 
 export writes, as run_fleet.py does: CARD_DIR/raw/seed_NN.json, and seed_NN.mp4 plus seed_NN_traj.csv under
@@ -25,12 +25,14 @@ from delivery_env import DT, DeliveryEnv, rollout, sample_starts, scripted  # no
 SCEN = os.path.join(os.path.dirname(HERE), "scenarios", "grid_deliveries.json")
 
 
-def make_runner(env, seed, timesteps, out):
+def make_runner(env, seed, timesteps, out, entropy=None):
     from skrl.envs.wrappers.torch import wrap_env
     from skrl.utils.runner.torch import Runner
     cfg = yaml.safe_load(open(os.path.join(HERE, "ippo_cfg.yaml")))
     cfg["seed"], cfg["trainer"]["timesteps"] = seed, timesteps
     cfg["agent"]["experiment"]["directory"] = out
+    if entropy is not None:  # the one setting card 27 changes from card 20's
+        cfg["agent"]["entropy_loss_scale"] = entropy
     return Runner(wrap_env(env, wrapper="isaaclab-multi-agent"), cfg)
 
 
@@ -38,7 +40,7 @@ def train(a):
     torch.manual_seed(a.seed)
     env = DeliveryEnv(num_envs=a.num_envs, device=a.device)
     env.gen.manual_seed(a.seed)
-    make_runner(env, a.seed, a.timesteps, os.path.abspath(a.out)).run("train")
+    make_runner(env, a.seed, a.timesteps, os.path.abspath(a.out), a.entropy).run("train")
 
 
 def trained_policy(ckpt, device="cpu"):
@@ -104,6 +106,7 @@ if __name__ == "__main__":
     t.add_argument("--num-envs", type=int, default=2048)
     t.add_argument("--seed", type=int, default=42)
     t.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    t.add_argument("--entropy", type=float, default=None, help="override agent.entropy_loss_scale (card 20: 0.0)")
     e = sub.add_parser("export")
     e.add_argument("card")
     e.add_argument("policy")

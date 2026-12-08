@@ -2,6 +2,62 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-23-deliveries-2-ippo-pointmass-chtc
+
+Tried: the trained arm of the first scripted vs trained comparison. IPPO with the accepted handover settings (Isaac Lab's two-agent skrl config, unchanged), 2048 envs, 100000 timesteps on a CHTC GPU, training seed 42 locked (43 and 44 trained beside it), evaluated with deterministic actions on the same env and sealed seeds as card 22, scored by the sealed scorer. The env is batched torch with Isaac Lab's DirectMARLEnv interface through skrl's multi-agent wrapper, not a PhysX scene: point masses need no physics engine.
+
+Predicted: 460 deliveries per hour (350 to 530), success 0.9 (0.6 to 1.0), closer passes than scripted.
+
+Observed: 0 of 10, no deliveries at all, 0 collisions, closest approach 1.448 m, idle share 0.7695. The other two training seeds also delivered nothing. In training the mean reward stays at the time cost from early on, every episode runs to the 180 s limit, and the policy's action spread collapses well before any delivery is found: with no entropy bonus and a sparse delivery reward, exploration stopped. On video the H1 walks off the south edge (the env has no walls) and the Go2 parks near the dock. The blind judge agreed on 10 of 10. The prediction failed: scripted nearest-first (card 22, 10 of 10) wins on every seed.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-23-deliveries-2-ippo-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-23-deliveries-2-ippo-pointmass-chtc/`, training curves and checkpoints in the CHTC output (`result.json`).
+
+Decision: drop. Scripted nearest-first stays. The handover settings do not carry over to a sparse delivery reward; the next trained card changes one thing, an entropy bonus.
+
+Needs from others: none.
+
+## 20261208-26-deliveries-2dock-3-nearestfree-chtc
+
+Tried: three robots on the sealed two-dock scenario with the dock-aware rule, head to head with card 25's two robots on the same seeds.
+
+Predicted: 396 deliveries per hour (330 to 460): with two docks a third robot helps, so the dock set the one-dock ceiling.
+
+Observed (pose log): 10 of 10 at 420.5 per hour, below two robots on the same rule (card 25), closest approach 1.073 m, no contact. With six tasks the third robot, an H1, takes deliveries the faster Go2 would have done and the last one finishes later. The hypothesis is falsified for this job size: a third robot adds nothing at two docks either. The blind judge read the Go2 as lying on the ground in every seed, so agreement is 0 of 10.
+
+Evidence: angled and overhead sheets per seed in `experiments/fleet/20261208-26-deliveries-2dock-3-nearestfree-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-26-deliveries-2dock-3-nearestfree-chtc/`.
+
+Decision: drop on judge, pose-log numbers kept (lead ruling on the earlier arc-turn card's precedent). Rerun as a new card after the Go2 posture check.
+
+Needs from others: none.
+
+## 20261208-25-deliveries-2dock-2-nearestfree-chtc
+
+Tried: occupancy-aware nearest-first (skip open tasks whose dock another robot holds) against plain nearest-first (card 24), two robots, sealed two-dock scenario, same seeds.
+
+Predicted: 341 deliveries per hour (290 to 390), from the kinematic dev run times the one-dock Isaac-to-kinematic ratio.
+
+Observed (pose log): 10 of 10 at 443.0 per hour, against plain nearest on the same seeds (card 24) and 345.4 at one dock: the dock-aware rule is the gain that a second dock unlocks. Closest approach 1.058 m, no contact, no stall. Above the prediction: the kinematic run hands out the same tasks in the same order but stalls where the last two deliveries cross, which the legged run clears in about 3 s. The blind judge read the Go2 as sprawled on the ground in every seed, so agreement is 0 of 10. The Go2 base rides low in every fleet Isaac card, both Isaac versions (heights in `result.json`); whether that is the stock policy's gait or a scene bug is being checked against Isaac Lab's own Go2 flat-velocity play.
+
+Evidence: angled and overhead sheets per seed in `experiments/fleet/20261208-25-deliveries-2dock-2-nearestfree-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-25-deliveries-2dock-2-nearestfree-chtc/`.
+
+Decision: drop on judge, pose-log numbers kept (lead ruling on the earlier arc-turn card's precedent). The dock-aware rule is in `run_fleet.py` as `nearest_free`; it is identical to plain nearest at one dock, so the one-dock cards stand. Rerun as a new card after the posture check.
+
+Needs from others: none.
+
+## 20261208-24-deliveries-2dock-2-nearest-chtc
+
+Tried: plain nearest-first with two robots on the sealed two-dock scenario (second dock as far west of the drop-offs as the first is east), card 18's controller and runner unchanged.
+
+Predicted: 256 deliveries per hour (200 to 320), slower than one dock.
+
+Observed: 10 of 10 at 259.0 per hour (mean end 83.41 s), below one dock: a robot is handed the task whose dock the other robot holds and waits or backs off while the free dock sits idle. Closest approach 1.073 m, no contact. The blind judge agreed on 10 of 10. The prediction held.
+
+Evidence: angled and overhead sheets per seed in `experiments/fleet/20261208-24-deliveries-2dock-2-nearest-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-24-deliveries-2dock-2-nearest-chtc/`, judge answers in `judge.json`.
+
+Decision: keep as the plain-nearest arm.
+
+Needs from others: none.
+
 ## 20261208-15-deliveries-3-nearest-arc-chtc
 
 Tried: F3 with three robots (H1, Go2, H1), nearest-first, arc turns, two-camera runner, seeds 0 to 9 on CHTC.

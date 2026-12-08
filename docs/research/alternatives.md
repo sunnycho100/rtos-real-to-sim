@@ -16,6 +16,9 @@ Columns: **ours** marks the current pick. **License** class per `license_audit_2
 | gsplat 2DGS median depth + TSDF, reset off, 7k steps | OK (Apache) | S | ours: F1 0.119 at 5 cm (floaters), card 02 | rnd D3 baseline |
 | same + MoGe-2 depth and normal prior losses | OK (MIT) | S | ours: F1 0.369 at 5 cm, PSNR 22.00, LPIPS 0.282, card 03 | handed to recon as a splat loss; full run card 10 |
 | same + DA3 Metric-Large depth prior | OK (Apache) | S | ours: F1 0.354 at 5 cm, PSNR 18.19 (holes in 2 of 6 held-out views), card 12 | dropped: MoGe-2 stays |
+| card 03 depth, filtered before fusion (multi-view consistency; grazing and edges) | OK | S | ours: F1 0.320 and 0.361 against plain 0.369, card 13; accuracy unchanged, the error is in the trained surface | dropped |
+| same + multi-view geometric consistency loss (PGSR Eqs. 7-10, own code from the paper) | OK | S | ours: F1 0.355, PSNR 21.19 against card 03's 0.369 and 22.00; depths agree across views but geometry does not improve, card 14 | dropped |
+| same + multi-view photometric NCC loss (PGSR Eq. 11, own code from the paper) | OK | S | PGSR ablation on TnT: removing it costs more F1 (0.52 to 0.39) than removing the geometric term (to 0.49) | next card |
 | GS2Mesh (stereo pairs rendered from the splat, stereo net, TSDF) | own code Apache, needs Inria 3DGS: NC | M | ECCV 2024 (numbers not re-read) | internal only |
 | Geometry-Grounded GS | NC (Inria) | M | T&T F1 0.60 vs PGSR 0.52, GOF 0.46, 2DGS 0.30 | internal upper bound, one run |
 | PGSR, plus monocular depth (ReVeal's PGSR-D) | NC | M | T&T F1 0.52; ReVeal: best real-to-sim agreement (no number on abstract) | internal only |

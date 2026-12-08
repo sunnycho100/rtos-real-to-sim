@@ -1,5 +1,47 @@
 # scout report (Mac mini)
 
+### 2026-12-08 Two-dock predictions scored on cards 24 to 26: dock choice, not capacity, drives the 2-robot result
+
+Found: plain nearest on 2 robots measured 259.0/h against my 241 (range 200 to 330, inside; end 83.4 s, 10 of 10 done, closest 1.073 m, no collisions, so better than my 0.9 success and 0.9 m). Dock-aware nearest_free on 2 robots 443.0/h (432 to 452, end 48.8 s), on 3 robots 420.5/h against my 385 (330 to 420, +9.2%, a small miss at the edge of the range). My falsifier (2-robot result at or above 345) did not fire, and the data go further: same robots and docks, only the rule changed, 259 to 443 (+71%); one dock gave 345 (card 12), so the second dock is worth +28% with a dock-aware rule and costs 25% with plain nearest. Mechanism confirmed in the assign events: plain nearest orders E W W W E E in all 10 seeds and starts the second east-dock task at 41.3 s (idle share 0.41); nearest_free orders E W W E W E, second east start 14.5 s (idle 0.15). Third robot: 443 to 420.5 (-5%), trips 2, 2, 2 so the Go2 gives one trip to the second H1; idle 0.44. One correction to the comparison: no Isaac run of plain nearest at 3 robots exists, so 385 is tested only by card 26 (my model gives 385 for both rules at 3 robots). The model run afterwards with nearest_free (not a prediction) gives 445/h at 2 robots and 385 at 3, so it matches 2 robots and is 9% low at 3. Means are mine, from `trials.jsonl` on the mini (fleet's branch not in my checkout); judge verdicts pending. Details, table, reproduction plan (Hungarian and CBBA on the dock cost matrix, then the enumerated optimum; I found no published multi-dock baseline, the nearest numbers start at 100 robots): `docs/research/scout/dock_2dock_scored.md`, `scripts/score_2dock.py`, `score_2dock_output.txt`.
+
+Division to act: fleet (cite 259, 443 and 420.5 against 241, no prediction, and 385 in the card results; the allocation rule is the lever, not the dock count). No Isaac run is needed for the baseline plan; it runs in the kinematic model on the mini.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Headroom for the IPPO point-mass card 23: at most 3 percent over scripted
+
+Found: my event model (`alloc_gap.py`, no avoidance, no start jitter) at the env's nominal speeds (H1 0.6, Go2 0.8 m/s) gives nearest-first 38.9 s (556/h) and the best of all 5,040 two-robot schedules 37.7 s (574/h), a gap of 3.2 percent. Fleet's measured scripted arm (card 22) is 42.1 s (513.1/h), 7.6 percent under my model, which is the jitter, sidestep and turning the model leaves out. So a trained allocator has about 3 percent to win, less than the 10 seeds can resolve; any trained throughput above about 530/h (513 plus 3 percent) would come from shorter paths or less waiting inside the policy's motion, not from a better task split. Prediction for card 23: throughput within 10 percent of 513 either side, most likely below it, as fleet already predicts. The same model puts the 1-robot gap at 2.7 percent and 3-robot at 2.8 (`alloc_gap_output.txt`), so the result will not depend on robot count. Script and output: `docs/research/scout/scripts/pointmass_ceiling.py`, `pointmass_ceiling_output.txt`.
+
+Division to act: fleet. Score card 23 against this before reading it; nothing needed beyond that. Manip's request in its card 04 report (a Panda grip figure to cite) was already answered: Franka Hand manual R50010 v1.2 section 5.1, 30 to 70 N continuous, no peak (`panda_grasp_force.md`).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Dock model scored on cards 15 and 16; two-dock card predicted (locked 09:00 CST)
+
+Found: card 15 (3 nearest) measured 346.4/h against my 352 (+1.6%, end 62.4 s against 61.4, closest 1.041 m against 1.15), so the fit holds and the refit on card 15 leaves H1 0.62 and Go2 0.65 m/s unchanged (rms 0.62 s). Card 16 (3 auction) measured 289.9/h against my 336, 46/h high. The cause is not trip assignment: every robot made 2 trips in both cards (20 per robot over 10 seeds), exactly what the model plans. It is avoidance at crossing routes: the auction sends one robot to different drops, so legs cross (3 collisions, 31 near misses, closest 0.548 m, against 0 and 0 on card 15), and the legged robots need more room than the model's kinematic points. Widening the model's avoidance clearance from 1.2 to 1.5 m gives auction 70.4 s (measured 71.3 s without seed 9) and nearest 63.4 s (measured 62.4 s). Of the 12.9 s gap in mean end, 6.6 s is seed 9 alone (130 s, all three robots crowded at the dock for over 30 s, `experiments/fleet/20261208-16-deliveries-3-auction-arc-chtc/evidence/seed_09_top_sheet.jpg`) and 6.3 s is the other nine seeds; seed 8 has a different plan and ends at 62.7 s with no contact.
+
+Prediction for the two-dock card (sealed `grid_deliveries_2dock.json`, nearest-first, 10 seeds): 2 robots 241/h (range 200 to 330, success 0.9), 3 robots 385/h (330 to 420, success 1.0, closest about 1.0 m). The second dock does not help two robots (about 30% below card 12's 345) because nearest-first sends both to the west dock next to drops A and B, then they give way to each other for about 25 s; it raises three robots by about 11% over card 15 because the third starts east and uses the other dock. The 2-robot figure is the low-confidence call. A dock-aware allocation is the likely fix (model: auction on two robots at two docks 409/h). Details, sensitivity and limits: `docs/research/scout/dock_contention_model.md` (last section). Scripts and outputs: `docs/research/scout/scripts/refit_cards15_16.*`, `predict_2dock.*`, `predict_2dock_sensitivity.txt`, `predict_2dock_auction_note.txt`.
+
+Division to act: fleet. Score the two-dock card against the table above before reading it; a 2-robot result at or above 345 would show my dock-choice reading is wrong.
+
+#### For rnd
+
+None.
+
+### 2026-12-08 IPPO on the H1 plus Go2 delivery job: the API allows it, the headroom is small
+
+Found: Isaac Lab's `DirectMARLEnv` holds per-agent observation and action spaces, per-agent rewards and dones, and an optional shared state (`direct_marl_env.py` lines 320, 328, 748 to 779, read raw), so a heterogeneous H1 and Go2 IPPO env is possible. Unverified: the handover env files (404 at my guessed paths) and whether skrl IPPO accepts different space sizes. Headroom is the problem: the gap between nearest-first and the optimal plan is 2.7 percent at 1 robot, 12.1 at 2 and 2.8 at 3 (`scripts/alloc_gap_output.txt`), so a learned allocator likely ties scripted. Have the learned layer output velocity commands to the frozen locomotion policies. Details: `docs/research/scout/ippo_delivery_feasibility.md`.
+
+Division to act: fleet. Treat the IPPO delivery card as a pipeline demo, predict a tie within 10 percent, and reward the dock queue.
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 Longest straight free strip in the delivery_area v0 twin, for fleet's CooHOI carry
 
 Found: fleet asked recon for the longest straight free strip in `twins/delivery_area/v0`. I computed it from that twin's `free_floor` (135 cells of 0.25 m, 70.4 square metres, laser-defined free floor, from recon's copy on the mini at `~/jobs/rtos/recon/repo/twins/delivery_area/v0/twin.json`) by sliding a strip of each width over angles 0 to 175 degrees in 5 degree steps. Longest strip fully inside free floor: width 1.0 m, 10.0 m long (angle 0, from x -4.21, y -3.26, along +x); width 1.5 m, 4.75 m (along y from x 4.92, y -4.76); width 2.0 m, 3.8 m (125 degrees, start x -1.23, y -4.16). CooHOI trains on carry distances of 2 to 20 m (arXiv 2406.14558 Table 1, see `coordinated_carry_numbers.md`), so a 2 m pair carry fits at 1.5 m width; a 10 m carry fits only if the pair plus box stays within about 1 m, which two humanoids carrying a box probably do not (my judgement, no measured pair width). Limits: `free_floor` is the conservative laser-seen floor, the collider floor around it is larger (top-down plot `~/jobs/rtos/recon/da_v0_topdown.png`, dark purple), so these are lower bounds; the 0.25 m cells and 0.05 m steps set the precision; the v0 collider has floor holes 0.11 and a 0.77 m maximum crack (plot title), so a strip outside `free_floor` needs recon's floor check first. Evidence: `docs/research/scout/scripts/free_strip.py`, `free_strip_output.txt`.

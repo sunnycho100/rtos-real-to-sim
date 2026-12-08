@@ -1,0 +1,4 @@
+nearest-first 38.9 s (556/h) [[0, 2, 4], [1, 3, 5]]
+optimal       37.7 s (574/h) [[2, 1, 0], [3, 4, 5]]  [5040 schedules]
+scripted point-mass measured (card 22): 42.1 s mean end, 513.1/h
+dock-bound floor: 6 loads x 3 s = 18 s plus first walk to dock

@@ -1,10 +1,10 @@
-# From ~/rtos-fleet/marl on CHTC: condor_submit train.sub ID=<card id> TS=100000 NE=2048 TO=2400 SEEDS="42 43 44"
+# From ~/rtos-fleet/marl on CHTC: condor_submit train.sub ID=<card id> TS=100000 NE=2048 TO=2400 SEEDS="42 43 44" [EXTRA="--entropy 0.01"]
 # Plain CUDA training, no Isaac Sim rendering: any recent GPU will do.
 batch_name = rtos_fleet_marl_$(ID)
 universe = container
 container_image = osdf:///chtc/staging/s/$ENV(USER)/ecm-sim-v4.sif
 executable = train_job.sh
-arguments = "$(ID) $(TS) $(NE) $(TO) '$(SEEDS)'"
+arguments = "$(ID) $(TS) $(NE) $(TO) '$(SEEDS)' '$(EXTRA)'"
 transfer_input_files = marl_code_$(ID).tgz, gpumem.py
 should_transfer_files = YES
 when_to_transfer_output = ON_EXIT
