@@ -41,6 +41,16 @@ fusefilter)  # card 13: CPU only (no GPU, no lock): filter saved depth maps, fus
       tail -1 \$a/eval.txt; done
     python fuse_filter.py score /w/ff $ID > score.log 2>&1; tail -4 score.log; echo FF_DONE" > ff_$ID.log 2>&1
   tail -6 ff_$ID.log ;;
+splatlaser)  # splat-to-laser offset of finished runs (recon's metric), GPU renders under ~/LOCK: splatlaser ID [ID...]
+  shift; cp splat_laser.py recon_colab/ 2>/dev/null || { mkdir -p recon_colab && cp splat_laser.py recon_colab/; }
+  until mkdir ~/LOCK 2>/dev/null; do sleep 30; done; echo "rnd splatlaser $(date)" > ~/LOCK/owner
+  for ID in "$@"; do
+    docker run --rm --device nvidia.com/gpu=all -v ~/rnd/work_$ID:/w/run $RDATA -v ~/rnd/recon_colab:/w/rc:ro -w /w/run rnd_gs:sm89 bash -c "
+      export PATH=/opt/gs/bin:/usr/local/bin:\$PATH PYTHONPATH=/w/run/pylib; python /w/rc/splat_laser.py test && \
+      python /w/rc/splat_laser.py /w/run/ex /w/run/$ID/ckpts/ckpt_6999.pt /w/run/gs_da /w/run/eth3d/delivery_area/dslr_scan_eval /w/rc /w/run/$ID/splat_laser.json" > splatlaser_$ID.log 2>&1
+    tail -16 splatlaser_$ID.log
+  done
+  rm -f ~/LOCK/owner; rmdir ~/LOCK ;;
 run)
   ID=$2; shift 2
   mkdir -p work_$ID && cp run.sh patch_trainer.py mv_geo.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/

@@ -2,6 +2,48 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc
+
+Tried: the higher dose of the entropy dose pair, a bonus of 0.003 (between card 27's 0.01 and none), three training seeds in parallel on CHTC, seed 42 locked.
+
+Predicted: a third of the deliveries made (0 to all of them), success 0.1.
+
+Observed: the locked seed 42 policy makes no deliveries (0 of 10): both discs drive to the dock and park side by side, closest approach 0.543 m. The training seeds split: seed 42's action spread blows up toward the cap, one seed holds, one collapses; the seed that holds makes a third of the deliveries. The blind judge agreed on 10 of 10. The prediction failed.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc/`, curves in `result.json`.
+
+Decision: drop. Neither dose passes, so the next card is reward density, then walls.
+
+Needs from others: none.
+
+## 20261208-29-deliveries-2-ippo-entropyp001-pointmass-chtc
+
+Tried: the lower dose, an entropy bonus of 0.001, same setup.
+
+Predicted: half the deliveries made, success 0.2.
+
+Observed: the locked seed 42 policy makes no deliveries (0 of 10): the action spread collapses as with no bonus, and both discs park by about half a minute without visiting a drop-off. The other two seeds make a sixth to a fifth of the deliveries. The blind judge agreed on 10 of 10. The prediction failed: across no bonus and 0.001, 0.003 and 0.01, the bonus is a knife-edge on this sparse reward.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-29-deliveries-2-ippo-entropyp001-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-29-deliveries-2-ippo-entropyp001-pointmass-chtc/`, curves in `result.json`.
+
+Decision: drop. Next: a dense progress reward toward each agent's next stop, with no bonus (`20261208-31-*`).
+
+Needs from others: none.
+
+## 20261208-27-deliveries-2-ippo-entropy-pointmass-chtc
+
+Tried: card 23 with one change, an entropy bonus of 0.01 on the IPPO loss. Same env, reward, budget, training seeds, evaluation and scorer.
+
+Predicted: 250 deliveries per hour (0 to 500), success 0.5, at least half the deliveries made.
+
+Observed: the locked seed 42 policy makes no deliveries on any sealed seed (0 of 10, tasks done share 0.0, 2 collisions): both discs walk off the map within the first half-minute. The bonus overshot: the action spread climbs to skrl's cap within the first quarter of training on every training seed, the mirror image of card 23's collapse. Training seed 43's mean action still learned most of the loop (most deliveries made, never all six inside 180 s). The blind judge agreed on 10 of 10. The prediction failed.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/`, curves and the other seeds in `result.json`.
+
+Decision: drop. The card named walls next; that yields to the measured mechanism (lead ruling): a dose card on the bonus comes first (`20261208-29-*` and `20261208-30-*`), then reward density, then walls.
+
+Needs from others: none.
+
 ## 20261208-23-deliveries-2-ippo-pointmass-chtc
 
 Tried: the trained arm of the first scripted vs trained comparison. IPPO with the accepted handover settings (Isaac Lab's two-agent skrl config, unchanged), 2048 envs, 100000 timesteps on a CHTC GPU, training seed 42 locked (43 and 44 trained beside it), evaluated with deterministic actions on the same env and sealed seeds as card 22, scored by the sealed scorer. The env is batched torch with Isaac Lab's DirectMARLEnv interface through skrl's multi-agent wrapper, not a PhysX scene: point masses need no physics engine.

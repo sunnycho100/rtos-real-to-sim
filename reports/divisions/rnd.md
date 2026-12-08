@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-16-gs2d-mv-photo-opdetach
+
+- Tried (D3): card 15's photometric term fed a render whose opacities are detached, so it can move and turn surfels but not thin them (card 15's holes came from opacity).
+- Predicted: `f1_5cm` 0.55 (0.45 to 0.62), coverage 0.995, PSNR 21.6 (21.0 to 22.3).
+- Observed: `f1_5cm` 0.583308 and `f1_2cm` 0.396534, coverage 1.0, PSNR 21.70968023935954 (inside the guard): card 15's geometry with no holes. Splat-to-laser offset with recon's laser code: `0.523` of opaque pixels within 5 cm of the laser, against `0.087` for recon's cap-3M 3DGRUT splat and `0.290` for card 03.
+- Evidence: `experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/heldout_sheet.jpg`, `evidence/splat_laser_16-gs2d-mv-photo-opdetach.json` beside the card 03 and card 15 files, `evidence/eval_mesh_points.txt`.
+- Keep or drop: keep, handed to recon: the photometric term with detached opacity for its splat, scored by `splat_within_5cm_laser`. Next: the same term at 30000 steps after card 10.
+- Needs from others: recon, the hand-off in `result.json` (own code, written from the PGSR paper).
+
 ## 20261208-15-gs2d-mv-photo
 
 - Tried (D3, card 14's rule): card 03's run plus PGSR's multi-view photometric term alone (arXiv 2406.06521 Eq. 11, written from the paper): 7x7 grayscale patches of the real images compared across views through each pixel's rendered plane, gated by the geometric weight.

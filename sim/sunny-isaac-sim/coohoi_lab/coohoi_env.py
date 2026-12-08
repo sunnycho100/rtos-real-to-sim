@@ -31,8 +31,10 @@ from isaaclab.utils import configclass, replace
 
 import joint_map as jm
 import obs as ob
+import strip
 
 HOME_X = {"left": -5.0, "right": 5.0, "single": 0.0}  # humanoid start x around the layout centre (CooHOI: 10 m apart)
+STRIP = None  # pair: (yaw rad, half width m, half length m) of a straight floor strip; play.py --strip (strip.py)
 ROOT_H = 0.89  # CooHOI start_pose height of the pelvis
 FRICTION = RigidBodyMaterialBaseCfg(static_friction=1.0, dynamic_friction=1.0, restitution=0.0)  # CooHOI plane, MJCF geoms
 CONTACT = PhysxCollisionCfg(contact_offset=0.02, rest_offset=0.0)  # CooHOI sim.physx contact/rest offset, all shapes
@@ -293,5 +295,14 @@ class CoohoiEnv(DirectMARLEnv):
         tar = torch.stack([dist * torch.cos(theta) + box[:, 0], dist * torch.sin(theta) + box[:, 1],
                            (self.width if pair else self.height)[env_ids] / 2.0], -1)
         tar_rot = ob.yaw_quat(0.25 * math.pi * (torch.rand(k, device=d) - 0.5) if pair else rand(0.0, 2 * math.pi))
+        if pair and STRIP:  # strip-aligned layout (strip.py), the whole layout turned to the strip's heading
+            yaw, hw, hl = STRIP
+            bxy, txy = strip.layout(k, hw, hl, device=d)
+            box[:, :2], tar[:, :2] = strip.rotate(bxy, yaw), strip.rotate(txy, yaw)
+            box[:, 3:7] = ob.yaw_quat(yaw + 0.25 * math.pi * (torch.rand(k, device=d) - 0.5))
+            tar_rot = ob.yaw_quat(yaw + 0.25 * math.pi * (torch.rand(k, device=d) - 0.5))
+            for a in self.possible_agents:
+                roots[a][:, :2] = strip.rotate(torch.tensor([[HOME_X[a], 0.0]], device=d).expand(k, 2), yaw)
+                roots[a][:, 3:7] = ob.yaw_quat(torch.full((k,), yaw, device=d))
         self.write_state(env_ids, roots, {a: zeros for a in self.possible_agents}, {a: zeros for a in self.possible_agents}, box, tar, tar_rot)
         self.box_max_h[env_ids] = 0.0

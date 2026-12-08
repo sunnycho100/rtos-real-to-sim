@@ -2,7 +2,7 @@
 (scene["robot"].data.root_pos_w z) to LOG, written at exit. Task, env, published checkpoint and policy are stock.
 
   python.sh isaaclab_height.py LOG.json --rl_library rsl_rl --task Isaac-Velocity-Flat-UnitreeGo2 --num_envs 16 \
-      --headless --video --video_length 500
+      --video --video_length 500
 """
 import atexit
 import json

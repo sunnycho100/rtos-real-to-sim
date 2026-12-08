@@ -1,0 +1,148 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 0.0,
+  "tasks_done_share": 0.0,
+  "min_separation_m": 0.309,
+  "collisions": 2,
+  "near_misses": 3,
+  "idle_share": 0.0,
+  "mean_end_s": 179.98
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": -250.0,
+  "tasks_done_share": -0.6
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "tasks_done_share": 0.8333,
+   "throughput_tasks_per_hour": 100.0111,
+   "success_rate": 0.0,
+   "collisions": 0
+  },
+  "44": {
+   "tasks_done_share": 0.1667,
+   "throughput_tasks_per_hour": 20.0022,
+   "success_rate": 0.0,
+   "collisions": 0
+  }
+ },
+ "training": {
+  "chtc_cluster": 9321413,
+  "pip_freeze_sha": "c60c620ba50e6a70",
+  "policy_std_h1_by_kstep": {
+   "42": [
+    [
+     1,
+     1.356
+    ],
+    [
+     26,
+     3.859
+    ],
+    [
+     51,
+     7.389
+    ],
+    [
+     100,
+     7.389
+    ]
+   ],
+   "43": [
+    [
+     1,
+     1.062
+    ],
+    [
+     26,
+     7.389
+    ],
+    [
+     100,
+     7.389
+    ]
+   ],
+   "44": [
+    [
+     1,
+     1.202
+    ],
+    [
+     26,
+     7.389
+    ],
+    [
+     100,
+     7.389
+    ]
+   ]
+  },
+  "episode_length_steps": 900
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": []
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "decision_reason": "seed 42 tasks_done_share 0.0 (rule: at least 0.5); scripted nearest-first stays",
+ "notes": "An entropy bonus of 0.01 overshoots: the action standard deviation climbs to skrl's cap (max_log_std 2.0, std 7.389) within the first quarter of training on all three seeds, the mirror image of card 23's collapse to 0.002. The bonus outweighs the task reward (about 0.01 per step). The locked seed 42 policy walks both discs off the map within about 26 s on every sealed seed (the env has no walls) and makes no deliveries; 2 collisions happen off-screen. Training seed 43's mean action still learned most of the loop (5 of 6 deliveries per trial, never all six inside 180 s) and seed 44 one of six. Card 27's rule named walls as the next step; that clause yields to the measured mechanism (lead ruling): the next cards are an entropy dose of 0.001 and 0.003 (cards 29 and 30), with reward density next if neither reaches 0.5, walls after. The env is batched torch with Isaac Lab's DirectMARLEnv interface through skrl's multi-agent wrapper, not a PhysX scene.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "90c793d9348dc4f3a7ac38113c44065c64f5faac9b9f763e7bd4a67e9deef2bb",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "b26f44cbd3bddb6cdcf9f7fc342be3c0213ba16936c8eacfea3c698c1bd46d23",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "4bd8d01d68eac935b2408e26ece8d3adf35e462080f6888cde49fcea5e62727a",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "89eb2f20854e7cd9c6bd1870bc0c5d60e173f3a70d96c571ebb2f6151cb724a6",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "abf9c011528bd8f517a010614a405f4b41e6d278b99e7795a633a694df804da1",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "1f6f5337377ad97c1c01700a46d680e306efc5fa51cfe57b29f32c6e1dd186f2",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "ff76dc86417b65abd6ff72b87b6226c3affc319f0676940343ea0159ddee8880",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "54add4658b36ab613da14034764cf56e077ed120257650ed11fcc9751de4080d",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "ec788c66d075a8479ecac2d0956882af26669b730d98482aac316a5f17bc5c25",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "4059ba282618191afc6b1b0ec69ede979e8e624a74578057cf68f7402b015d3c",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-27-deliveries-2-ippo-entropy-pointmass-chtc/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

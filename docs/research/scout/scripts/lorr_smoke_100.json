@@ -1,0 +1,18 @@
+{
+ "lns": {
+  "actionModel": "MAPF_T",
+  "AllValid": "Yes",
+  "teamSize": 100,
+  "numTaskFinished": 1292,
+  "sumOfCost": 50000,
+  "makespan": 500
+ },
+ "lacam2": {
+  "actionModel": "MAPF_T",
+  "AllValid": "Yes",
+  "teamSize": 100,
+  "numTaskFinished": 890,
+  "sumOfCost": 50000,
+  "makespan": 500
+ }
+}

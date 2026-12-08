@@ -8,6 +8,7 @@ An episode succeeds when it ends with the box centre within 0.2 m of the target 
 humanoid_amp_carryobject.py). Video: the same viewport capture as demos/record_demo.py, one frame per policy step (30 fps).
 """
 import argparse
+import math
 import os
 
 from isaaclab.app import add_launcher_args, launch_simulation
@@ -30,6 +31,8 @@ ap.add_argument("--frames", help="folder for env 0's viewport frames (frame_0000
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--out", help="write the episode rows as JSON here (sim/fleet/coohoi_pack.py reads it)")
 ap.add_argument("--home", type=float, help="pair: humanoids start at x = -HOME and +HOME (CooHOI: 5) for floors without 11 m")
+ap.add_argument("--strip", type=float, nargs=3, metavar=("YAW_DEG", "HALF_WIDTH", "HALF_LEN"),
+                help="pair: box and target along a straight floor strip through --origin (strip.py); logs each humanoid's max distance off its centreline")
 add_launcher_args(ap)
 args = ap.parse_args()
 if args.frames:
@@ -37,10 +40,13 @@ if args.frames:
     args.enable_cameras = True
 
 import coohoi_env  # noqa: E402
+import torch  # noqa: E402
 from coohoi_env import CoohoiEnv, make_cfg  # noqa: E402
 
 if args.home:  # read by _humanoid (spawn) and _reset_idx (every reset), as play_scene.py --home
     coohoi_env.HOME_X.update(left=-args.home, right=args.home)
+if args.strip:
+    coohoi_env.STRIP = (math.radians(args.strip[0]), args.strip[1], args.strip[2])
 from joint_map import coohoi_root  # noqa: E402
 from policy import CoohoiActor  # noqa: E402
 
@@ -89,14 +95,22 @@ def main():
             rgb.attach([rep.create.render_product(get_active_viewport().camera_path, (1280, 720))])
             empty = 0
         done, rows, frame = 0, [], 0
+        off = {a: torch.zeros(env.num_envs, device=env.device) for a in env.possible_agents}  # max distance off the strip centreline
         print(f"[play] {args.mode}: {ckpt}, {args.num_envs} envs, dt {cfg.sim.dt:.5f} x {cfg.decimation}, effort {args.effort}")
         while done < args.episodes and env.sim.is_running():
             obs, _, term, trunc, _ = env.step({a: pi(o) for a, o in obs.items()})  # pi runs under no_grad
             a0 = env.possible_agents[0]
             ended = (term[a0] | trunc[a0]).nonzero().flatten().tolist()
+            if args.strip:
+                yaw = math.radians(args.strip[0])
+                for a, m in off.items():
+                    p = env.robots[a].data.root_pos_w.torch[:, :2] - env.origin[:, :2]
+                    m[:] = torch.maximum(m, (-math.sin(yaw) * p[:, 0] + math.cos(yaw) * p[:, 1]).abs())
             for i in ended:
                 d, h = env.ep_dist[i].item(), env.ep_max_h[i].item()
-                rows.append((d < 0.2, d, h, bool(term[a0][i])))
+                rows.append((d < 0.2, d, h, bool(term[a0][i]), {a: round(m[i].item(), 3) for a, m in off.items()} if args.strip else None))
+                for m in off.values():
+                    m[i] = 0.0
                 print(f"[play] episode {len(rows)} env {i}: {'success' if d < 0.2 else 'fail'}, box to target "
                       f"{d:.2f} m, max box height {h:.2f} m{', fell or kicked' if term[a0][i] else ''}", flush=True)
             done += len(ended)
@@ -118,7 +132,8 @@ def main():
             import json
             with open(args.out, "w") as f:
                 json.dump([{"success": bool(r[0]), "box_to_target_m": round(r[1], 4), "max_box_height_m": round(r[2], 4),
-                            "early_termination": bool(r[3]), **layout} for r in rows], f)
+                            "early_termination": bool(r[3]), **({"max_off_centreline_m": r[4]} if r[4] else {}), **layout}
+                           for r in rows], f)
         if rows:
             n = len(rows)
             print(f"[play] {n} episodes: success rate {sum(r[0] for r in rows) / n:.2f}, mean final distance "

@@ -1,5 +1,47 @@
 # scout report (Mac mini)
 
+### 2026-12-08 PGSR license read from the raw repo: non-commercial code, own-code loss terms stand; T&T mean is 0.50 in its README, not 0.52
+
+Found: zju3dv/PGSR `LICENSE.md` allows use, copying and modification for "educational, research and non-profit purposes only", requires modifications to be open source and barred from commercial use, and sends commercial users to the authors. Not product path. rnd's cards 14 to 16 use PGSR's Eqs. 7 to 11 as own code written from the paper, which the code license does not cover (my reading, not legal advice; patents not searched, unverified). The README's own T&T F1 mean is 0.50 (paper) and 0.51 (code v1.0), against the 0.52 our notes carry. Sources and per-scene numbers: `docs/research/scout/pgsr_license.md`. The paper's T&T table was not opened.
+
+Division to act: rnd (keep "own code from the paper" in card 16's license field, no repo code).
+
+#### For rnd
+
+In `alternatives.md`, PGSR row: T&T F1 0.52 becomes 0.50 (README, paper column; 0.51 for code v1.0), license "NC (LICENSE.md, non-profit only)".
+
+### 2026-12-08 X-VLA on LIBERO: 98.1 average at 0.9B, Apache with an MIT backbone
+
+Found: X-VLA (0.9B, Florence-2-large backbone, HF license mit) reports LIBERO 98.2 / 98.6 / 97.8 / 97.6, average 98.1, against OpenVLA-OFT 97.1, pi0 94.1 and SmolVLA 88.8 (arXiv 2510.10274 Table 2; pi0.5 not in the table). Code and checkpoint are Apache-2.0, so it avoids the Gemma and Llama terms on pi0.5 and OpenVLA-OFT. The README's per-suite LoRA adapters score lower (96.2 / 96.0 / 94.4 / 83.2), so a card must pin the full `2toINF/X-VLA-Libero` checkpoint. Read through a summarizer; LICENSE text, eval client README, VRAM and Apple silicon are unverified. Details: `docs/research/scout/xvla_libero.md`.
+
+Division to act: manip (a third VLA beside pi0.5 and SmolVLA on the same LIBERO sample, about 2 GPU hours, after the pi0.5 reference exists) and minilab (only if it runs without CUDA, unknown).
+
+#### For rnd
+
+Replace "LIBERO (not re-read)" on the X-VLA row of `alternatives.md` with 98.2 / 98.6 / 97.8 / 97.6, avg 98.1 (full fine-tune; README LoRA adapters lower), and add license "Apache code, MIT Florence-2 backbone".
+
+### 2026-12-08 pi0.5 vs SmolVLA on LIBERO-Spatial: reproduction plan for manip's ranking card
+
+Found: checkpoints are openpi `pi05_libero` (published Spatial 98.8; LeRobot port 97.0) and `lerobot/smolvla_libero` (Apache-2.0; SmolVLA paper Table 2 gives 90). No per-task Spatial numbers are published for either, so the card should predict the 100-episode total (pi0.5 96, range 91 to 99; SmolVLA 80, range 65 to 90). Biggest known gap source is actions executed per chunk: on Spatial (arXiv 2611.38676 Table 25) pi0.5 scores 96.8, 95.4, 91.0, 84.0 at 5, 10, 25, 50 and SmolVLA 76.6, 75.4, 70.8, 58.8, so SmolVLA lands about 14 points under its paper number. Also differ: openpi executes 5 of 10 while LeRobot docs claim 10 "matching openpi"; episode cap 220 vs 280; image resize and rotation; state and action normalisation per checkpoint. Use init states 0 to 9 for both policies and one seed; 10 per task cannot rank single tasks. Unverified: which `n_action_steps` the loaded SmolVLA config uses in that paper, LeRobot image rotation, the protocol behind the 90. Details: `docs/research/scout/pi05_vs_smolvla_spatial_repro.md`.
+
+Division to act: manip (pin `n_action_steps` per policy in the card and run both in one harness).
+
+#### For rnd
+
+None.
+
+### 2026-12-08 Hungarian and CBBA lose to nearest_free on the two-dock job; LoRR planner built and run on the mini
+
+Found: in my kinematic model (2 robots, 6 tasks, 2 docks, 10 seeds) `nearest_free` ends at 48.5 s (445/h), Hungarian at 68.3 s (316/h, 41 percent slower) and CBBA (keep9oing code, unmodified) at 91.2 s (237/h, the median schedule); the enumerated best of 5,040 is 47.5 s (455/h). Hungarian's sum-of-finish-times cost puts both robots on the same dock; CBBA's discounted score gives the Go2 all six tasks. A dock-busy term in the Hungarian cost changed nothing. So the enumeration stands: no allocator can add more than about 2 percent at 2 robots, keep `nearest_free`. CBBA repo LICENSE read: MIT (Minjae Jung, 2022). Details: `docs/research/scout/dock_hungarian_cbba.md`, `scripts/hungarian_cbba_2dock.py`, `hungarian_cbba_2dock_output.txt`.
+
+LoRR check: cmake 4.5.1, boost, spdlog and eigen installed with user-space brew (no sudo; ECM's tools untouched), MAPF-LRR2023 (MIT) built after three fixes. The repo's shipped `warehouse_small` config fails because its guidance file is missing, so I ran it without guidance: on 100 agents, 500 steps, LNS (WPPL) finished 1,292 tasks (2.58 per step, 476 s) and the PIBT-based LaCAM2 890 (1.78 per step, 0.8 s), all moves valid. One run each, so a smoke result. Details: `docs/research/scout/lorr_smoke_mini.md`, `scripts/lorr_smoke_100.json`. Build is at `~/jobs/rtos/scout/lorr/`.
+
+Division to act: fleet. Do not spend an Isaac card on Hungarian or CBBA at 2 robots. For the planner check, the next step is fleet's own planner on a shared map.
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 Enumerated optimum for 2 robots at two docks: nearest_free is within 2 percent of the best schedule
 
 Found: I ran all 5,040 fixed two-robot schedules (task order and split) in my kinematic model on the two-dock scenario, 10 seeds each. Best 47.5 s (455/h), `nearest_free` 48.5 s (445/h), card 25 measured 48.8 s (443/h); the median schedule is 89.4 s (241/h, the plain-nearest level) and the worst 115.6 s. The best schedule is 2.1 percent better than `nearest_free`, under the 3 percent bar I set, and the second best is `nearest_free`'s own order. So allocation is closed for 2 robots on this job: a Hungarian, CBBA or auction allocator cannot add more than about 2 percent (model, inside its error). The gain over a random schedule is 1.8x, which is the dock-choice effect already seen in cards 24 and 25. Details and limits (2 robots only; the model is 9 percent low at 3): `docs/research/scout/dock_enum_optimum.md`, `scripts/enum_opt_2dock.py`, `enum_opt_2dock_output.txt`.

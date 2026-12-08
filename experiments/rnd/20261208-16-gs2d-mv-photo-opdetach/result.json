@@ -1,0 +1,103 @@
+{
+ "observed": {
+  "f1_5cm": 0.583308,
+  "f1_2cm": 0.396534,
+  "accuracy_5cm": 0.553022,
+  "completeness_5cm": 0.617103,
+  "psnr": 21.70968023935954,
+  "psnr_hit": 21.70968023935954,
+  "coverage": 1.0,
+  "lpips_alex": 0.2860887050628662,
+  "train_seconds": 954.0
+ },
+ "prediction_error": {
+  "f1_5cm": 0.033308000000000004,
+  "coverage": 0.0050000000000000044,
+  "psnr": 0.10968023935953752,
+  "delta_f1_5cm_vs_card03": 0.21461400000000003,
+  "delta_psnr_vs_card03": -0.28711576064046085
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "splat_to_laser": {
+  "protocol": "sim/rnd/gs2d/splat_laser.py: recon's laser functions from splat_vs_collider.py unchanged, every training view, every 4th pixel, alpha > 0.5; expected depth is recon's readout",
+  "card16_ed": {
+   "laser_coverage": 0.7488782255627024,
+   "splat_within_5cm_laser": 0.5231514554806838,
+   "median_splat_minus_laser_m": 0.0013379471093144524,
+   "median_abs_splat_minus_laser_m": 0.043438617052038
+  },
+  "card15_ed": {
+   "laser_coverage": 0.7516530288230684,
+   "splat_within_5cm_laser": 0.569349136807572,
+   "median_splat_minus_laser_m": 0.0021656046486517866,
+   "median_abs_splat_minus_laser_m": 0.03229581374722024
+  },
+  "card03_ed": {
+   "laser_coverage": 0.7488566421894384,
+   "splat_within_5cm_laser": 0.28978446977064726,
+   "median_splat_minus_laser_m": -0.001205394638134294,
+   "median_abs_splat_minus_laser_m": 0.12317050922425299
+  },
+  "recon_card07_3dgrut_cap3m": {
+   "median_splat_minus_laser_m": 0.1028,
+   "splat_within_5cm_laser": 0.087,
+   "source": "experiments/recon/20261208-07-r5-cap3m/metrics.json on recon's branch"
+  }
+ },
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/heldout_sheet.jpg",
+   "sha256": "38f9283074079833cb611d614f17799a1c4072911e6c0d53145ada31cdfcab59",
+   "what": "6 held-out views: view 3 keeps its parking area (card 15 lost it); all views render like card 03"
+  },
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/eval_mesh_points.txt",
+   "sha256": "de15245c8ca361f2f19f9b9764a80c3a1661eb86226eaa0c538999f4aee123a5",
+   "what": "ETH3D evaluator: F1 0.397 at 2 cm and 0.583 at 5 cm"
+  },
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/splat_laser_16-gs2d-mv-photo-opdetach.json",
+   "sha256": "d12ca45a0868ea45af34535d67c4ce029a2348779331231003a68e432c65aa8d",
+   "what": "splat-to-laser offset of this run: within 5 cm of the laser 0.523, median signed 0.0013 m, median absolute 0.043 m (expected depth)"
+  },
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/splat_laser_03-gs2d-moge-prior.json",
+   "sha256": "5299670ad69aef5a7e4e986ac81f069d701b45a5166d179d3d13e0eebf0e564b",
+   "what": "the same for card 03 (no term): within 5 cm 0.290, median absolute 0.123 m"
+  },
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/splat_laser_15-gs2d-mv-photo.json",
+   "sha256": "de954610ef58d1127b7bb0c9c2eb78a344faf13390f9548671e4d82db0606ec9",
+   "what": "the same for card 15 (opacity live): within 5 cm 0.569, median absolute 0.032 m"
+  },
+  {
+   "path": "experiments/rnd/20261208-16-gs2d-mv-photo-opdetach/evidence/mv_check.json",
+   "sha256": "cf73f7bcc2205c9c460cce59612a9679d6749284fad8253226ea72693935a1e1",
+   "what": "the photometric term over training (gated share, mean NCC)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-16-gs2d-mv-photo-opdetach/20261208-16-gs2d-mv-photo-opdetach.tar.gz",
+   "sha256": "a12e102834475d800853a84ed1d32e00426db4afbb46809c563dfa02c27a6516",
+   "what": "full run package (logs, stats, cfg, pip freeze)"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Detaching opacity in the photometric term's render closed card 15's holes and kept its geometry: F1 at 5 cm 0.583 (card 15 0.587, card 03 0.369), F1 at 2 cm 0.397, accuracy 0.553, completeness 0.617; held-out and training coverage back to 1.0; PSNR 21.71, 0.29 dB under card 03 and inside the rule's guard; LPIPS 0.286 against 0.282. Every prediction fell inside its range. Splat-to-laser offset, measured with recon's own laser code and readout: 0.523 of this splat's opaque pixels lie within 5 cm of the laser against 0.087 for recon's cap-3M 3DGRUT splat and 0.290 for card 03; median absolute offset 0.043 m against card 03's 0.123 m. The median signed offset is near zero for every 2DGS run (0.0013 m here) while recon's is 0.1028 m, so the 3DGRUT splat sits behind the laser and the 2DGS surfaces do not; the within-5-cm share is the fairer comparison. Caveat: different primitive and trainer (2DGS in gsplat at 1/3 resolution against 3DGRUT), so the hand-off predicts recon's gain with a wide range. Keep by the rule: the term goes to recon, and the 30000-step run with the term follows card 10. Training took 954 s.",
+ "handoff": {
+  "to": "recon",
+  "ask": "Add rnd's multi-view photometric term (sim/rnd/gs2d/mv_geo.py: mv_photo_loss with the mv_geo_loss gate, written from the PGSR paper, not its code) to the delivery_area splat training: weight 0.15 from about 30% of training, one random neighbour per step by the PGSR neighbour rule, 7x7 grayscale NCC through each pixel's rendered plane on 8192 sampled pixels, and feed it a render whose opacities are detached (card 15 shows the term empties regions through opacity otherwise). Score with your splat_vs_collider.py laser report. If 3DGRUT's normals are not available, the rendered depth's normals work for the homography.",
+  "predicted_for_division": {
+   "metric": "splat_within_5cm_laser (splat_vs_collider.py laser report)",
+   "value": 0.3,
+   "low": 0.12,
+   "high": 0.5,
+   "baseline": 0.087,
+   "note": "from 2DGS: 0.290 to 0.523 with the term; 3DGRUT is a different primitive and its expected-depth readout sits 0.1028 m behind the laser, so the range is wide; LPIPS should move by under 0.01"
+  },
+  "license": "rnd's own code (no third-party code copied; method from the PGSR paper, arXiv 2406.06521); runs on gsplat Apache-2.0"
+ }
+}
