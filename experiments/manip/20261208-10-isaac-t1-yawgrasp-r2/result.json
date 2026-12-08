@@ -1,0 +1,232 @@
+{
+ "observed": {
+  "success_rate": 0.95,
+  "n_success": 19,
+  "sim_updates_per_s": 44.69,
+  "peak_vram_total_mib": 3800,
+  "judge_agree": 18
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_00_sheet.jpg",
+   "sha256": "5d6e1a1576aea41bbce20a22af6341eec66cad039c2d3cb1d89e412e49bfb048",
+   "what": "seed 0 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_00.mp4",
+   "sha256": "5942da4cc637c89788cf88bf3677aed04f7a60cee0a5554fc703035317f4a8d7",
+   "what": "seed 0 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_01_sheet.jpg",
+   "sha256": "a1a7ba2eb93be5676d85f7a7293bd3d8e3df2006e616b260cef8c5e269e18523",
+   "what": "seed 1 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_01.mp4",
+   "sha256": "a1b4fa6135e3bc4c91c435bb6db64af20afa09908ea3e9d8d5f40e83e11ef2ff",
+   "what": "seed 1 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_02_sheet.jpg",
+   "sha256": "1ea3abed4b8aec2af814cc9d93bc14d446b0b531f7310da96879545d683161a3",
+   "what": "seed 2 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_02.mp4",
+   "sha256": "18b53dfdecd76b02c5e1d7c397cb112bfde1a362d2f1f56685f368bdbab05c54",
+   "what": "seed 2 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_03_sheet.jpg",
+   "sha256": "93f3fbe4eab3e160e8159d8e305b9334bd3ab557f59ebde3bc3fcdc07bbe3448",
+   "what": "seed 3 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_03.mp4",
+   "sha256": "c751e5688bb4a26280b700f14a17fbe2e287538a95b8aa25ed051df15d177625",
+   "what": "seed 3 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_04_sheet.jpg",
+   "sha256": "2d3147b665cc8b7e4a868f2680f73344d262e3e0e2aff947f4f616625c30d90a",
+   "what": "seed 4 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_04.mp4",
+   "sha256": "826bf87870330bb498a227856786308a65d1830eddbecc0d1169ab470fa6df73",
+   "what": "seed 4 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_05_sheet.jpg",
+   "sha256": "bcbf9e02f74f44b7503725866ab4966a8de87006edac9add1ea97dac5e0663ea",
+   "what": "seed 5 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_05.mp4",
+   "sha256": "4f24ca2c1af9e17b985e95e19b43b92568964b6f60e24db84b518d1fddebe82e",
+   "what": "seed 5 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_06_sheet.jpg",
+   "sha256": "615865dd016c73cd2a5bedea7a1bd60c8aca5b5cd352e4131b3fa76123f3e225",
+   "what": "seed 6 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_06.mp4",
+   "sha256": "d7e85c4b84010e8c0798d83eeb725fa6e38f0f99f5c805d6729c95e58aa4b83a",
+   "what": "seed 6 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_07_sheet.jpg",
+   "sha256": "e83e6183a3659d47f45af1dcc92091958215fdcc22827f58ca41d45ec55aee08",
+   "what": "seed 7 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_07.mp4",
+   "sha256": "1ee6bce1a87298c6f0a5f412eaaa921905253f661c6076c760d07e9d79cd9dbe",
+   "what": "seed 7 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_08_sheet.jpg",
+   "sha256": "21c6a3ac72f3a3382168287084d03470434c3100ad1a15af006ce8755d5e1d92",
+   "what": "seed 8 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_08.mp4",
+   "sha256": "40c9f36879112c8c1c4df2ec2b9f4406837e9dce05220c1d547af2f0fe7208a6",
+   "what": "seed 8 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_09_sheet.jpg",
+   "sha256": "31aff7e423be9b80a2bf86975678e2ff1c5193bdca3572256e7ebbfdf7c2ceb9",
+   "what": "seed 9 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_09.mp4",
+   "sha256": "78486d1d4bfb7defd80cf80df5c6f1d78ff8db3c87876deba670751c78c76a95",
+   "what": "seed 9 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_10_sheet.jpg",
+   "sha256": "7b63700441a69109cfe6734377f113cd041ac90a49a8a792e19d8e44c3d50eb2",
+   "what": "seed 10 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_10.mp4",
+   "sha256": "3f3dd2f9e40fe3a761879c0035be33276547e8c5776202654ea6a82ac39762b4",
+   "what": "seed 10 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_11_sheet.jpg",
+   "sha256": "6aff4d20b6343bd9a1ff577426905cfbf557e14643c743766e23e95830ef08c3",
+   "what": "seed 11 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_11.mp4",
+   "sha256": "c86a7e9a92ffa7cde3bce758a4ed3e506350122890bce3df2b83f942901d0ce5",
+   "what": "seed 11 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_12_sheet.jpg",
+   "sha256": "bcc6fa147eced8eee3ea0485476917ee89ec1aea6426424d0ebdc03c5bbbc815",
+   "what": "seed 12 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_12.mp4",
+   "sha256": "f4bc5874fda2ad46bbe4ad8664f855af9c9c07dd62c0e00f1a99dd30b18f276c",
+   "what": "seed 12 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_13_sheet.jpg",
+   "sha256": "4cb887f7285c09e5f94eec7e4101cc8a2feeaddfcf9d369515e9a33e658b1008",
+   "what": "seed 13 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_13.mp4",
+   "sha256": "366eed25a6cd1dc39b5b0bdf704a27275ae784f2e6ba6c823f39bf178f6b2d2e",
+   "what": "seed 13 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_14_sheet.jpg",
+   "sha256": "fa3f8f1446d799c5e540f50ffe30838ae911ad54a16639f9e9b5b88668e80ea3",
+   "what": "seed 14 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_14.mp4",
+   "sha256": "ba38b97bb83263c7fc1d62e1a528843dafe4e757c35ff31cb10d4cbfa98c9815",
+   "what": "seed 14 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_15_sheet.jpg",
+   "sha256": "5130848a0ad4668f590038c0e813901a5bbda65efd30dd54b832eb4883fe1a9f",
+   "what": "seed 15 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_15.mp4",
+   "sha256": "52307e583e788d4770956722cc6ed090448cb02b11d8b612ff7063994614a3e3",
+   "what": "seed 15 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_16_sheet.jpg",
+   "sha256": "d30ce4d6b51836845330f34713f30107c1ab9c7dff5e00f57a3afaa4823b483e",
+   "what": "seed 16 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_16.mp4",
+   "sha256": "bc010e045de1dbfc7edb0606ebe92d7491b73bf552ad667fee5cca034ff4c86c",
+   "what": "seed 16 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_17_sheet.jpg",
+   "sha256": "1eb9fecfec0f4ccd855ea97f1b38281ec41e707d56f8a9214719449a0018dc83",
+   "what": "seed 17 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_17.mp4",
+   "sha256": "0911702308c410d1910f202e78470ad14aa3859eef84a5aaff93967762ec5cf2",
+   "what": "seed 17 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_18_sheet.jpg",
+   "sha256": "3d187e1a11dc9ba300237205db9bccf86e6e32e82c5aaa5de856980ef5efaf29",
+   "what": "seed 18 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_18.mp4",
+   "sha256": "115e4a797abf09661f5fae78f181597e77d3594e8bf35be1c4ccbb605221ad12",
+   "what": "seed 18 exterior video"
+  },
+  {
+   "path": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/seed_19_sheet.jpg",
+   "sha256": "8eaac2efb7f6e9d9284bb39ca10f06d480dc10f853fa42c6199e5a61e3fa1a83",
+   "what": "seed 19 contact sheet (tile 12 top-down, robot hidden)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/seed_19.mp4",
+   "sha256": "601ee06e8129af54cbe0365fd7e335f29dd0012dbbbe9a24b718c54635aa1d0b",
+   "what": "seed 19 exterior video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+  "job": "cluster 9321276 (two infrastructure evictions before it ran)"
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/judge.json",
+  "agree": 18,
+  "disagree_seeds": [
+   10,
+   16
+  ],
+  "blind": "20 sheets shuffled under neutral names, one fresh judge"
+ },
+ "notes": "The same 19 of 20 as card 07, seed for seed (Isaac PhysX repeated exactly), and now the judge agrees on 18 of 20, so the yaw-matched grasp is kept as the Isaac T1 controller. The judge and the predicate also agree on seed 0, the one predicate miss. The two disagreements, seeds 10 and 16, are cubes whose centres are 0.0334 and 0.0373 m from the disc centre (inside the 0.05 m tolerance) that the judge saw as outside: from 0.2 m above the disc the cube's top face, 0.05 m closer to the camera, appears about a third farther from the disc centre than it is (parallax), which pushes a cube near the rim visually past it.",
+ "handoff": null
+}

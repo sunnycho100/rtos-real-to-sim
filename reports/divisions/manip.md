@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-10-isaac-t1-yawgrasp-r2
+
+Tried: the rerun of card 07 (yaw-matched grasp in Isaac Sim, seeds 0 to 19) with only the evidence changed: tile 12 of each sheet looks straight down on the disc from 0.2 m with the robot hidden.
+
+Predicted: success rate 0.95 (low 0.85); the judge agreeing on at least 18 of 20.
+
+Observed: 19 of 20, the same as card 07 seed for seed, at 44.69 updates per second and 3800 MiB peak on an L40S. The blind judge agreed on 18 of 20, including the one predicate miss. The two disagreements are cubes near the rim that the predicate passes and the judge saw as outside; from 0.2 m up, the cube's top face sits closer to the camera than the disc and looks farther from the centre than it is. The prediction held.
+
+Evidence: contact sheets in `experiments/manip/20261208-10-isaac-t1-yawgrasp-r2/evidence/` (tile 12 on every sheet is the top-down end view), videos under `$RTOS_ARTIFACTS/evidence/20261208-10-isaac-t1-yawgrasp-r2/`.
+
+Decision: keep. The yaw-matched grasp is the Isaac T1 controller for M4. Against the stock controller on the same seeds: 19 of 20 against 15 of 20.
+
+Needs from others: none.
+
 ## 20261208-12-ur20-lift-fast-r2
 
 Tried: the rerun of card 09 (T2, every travel move at 0.4 of its nominal duration, seeds 0 to 19) with the renderer closed after each trial. Same UR20 kinematic stand-in.
