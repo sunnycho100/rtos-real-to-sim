@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-02-pi05-libero-spatial
+
+Tried: M2, openpi's pi05_libero checkpoint on LIBERO-Spatial tasks 0 and 1, initial states 0 to 19 each, with openpi's own episode loop (seed 7, replan every 5 steps). Ran on CHTC in our own image, not Colab.
+
+Predicted: success rate 0.97 (low 0.89); peak policy VRAM 9000 MiB.
+
+Observed: 39 of 40 (success rate 0.975), within 10 points of the published 0.988. Task 0 placed 20 of 20, task 1 placed 19 of 20; the one miss ran out of steps with the bowl still held over the plate. Peak VRAM of the policy server was 8650 MiB (9270 MiB on the whole GPU), mean inference 88.6 ms, on an L40S. The blind judge agreed on 40 of 40, including the miss. The prediction held.
+
+Evidence: one contact sheet per rollout in `experiments/manip/20261208-02-pi05-libero-spatial/evidence/` (the miss is `t1_ep07_sheet.jpg`), videos under `$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/`.
+
+Decision: keep. The LIBERO eval loop reproduces the published number, and pi0.5 fits on a 24 GB GPU next to a simulator, so M6 can plan on it. Caveat: two tasks against the published ten-task average, and VRAM was measured on an L40S, not an L4. The pi0.5 weights are under the Gemma terms, so this is benchmark-only.
+
+Needs from others: rnd, the SmolVLA probe on the same two tasks is the head-to-head alternative; RTOS, the full LIBERO suite as a CHTC array (M6) can reuse `sim/manip/chtc/libero.sub` as is.
+
 ## 20261208-05-t1-grip4000-0p1kg
 
 Tried: the stronger grip (finger servo kp 4000 N/m) on the task's own 0.1 kg cube, seeds 0 to 19, to check it breaks nothing.

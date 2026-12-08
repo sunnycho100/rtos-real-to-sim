@@ -69,12 +69,12 @@ def main():
     ap.add_argument("--port", type=int, default=8000)
     a = ap.parse_args()
     run_id = os.path.basename(os.path.abspath(a.run))
-    for d in ("evidence", "videos"):
+    for d in ("evidence", "videos", "trials"):
         os.makedirs(os.path.join(a.run, d), exist_ok=True)
     suite = benchmark.get_benchmark_dict()[a.suite]()
     client = websocket_client_policy.WebsocketClientPolicy("localhost", a.port)
     tasks = [int(x) for x in a.tasks.split(",")]
-    trials, infer_ms, t_start, questions = [], [], time.time(), {}
+    trials, t_start, questions = [], time.time(), {}
     for task_id in tasks:
         task = suite.get_task(task_id)
         init_states = suite.get_task_init_states(task_id)
@@ -83,6 +83,13 @@ def main():
                               "Did the arm or gripper pass through the table or an object at any frame?",
                               "Was anything knocked over or dropped that the instruction did not ask to move?"]
         for ep in range(a.trials):
+            name = "t%d_ep%02d" % (task_id, ep)
+            done_path = os.path.join(a.run, "trials", name + ".json")
+            if os.path.exists(done_path):  # finished before an eviction; the job restarted with the run folder
+                trials.append(json.load(open(done_path)))
+                print("task %d ep %2d: done before restart" % (task_id, ep), flush=True)
+                continue
+            ep_infer = []
             env.reset()
             obs = env.set_init_state(init_states[ep])
             plan, frames, done, t, err = collections.deque(), [], False, 0, None
@@ -103,7 +110,7 @@ def main():
                               "prompt": str(lang)}
                         t0 = time.time()
                         plan.extend(client.infer(el)["actions"][:REPLAN])
-                        infer_ms.append(1000 * (time.time() - t0))
+                        ep_infer.append(1000 * (time.time() - t0))
                     obs, _, done, _ = env.step(plan.popleft().tolist())
                     if done:
                         frames.append(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]))
@@ -113,7 +120,6 @@ def main():
                     err = repr(e)
                     break
             seed = 100 * task_id + ep
-            name = "t%d_ep%02d" % (task_id, ep)
             video = os.path.join(a.run, "videos", name + ".mp4")
             imageio.mimwrite(video, frames, fps=FPS)
             sh = os.path.join(a.run, "evidence", name + "_sheet.jpg")
@@ -123,12 +129,15 @@ def main():
                            "sim_seconds": round(t / FPS, 2),
                            "video": "$RTOS_ARTIFACTS/evidence/%s/%s.mp4" % (run_id, name), "video_sha256": sha(video),
                            "sheet": "experiments/manip/%s/evidence/%s_sheet.jpg" % (run_id, name), "sheet_sha256": sha(sh),
-                           "traj": None, "error": err})
+                           "traj": None, "error": err, "infer_ms": [round(x, 1) for x in ep_infer]})
+            json.dump(trials[-1], open(done_path + ".tmp", "w"))
+            os.replace(done_path + ".tmp", done_path)
             print("task %d ep %2d: %s steps %d %s" % (task_id, ep, "ok  " if done else "FAIL", t, err or ""), flush=True)
         env.close()
-    with open(os.path.join(a.run, "trials.jsonl"), "w") as f:
-        f.write("\n".join(json.dumps(x) for x in trials) + "\n")
     json.dump(questions, open(os.path.join(a.run, "judge_questions.json"), "w"), indent=1)
+    infer_ms = [x for tr in trials for x in tr.pop("infer_ms", [])]
+    with open(os.path.join(a.run, "trials.jsonl"), "w") as f:  # rewritten without the per-call latencies
+        f.write("\n".join(json.dumps(x) for x in trials) + "\n")
     total, policy = vram_peaks(a.run)
     n_succ = sum(x["success"] for x in trials)
     m = {"run_id": run_id, "script": "sim/manip/policies/libero_eval.py", "checkpoint": a.checkpoint,
@@ -136,7 +145,8 @@ def main():
          "seeds": [x["seed"] for x in trials], "n_success": n_succ, "success_rate": n_succ / len(trials),
          "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None,
          "peak_vram_total_mib": total, "peak_vram_policy_mib": policy,
-         "mean_infer_ms": round(float(np.mean(infer_ms)), 1) if infer_ms else None, "wall_s": round(time.time() - t_start)}
+         "mean_infer_ms": round(float(np.mean(infer_ms)), 1) if infer_ms else None, "wall_s": round(time.time() - t_start),
+         "job_starts": sum(1 for _ in open(os.path.join(a.run, "attempts.log"))) if os.path.exists(os.path.join(a.run, "attempts.log")) else 1}
     for tid in tasks:
         tt = [x for x in trials if x["task_id"] == tid]
         m["task_%d_success_rate" % tid] = sum(x["success"] for x in tt) / len(tt)

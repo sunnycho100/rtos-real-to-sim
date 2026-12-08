@@ -1,0 +1,429 @@
+{
+ "observed": {
+  "success_rate": 0.975,
+  "n_success": 39,
+  "peak_vram_policy_mib": 8650,
+  "judge_agree": 40
+ },
+ "prediction_error": 0.005,
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep00_sheet.jpg",
+   "sha256": "c0cfa2738b9a63016e1d0caede883fdf2a489d9393c232ba3b5689555993b1a4",
+   "what": "task 0 init state 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep00.mp4",
+   "sha256": "1b5d7052dcda0af4cd3bc84fd3b959158d59d892f2740956dcad9ab73dcd93d8",
+   "what": "task 0 init state 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep01_sheet.jpg",
+   "sha256": "0f285ce284bca0edea79d3d1d844e8efda66c94c618d2620dddabf072980cc62",
+   "what": "task 0 init state 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep01.mp4",
+   "sha256": "af7a5f45ab5d0422c63c3365daea7ac7df969036e7bf5c9cc949258a7a6237d9",
+   "what": "task 0 init state 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep02_sheet.jpg",
+   "sha256": "1400909c44c92f350aa94005c290169b5d2ec027b419c917752d3e5ce2a7e55d",
+   "what": "task 0 init state 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep02.mp4",
+   "sha256": "d4f92279d907225356687d9b0740f6c24cf0f18a995ef037fa81c7a1eba4506e",
+   "what": "task 0 init state 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep03_sheet.jpg",
+   "sha256": "098d90d4144d0945efb5579055b1b40a5afc6f97f115b08eace11e2df62e7de1",
+   "what": "task 0 init state 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep03.mp4",
+   "sha256": "1cdce1efd7b8d6c0f425b144ab861bd69e09346aaa41c89be321a6767602115f",
+   "what": "task 0 init state 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep04_sheet.jpg",
+   "sha256": "610e1292bf70c88d66c60e8e0db87cdc5f1b461cdca01e40f05cb9076e4e8626",
+   "what": "task 0 init state 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep04.mp4",
+   "sha256": "8d27de6ab180dd982feac448799bd48a309d88bf5094f6b23ffae2fd1b4acaaf",
+   "what": "task 0 init state 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep05_sheet.jpg",
+   "sha256": "781063b8f923b66df623d0f5ed7de296b718787ce9a76d06506cd498e80ac002",
+   "what": "task 0 init state 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep05.mp4",
+   "sha256": "af97f5a265d8032006174a443e200a915e3c203ac2ea20df089ed54adde32514",
+   "what": "task 0 init state 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep06_sheet.jpg",
+   "sha256": "c208d838c0edf12318c1014e56653ae5dc8c682dc8cd9f575b3dd32b177df58b",
+   "what": "task 0 init state 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep06.mp4",
+   "sha256": "b595b59e062d6e5e472bb5f2efc0909e1aebe89323d3e4d8fa55d5d64aea8d9f",
+   "what": "task 0 init state 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep07_sheet.jpg",
+   "sha256": "dd9a63e71b5a3c36269e47bd9ac05ebda53f6497268738c9360746966c780ae0",
+   "what": "task 0 init state 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep07.mp4",
+   "sha256": "ca13180815ebfa6ab7d646cab6420d321161074e287be16ff17682d7aa5f665c",
+   "what": "task 0 init state 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep08_sheet.jpg",
+   "sha256": "22391f079899d7d988edee062f5c2420dd30f869c654f88a090908f41c5803d7",
+   "what": "task 0 init state 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep08.mp4",
+   "sha256": "1ec71cdb7ad0e39b7dffbd98e734e31cee52cf6f7008a11b94370c4991a03217",
+   "what": "task 0 init state 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep09_sheet.jpg",
+   "sha256": "3034b2d267dbaa8097f295a9bef16b960a4907821945706f2dd7130f52fd162b",
+   "what": "task 0 init state 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep09.mp4",
+   "sha256": "7e8cba2a78d54a7874993c418b6d3c9cf982a4c49c43f1ea65d8aab5f5b886a5",
+   "what": "task 0 init state 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep10_sheet.jpg",
+   "sha256": "1a85b7341714ad440aecd36dda0c2c36944712debe4fb7b68cad62fd3154507c",
+   "what": "task 0 init state 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep10.mp4",
+   "sha256": "6c5f566482c7dacd67b42a8b986d4a0df5ff0bd1efba7a36f000698c46bcc28d",
+   "what": "task 0 init state 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep11_sheet.jpg",
+   "sha256": "8647a918b6825cef1c5fd17284649421284df143e3367c726c264005acf4baed",
+   "what": "task 0 init state 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep11.mp4",
+   "sha256": "2ea53495f42c31cb1e67b2ead5014465c556471efa75407cffcd66183214e7db",
+   "what": "task 0 init state 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep12_sheet.jpg",
+   "sha256": "eddcbd3d18bcb0085e845cba5816f6dd3667f8feb821f9f8b407e9f4c5e11a08",
+   "what": "task 0 init state 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep12.mp4",
+   "sha256": "42d8598b6372a997f0dbbd64adf6f99dc266474f1d919b97721c9e86597dabe7",
+   "what": "task 0 init state 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep13_sheet.jpg",
+   "sha256": "1e01782b185095a6c192a537faaae0ece554350133c1ae29e5c678af108da5dc",
+   "what": "task 0 init state 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep13.mp4",
+   "sha256": "920d573de0a0a48981a29e3b9befdfdd363aa076a807b60ac81fb5f240879d12",
+   "what": "task 0 init state 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep14_sheet.jpg",
+   "sha256": "8c0720e523b8377db61510aaf46e1c6aee93d24c7caec85a191698113bc391f6",
+   "what": "task 0 init state 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep14.mp4",
+   "sha256": "c67d4a5b6072ace51cd54acdf82a0b85b41085a2f3b8a6e9ae2fbed537d2b53d",
+   "what": "task 0 init state 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep15_sheet.jpg",
+   "sha256": "8f894ad3afe77a8cafcfd471cfabe8402a144a4cd44ee05394e3e105a541434f",
+   "what": "task 0 init state 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep15.mp4",
+   "sha256": "4df7dbbdb2f7ca683c3b406b8eba5c3eb763513880e696ed0293859e24e91715",
+   "what": "task 0 init state 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep16_sheet.jpg",
+   "sha256": "174c3bafc09f3905f621ac8079acc5779631ec44e19c1b4fbbaad1b2de481311",
+   "what": "task 0 init state 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep16.mp4",
+   "sha256": "371faae8d1690ba890677f011ae9b74f767c89a65d15b33804d42e21657939b1",
+   "what": "task 0 init state 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep17_sheet.jpg",
+   "sha256": "b605bbd7e27e5674990e3fa99093cd21a17b03f2806a9e354674dbe12881cf41",
+   "what": "task 0 init state 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep17.mp4",
+   "sha256": "f9ef7dbeb84cb9f545f5be9d0c804047daa3070ec9284ea173ac2caed11e4417",
+   "what": "task 0 init state 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep18_sheet.jpg",
+   "sha256": "74bdce4564f98a474a53df4821a934a13992ad4ea8e8d906e56ec354803e636e",
+   "what": "task 0 init state 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep18.mp4",
+   "sha256": "156370f06e2d06a33c23fdc5a84cead0a2cc6a1bdcf304f3c4d335c887d3ee42",
+   "what": "task 0 init state 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t0_ep19_sheet.jpg",
+   "sha256": "a060c9e9a29f723751b5b34fc638958e96f67b83412b1aa94349d7c617bc55df",
+   "what": "task 0 init state 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t0_ep19.mp4",
+   "sha256": "e0411ff532d7f00828bd326b9fb704316a4584bb9fac9b150c3888d516d7a0f5",
+   "what": "task 0 init state 19 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep00_sheet.jpg",
+   "sha256": "794a9a849d27629ff2d5447d07b5e135dbf1bb026583bf90cff93da2a3e9fe40",
+   "what": "task 1 init state 0 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep00.mp4",
+   "sha256": "65c2996fdbec2fc89b2c93e47ea3ed6febc2b3ef772383bc4a73fa2eedffedf0",
+   "what": "task 1 init state 0 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep01_sheet.jpg",
+   "sha256": "477854e8db461a7fc77ee8ed00c4dbc66924c2707f59152b73a1d44848a8a58b",
+   "what": "task 1 init state 1 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep01.mp4",
+   "sha256": "a2110d814d30d95e791a490887684b1da3b642dff374c3fb155f7ff29cf6ecb9",
+   "what": "task 1 init state 1 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep02_sheet.jpg",
+   "sha256": "8efc12122526dc1fe80bc3e8ea57476409237901c59d7d547b1df8836ca2e55c",
+   "what": "task 1 init state 2 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep02.mp4",
+   "sha256": "0490dc8cb0a172341cf23805ef98442f8578043916acb6c07a9dce2b77aa46ce",
+   "what": "task 1 init state 2 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep03_sheet.jpg",
+   "sha256": "463b605ab85a2dfd4a0d87cb184ae6d5063775c19bc1a190d3869aa5ff4ea187",
+   "what": "task 1 init state 3 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep03.mp4",
+   "sha256": "b9074a1caebbfbb4893481d90bf1413e92ab48ee3ee0defde953cd1e14669d08",
+   "what": "task 1 init state 3 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep04_sheet.jpg",
+   "sha256": "ef3364277c8c3ad7749f5cacc8c99ac3c96320632303faf454ffe0eb411d7854",
+   "what": "task 1 init state 4 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep04.mp4",
+   "sha256": "96ceaa6e6c699d42cc03ece5adc512c2c08d0ed13a4a6a7d89191186058d6599",
+   "what": "task 1 init state 4 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep05_sheet.jpg",
+   "sha256": "2aa97d1e119596d7656972dee45aecb2e3b886d3b9011c3181b995a42788205f",
+   "what": "task 1 init state 5 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep05.mp4",
+   "sha256": "1b7823d5ff05565657674fb7dd75fb89d6d044da9791258530418c13176dd8ba",
+   "what": "task 1 init state 5 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep06_sheet.jpg",
+   "sha256": "cfbac0cdd2b298eb0f635fce85b9250913b13306e9ebcfe56e0eccd2b97fcbc0",
+   "what": "task 1 init state 6 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep06.mp4",
+   "sha256": "9cda5222c72122a7ae060d7b3b935f3e64dd648631de80e35e58888d49cf847b",
+   "what": "task 1 init state 6 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep07_sheet.jpg",
+   "sha256": "ba1077326a0f22b9d08a331c8612ee9d07dd016ff50e7080fc6d04d2208e6e30",
+   "what": "task 1 init state 7 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep07.mp4",
+   "sha256": "a0854bc20de1bf30757d587bc207f2df45dc7f0de496c52b631bf095130fc366",
+   "what": "task 1 init state 7 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep08_sheet.jpg",
+   "sha256": "9e4d0045e57948429478756c0ea913e6f8ad8470aa9f83d28bb9548a7d4d1a16",
+   "what": "task 1 init state 8 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep08.mp4",
+   "sha256": "cce036ee921a147d4c16717aaf53a21c22aba2de55a5c5403ebf36aabda31e59",
+   "what": "task 1 init state 8 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep09_sheet.jpg",
+   "sha256": "1b542bb08874844cd3fc96beac1129ea1c11d0529ee52485abe4cdcd913fec9a",
+   "what": "task 1 init state 9 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep09.mp4",
+   "sha256": "6d05a6f69242d3b0293dbd7f4799c7a777008b4566391473a0002b80a86fed74",
+   "what": "task 1 init state 9 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep10_sheet.jpg",
+   "sha256": "9e612283e5a2773aad069ba21433c74db68f58785436f9e82580bf62edcbaca4",
+   "what": "task 1 init state 10 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep10.mp4",
+   "sha256": "0c82d48b51eab9272eea2fc4b360f6f6c17d7fa4d8473a86df560fbe9afd0c17",
+   "what": "task 1 init state 10 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep11_sheet.jpg",
+   "sha256": "32225552948e977d09677b90067456aa13a1842902aee8522b6d40719cfd2df4",
+   "what": "task 1 init state 11 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep11.mp4",
+   "sha256": "7e2f13c88b0a3e95c8d464b00701a698d51200847b411e17ae1174f5aad8f1ad",
+   "what": "task 1 init state 11 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep12_sheet.jpg",
+   "sha256": "f26b49717d9a48668a6168d3ccb29233ef309857ebdadc33fc784dc75f4b2749",
+   "what": "task 1 init state 12 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep12.mp4",
+   "sha256": "e5519eecc629d63dc8ec7d961784615654429188398187b0da7902189cfc7d34",
+   "what": "task 1 init state 12 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep13_sheet.jpg",
+   "sha256": "77f83753c591c56267aac8c96791c6857235cd5780033b7f60889e61dbb7bfba",
+   "what": "task 1 init state 13 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep13.mp4",
+   "sha256": "bf7aa10cc4f024d4b34b0e97a144e4e573864c795fe84b1e54a8659825e1e0a6",
+   "what": "task 1 init state 13 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep14_sheet.jpg",
+   "sha256": "75b73be2e548e0dbdbd5f708c3fcff79efb9e3447e553d7004ec6b670ec0fc93",
+   "what": "task 1 init state 14 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep14.mp4",
+   "sha256": "cba9c76e2e8ab71d9abc99293f861ef57573076de9330a5f9a9b9901d437dd5e",
+   "what": "task 1 init state 14 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep15_sheet.jpg",
+   "sha256": "76db83ecc810668aeb4e226c3bcb917a1e1dd9c0146cf3efa80b384b4baed92b",
+   "what": "task 1 init state 15 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep15.mp4",
+   "sha256": "73be44fc9ffef049428120f8ea664ad749adad9715edaa228e14c918f689347c",
+   "what": "task 1 init state 15 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep16_sheet.jpg",
+   "sha256": "83f927133e3ffdcecfcb831d6466b316c57cdb8abe5cbc0de440d577b236769b",
+   "what": "task 1 init state 16 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep16.mp4",
+   "sha256": "b0b47005f9e6ddec82fff5370f0bcb8de76149354ffcc073dc3aa530d9b4adcd",
+   "what": "task 1 init state 16 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep17_sheet.jpg",
+   "sha256": "7d40efa6628b0517f7a499d0126239771bbe9a6804a38771bcd1dbf6107c1b89",
+   "what": "task 1 init state 17 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep17.mp4",
+   "sha256": "c5884e9c4f1db32132f8f559eeeab9b953457e17a8c6c3bbc03599bd91e78195",
+   "what": "task 1 init state 17 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep18_sheet.jpg",
+   "sha256": "7596daf8dfad9f9da23105132981592fd2b271665f5d96806d8d8f7d01debcd0",
+   "what": "task 1 init state 18 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep18.mp4",
+   "sha256": "60224f681d2934448759bc49494b109bd33a5c5a272cbeaa1e1d6a20a136f2e9",
+   "what": "task 1 init state 18 video"
+  },
+  {
+   "path": "experiments/manip/20261208-02-pi05-libero-spatial/evidence/t1_ep19_sheet.jpg",
+   "sha256": "28820132bc0730dddd79aabfef77f49123dc6878c8bf13a469a8f7f5d3cb6f8a",
+   "what": "task 1 init state 19 contact sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-02-pi05-libero-spatial/t1_ep19.mp4",
+   "sha256": "1fcf0b2277464a5694c25b6dcf67773a7ce352c69fe31ce3b85043e5eaa7ca7b",
+   "what": "task 1 init state 19 video"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 590.48.01",
+  "job": "cluster 9321188",
+  "wall_s": 846
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-02-pi05-libero-spatial/judge.json",
+  "agree": 40,
+  "disagree_seeds": [],
+  "blind": "40 sheets shuffled under neutral names, one fresh judge"
+ },
+ "notes": "Within 10 points of the published LIBERO-Spatial number (0.988): 39 of 40 on tasks 0 and 1, init states 0 to 19. Task 0 20 of 20, task 1 19 of 20; the miss (task 1, init state 7) ran out of steps with the bowl held over the plate. Caveat: 2 tasks by 20 states against the published 10 tasks by 50, so this checks the eval loop, not the full suite. Peak VRAM of the policy server process 8650 MiB (9270 MiB on the GPU), measured on a CHTC L40S, not an L4 (Colab is ECM's through Dec 30); well under the 20000 MiB rule, so pi0.5 should fit on a 24 GB GPU beside a sim. Two earlier job starts failed before any trial (host libGL against the image's glibc; robosuite parsing HTCondor's GPU UUID as an index); both fixed in libero_job.sh. Weights under the Gemma Terms of Use: benchmark-only. Alternative on the same tasks: rnd card 20261208-05-smolvla-libero (pending).",
+ "handoff": null
+}
