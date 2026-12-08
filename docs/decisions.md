@@ -438,3 +438,8 @@ Entry format:
 - Why: all of the custom licenses allow commercial use; the risk is in redistributing weights, which a simulation service does not do.
 - Revisit if: a customer wants a trained policy or a twin delivered to run on their side (that is distribution).
 - Status: active
+
+### D45. Public-data reconstruction accuracy and multi-agent deployment come first
+- Date, by: 2026-12-08, Sunghwan
+- Decision: the main work starts on public data, not our own capture: (1) reconstruction accuracy benchmarked on ETH3D and Tanks and Temples against published numbers (recon); (2) multi-robot deployment in reconstructed scenes in Isaac Sim, started now by a fourth division, fleet (`docs/divisions/briefs/fleet.md`), instead of waiting for single-robot 80%. The WS30 walk-around capture is deferred.
+- Status: active

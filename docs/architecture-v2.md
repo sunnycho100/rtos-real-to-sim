@@ -36,11 +36,11 @@ capture -> poses -> depth (PatchMatch + prior) -> collider ---+
 | 9 | Task suite | T1 `pick_place_cube`, T2 `lift_box` (section 4.2). Each runs on a bare table, then in the twin | new `sim/manip/tasks/` **(new)** | Manipulation |
 | 10 | VLA policies | pi0.5 (openpi) first; OpenVLA-OFT second; GR00T third. Policy runs as a server next to the sim | `sim/mujoco_houses/third_party/robosuite`, `robocasa` (vendored); new `sim/manip/policies/` **(new)** | Manipulation |
 | 11 | Evaluation | Sealed scripts on `main`, numbers only from `metrics.json`, a video for every robot run | `colab/compare_eval.py`, `score_robot.py`, `depth_check.py`, `splat_vs_collider.py`, `collider_audit.py`; `demos/traj_check.py` | Lead seals, divisions run |
-| 12 | Multi-robot (later) | Starts only after one robot holds 80% on one task in the twin | `demos/fleet.py`, `navmap.py`, `multi_robot_scene.py`, `sim/sunny-isaac-sim/coohoi_lab/` | Manipulation, cycle 2 |
+| 12 | Multi-robot | Started in cycle 1 by the fleet division (D45), in parallel with single-robot work | `demos/fleet.py`, `navmap.py`, `multi_robot_scene.py`, `sim/sunny-isaac-sim/coohoi_lab/` | Fleet |
 
 What is known today, so nobody re-derives it (all from `sim/sunny-scene-recon/README.md`):
 
-- 3DGRUT on delivery_area: PSNR 23.0, SSIM 0.89, LPIPS 0.36 on held-out views. The target is 0.20.
+- 3DGRUT on delivery_area: PSNR 23.0, SSIM 0.89, and LPIPS 0.36 on held-out views was VGG LPIPS (3DGRUT's trainer and render.py); the sealed scorer uses AlexNet and has not measured it yet (critic estimate 0.25 to 0.31, recon card 20261208-02 measures it). The target is 0.20 (AlexNet).
 - Splat depth sits a median 54 cm behind the laser scan. Splat and collider disagree by over 10 cm on 69% of opaque pixels.
 - TSDF collider: within 5 cm of the laser on 88% of rays, but no surface on 30% of pixels, and robots fell through. With `fill_cracks.py` both H1s arrive.
 - gsplat 2DGS collapsed at the first opacity reset; with the reset off it trains (`gs2d_run.sh`, overnight report). It has never been scored to the end.
@@ -127,11 +127,12 @@ A session edits only its own paths. Reading is open. If a division needs a chang
 | Owner | Branch | Paths |
 |---|---|---|
 | **Reconstruction** | `div/recon` | `sim/sunny-scene-recon/**`; `sim/sunny-isaac-sim/ws30_station/**`; `sim/sunny-isaac-sim/photo_recon/**`; `twins/**`; `experiments/recon/**`; `reports/divisions/recon.md` |
-| **Manipulation** | `div/manip` | `sim/manip/**` (new: `tasks/`, `controllers/`, `policies/`, `cameras/`, `colab/`, `chtc/`, `load_twin.py`, `run_trials.py`); `sim/vla_sim.py`; `sim/test_sim.py`; `sim/sunny-isaac-sim/demos/**`; `experiments/manip/**`; `reports/divisions/manip.md` |
+| **Manipulation** | `div/manip` | `sim/manip/**` (new: `tasks/`, `controllers/`, `policies/`, `cameras/`, `colab/`, `chtc/`, `load_twin.py`, `run_trials.py`); `sim/vla_sim.py`; `sim/test_sim.py`; `sim/sunny-isaac-sim/demos/**` except the fleet files; `experiments/manip/**`; `reports/divisions/manip.md` |
 | **R&D** | `div/rnd` | `docs/research/**` (new files only; existing ones are history); `sim/rnd/**` (spikes, thrown away or handed over, never imported by other divisions); `experiments/rnd/**`; `reports/divisions/rnd.md` |
+| **Fleet** (multi-agent deployment) | `div/fleet` | `sim/fleet/**`; `sim/sunny-isaac-sim/door_team/**`; `sim/sunny-isaac-sim/coohoi_lab/**`; `sim/sunny-isaac-sim/demos/fleet.py`, `multi_robot_scene.py`, `navmap.py`, `task_plan.py` and their tests; `experiments/fleet/**`; `reports/divisions/fleet.md` |
 | **Lead** | `main` | `sim/contracts/**` (schemas, check scripts, `SEALED.txt`); `harness/**`; `docs/architecture-v2.md`; `docs/meetings/**`; `docs/simulations.md`; `docs/decisions.md`; `docs/superpowers/**`; `README.md`; `sim/README.md`; `sim/requirements.txt`; `.gitignore`; `CLAUDE.md`; and everything not listed above |
 
-Frozen for cycle 1 (lead-owned, nobody edits): `sim/sunny-isaac-sim/colab/**` (the overnight recipes; copy what you need into your own folder), `door_team/`, `carda/`, `film/`, `coohoi/`, `coohoi_lab/`, `g1coop_port/`, `sim/sam-g1-manipulation/`, `sim/mujoco_houses/`, `sim/handoff/`, `robot_consult_demo/`, `network/`, `site/`.
+Frozen for cycle 1 (lead-owned, nobody edits): `sim/sunny-isaac-sim/colab/**` (the overnight recipes; copy what you need into your own folder), `carda/`, `film/`, `coohoi/`, `g1coop_port/`, `sim/sam-g1-manipulation/`, `sim/mujoco_houses/`, `sim/handoff/`, `robot_consult_demo/`, `network/`, `site/`.
 
 Two rules that prevent the usual collisions:
 
@@ -273,7 +274,7 @@ Each line is done only when its check passes and its card is closed.
 ### Risks on a 24 GB L4 with no paid GPU, and the fallback for each
 
 1. **WS30 cannot become a splat from its own video.** CarDA gives two fixed ZED 2 cameras per station. A splat needs many viewpoints. Fallback, already chosen: WS30 stays an authored twin; photoreal manipulation runs in delivery_area; D2 tests the only cheap route. If D2 fails, the product needs a walk-around capture of a real station, and that is a decision for Sunghwan at the review.
-2. **LPIPS 0.20 from 38 photos.** Today it is 0.36, and 3DGRUT with a depth loss is expected to lose a little appearance, not gain it. This is the bar most likely to be missed. Fallback: R2 first (if the Isaac render path is the main loss, fixing it is cheap), train at full resolution with a higher Gaussian cap, and report the best number with the side-by-side. Do not swap the scorer or the split to reach the bar.
+2. **LPIPS 0.20 from 38 photos.** The known 0.36 is VGG LPIPS, not the sealed AlexNet scorer (unmeasured, critic estimate 0.25 to 0.31), and 3DGRUT with a depth loss is expected to lose a little appearance, not gain it. This is the bar most likely to be missed. Fallback: R2 first (if the Isaac render path is the main loss, fixing it is cheap), train at full resolution with a higher Gaussian cap, and report the best number with the side-by-side. Do not swap the scorer or the split to reach the bar.
 3. **Isaac Sim plus a VLA on one L4.** Isaac Sim's documented minimum is 16 GB of VRAM and an RTX 4080, and the L4 is weaker (`docs/isaac-sim-hosting.md`). Headless walking in the delivery_area splat has worked on the L4; closed-loop manipulation with two RTX cameras and a policy on the same GPU has not been tried. M3 measures it before anything depends on it. Fallback order: lower camera resolution and a 1M Gaussian cap; a smaller policy; then MuJoCo physics on the collider proxies (`build_scene.py`) with the background rendered by gsplat and the robot composited by depth, which needs no Isaac Sim.
 4. **VLA sizes.** From memory, not verified today: pi0 and pi0.5 inference needs over 8 GB; OpenVLA (7B) needs about 16 GB in bf16; GR00T fits; PolaRiS ran its eval and policy server together on a 24 GB 3090. Fine-tuning pi0 or OpenVLA does not fit and is out of scope. M2 measures peak VRAM first. Fallback: SmolVLA or Octo for the twin, and the large models only on LIBERO through CHTC.
 5. **CHTC cannot run Isaac Sim** (assumed: no Vulkan RTX in its containers, untested). So CHTC takes only MuJoCo benchmarks with VLA inference, as array jobs of seeds. Borrow the submit files from `school/PAL/booster-champion-s2/chtc/`.

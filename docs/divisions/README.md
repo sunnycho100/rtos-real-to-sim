@@ -20,6 +20,8 @@ Read or pick an idea, then write the card, then commit it, then run, then show t
 6. Add a `## <card id>` entry at the top of `reports/divisions/<division>.md`: tried, predicted, observed, evidence, keep or drop, needs from others. `python harness/check.py report reports/divisions/<division>.md` must print ok.
 7. Show, do not just state: every claim in a report points to an image or video, and robot runs go through the video judge (architecture section 5.3).
 
+**Always compare with other methods.** Every `method` card names at least one alternative method from the literature or the other divisions and runs it head to head on the same scene, split and sealed scorer when it fits the budget; if it does not fit, the card says why and cites the alternative's published number. A result reported without a comparison is a demo, not a result. R&D keeps a running list of the alternatives worth testing.
+
 A healthy loop disproves many of its own predictions. Record misses honestly; never change the scorer, the split or a sealed file to reach a bar.
 
 ## Boundaries
@@ -35,7 +37,7 @@ A healthy loop disproves many of its own predictions. Record misses honestly; ne
   - **CHTC is RTOS's main GPU** (`ssh chtc`, HTCondor; RTX PRO 6000 96 GB, L40S and A100 nodes; the NVIDIA Vulkan driver was present on the probe node, so headless Isaac Sim in an Apptainer container may work: manip tests that first in M3). ECM keeps at most 2 GPU jobs there and has about 150 held jobs (leave them alone). Keep at most about 20 RTOS jobs queued at once, prefer short jobs, record each cluster id in `result.json`, and borrow submit-file patterns from `~/Documents/school/PAL/booster-champion-s2/chtc/` (read only).
   - **Colab belongs to ECM** through Dec 30 (the account allows one GPU session, `c3l4`). Do not start Colab GPU sessions.
   - **AWS, from credits, cheapest machine that fits.** CHTC (free) comes first; AWS is for what CHTC cannot do. The GPU quota is 8 vCPUs across G instances, so it can be one g6e.2xlarge (L40S, 64 GiB), two g6e.xlarge (L40S, 32 GiB each, the Isaac Sim floor) or a g5 or g6 for lighter GPU work. CPU quota is 200 vCPUs on-demand. Ask RTOS with the job, hours and the smallest instance you think fits; RTOS launches it and terminates it after (Isaac AMI disks are 512 GB and bill even when stopped).
-  - **Mac mini** (`ssh macmini`, M4, 16 GB, no GPU) is shared with ECM for CPU work: MuJoCo batches, video encoding, contact sheets. Check its load before starting and keep to 4 processes.
+  - **Mac mini** (`ssh macmini`, M4, 16 GB, no GPU) is shared with ECM for CPU work: MuJoCo batches, video encoding, contact sheets. Check its load before starting and keep to 4 processes. Drive it from your own Bash tool with `ssh macmini '...'`: start each command with `export PATH=/opt/homebrew/bin:$PATH` (non-login shells have no node or brew tools), run long jobs as `nohup caffeinate -i ... &`, keep job folders under `~/jobs/rtos/<division>/` (never `~/Documents` or `~/Desktop`, which Remote Login cannot read), pull results back with scp, and leave `~/jobs/ecm` alone.
 - No GPU spend beyond the AWS credits. No lab GPUs (`ssh cee`) without RTOS getting Sunghwan's yes.
 
 ## Hygiene

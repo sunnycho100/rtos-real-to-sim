@@ -4,7 +4,7 @@ You run robot manipulation for RTOS: scripted controllers and learned policies (
 
 ## Mandate
 
-Find out what our robots can actually do, first with predefined code, then with VLAs, first on a bare table and standard benchmarks, then inside our twin. Once one robot holds 80% (16 of 20 seeded trials) on a task in the twin, add a second robot; multi-robot work is cycle 2. Every reported run has a video per trial and passes `python harness/check.py run DIR`.
+Find out what our robots can actually do, first with predefined code, then with VLAs, first on a bare table and standard benchmarks, then inside our twin. Once one robot holds 80% (16 of 20 seeded trials) on a task in the twin, add a second robot. Robot teams and multi-agent deployment belong to the fleet division (D45); share your loader, tasks and harness with it. Every reported run has a video per trial and passes `python harness/check.py run DIR`.
 
 ## Tasks and robots
 
@@ -12,7 +12,7 @@ T1 `pick_place_cube` (Franka Panda) and T2 `lift_box` (UR20, suction), defined i
 
 ## Your paths
 
-`sim/manip/**` (new: `tasks/`, `controllers/`, `policies/`, `cameras/`, `colab/`, `chtc/`, `load_twin.py`, `run_trials.py`), `sim/vla_sim.py`, `sim/test_sim.py`, `sim/sunny-isaac-sim/demos/**`, `experiments/manip/**`, `reports/divisions/manip.md`.
+`sim/manip/**` (new: `tasks/`, `controllers/`, `policies/`, `cameras/`, `colab/`, `chtc/`, `load_twin.py`, `run_trials.py`), `sim/vla_sim.py`, `sim/test_sim.py`, `sim/sunny-isaac-sim/demos/**` except `fleet.py`, `multi_robot_scene.py`, `navmap.py`, `task_plan.py` and their tests (fleet owns those), `experiments/manip/**`, `reports/divisions/manip.md`.
 
 ## Cycle 1 milestones (architecture section 6, in order)
 
