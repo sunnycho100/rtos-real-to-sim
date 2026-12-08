@@ -1,7 +1,7 @@
 #!/bin/zsh
 # One RTOS agent on the Mac mini: a fresh headless Claude run per task, in its own worktree.
 #   start:  ssh macmini 'cp ~/jobs/rtos/repo/harness/mini_loop.sh ~/jobs/rtos/bin/ && nohup caffeinate -i zsh ~/jobs/rtos/bin/mini_loop.sh AGENT > ~/jobs/rtos/AGENT.log 2>&1 &'
-#   stop:   ssh macmini 'touch ~/jobs/rtos/STOP.AGENT'     (or ~/jobs/rtos/STOP for all)
+#   stop:   ssh macmini 'touch ~/jobs/rtos/STOP.AGENT'     (or ~/jobs/rtos/STOP for all; older STOP files are ignored)
 # Permission: auto mode (no prompts; the classifier still blocks destructive actions), cleared by Sunghwan 2026-12-08.
 # Tasks from the lead: ~/jobs/rtos/inbox/AGENT/*.md, oldest first (harness/mini_task.sh writes them).
 # Reports to the lead: the final message of every run lands in ~/jobs/rtos/outbox/AGENT/<time>.md.
@@ -12,11 +12,12 @@ cd $R/repo || exit 1
 [ -d $WT ] || git worktree add -q -B div/$A $WT main
 cd $WT || exit 1
 mkdir -p $R/venvs
-while [ ! -f $R/STOP ] && [ ! -f $R/STOP.$A ]; do
+touch $R/started.$A   # a STOP file only counts if it is newer than this start
+while [[ ! $R/STOP -nt $R/started.$A && ! $R/STOP.$A -nt $R/started.$A ]]; do
   # Pace at about 80% of the 5-hour plan window (harness/mini_usage.py); wait while over it.
   until python3 harness/mini_usage.py > $R/usage.$A; do sleep 600; done
   git merge -q --no-edit main 2>/dev/null || git merge --abort 2>/dev/null
-  TASK=$(ls $R/inbox/$A/*.md(N) | head -1)
+  TASKS=($R/inbox/$A/*.md(N)); TASK=${TASKS[1]:-}   # empty when the inbox is empty (never fall back to ls of cwd)
   if [ -n "$TASK" ]; then EXTRA="The lead (RTOS) assigned this task; do it first, fully: $(cat $TASK)"; mv $TASK $R/inbox/$A/done/
   else EXTRA="No task from the lead: pick the single most useful open item from your brief priorities that is not already done."; fi
   P="You are the RTOS $A agent on the Mac mini (no GPU, no CHTC). Read docs/divisions/briefs/$A.md (your brief), docs/divisions/README.md and the newest entries of reports/divisions/*.md. Project context to draw on: docs/divisions/mini_context.md. $EXTRA Commit only your own paths on branch div/$A (git add PATH && git commit), add an entry to reports/divisions/$A.md, then stop. End with a short report to the lead: what you did, the result with numbers and evidence paths, what you need, and the next task you would do."
