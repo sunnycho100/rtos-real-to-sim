@@ -1,0 +1,16 @@
+Finished
+hungarian              n_ok 10/10 mean end 68.29600000000354 s  queues ['[[2, 4, 5], [3, 1, 0]]']
+hungarian_dock_aware   n_ok 10/10 mean end 68.29600000000354 s  queues ['[[2, 4, 5], [3, 1, 0]]']
+cbba_L6                n_ok 10/10 mean end 91.175999999999 s  queues ['[[], [1, 3, 5, 0, 2, 4]]']
+cbba_L2 seed 0 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 1 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 2 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 3 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 4 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 5 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 6 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 7 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 8 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2 seed 9 queues miss tasks [[0, 2], [1, 3]]
+cbba_L2                n_ok 0/10 mean end None s  queues []
+nearest_free mean 48.5 s;  enumerated best 47.5 s, median 89.4 s
