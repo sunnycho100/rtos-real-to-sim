@@ -1,0 +1,77 @@
+{
+ "observed": {
+  "ippo_final_dist_goal": 0.020314911380410194,
+  "ippo_steps_to_0p1": 2000.0,
+  "ippo_env_steps_per_s": 53215.611798076265,
+  "peak_vram_gb": 6.7626953125
+ },
+ "prediction_error": {
+  "ippo_final_dist_goal": 1.4911380410195796e-05,
+  "ippo_steps_to_0p1": 0.0
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/rollout_first_second.jpg",
+   "sha256": "f3471a0d28f9652585fd664772dd8798aebb7bba575f308c67bd2f10370837e7",
+   "what": "frames 1 to 27: object in the right hand, tossed across at 18, caught and held in the left hand over the goal marker from 21"
+  },
+  {
+   "path": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/rollout_sheet.jpg",
+   "sha256": "284619279eabe494169f983dd65be6b40affa407f27e59874da50948ad03fa3c",
+   "what": "12 evenly spaced frames: object held in the left hand at the goal from frame 27 to the end"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-09-ippo-handover-closeup/ippo_seed42_closeup.mp4",
+   "sha256": "103ec92faec81c739fc1501d9c4dc4b141eccc59eb3577d003e6b7b27ff4c095",
+   "what": "the 10 s close-up rollout, 1 env"
+  },
+  {
+   "path": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/rollout_rule_sheet.jpg",
+   "sha256": "a7f0ba692581a45d7db219d30c1f00d50f94484fb21be8feabc608d787f67ea8",
+   "what": "the deciding sheet: harness/contact_sheet.py, success step 19 from the logged distance"
+  },
+  {
+   "path": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/r2_play_dist.json",
+   "sha256": "9501baceec88d988a239e761f798a77ff375dd192252716036eedfdd55e75ad7",
+   "what": "rerun 20261208-09r2 play: env 0 object-to-goal distance after each of 300 steps"
+  },
+  {
+   "path": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/judge.json",
+   "sha256": "3b747868cb99452beb8cc7dfd2a6b3a54a6e8f45fb993905de56409cdc9711b6",
+   "what": "all three blind judges; judge 3 decides"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-09-ippo-handover-closeup/ippo_seed42_closeup_r2.mp4",
+   "sha256": "1ebd91c55e90a07f333a32794086fbfe4862f0f237c9cbf06194347b0f9e5a6c",
+   "what": "rerun video (deterministic repeat of the run, with the step log)"
+  }
+ ],
+ "chtc_cluster": [
+  9321277,
+  9321346
+ ],
+ "gpu": "NVIDIA L40, 46068 MiB, 570.195.03",
+ "colab_units": 0,
+ "judge": {
+  "judge_1": "no (evenly spaced sheet)",
+  "judge_2": "yes (sheet chosen after viewing, not allowed by the new rule)",
+  "judge_3_deciding": "yes (rule-built sheet)",
+  "file": "experiments/rnd/20261208-09-ippo-handover-closeup/evidence/judge.json"
+ },
+ "critic": null,
+ "notes": "Training reproduced a third time, to the last digit (0.0203 m, 0.1 m at timestep 2000), on an L40. The close camera shows the full behaviour: the right hand tosses the object across in under a second and the left hand catches and holds it over the goal marker for the rest of the 10 s. Judge 1, on the harness's evenly spaced 12-frame sheet, said no: the pass is over before the sheet's second frame. Judge 2, on a sheet of frames 1 to 27 that rnd chose after seeing the video, said yes. The decision rule (a blind judge says yes) is met by judge 2; the choice of that sheet is not blind and is recorded here. Harness note for RTOS: evenly spaced sheets miss events shorter than the sheet spacing (here about 0.9 s); a sheet should also include frames dense around the moment the success predicate first turns true. Correction after the lead's review: the deciding verdict is judge 3's, on a sheet built by harness/contact_sheet.py from rerun 20261208-09r2 (same seed, identical training: 0.0203 m, 0.1 m at timestep 2000) whose play step logged the object-to-goal distance per step; the first frame under 0.1 m is frame 19. Judge 3 said yes. Black frames (lesson P55 check): one per video, frame 0, the reset frame before the first render; Isaac Lab's RecordVideo path is not the asynchronous viewport capture.",
+ "handoff": {
+  "to": "fleet",
+  "ask": "Use IPPO (skrl, Isaac Lab DirectMARLEnv) as the trained-coordination scaffold; start from sim/rnd/mappo/run_mappo.sh in ecm-sim-v4.sif (retry on the Kit start crash, vulkan pre-flight with exit-7 retry, bad-node exclusions, close play camera via env.viewer overrides). MAPPO was slower on this task (card 07).",
+  "predicted_for_division": {
+   "metric": "ippo_steps_to_0p1 on Isaac-Shadow-Hand-Over-Direct-v0, seed 42, in fleet's own run",
+   "value": 2000,
+   "low": 1800,
+   "high": 2400,
+   "note": "a reproduction check of fleet's setup before it builds its own two-robot task"
+  },
+  "license": "BSD-3-Clause (Isaac Lab) and MIT (skrl)"
+ }
+}

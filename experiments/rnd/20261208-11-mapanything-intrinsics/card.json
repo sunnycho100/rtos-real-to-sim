@@ -1,0 +1,63 @@
+{
+ "id": "20261208-11-mapanything-intrinsics",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-04-mapanything-rig",
+ "milestone": "round after D4",
+ "hypothesis": "Most of card 04's scale error (0.40) comes from MapAnything having to guess the focal length of 0.4 MP grayscale frames, which couples directly into metric depth; given the rig's known pinhole intrinsics (a phone capture has them from EXIF or one calibration), the scale error and the centre error both fall.",
+ "change": "Same 119 frames, same scoring; ETH3D's pinhole intrinsics for the camera passed to MapAnything (views with img plus intrinsics through preprocess_inputs).",
+ "baseline": {
+  "card": "20261208-04-mapanything-rig",
+  "center_err_median_m": 0.409,
+  "scale_error": 0.402,
+  "rot_err_median_deg": 5.78
+ },
+ "metric": {
+  "name": "center_err_median_m",
+  "also": [
+   "scale_error",
+   "sim3_scale",
+   "center_err_rmse_m",
+   "rot_err_median_deg",
+   "peak_vram_gb"
+  ],
+  "definition": "Umeyama Sim3 from predicted to ETH3D camera centres; median centre error after alignment; scale_error = |s - 1|; median rotation error after the alignment rotation.",
+  "script": "sim/rnd/mapanything/ma_poses.py",
+  "command": "condor_submit job_ma.sub ID=20261208-11-mapanything-intrinsics NV=150 COMMIT=<sha> EXTRA=--intrinsics",
+  "scene": "ETH3D delivery_area rig video (undistorted), the lowest-numbered rig camera, time order",
+  "split": "at most 150 frames, even stride",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.25,
+  "low": 0.08,
+  "high": 0.45,
+  "scale_error": {
+   "value": 0.1,
+   "low": 0.02,
+   "high": 0.3
+  },
+  "rot_err_median_deg": {
+   "value": 3.0,
+   "low": 0.5,
+   "high": 6.0
+  },
+  "behaviour": "The aligned trajectory jitters less and the turn drifts less than card 04's."
+ },
+ "decision_rule": "Hand to recon as a metric-scale source for phone captures with known intrinsics if scale_error is at most 0.05; as a COLMAP start too if center_err_median_m is at most 0.15. Otherwise drop, and record whether intrinsics helped at all (scale_error below card 04's 0.402).",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "map-anything_code": "Apache-2.0",
+  "map-anything-apache_weights": "Apache-2.0",
+  "uniception": "BSD-3-Clause"
+ },
+ "sealed_sha256": {},
+ "alternatives": "COLMAP or GLOMAP (no metric scale) stays the reference pose source; DA3 Base or Metric-Large is the next candidate in docs/research/alternatives.md if this misses."
+}

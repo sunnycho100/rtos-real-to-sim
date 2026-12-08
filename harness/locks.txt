@@ -60,3 +60,8 @@
 20261208-18-deliveries-2-arcturn-overhead-chtc
 # verified on div/fleet at 6a60b1c before its squash merge
 20261208-18-deliveries-2-arcturn-overhead-chtc
+# verified on claude/zealous-lederberg-5683c8 at 22993ad before its squash merge
+20261208-04-mapanything-rig
+20261208-09-ippo-handover-closeup
+20261208-11-mapanything-intrinsics
+20261208-12-gs2d-da3-prior

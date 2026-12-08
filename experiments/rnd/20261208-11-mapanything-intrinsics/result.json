@@ -1,0 +1,41 @@
+{
+ "observed": {
+  "center_err_median_m": 0.194244039855513,
+  "scale_error": 0.386620919997004,
+  "sim3_scale": 0.613379080002996,
+  "rot_err_median_deg": 1.2063670657655006,
+  "center_err_rmse_m": 0.2225491632644379,
+  "peak_vram_gb": 37.86236619949341
+ },
+ "prediction_error": {
+  "center_err_median_m": -0.055755960144487,
+  "scale_error": 0.286620919997004,
+  "rot_err_median_deg": -1.7936329342344994
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-11-mapanything-intrinsics/evidence/trajectory.png",
+   "sha256": "0753c8c2bb2b342074255dcfdcca0c45c565a99257316f672fa3312e6fc49fc3",
+   "what": "top-down: ETH3D poses and MapAnything (images plus intrinsics) after Sim3; path followed closely, small jitter"
+  },
+  {
+   "path": "experiments/rnd/20261208-11-mapanything-intrinsics/evidence/gt_scale_check.txt",
+   "sha256": "0908f37b59289a20985e130cf11488ac0fc42e1d6a22b566451d3f46389c5296",
+   "what": "rig baselines from the ground truth: 6 cm and 1.6 cm, so the reference is metric"
+  },
+  {
+   "path": "experiments/rnd/20261208-04-mapanything-rig/evidence/trajectory.png",
+   "sha256": "511b4aa0d0ee0ce9836fa0ca9684cb5621208434027695f413e9a089c55fe2f8",
+   "what": "card 04 (images only), for side-by-side reading"
+  }
+ ],
+ "chtc_cluster": 9321326,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Half of the hypothesis held: with the rig's intrinsics, the median centre error halved (0.409 to 0.194 m) and the rotation error fell from 5.8 to 1.2 degrees, both inside their predicted ranges, and the trajectory follows the reference closely. The scale did not move: scale error 0.387 against card 04's 0.402 (predicted 0.10, high 0.30), so the focal guess was not the cause; MapAnything's metric distances stay about 1.6 times too long on this 0.4 MP grayscale rig footage. The reference was checked independently (rig baselines 6.0 and 1.6 cm, evidence), so the error is the model's. Decision drop by the rule (scale error above 0.05; centre error above 0.15). Usable fact for recon: with intrinsics, MapAnything gives a good relative trajectory to seed COLMAP, but metric scale must come from elsewhere (ChArUco, a known object, or a depth prior checked against one). Ran on an A100 80 GB, peak 37.9 GB.",
+ "handoff": null
+}

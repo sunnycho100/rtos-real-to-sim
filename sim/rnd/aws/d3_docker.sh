@@ -9,6 +9,7 @@ cd ~/rnd
 DATA="-v $HOME/rnd/data/eth3d:/w/eth3d -v $HOME/rnd/data/hf:/w/hf -v $HOME/rnd/data/torch:/root/.cache/torch"
 # run.sh works in its cwd (/w/run) and expects ./eth3d and ./hf there
 RDATA="-v $HOME/rnd/data/eth3d:/w/run/eth3d -v $HOME/rnd/data/hf:/w/run/hf -v $HOME/rnd/data/torch:/root/.cache/torch"
+[ -n "${PRIOR_MODEL:-}" ] && RDATA="$RDATA -v $HOME/rnd/data/$PRIOR_MODEL:/w/run/$PRIOR_MODEL"
 case $1 in
 build)
   docker rm -f rndgs_build 2>/dev/null
@@ -24,11 +25,17 @@ prep)
     python -c "from moge.model.v2 import MoGeModel; MoGeModel.from_pretrained(\"Ruicheng/moge-2-vitl-normal\")"
     python -c "import torchvision; torchvision.models.alexnet(weights=\"DEFAULT\")"
     ls delivery_area; echo D3_PREP_DONE' ;;
+da3prep)  # DA3 Metric-Large depth for every delivery_area image, on CPU (no GPU, no lock); own venv (numpy<2)
+  mkdir -p data/da3 data/da3venv && cp da3_prior.py data/
+  docker run --rm -v $HOME/rnd/data:/d -e HF_HOME=/d/hf -e UV_CACHE_DIR=/d/uvc rnd_gs:sm89 bash -c 'export PATH=/usr/local/bin:$PATH
+    [ -x /d/da3venv/bin/python ] || { uv venv -q --python 3.12 /d/da3venv && uv pip install -q --python /d/da3venv/bin/python torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cpu && uv pip install -q --python /d/da3venv/bin/python "git+https://github.com/ByteDance-Seed/Depth-Anything-3.git@3d835ec1a5802d64a8b8b15f817a1ab54809bfe4"; }
+    uv pip install -q --python /d/da3venv/bin/python addict  # imported by depth_anything_3, not declared
+    nice /d/da3venv/bin/python /d/da3_prior.py /d/eth3d/delivery_area/images /d/da3 2>&1 | tail -3' ;;
 run)
   ID=$2; shift 2
-  mkdir -p work_$ID && cp run.sh patch_trainer.py depth_fuse.py score.py compare_eval.py work_$ID/
+  mkdir -p work_$ID && cp run.sh patch_trainer.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/
   until mkdir ~/LOCK 2>/dev/null; do sleep 30; done; echo "rnd $ID $(date)" > ~/LOCK/owner
-  docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
+  docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -e PRIOR_MODEL=${PRIOR_MODEL:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
     rnd_gs:sm89 bash run.sh $ID ${STEPS:-7000} "$@" > run_$ID.log 2>&1
   rm -f ~/LOCK/owner; rmdir ~/LOCK
   echo "aws g6e.2xlarge" > work_$ID/$ID/instance.txt; cp work_$ID/$ID.tar.gz . 2>/dev/null

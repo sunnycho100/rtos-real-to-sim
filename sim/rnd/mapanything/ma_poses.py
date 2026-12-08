@@ -1,9 +1,9 @@
 """MapAnything (facebook/map-anything-apache, Apache-2.0) poses and metric scale on ETH3D delivery_area rig video,
 scored against ETH3D's rig poses (rnd card 20261208-04-mapanything-rig).
 
-  python ma_poses.py SCENE_DIR OUT_DIR [--max_views 150] [--commit SHA]
+  python ma_poses.py SCENE_DIR OUT_DIR [--max_views 150] [--commit SHA] [--intrinsics]
 
-Images only (no intrinsics, no poses given): one rig camera's frames in time order, strided to at most max_views.
+Images only (no poses given; with --intrinsics, ETH3D's pinhole intrinsics for the camera are passed too): one rig camera's frames in time order, strided to at most max_views.
 Score: Sim3 (Umeyama, with scale) from predicted camera centres to ETH3D centres; median and RMSE centre error after
 alignment, scale_error = |s - 1| (s maps MapAnything metres to ETH3D metres, so 0 means metric scale is right),
 median rotation error after the alignment rotation. Writes OUT_DIR/metrics.json, OUT_DIR/evidence/trajectory.png.
@@ -29,6 +29,16 @@ def read_images_txt(path):
         c2w[:3, :3], c2w[:3, 3] = R.T, -R.T @ np.array([tx, ty, tz])
         out[f[9]] = (int(f[8]), c2w)
     return out
+
+
+def read_pinhole(path, cam):
+    """fx, fy, cx, cy of one camera from an ETH3D/COLMAP cameras.txt (PINHOLE model)."""
+    for l in Path(path).read_text().splitlines():
+        f = l.split()
+        if f and not l.startswith("#") and int(f[0]) == cam:
+            assert f[1] == "PINHOLE", f[1]
+            return [float(x) for x in f[4:8]]
+    raise KeyError(cam)
 
 
 def umeyama(src, dst):
@@ -77,6 +87,7 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--max_views", type=int, default=150)
     ap.add_argument("--commit", default="")
+    ap.add_argument("--intrinsics", action="store_true", help="pass the camera's ETH3D intrinsics to MapAnything")
     a = ap.parse_args()
     os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     import torch
@@ -91,7 +102,15 @@ def main():
     names = names[::stride]
     paths = [str(scene / "images" / n) for n in names]
     model = MapAnything.from_pretrained("facebook/map-anything-apache").to("cuda").eval()
-    views = load_images(paths)
+    if a.intrinsics:
+        from PIL import Image
+        from mapanything.utils.image import preprocess_inputs
+        fx, fy, cx, cy = read_pinhole(scene / "rig_calibration_undistorted" / "cameras.txt", cam)
+        K = torch.tensor([[fx, 0, cx], [0, fy, cy], [0, 0, 1]], dtype=torch.float32)
+        views = preprocess_inputs([{"img": torch.from_numpy(np.array(Image.open(p).convert("RGB"))), "intrinsics": K}
+                                   for p in paths])
+    else:
+        views = load_images(paths)
     torch.cuda.reset_peak_memory_stats()
     with torch.no_grad():
         preds = model.infer(views, memory_efficient_inference=True, use_amp=True, amp_dtype="bf16",
@@ -103,7 +122,8 @@ def main():
               "scene": "eth3d_delivery_area_rig", "split": f"rig camera {cam}, every {stride} frame(s)",
               "n_trials": 1, "seeds": [0], "n_views": len(names), "camera_id": cam, "stride": stride,
               "peak_vram_gb": torch.cuda.max_memory_allocated() / 2 ** 30,
-              "gpu": torch.cuda.get_device_name(0), "model": "facebook/map-anything-apache"})
+              "gpu": torch.cuda.get_device_name(0), "model": "facebook/map-anything-apache",
+              "inputs": "images + intrinsics" if a.intrinsics else "images only"})
     json.dump(m, open(out / "metrics.json", "w"), indent=1)
     np.savez(out / "poses.npz", names=np.array(names), pred_c2w=pred, gt_c2w=gtm, aligned_centres=aligned)
     import matplotlib
