@@ -13,13 +13,18 @@ cd $R/repo || exit 1
 cd $WT || exit 1
 mkdir -p $R/venvs
 while [ ! -f $R/STOP ] && [ ! -f $R/STOP.$A ]; do
+  # Pace at about 80% of the 5-hour plan window (harness/mini_usage.py); wait while over it.
+  until python3 harness/mini_usage.py > $R/usage.$A; do sleep 600; done
   git merge -q --no-edit main 2>/dev/null || git merge --abort 2>/dev/null
-  TASK=$(ls $R/inbox/$A/*.md 2>/dev/null | head -1)
+  TASK=$(ls $R/inbox/$A/*.md(N) | head -1)
   if [ -n "$TASK" ]; then EXTRA="The lead (RTOS) assigned this task; do it first, fully: $(cat $TASK)"; mv $TASK $R/inbox/$A/done/
   else EXTRA="No task from the lead: pick the single most useful open item from your brief priorities that is not already done."; fi
-  P="You are the RTOS $A agent on the Mac mini (no GPU, no CHTC). Read docs/divisions/briefs/$A.md (your brief), docs/divisions/README.md and the newest entries of reports/divisions/*.md. $EXTRA Commit only your own paths on branch div/$A (git add PATH && git commit), add an entry to reports/divisions/$A.md, then stop. End with a short report to the lead: what you did, the result with numbers and evidence paths, what you need, and the next task you would do."
+  P="You are the RTOS $A agent on the Mac mini (no GPU, no CHTC). Read docs/divisions/briefs/$A.md (your brief), docs/divisions/README.md and the newest entries of reports/divisions/*.md. Project context to draw on: docs/divisions/mini_context.md. $EXTRA Commit only your own paths on branch div/$A (git add PATH && git commit), add an entry to reports/divisions/$A.md, then stop. End with a short report to the lead: what you did, the result with numbers and evidence paths, what you need, and the next task you would do."
   TS=$(date +%Y%m%d-%H%M%S); echo "=== $TS start ${TASK:t}"
   claude -p "$P" --permission-mode auto --add-dir $R/venvs --max-turns 80 > $R/outbox/$A/$TS.md 2>&1
+  if grep -qiE "usage limit|limit reached|rate.limit|resets (at )?[0-9]" $R/outbox/$A/$TS.md; then
+    python3 harness/mini_usage.py --hit > /dev/null; echo "limit hit, cap recorded"; sleep 1800
+  fi
   echo "=== $(date +%T) end"; sleep 90
 done
 echo stopped
