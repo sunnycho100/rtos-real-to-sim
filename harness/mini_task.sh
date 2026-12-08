@@ -5,7 +5,7 @@
 #   sh harness/mini_task.sh sync                   push main to the mini repo, fetch the mini branches here
 set -e
 case "$1" in
-  read) ssh macmini 'cd ~/jobs/rtos/outbox 2>/dev/null || exit 0; touch .lastread; for f in $(find . -name "*.md" -newer .lastread | sort); do echo "##### $f"; tail -40 "$f"; done; touch .lastread' ;;
+  read) ssh macmini 'cd ~/jobs/rtos/outbox 2>/dev/null || exit 0; [ -f .lastread ] || touch -t 200001010000 .lastread; touch .now; for f in $(find . -name "*.md" -newer .lastread ! -newer .now | sort); do echo "##### $f"; tail -25 "$f"; done; mv .now .lastread' ;;
   sync) git push -q ssh://macmini/Users/sunny/jobs/rtos/repo main:main
         for b in $(ssh macmini 'cd ~/jobs/rtos/repo && git branch --list "div/*" --format="%(refname:short)"'); do
           git fetch -q ssh://macmini/Users/sunny/jobs/rtos/repo "+$b:refs/remotes/mini/$b" && echo "fetched mini/$b"; done ;;
