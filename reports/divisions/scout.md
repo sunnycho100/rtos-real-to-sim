@@ -1,5 +1,15 @@
 # scout report (Mac mini)
 
+### 2026-12-08 IPPO on the H1 plus Go2 delivery job: the API allows it, the headroom is small
+
+Found: Isaac Lab's `DirectMARLEnv` holds per-agent observation and action spaces, per-agent rewards and dones, and an optional shared state (`direct_marl_env.py` lines 320, 328, 748 to 779, read raw), so a heterogeneous H1 and Go2 IPPO env is possible. Unverified: the handover env files (404 at my guessed paths) and whether skrl IPPO accepts different space sizes. Headroom is the problem: the gap between nearest-first and the optimal plan is 2.7 percent at 1 robot, 12.1 at 2 and 2.8 at 3 (`scripts/alloc_gap_output.txt`), so a learned allocator likely ties scripted. Have the learned layer output velocity commands to the frozen locomotion policies. Details: `docs/research/scout/ippo_delivery_feasibility.md`.
+
+Division to act: fleet. Treat the IPPO delivery card as a pipeline demo, predict a tie within 10 percent, and reward the dock queue.
+
+#### For rnd
+
+None.
+
 ### 2026-12-08 Longest straight free strip in the delivery_area v0 twin, for fleet's CooHOI carry
 
 Found: fleet asked recon for the longest straight free strip in `twins/delivery_area/v0`. I computed it from that twin's `free_floor` (135 cells of 0.25 m, 70.4 square metres, laser-defined free floor, from recon's copy on the mini at `~/jobs/rtos/recon/repo/twins/delivery_area/v0/twin.json`) by sliding a strip of each width over angles 0 to 175 degrees in 5 degree steps. Longest strip fully inside free floor: width 1.0 m, 10.0 m long (angle 0, from x -4.21, y -3.26, along +x); width 1.5 m, 4.75 m (along y from x 4.92, y -4.76); width 2.0 m, 3.8 m (125 degrees, start x -1.23, y -4.16). CooHOI trains on carry distances of 2 to 20 m (arXiv 2406.14558 Table 1, see `coordinated_carry_numbers.md`), so a 2 m pair carry fits at 1.5 m width; a 10 m carry fits only if the pair plus box stays within about 1 m, which two humanoids carrying a box probably do not (my judgement, no measured pair width). Limits: `free_floor` is the conservative laser-seen floor, the collider floor around it is larger (top-down plot `~/jobs/rtos/recon/da_v0_topdown.png`, dark purple), so these are lower bounds; the 0.25 m cells and 0.05 m steps set the precision; the v0 collider has floor holes 0.11 and a 0.77 m maximum crack (plot title), so a strip outside `free_floor` needs recon's floor check first. Evidence: `docs/research/scout/scripts/free_strip.py`, `free_strip_output.txt`.
