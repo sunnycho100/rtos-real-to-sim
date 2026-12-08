@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261208-14-gs2d-mv-geo
+
+- Tried (D3, after card 13): card 03's run plus PGSR's multi-view geometric consistency loss (arXiv 2406.06521, written from the paper; its code is non-commercial), weight 0.03 from step 2000, one neighbour view per step.
+- Predicted: `f1_5cm` 0.4 (0.34 to 0.46), PSNR 21.8 (20.8 to 22.6).
+- Observed: the loss did its job, rendered depths agree across views to well under a pixel, but `f1_5cm` fell to 0.354803 (accuracy 0.30602) and PSNR to 21.186562538146973, under its range, mostly from one washed-out held-out view.
+- Evidence: `experiments/rnd/20261208-14-gs2d-mv-geo/evidence/mv_check.json` (agreement share and error over training), `evidence/heldout_sheet.jpg` beside card 03's.
+- Keep or drop: drop. Card 13's reading holds: the surface is consistent and wrong. Next by the card's rule: PGSR's photometric term alone, which pulls the surface toward the images.
+- Needs from others: none.
+
 ## 20261208-13-gs2d-fuse-filter
 
 - Tried (D5, top failure in rnd's lane: card 03's geometry, accuracy the weak side): filter card 03's saved training-view depth maps before the same TSDF fusion, no retraining. Arms: multi-view consistency, grazing angle and depth edges, and plain fusion as the control.

@@ -43,7 +43,7 @@ fusefilter)  # card 13: CPU only (no GPU, no lock): filter saved depth maps, fus
   tail -6 ff_$ID.log ;;
 run)
   ID=$2; shift 2
-  mkdir -p work_$ID && cp run.sh patch_trainer.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/
+  mkdir -p work_$ID && cp run.sh patch_trainer.py mv_geo.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/
   until mkdir ~/LOCK 2>/dev/null; do sleep 30; done; echo "rnd $ID $(date)" > ~/LOCK/owner
   docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -e PRIOR_MODEL=${PRIOR_MODEL:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
     rnd_gs:sm89 bash run.sh $ID ${STEPS:-7000} "$@" > run_$ID.log 2>&1
