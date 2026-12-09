@@ -253,3 +253,15 @@
 20261208-18-gs2d-ncc-two-scale
 20261208-19-gs2d-mv-photo-two-scenes
 20261209-20-gs2d-mv-photo-terrace
+# verified on claude/nostalgic-cohen-1ff3d8 at 9af77d13 before its squash merge
+20261208-05-tnt-meetingroom
+20261208-19-courtyard-v0
+20261208-20-courtyard-cap3m
+20261208-21-collider-free-floor
+20261208-22-camera-path-floor
+20261208-23-grut-ppisp-cap3m
+20261208-24-courtyard-cap3m-seed2
+20261208-25-ppisp-isp-or-gaussians
+20261209-26-ppisp-static-postprocess
+20261209-27-isaac-camera-exposure
+20261209-28-isaac-tonemap

@@ -2,6 +2,23 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+### State of the Isaac twin (2026-12-09)
+
+**Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07). In Isaac 6.1.0-rc.26 it scores 0.272 and 16.174 with default settings (card 27), and 0.2144 and 23.297 with the Linear tone map and sRGB encoding (card 28, now manip's setting). Manip's Isaac 6.0.1 gives 0.2184 and 23.400 with the same setting, 0.004 worse (dev note `docs/research/isaac_v601_check.md`). The Isaac render is pixel-aligned with 3DGRUT's. The collider is within 5 cm of the laser on 0.8021 of points with frame error 1.1e-05 m (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 over two seeds in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638, card 23) is not usable in Isaac yet: no fixed post-process replaces its per-view controller (card 26), and the native shader export was never exercised (card 27).
+
+**The 0.0131 LPIPS still between Isaac and 3DGRUT** (0.2144 against 0.2013). Candidate causes, cheapest test first, all on training views against 3DGRUT's render:
+1. Noise. It's one trial with a per-view spread of about 0.05, so the miss may be partly noise. Test: render the seed-2 cap3m checkpoint in Isaac with the same setting.
+2. RTX anti-aliasing and upscaling defaults (TAA or DLSS). These soften fine detail, and LPIPS punishes blur. Test: render with anti-aliasing and DLSS off, or DLAA, against the default.
+3. Residual tone. The Linear operator still applies the exposure settings (film ISO, shutter, f-number), so a few percent of gain may remain. Training views agree at 34.71 dB, so this is small. Test: one global gain fitted on training views.
+4. Renderer difference. RTX traces the NuRec particles, while 3DGUT rasterizes them with the unscented transform, so kernels and sorting differ. Test: a per-pixel LPIPS map of Isaac against 3DGRUT, to see whether the residual sits on edges or on flat areas.
+5. Export precision. Half-precision or truncated spherical harmonics in the NuRec export would show as colour detail loss. Test: re-export at full precision and compare.
+
+**What a new capture of the floor holes needs.** ETH3D's delivery_area and courtyard can't be recaptured, so the fix is our own site, shot to `docs/capture_protocol.md`: every floor point in 3 or more photos taken within 3 m and looking down at least 30 degrees, in lanes 1.5 m apart and crossed. A 15 by 20 m space takes about 300 photos and 25 minutes. Three things are missing before such a capture can be scored like these scenes:
+- The acceptance check (`visibility_check.py`) does not yet apply the 3 m and 30 degree limits.
+- A phone capture has no laser, so holes and crack need another free-floor reference. The collider-derived and camera-path floors (cards 21, 22) both failed as stand-ins.
+- The frame and scale check needs a known length in the scene.
+A phone or tablet with a depth sensor, or a few tape-measured control distances, would cover the last two. The capture itself needs a person on site, so it is the lead's call.
+
 ## 20261209-28-isaac-tonemap
 
 Tried: picked Isaac's render setting for cap3m.usdz on 6 training views, choosing the candidate whose Isaac render was closest to 3DGRUT's render. Six declared candidates (default ACES, Clamp and Linear tone maps with sRGB encoding off and on, raw HdrColor). Then scored only the chosen setting on the held-out views.

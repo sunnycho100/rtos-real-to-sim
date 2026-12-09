@@ -39,7 +39,12 @@ def main():
         app.update()
     keys = sorted({k for c in cands.values() for k in c})
     defaults = {k: st.get(k) for k in keys}
-    info = {"isaac_sim": open(os.path.expanduser("~/IsaacSim/VERSION")).read().strip(), "usdz": os.path.basename(usdz),
+    try:  # the running build: a pip install (manip's venv) has no ~/IsaacSim/VERSION of its own
+        import importlib.metadata as md
+        build = "pip " + md.version("isaacsim")
+    except Exception:
+        build = open(os.path.expanduser("~/IsaacSim/VERSION")).read().strip()
+    info = {"isaac_sim": build, "usdz": os.path.basename(usdz),
             "defaults": defaults, "auto_exposure": st.get("/rtx/post/histogram/enabled"), "candidates": cands, "views": []}
     for v in views:
         attrs, M = usd_camera(v)
