@@ -1,0 +1,81 @@
+{
+ "run_id": "20261209-27-isaac-camera-exposure",
+ "script": "sim/sunny-scene-recon/chtc/c27.sh (smoke, arms)",
+ "commit": "362c95b5",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px",
+ "n_trials": 1,
+ "seeds": [
+  42
+ ],
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "isaac_tonemap_op": 6,
+ "isaac_auto_exposure_default": false,
+ "smoke": "SMOKE_OK ARM_A_DROPPED",
+ "lpips_alex_isaac_cap3m": 0.272,
+ "psnr_isaac_cap3m": 16.174,
+ "lpips_isaac_cap3m_per_view": [
+  0.153,
+  0.2649,
+  0.2974,
+  0.308,
+  0.3187,
+  0.2899
+ ],
+ "psnr_isaac_cap3m_per_view": [
+  18.96,
+  15.84,
+  16.27,
+  16.65,
+  15.23,
+  14.09
+ ],
+ "lpips_alex_isaac_best_ppisp_arm": 0.4384,
+ "arm_b_lpips": 0.8686,
+ "arm_c_lpips": 0.4384,
+ "arm_b_max_psnr_drop_vs_r": 12.332,
+ "arm_c_max_psnr_drop_vs_r": 7.117,
+ "diag_ppisp_gaussians_isaac_default_lpips": 0.2557,
+ "diag_isaac_hdr_no_post_lpips": 0.3542,
+ "grut_cap3m_lpips": 0.2013,
+ "grut_cap3m_psnr": 23.412,
+ "isaac_minus_grut_lpips": 0.0707,
+ "isaac_vs_grut_psnr": [
+  18.77,
+  16.77,
+  17.96,
+  18.06,
+  18.1,
+  18.24
+ ],
+ "isaac_vs_grut_psnr_after_tone_fit": [
+  37.67,
+  33.97,
+  35.55,
+  35.16,
+  35.24,
+  35.34
+ ],
+ "isaac_vs_grut_best_shift_px": [
+  0,
+  0
+ ],
+ "isaac_mean_brightness": [
+  0.468,
+  0.609,
+  0.503,
+  0.495,
+  0.59,
+  0.479
+ ],
+ "grut_mean_brightness": [
+  0.393,
+  0.486,
+  0.404,
+  0.402,
+  0.488,
+  0.395
+ ],
+ "arms_counting": 0,
+ "lpips_bar": 0.2
+}

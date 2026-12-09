@@ -1,0 +1,17 @@
+export rc 0
++ echo 'export rc 0'
+Wed Dec  9 08:06:16 UTC 2026 isaac smoke_p rc 0
+Wed Dec  9 08:07:32 UTC 2026 isaac smoke_r rc 0
+SMOKE_OK ARM_A_DROPPED
+C27_SMOKE_END Wed Dec  9 08:07:33 UTC 2026
+Wed Dec  9 08:12:18 UTC 2026 isaac arm_ppisp rc 0
+Wed Dec  9 08:14:53 UTC 2026 isaac arm_R rc 0
+    fi
+}'
+A missing
+B 0.8686 12.332 
+C 0.4384 7.117 
+ppisp_gaussians_isaac_default 0.2557 7.563 
+isaac_hdr_no_post 0.3542 7.303 
+R 0.272 16.174
+C27_DONE Wed Dec  9 08:17:08 UTC 2026

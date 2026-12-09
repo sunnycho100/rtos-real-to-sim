@@ -1,0 +1,69 @@
+{
+ "id": "20261209-27-isaac-camera-exposure",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-26-ppisp-static-postprocess",
+ "hypothesis": "PPISP's per-view auto-exposure can run on an Isaac Sim camera, so the PPISP Gaussians render photoreal in Isaac (the robot's view), beating the cap-3M NuRec render there; 3DGRUT exports the controller as Omniverse SPG render-product shaders, and failing that the same controller runs in torch on Isaac's HDR render.",
+ "change": "Isaac Sim RTX renders of the 6 held-out delivery_area views (isaac_c27.py: the USDZ as a sublayer of a new stage, isaac_heldout.py's camera rule, replicator annotators, 32 subframes), four arms scored by grut_heldout.py (PNG_FROM, HDR_FROM) against the same photos and 3DGRUT alpha masks: (R) cap3m.usdz, LdrColor with default renderer settings; the current photoreal path and the predictivity splat reference (first Isaac-side score, milestone R2); (A) card 23 seed 42 checkpoint exported with --ppisp-integration-mode spg-runtime --enable-ppisp-controller-export, LdrColor of the exported RenderProduct carrying the SPG shaders, its camera retargeted to each view; (B) the same export's HdrColor on our own render product, then PPISP's novel-view path (controller, vignetting, response curve) in torch; (C) the same export's LdrColor with RTX auto-exposure on (/rtx/post/histogram/enabled), no PPISP. Diagnostics, not arms: the PPISP Gaussians' LdrColor with default settings, and the clipped HdrColor scored as card 25's ISP-off render was.",
+ "baseline": {
+  "cards": [
+   "20261208-23-grut-ppisp-cap3m",
+   "20261209-26-ppisp-static-postprocess"
+  ],
+  "grut_isp_on_seed42": {
+   "lpips_alex": 0.1648,
+   "psnr": 25.805
+  },
+  "grut_cap3m_seed42": {
+   "lpips_alex": 0.2013,
+   "psnr": 23.412
+  },
+  "seed_spread_lpips": 0.003
+ },
+ "metric": {
+  "name": "lpips_alex_isaac_best_ppisp_arm",
+  "script": "sim/sunny-scene-recon/chtc/c27.sh, sim/sunny-scene-recon/colab/isaac_c27.py, grut_heldout.py PNG_FROM and HDR_FROM with sealed compare_eval.scores",
+  "command": "on the AWS box from ~/recon/run: bash c27.sh smoke, then bash c27.sh arms if gate.txt says SMOKE_OK (r5.sh arms c27_export and c27_score in rtos-recon; isaac_c27.py with ~/IsaacSim/python.sh)",
+  "scene": "delivery_area",
+  "split": "6 held-out views (every 8th) at 2069 px",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.19,
+  "low": 0.16,
+  "high": 0.24,
+  "lpips_alex_isaac_cap3m": {
+   "value": 0.23,
+   "low": 0.2,
+   "high": 0.3,
+   "note": "R's view of the cap3m Gaussians through RTX instead of 3DGRUT (0.2013 in 3DGRUT)"
+  },
+  "arm_a_spg_resolves": "uncertain (export marks the controller path EXPERIMENTAL and runtime-specific)",
+  "behaviour": "Isaac renders lose some detail against 3DGRUT's own renderer on every arm; arms A and B keep the per-view brightness the photos have, arm C pulls every view toward mid-grey."
+ },
+ "decision_rule": "Score each arm per view against the photos. A PPISP arm counts as photoreal in Isaac if its mean LPIPS is at most 0.20 and it beats arm R by more than twice the seed spread (0.006) with no view more than 1 dB below arm R in PSNR. First counting arm in order A (native SPG, no robot-side code), B (torch controller on the robot camera), C (stock auto-exposure) becomes the robot camera's exposure path, and the predictivity splat axis can then take the PPISP export. If none counts, cap3m.usdz stays the photoreal twin appearance and arm R's score is recorded as the Isaac-side number. Arm A is dropped without failing the card if the smoke gate shows its SPG graph does not resolve.",
+ "smoke_gate": "c27.sh smoke: export the seed 42 checkpoint with SPG and the controller, then render held-out view 0 in Isaac from it and from cap3m.usdz. SMOKE_FAIL stops the card (P60) if cap3m.usdz's LdrColor is missing or black, if the PPISP export's LdrColor or HdrColor is missing, black or not finite, or if RTX auto-exposure is missing or changes nothing (mean change under 0.5 of 255). Arm A alone drops (ARM_A_DROPPED, card continues) if the SPG RenderProduct gives no image, or one within 0.5 of 255 of the plain LdrColor, or within 0.01 of the clipped HdrColor. A crash in this card's own scripts is fixed and the smoke rerun before any gate decision; each rerun is listed in the result.",
+ "out_of_scope": "Policies in the twin (the predictivity benchmark); courtyard; new training.",
+ "budget": {
+  "gpu_minutes": 40,
+  "where": "aws_l40s",
+  "breakdown": "smoke 10 (export and one Isaac view); 3 exports about 2 each; 4 Isaac sessions about 4 each (boot plus 6 views at 2069 px, 32 subframes); torch controller and scoring about 3",
+  "deadline": "box stop 12:30 UTC"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "PPISP": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "isaac_build": "the box's only build, ~/IsaacSim -> /opt/IsaacSim, VERSION 6.1.0-rc.26+release.49347.2d230af4 (the build fleet and manip also launch); every arm's isaac_c27.json records the VERSION it read",
+ "gpu_lock": "~/LOCK at 20 s polling, taken and released per step (export, each Isaac session, scoring), never across the whole card",
+ "no_install": "nothing installed into ~/IsaacSim or ~/.local (P49): Isaac runs with PYTHONNOUSERSITE=1 on its own packages; export and scoring run in the rtos-recon image",
+ "license_note": "Isaac Sim's Python is Apache-2.0; Kit and RTX are under the Isaac Sim additional software license (the lead's recorded exception), used only to render"
+}

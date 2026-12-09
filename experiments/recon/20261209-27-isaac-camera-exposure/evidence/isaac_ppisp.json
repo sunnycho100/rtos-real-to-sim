@@ -1,0 +1,78 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "ppisp_spg.usdz",
+ "auto_exposure_default": false,
+ "tonemap_op": 6,
+ "render_products": [
+  "/Render/dslr_images_undistorted",
+  "/Render/dslr_images_undistorted_val",
+  "/Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0"
+ ],
+ "spg_render_products": [
+  "/Render/dslr_images_undistorted",
+  "/Render/dslr_images_undistorted_val"
+ ],
+ "spg_render_product_used": "/Render/dslr_images_undistorted_val",
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0675.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 165.3376014205601,
+   "hdr_mean": 82.0,
+   "ae_mean": 70.19357493050008
+  },
+  {
+   "index": 1,
+   "name": "DSC_0683.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 93.13967808244963,
+   "hdr_mean": 0.384033203125,
+   "ae_mean": 32.048629841816776
+  },
+  {
+   "index": 2,
+   "name": "DSC_0691.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 152.9397884732884,
+   "hdr_mean": 6.1953125,
+   "ae_mean": 35.09824153309749
+  },
+  {
+   "index": 3,
+   "name": "DSC_0699.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 132.4015918634867,
+   "hdr_mean": 7.0703125,
+   "ae_mean": 31.092561584221944
+  },
+  {
+   "index": 4,
+   "name": "DSC_0707.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 156.07148140016082,
+   "hdr_mean": 67.375,
+   "ae_mean": 64.04178822870288
+  },
+  {
+   "index": 5,
+   "name": "DSC_0715.JPG",
+   "errors": {
+    "spg": "Traceback (most recent call last):\n  File \"/opt/IsaacSim/extscache/omni.kit.pip_archive-0.0.0+00c488ae.lx64.cp312/pip_prebundle/PIL/ImageFile.py\", line 663, in _save\n    fh = fp.fileno()\n         ^^^^^^^^^\nAttributeError: '_idat' object has no attribute 'fileno'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 98, in main\n    row[\"spg_mean\"] = grab(val_rp.GetPath().pathString, f\"spg_{i}.png\")\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/recon/run/code/isaac_c27.py\", line 64, in grab\n    Image.fromarray(d[..., :3].astype(np.uint8)).save(os.path.join(out, name))\nValueError: cannot write empty image\n"
+   },
+   "ldr_mean": 116.72774172518831,
+   "hdr_mean": 3.951171875,
+   "ae_mean": 41.818211939654255
+  }
+ ]
+}

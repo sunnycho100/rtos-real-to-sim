@@ -1,0 +1,61 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "cap3m.usdz",
+ "auto_exposure_default": false,
+ "tonemap_op": 6,
+ "render_products": [
+  "/Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0"
+ ],
+ "spg_render_products": [],
+ "spg_render_product_used": null,
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0675.JPG",
+   "errors": {},
+   "ldr_mean": 119.23092624718149,
+   "hdr_mean": 0.3095703125,
+   "ae_mean": 52.702127473008495
+  },
+  {
+   "index": 1,
+   "name": "DSC_0683.JPG",
+   "errors": {},
+   "ldr_mean": 155.2770641695562,
+   "hdr_mean": 0.7666015625,
+   "ae_mean": 38.58309278138382
+  },
+  {
+   "index": 2,
+   "name": "DSC_0691.JPG",
+   "errors": {},
+   "ldr_mean": 128.22276279672067,
+   "hdr_mean": 0.78857421875,
+   "ae_mean": 33.26141525685102
+  },
+  {
+   "index": 3,
+   "name": "DSC_0699.JPG",
+   "errors": {},
+   "ldr_mean": 126.16221677711596,
+   "hdr_mean": 4.984375,
+   "ae_mean": 30.881736243760557
+  },
+  {
+   "index": 4,
+   "name": "DSC_0707.JPG",
+   "errors": {},
+   "ldr_mean": 150.42225209002524,
+   "hdr_mean": 4.94140625,
+   "ae_mean": 62.87467436339374
+  },
+  {
+   "index": 5,
+   "name": "DSC_0715.JPG",
+   "errors": {},
+   "ldr_mean": 122.17178484051551,
+   "hdr_mean": 3.58984375,
+   "ae_mean": 42.193305792911836
+  }
+ ]
+}

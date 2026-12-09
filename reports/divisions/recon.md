@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261209-27-isaac-camera-exposure
+
+Tried: rendered the 6 delivery_area held-out views in Isaac Sim 6.1 and scored them against the photos: cap3m.usdz with default settings (R), and the PPISP Gaussians with PPISP's controller as exported Isaac shaders (A), the controller in torch on Isaac's HDR (B), and RTX auto-exposure (C).
+Predicted: R near 0.23; the best PPISP arm near 0.19, beating R.
+Observed: no PPISP arm counts. A dropped at the smoke gate (the validation render product never got a PPISP shader, so it is untested, not disproven); B 0.8686 and C 0.4384. R, our first Isaac-side score, is LPIPS 0.272 and PSNR 16.174, against 0.2013 and 23.412 for the same Gaussians in 3DGRUT. The pixel gap is a colour mapping: Isaac's render lines up with 3DGRUT's with no shift, and after a tone curve per view and channel the two agree at 33.97 to 37.67 dB (whether one fixed curve does it, and how much LPIPS it recovers, is untested). Arm B was fed Isaac's HDR uncalibrated, so it does not test the torch controller; A's failure is our export.
+Evidence: `experiments/recon/20261209-27-isaac-camera-exposure/evidence/side_by_side_heldout_1_isaac_cap3m.jpg` (same framing, brighter and flatter tone).
+Inconclusive. Drop the PPISP arms; cap3m.usdz stays the twin's appearance. Next: Isaac render settings chosen before scoring (tone map off or identity), no training, with B on a matched radiance scale and A's export fixed.
+Needs from others: manip, for predictivity: the splat axis renders 0.07 LPIPS worse in Isaac than our 3DGRUT numbers until the tone map is fixed.
+
 ## 20261209-26-ppisp-static-postprocess
 
 Tried: scored card 23's PPISP checkpoints with fixed post-processes in place of its per-view controller: the learned tone curve, the tone curve plus vignetting, and an oracle global gain and gamma fitted on the held-out photos. Gate: the controller through the same wrapper reproduced card 25 exactly.

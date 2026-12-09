@@ -74,6 +74,7 @@ def main():
     _, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
     names = [os.path.basename(p) for p in getattr(val, "image_paths", [])] or [None] * len(val)
     rows, views = [], []
+    hdr_from, png_from = os.environ.get("HDR_FROM"), os.environ.get("PNG_FROM")
     with torch.no_grad():
         for i, batch in enumerate(torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=0)):
             b = val.get_gpu_batch_with_intrinsics(batch)
@@ -82,9 +83,14 @@ def main():
                 o = apply_feature_decoder(renderer.feature_decoder, o, b, training=False, center_ray_encoding=bool(
                     getattr(renderer.conf.model.nht_decoder, "center_ray_encoding", False)))
             o = apply_background(renderer.model.background, o, b, training=False)
-            if renderer.post_processing is not None and not os.environ.get("NO_POST"):  # NO_POST=1: the Gaussians alone (card 25)
+            if hdr_from:  # card 27: Isaac's HdrColor in place of 3DGRUT's radiance; the alpha mask stays 3DGRUT's
+                o["pred_features"] = torch.from_numpy(np.load(f"{hdr_from}/hdr_{i}.npy").astype(np.float32))[None].cuda()
+            if renderer.post_processing is not None and not os.environ.get("NO_POST") and not png_from:  # NO_POST=1: the Gaussians alone (card 25)
                 o = apply_post_processing(renderer.post_processing, o, b, training=False)
             pred = (o["pred_rgb"] if "pred_rgb" in o else o["pred_features"])[0, ..., :3].clip(0, 1).cpu().numpy()  # bb203b1 names it pred_features
+            if png_from:  # card 27: score an Isaac render DIR:PREFIX (PREFIX_<i>.png) against the same photo
+                d, pre = png_from.rsplit(":", 1)
+                pred = np.asarray(Image.open(f"{d}/{pre}_{i}.png"), np.float32)[..., :3] / 255
             gt = b.rgb_gt[0].clip(0, 1).cpu().numpy()
             alpha = o["pred_opacity"][0, ..., 0].cpu().numpy()
             s = compare_eval.scores(pred, gt, alpha > 0.5, metrics)

@@ -1,0 +1,68 @@
+{
+ "observed": {
+  "lpips_alex_isaac_best_ppisp_arm": 0.4384,
+  "lpips_alex_isaac_cap3m": 0.272
+ },
+ "prediction_error": {
+  "lpips_alex_isaac_best_ppisp_arm": 0.2484,
+  "lpips_alex_isaac_cap3m": 0.042
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/c27_summary.json",
+   "sha256": "04e423f99174746746f82ce427afc062dac518c30ad0ae819f206461c92a02b3",
+   "what": "per-view LPIPS and PSNR of R, B, C and the two diagnostics from the sealed scorer, with the counting test"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/isaac_vs_grut.json",
+   "sha256": "b56f533ac21b109af6b3d1178d4b7268accca0dee5a890ee16499138a1d50e3d",
+   "what": "Isaac's cap3m render against 3DGRUT's render of the same Gaussians: raw PSNR, PSNR after a per-channel cubic tone fit, best shift (none) (sim/sunny-scene-recon/colab/isaac_vs_grut.py)"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/side_by_side_heldout_1_isaac_cap3m.jpg",
+   "sha256": "4cc16dcfec0f92d02ce7be434923638538096a90682db6de54941f0a2bf5fc8a",
+   "what": "held-out DSC_0683 photo next to Isaac's render of cap3m.usdz: same framing, brighter and flatter tone"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/smoke_grid.jpg",
+   "sha256": "84e14c8bf0802bebe9efe75dd2da37d926edd086760c296cedad5dc0325aa840",
+   "what": "smoke view 0: photo, 3DGRUT ISP-off, Isaac cap3m; Isaac PPISP Gaussians default, auto-exposure, clipped HdrColor"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/gate.txt",
+   "sha256": "6fb3e32ef4a676deb3ebc40988198283b3b3a190a93e866c03142981813806f8",
+   "what": "smoke gate output: SMOKE_OK ARM_A_DROPPED, the SPG render product returned an empty image"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/export_warnings.txt",
+   "sha256": "d7809a88cfd8d1000cf6ba224f38ec930f278228db248de06e10082f6dcbde50",
+   "what": "SPG export warnings: controller path EXPERIMENTAL, and the validation RenderProduct got no PPISP shader (no matching camera name)"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/isaac_ppisp.json",
+   "sha256": "87211b042118e52c557bed9c6b5c4bc77e0a63db1c8c661465e9805af3d34628",
+   "what": "Isaac build, tone map op 6, auto-exposure off by default, per-view outputs and errors (PPISP export)"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/isaac_cap3m.json",
+   "sha256": "54c9f7cecc8fccfc8566c7baf48519b958c8b0a173877bb817a23ba911eb9037",
+   "what": "same for cap3m.usdz, no errors"
+  },
+  {
+   "path": "experiments/recon/20261209-27-isaac-camera-exposure/evidence/c27.log",
+   "sha256": "7549297fcd8c16ee41862ad506cf903025650f5080a1b509fc63e33190046eb6",
+   "what": "step log with per-step lock timing"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": null,
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Inconclusive on the question asked: arm A was never run, arm B is confounded, and arm C has no PPISP in it. The PPISP arms are dropped and cap3m.usdz stays the twin's appearance; the predictivity splat axis keeps it. Arm A dropped at the smoke gate as declared, untested rather than disproven, and the cause is our export: the validation RenderProduct got no PPISP shader (no matching camera name) and ppisp_usd_spg_auto.usda was not found when packing, so the replicator annotator returned an empty image. That is a fixable export problem, not an Isaac limit. Arm B (LPIPS 0.8686) does not test the torch controller: it was fed Isaac's HdrColor uncalibrated, on a different radiance scale from 3DGRUT's, with the unmasked background in the controller's input. Arm C (RTX auto-exposure, 0.4384) darkens every view. The PPISP Gaussians in Isaac with default settings (a diagnostic) score LPIPS 0.2557, below R, but up to 7.563 dB below R's PSNR on one view. The main result is arm R, the first Isaac-side photoreal score: cap3m.usdz in Isaac 6.1 with default settings scores LPIPS 0.272 and PSNR 16.174, against 0.2013 and 23.412 for the same Gaussians in 3DGRUT. The pixel gap is a per-view, per-channel colour mapping: Isaac's render lines up with 3DGRUT's with no shift, and after a cubic tone curve per view and channel the two agree at 33.97 to 37.67 dB, with Isaac brighter on every view (mean 0.468 to 0.609 against 0.393 to 0.488). Untested: whether one fixed curve shared by all views does the same (that would show a fixed tone map), whether tone map op 6 on display-referred colours is the cause, and how much of the LPIPS gap the curve recovers. Next card: Isaac render settings chosen before scoring (tone map off or identity), no training, with arm B rerun on a matched radiance scale and the arm A export fixed. Predictions: R landed in range (0.23, 0.2 to 0.3); the best PPISP arm missed far high.",
+ "handoff": null
+}

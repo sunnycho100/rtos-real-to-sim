@@ -97,6 +97,39 @@ json.dump(out, open(f"{o}/static_summary.json", "w"), indent=1)
 PY
   exit 0
 fi
+if [ "$ARM" = c27_export ]; then  # card 27: card 23 seed 42 with PPISP as Omniverse SPG shaders and the controller
+  mkdir -p $S/c27; lock export
+  python -m threedgrut.export.scripts.export_usd -c $S/r5_cap3m_ppisp/ckpt_last.pt -o $S/c27/ppisp_spg.usdz --format nurec \
+    --no-transform --ppisp-integration-mode spg-runtime --enable-ppisp-controller-export > $S/c27/export.log 2>&1; echo "export rc $?"
+  unlock; exit 0
+fi
+if [ "$ARM" = c27_score ]; then  # card 27: the Isaac renders through the sealed scorer, 3DGRUT's photo and alpha per view
+  I=$S/c27; K=$S/r5_cap3m_ppisp/ckpt_last.pt; lock score
+  PNG_FROM=$I/isaac_r:ldr python $CODE/grut_heldout.py $S/r5_cap3m/ckpt_last.pt $I/score_R > $I/score_R.log 2>&1
+  for a in ldr ae spg; do
+    [ -f $I/isaac_p/${a}_0.png ] && PNG_FROM=$I/isaac_p:$a python $CODE/grut_heldout.py $K $I/score_p$a > $I/score_p$a.log 2>&1
+  done
+  HDR_FROM=$I/isaac_p python $CODE/grut_heldout.py $K $I/score_B > $I/score_B.log 2>&1
+  HDR_FROM=$I/isaac_p NO_POST=1 python $CODE/grut_heldout.py $K $I/score_hdr > $I/score_hdr.log 2>&1
+  unlock
+  python - $I <<'PY'
+import json, os, sys
+I = sys.argv[1]
+V = lambda a: json.load(open(f"{I}/score_{a}/heldout.json"))["views"]
+R = V("R"); out = {"R": {"lpips": [r["lpips"] for r in R], "psnr": [r["psnr"] for r in R]}}
+for a, arm in (("pspg", "A"), ("B", "B"), ("pae", "C"), ("pldr", "ppisp_gaussians_isaac_default"), ("hdr", "isaac_hdr_no_post")):
+    if not os.path.exists(f"{I}/score_{a}/heldout.json"):
+        print(arm, "missing"); continue
+    v = V(a); lp = sum(x["lpips"] for x in v) / len(v); drop = max(r["psnr"] - x["psnr"] for r, x in zip(R, v))
+    ok = lp <= 0.20 and sum(r["lpips"] for r in R) / len(R) - lp > 0.006 and drop <= 1.0
+    out[arm] = {"lpips": [x["lpips"] for x in v], "psnr": [x["psnr"] for x in v], "lpips_mean": lp, "max_psnr_drop_vs_R": drop,
+                "counts": ok if arm in "ABC" else None}
+    print(arm, round(lp, 4), round(drop, 3), "COUNTS" if ok and arm in "ABC" else "")
+print("R", round(sum(out["R"]["lpips"]) / 6, 4), round(sum(out["R"]["psnr"]) / 6, 3))
+json.dump(out, open(f"{I}/c27_summary.json", "w"), indent=1)
+PY
+  exit 0
+fi
 lock train; t=$(date +%s)
 case $ARM in
   prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON ;;
