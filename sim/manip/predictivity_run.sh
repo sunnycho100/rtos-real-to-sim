@@ -26,7 +26,7 @@ declare -A COL=([R]=collider_R_card11.ply [R2]=collider_R_card11.ply [C1]=collid
 declare -A SEEDS=([R]=0-39 [R2]=40-79 [C1]=0-39 [C2]=0-39)
 # v1 to v3 pass the pose load_twin.place returns on v0.3 for both footprints (-2.608, 1.241, 180 deg; its grid search
 # takes minutes of CPU per Isaac start), so the placement is the same and computed once
-M="--place -2.608,1.241,180"
+M="--place=-2.608,1.241,180"  # "=" so argparse does not read the negative value as an option
 declare -A VAR=([v1]="$M" [v2]="$M --task pick_place_cube_far.json" [v3]="$M --layout floor" [v4]="--layout floor --place 4.8,-1.75,210")
 declare -A POL=([stock]="" [yaw]="--yaw-grasp")
 for tw in R C1 C2 R2; do for v in v4 v3 v1 v2; do for p in yaw stock; do
@@ -34,7 +34,8 @@ for tw in R C1 C2 R2; do for v in v4 v3 v1 v2; do for p in yaw stock; do
   [ "$(ls $RUN/trials 2>/dev/null | wc -l)" -ge 40 ] && continue
   bash aws_isaac.sh $RUN ${SEEDS[$tw]} --twin twins/delivery_area/v0.3 --appearance $P/cap3m.usdz --collider $P/${COL[$tw]} \
     ${POL[$p]} ${VAR[$v]}
-  echo "$(date -u +%FT%TZ) $RUN exit $? trials $(ls $RUN/trials 2>/dev/null | wc -l)" >> $CARD.log
+  rc=$?
+  echo "$(date -u +%FT%TZ) $RUN exit $rc trials $(ls $RUN/trials 2>/dev/null | wc -l)" >> $CARD.log
   sleep 60
 done; done; done
 echo "$(date -u +%FT%TZ) all done" >> $CARD.log

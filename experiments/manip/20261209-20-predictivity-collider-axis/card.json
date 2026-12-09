@@ -124,8 +124,11 @@
   "sim/manip/isaac_t1.py": "8cbc2d96595b9d086762e202ddf1aa096b5ecef368db96f54a51d2ce127cdab7",
   "sim/manip/load_twin.py": "5ca7e2d75eb6247c0957cddb471867a8ce7b2318caa6960c3f96872bb8bd2d45",
   "sim/manip/aws_isaac.sh": "fe9bd5c23828d32dc16e85a2b49367ae221bd728fae1c40a22240e6375adcc71",
-  "sim/manip/predictivity_run.sh": "f83bce50bc5a3efef2a8e6e44c31e4399bba8f0bd99f026dc60ec2660f105d30",
+  "sim/manip/predictivity_run.sh": "2dc52ea04e39763993f1cc232b59fc018c820deb1ffd1a8b81698b9584235b51",
   "experiments/manip/20261209-20-predictivity-collider-axis/power.py": "25eaeebdea5b604764c70dec540b0379b9694a78dcf75e393d8fd2bcae2879ef"
  },
- "sealed_note": "Every run-time file the AWS box runs is sealed. predictivity_run.sh first checks the box copies against these hashes (the card is shipped as <card>.card.json) and the twin files against recon's manifest 356aea4f, writes <card>.sealcheck.txt, and aborts on any mismatch."
+ "sealed_note": "Every run-time file the AWS box runs is sealed. predictivity_run.sh first checks the box copies against these hashes (the card is shipped as <card>.card.json) and the twin files against recon's manifest 356aea4f, writes <card>.sealcheck.txt, and aborts on any mismatch.",
+ "deviations": [
+  "2026-12-09 11:45 UTC: the driver passed --place -2.608,... and argparse read the negative value as an option, so R yaw v3 and R stock v3 exited 3 with no trials. The driver now passes --place=-2.608,1.241,180 and logs the launcher's exit code instead of date's (P64). The Isaac command line is otherwise unchanged; R v4 (80 trials) stands. Sealed hash of predictivity_run.sh updated."
+ ]
 }
