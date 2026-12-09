@@ -13,3 +13,5 @@
 - T1 v1's judge question ("inside the green target disc") is stricter than its sealed predicate (cube centre within 5 cm): a half-overhanging cube passes the predicate and can fail the judge. If a top-down end view still splits them, manip drafts a T1 v2 whose question matches the predicate; v1 stays sealed.
 
 6. **CHTC from the laptop (evening):** the laptop network has blocked ssh to CHTC since about 15:20 CST. Connect the UW VPN or campus Wi-Fi, then `ssh chtc` once for Duo. Every CHTC result (recon, manip, fleet, R&D) waits on it.
+
+7. **CHTC ap2002 is down (Dec 9 morning):** the UW VPN works, but ap2002 answers on neither 22 nor 443, from the laptop or the Mac mini; ap2001 answers but has no account for us. If it is still down later today, CHTC support (chtc@cs.wisc.edu) can say whether it is planned maintenance. AWS carries the GPU work meanwhile; its stop is 18:30 UTC.
