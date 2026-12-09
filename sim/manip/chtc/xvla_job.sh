@@ -31,10 +31,13 @@ SRV=$!
 for i in $(seq 1 360); do nc -z localhost 8000 && break; kill -0 $SRV 2>/dev/null || { stamp "server exited"; tail -30 $RUN/server.log; break; }; sleep 5; done
 stamp "server up"
 # client deps X-VLA's client imports (json_numpy; torch and torchvision only imported) and opencv for harness/contact_sheet.py
-/opt/libero-venv/bin/python -c "import json_numpy" 2>/dev/null || /opt/libero-venv/bin/python -m pip install -q --target pydeps json_numpy==2.1.0
-/opt/libero-venv/bin/python -c "import torchvision" 2>/dev/null || /opt/libero-venv/bin/python -m pip install -q --target pydeps --no-deps \
-  torch==1.11.0+cpu torchvision==0.12.0+cpu -f https://download.pytorch.org/whl/torch_stable.html
-/opt/libero-venv/bin/python -c "import cv2" 2>/dev/null || /opt/libero-venv/bin/python -m pip install -q --target pydeps --no-deps opencv-python-headless==4.10.0.84
+# the image's LIBERO venv has no pip, so uv installs into pydeps; the import check fails the job before the eval
+LP=/opt/libero-venv/bin/python
+$LP -c "import json_numpy" 2>/dev/null || uv pip install -q --python $LP --target pydeps --no-deps json_numpy==2.1.0
+$LP -c "import torchvision" 2>/dev/null || uv pip install -q --python $LP --target pydeps --no-deps \
+  torch==1.11.0+cpu torchvision==0.12.0+cpu --find-links https://download.pytorch.org/whl/torch_stable.html
+$LP -c "import cv2" 2>/dev/null || uv pip install -q --python $LP --target pydeps --no-deps opencv-python-headless==4.10.0.84
+PYTHONPATH=$HOME/pydeps $LP -c "import json_numpy, torchvision, cv2" || exit 24
 CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0 \
   PYTHONPATH=$HOME/pydeps:$HOME/xvla/evaluation/libero:/opt/openpi/packages/openpi-client/src:/opt/openpi/third_party/libero:/opt/openpi/examples/libero \
   /opt/libero-venv/bin/python xvla_eval.py $RUN --suite $SUITE --tasks $TASKS --trials $TRIALS > $RUN/client.log 2>&1

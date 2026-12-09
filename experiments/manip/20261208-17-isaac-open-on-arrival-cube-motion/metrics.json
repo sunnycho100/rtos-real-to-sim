@@ -1,0 +1,192 @@
+{
+ "run_id": "20261208-17-isaac-open-on-arrival-cube-motion",
+ "script": "sim/manip/isaac_t1.py",
+ "task": "pick_place_cube",
+ "scene": "bare_table_isaac",
+ "split": "report",
+ "yaw_grasp": true,
+ "policy": null,
+ "n_trials": 20,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "n_success": 19,
+ "success_rate": 0.95,
+ "sim_updates_per_s": 39.14,
+ "peak_vram_total_mib": 3800,
+ "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+ "physics_dt_s": 0.016667,
+ "physics_steps_per_update": 1.0,
+ "cameras": {
+  "exterior": [
+   1280,
+   720
+  ],
+  "wrist": [
+   640,
+   480
+  ]
+ },
+ "layout": "table",
+ "place": null,
+ "tonemap_op": "isaac default (6, ACES)",
+ "twin_files": null,
+ "policy_first_call_ms": null,
+ "policy_latency_ms_mean": null,
+ "policy_latency_ms_p95": null,
+ "policy_calls": 0,
+ "peak_vram_by_process_mib": [
+  3157
+ ],
+ "job_starts": 1,
+ "median_final_xy_err_m": 0.0103,
+ "mean_final_xy_err_m": 0.0137,
+ "n_release_logged": 20,
+ "release_src": [
+  "command"
+ ],
+ "mean_tcp_aim_err_m": 0.003,
+ "mean_release_slide_m": 0.0121,
+ "mean_cube_offset_in_fingers_m": 0.0038,
+ "mean_cube_move_after_open_m": 0.0102,
+ "max_cube_move_in_rise_m": 0.0604,
+ "open_on_arrival_mm": 3.0,
+ "max_tcp_height_above_rest_m": 0.0073,
+ "n_arrival_capped": 2,
+ "judge_agree": 17,
+ "release_stats": {
+  "paired_n": 20,
+  "paired_err_diff_mean_m": -0.0005,
+  "paired_err_diff_sd_m": 0.0198,
+  "baseline_mean_final_xy_err_m": 0.0142,
+  "spearman_err_vs_baseline": 0.248,
+  "pearson_err_vs_aim": 0.045,
+  "pearson_err_vs_slide": 0.99,
+  "pearson_aim_vs_release_height": 0.064,
+  "release_height_m_by_seed": {
+   "0": 0.0057,
+   "1": 0.0015,
+   "2": 0.0073,
+   "3": 0.0052,
+   "4": 0.0025,
+   "5": 0.0071,
+   "6": 0.0052,
+   "7": 0.007,
+   "8": 0.0017,
+   "9": 0.0055,
+   "10": 0.0024,
+   "11": 0.0073,
+   "12": 0.0062,
+   "13": 0.0073,
+   "14": 0.0069,
+   "15": 0.0026,
+   "16": 0.0061,
+   "17": 0.0068,
+   "18": 0.0061,
+   "19": 0.0026
+  },
+  "final_xy_err_m_by_seed": {
+   "0": [
+    0.0115,
+    0.0552
+   ],
+   "1": [
+    0.0178,
+    0.0185
+   ],
+   "2": [
+    0.0093,
+    0.0081
+   ],
+   "3": [
+    0.0209,
+    0.0213
+   ],
+   "4": [
+    0.0042,
+    0.0065
+   ],
+   "5": [
+    0.0044,
+    0.0052
+   ],
+   "6": [
+    0.0074,
+    0.0058
+   ],
+   "7": [
+    0.0143,
+    0.0028
+   ],
+   "8": [
+    0.0211,
+    0.0193
+   ],
+   "9": [
+    0.0029,
+    0.0029
+   ],
+   "10": [
+    0.009,
+    0.0334
+   ],
+   "11": [
+    0.0621,
+    0.0047
+   ],
+   "12": [
+    0.0183,
+    0.0062
+   ],
+   "13": [
+    0.0298,
+    0.0199
+   ],
+   "14": [
+    0.0031,
+    0.0035
+   ],
+   "15": [
+    0.0114,
+    0.0031
+   ],
+   "16": [
+    0.0034,
+    0.0373
+   ],
+   "17": [
+    0.0047,
+    0.0061
+   ],
+   "18": [
+    0.0034,
+    0.0082
+   ],
+   "19": [
+    0.0148,
+    0.0162
+   ]
+  },
+  "pearson_err_vs_rise": 0.909,
+  "baseline_run": "20261208-10-isaac-t1-yawgrasp-r2"
+ }
+}

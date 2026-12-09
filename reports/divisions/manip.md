@@ -2,6 +2,20 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261208-17-isaac-open-on-arrival-cube-motion
+
+Tried: card 10's yaw grasp in Isaac Sim on seeds 0 to 19 with one change: the stock carry phase ends when the hand is within 3 mm of its target (`--open-on-arrival-mm 3`, at most 3 s extra) instead of after a fixed 80 updates. Each seed logged the cube's offset in the fingers at the open, its move after the open and its move while the hand rises.
+
+Predicted: mean placement error 0.0095 m (0.006 to 0.013) against card 10's 0.0142, success 1.0, mean aim error 0.003 m, the cube moving at most 0.025 m while the hand rises.
+
+Observed: 19 of 20 succeeded, mean placement error 0.0137 m. Aim error fell to 0.003 m as predicted, and the two seeds card 10 dropped from height recovered (seed 0 from 0.0552 to 0.0115 m, seed 16 from 0.0373 to 0.0034 m), but the paired change on the same seeds is -0.0005 m with a per-seed sd of 0.0198 m. Final error now follows the cube's move after the open (Pearson 0.99 with slide) and during the retract (0.909), not aim (0.045). On seed 11 the rising fingers carried the cube 0.0604 m off the disc, the one failure. Seeds 1 and 8 hit the 3 s arrival cap. The blind judge agreed on 17 of 20, under the 90% bar: seeds 1 and 13 end with the cube on the disc's edge, and on seed 4 the lifted cube leaves the exterior camera's frame.
+
+Evidence: contact sheets in `experiments/manip/20261208-17-isaac-open-on-arrival-cube-motion/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-17-isaac-open-on-arrival-cube-motion/`, per-seed release records in `trials.jsonl`, paired analysis by `sim/manip/release_stats.py` in metrics.json.
+
+Decision: drop open-on-arrival (error above the 0.011 m bar, 2 capped seeds). The cube's move while the hand rises is above 0.005 m, so scout's open-before-retract card runs next on card 10's controller.
+
+Needs from others: lead, a call on the judge: 17 of 20 fails `check.py run`; the decision rests on the metric.
+
 ## 20261208-14-isaac-yawgrasp-120hz
 
 Tried: minilab's timestep lead (`20261208-43-t1-timestep-error` and `20261208-44-timestep-per-seed-isaac`: MuJoCo's mean placement error reaches Isaac's at a coarse step). Card 10's yaw grasp in Isaac Sim on seeds 0 to 19 with one change, a PhysX step of 0.008333 s instead of the scene's 0.01667 s, checked by counting PhysX step events (2.0 per update). Each seed also logged the fingertip at the controller's open command and the cube from there to rest.

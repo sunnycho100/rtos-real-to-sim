@@ -31,7 +31,10 @@ def stats(run, base):
             "baseline_mean_final_xy_err_m": round(st.mean(old), 4), "spearman_err_vs_baseline": r(ranks(new), ranks(old)),
             "pearson_err_vs_aim": r(new, aim), "pearson_err_vs_slide": r(new, slide),
             "pearson_aim_vs_release_height": r(aim, height),
-            "release_height_m_by_seed": {str(t["seed"]): round(h, 4) for t, h in zip(run, height)}}
+            "release_height_m_by_seed": {str(t["seed"]): round(h, 4) for t, h in zip(run, height)},
+            "final_xy_err_m_by_seed": {str(t["seed"]): [n, o] for t, n, o in zip(run, new, old)},  # [run, baseline]
+            **({"pearson_err_vs_rise": r(new, [t["release"]["cube_move_in_rise_m"] for t in run])}
+               if all("cube_move_in_rise_m" in t["release"] for t in run) else {})}
 
 
 def main():
@@ -56,6 +59,7 @@ if __name__ == "__main__":
         out = stats([t(0, 0.01, 0.01), t(1, 0.03, 0.05), t(2, 0.02, 0.02)], [t(0, 0.02, 0), t(1, 0.04, 0), t(2, 0.03, 0)])
         assert out["paired_err_diff_mean_m"] == -0.01 and out["spearman_err_vs_baseline"] == 1.0, out
         assert out["release_height_m_by_seed"]["1"] == 0.05 and out["pearson_err_vs_aim"] == 1.0, out
+        assert out["final_xy_err_m_by_seed"]["1"] == [0.03, 0.04] and "pearson_err_vs_rise" not in out, out
         print("ok")
     else:
         main()

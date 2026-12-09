@@ -1,0 +1,242 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, lifts it high around frame 91, lowers it onto the green disc and releases it, and in the last frame the cube sits on the disc with the gripper raised clear above it.",
+  "blind_sheet": "sheet_000.jpg"
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "unclear",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "The arm lifted the cube, lowered it next to the green disc and released it, then rose clear; in the last tile the cube sits on the disc's right edge, overlapping it only partly.",
+  "blind_sheet": "sheet_015.jpg"
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The gripper picks up the red cube, lifts it, lowers it onto the green disc and releases it; in the last tile the open gripper has risen above the cube, which sits on the disc.",
+  "blind_sheet": "sheet_011.jpg"
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, carries it to the green disc and sets it down there, then opens the gripper and lifts away, leaving the cube on the disc; the view shifts between rows, but the table, base and grid shift together, so it looks like camera motion rather than an object moving.",
+  "blind_sheet": "sheet_016.jpg"
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "The gripper picks the red cube and places it on the green disc, then opens and lifts away, but in frame 90 the cube and gripper both vanish from view, which is unexplained.",
+  "blind_sheet": "sheet_009.jpg"
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, carries it over the green disc and sets it down there, then opens and lifts away, leaving the cube on the disc (the camera framing shifts between tiles, but no other object appears to move).",
+  "blind_sheet": "sheet_019.jpg"
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, lowers it onto the green disc and lets go, then rises with the gripper open while the cube stays on the disc; nothing else in the scene moves.",
+  "blind_sheet": "sheet_017.jpg"
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, sets it down on the green disc and lifts away with the gripper open, and the cube stays on the disc in the last frame.",
+  "blind_sheet": "sheet_018.jpg"
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The gripper picks up the cube, lowers it onto the green disc, opens and lifts away, leaving the cube sitting on the disc; only the cube and robot moved, with no visible penetration of the table.",
+  "blind_sheet": "sheet_014.jpg"
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks the red cube, lifts it high, lowers it onto the green disc around frame 121, and by frame 169 the cube sits on the disc with the gripper raised clear above it and no penetration or other moved objects visible.",
+  "blind_sheet": "sheet_012.jpg"
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks the red cube, lifts it, and lowers it onto the green disc; by the last tile the gripper has opened and pulled away with the cube sitting on the disc, and apart from the robot, nothing else in the scene moves.",
+  "blind_sheet": "sheet_008.jpg"
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "The gripper carried the cube over the green disc and released it. The cube came to rest just behind the disc, touching its far edge but not centered in it, while the open gripper lifted away and nothing else in the scene moved.",
+  "blind_sheet": "sheet_004.jpg"
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm grasps the red cube, lifts it, carries it to the green disc and sets it down there, then raises the open gripper away, leaving the cube on the disc; the table and scene stay still.",
+  "blind_sheet": "sheet_001.jpg"
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "no",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": false,
+  "note": "The cube was lowered onto the green disc around frames 125 to 136, then after the gripper opened and lifted away it sat just up and to the left of the disc, overlapping only the disc's edge, with nothing else in the scene moving and no part of the arm going through the table.",
+  "blind_sheet": "sheet_006.jpg"
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The gripper picked up the red cube, lifted it, carried it over and set it down on the green disc, then opened and rose clear, leaving the cube sitting on the disc in the last tile.",
+  "blind_sheet": "sheet_010.jpg"
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picked up the red cube, lifted it high, set it on the green disc around frames 120 to 170, then opened and rose away, and in the final frame the cube sits on the disc with nothing else in the scene moved.",
+  "blind_sheet": "sheet_003.jpg"
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picked up the red cube, lifted it high (around frame 85), set it down on the green disc and opened and lifted away, so by frame 196 the cube sits inside the disc with the gripper clear above it.",
+  "blind_sheet": "sheet_013.jpg"
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks up the red cube, lifts it high, and sets it down on the green disc; in the last tile the gripper is open and raised above the cube, which sits on the disc, and the camera framing shifts between tiles.",
+  "blind_sheet": "sheet_002.jpg"
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The arm picks the red cube, lifts it, places it on the green disc and rises away with the gripper open, leaving the cube centered on the disc in the last tile.",
+  "blind_sheet": "sheet_007.jpg"
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "success_by_video": true,
+  "note": "The gripper picks up the red cube, sets it down on the green disc around frame 163, opens and rises away, and the cube is still sitting on the disc at frame 197.",
+  "blind_sheet": "sheet_005.jpg"
+ }
+]
