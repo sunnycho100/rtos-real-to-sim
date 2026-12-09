@@ -14,12 +14,12 @@ while true; do
     ssh -n macmini "mv ~/$Q/$f ~/$Q/$id.run" || continue
     if [ "${f##*.}" = cmd ]; then
       cmd=$(ssh -n macmini "cat ~/$Q/$id.run")
-      ssh -n chtc "$cmd" 2>&1 | ssh macmini "cat > ~/$Q/$id.out"
+      ssh -n -o BatchMode=yes chtc "$cmd" 2>&1 | ssh macmini "cat > ~/$Q/$id.out"
       rc=${PIPESTATUS[0]}
     else
       read -r src dst <<< "$(ssh -n macmini "cat ~/$Q/$id.run")"
       case "$src$dst" in *..*) echo "refused: path with .." | ssh macmini "cat > ~/$Q/$id.out"; rc=2;;
-        *) ssh -n macmini "cat ~/jobs/rtos/$src" | ssh chtc "cat > $dst" 2>&1; rc=$?; echo "put $src -> $dst rc $rc" | ssh macmini "cat > ~/$Q/$id.out";; esac
+        *) ssh -n macmini "cat ~/jobs/rtos/$src" | ssh -o BatchMode=yes chtc "cat > $dst" 2>&1; rc=$?; echo "put $src -> $dst rc $rc" | ssh macmini "cat > ~/$Q/$id.out";; esac
     fi
     ssh -n macmini "echo $rc > ~/$Q/$id.rc; rm -f ~/$Q/$id.run"
     echo "$(date +%T) $id ${f##*.} rc $rc"
