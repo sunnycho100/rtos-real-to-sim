@@ -1,0 +1,91 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "cap3m.usdz",
+ "defaults": {
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/tonemap/op": 6
+ },
+ "auto_exposure": false,
+ "candidates": {
+  "default": {},
+  "clamp": {
+   "/rtx/post/tonemap/op": 0,
+   "/rtx/post/tonemap/enableSrgbToGamma": false
+  },
+  "clamp_srgb": {
+   "/rtx/post/tonemap/op": 0,
+   "/rtx/post/tonemap/enableSrgbToGamma": true
+  },
+  "linear": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": false
+  },
+  "linear_srgb": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true
+  },
+  "hdr_raw": {}
+ },
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0676.JPG",
+   "default": 112.6,
+   "clamp": 41.65,
+   "clamp_srgb": 41.65,
+   "linear": 41.6,
+   "linear_srgb": 94.83,
+   "hdr_raw": 62.09
+  },
+  {
+   "index": 1,
+   "name": "DSC_0682.JPG",
+   "default": 157.78,
+   "clamp": 68.85,
+   "clamp_srgb": 68.86,
+   "linear": 68.81,
+   "linear_srgb": 128.61,
+   "hdr_raw": 94.53
+  },
+  {
+   "index": 2,
+   "name": "DSC_0689.JPG",
+   "default": 126.75,
+   "clamp": 42.89,
+   "clamp_srgb": 42.9,
+   "linear": 42.86,
+   "linear_srgb": 102.55,
+   "hdr_raw": 59.46
+  },
+  {
+   "index": 3,
+   "name": "DSC_0697.JPG",
+   "default": 115.2,
+   "clamp": 37.96,
+   "clamp_srgb": 37.96,
+   "linear": 37.92,
+   "linear_srgb": 95.45,
+   "hdr_raw": 51.1
+  },
+  {
+   "index": 4,
+   "name": "DSC_0704.JPG",
+   "default": 116.68,
+   "clamp": 38.03,
+   "clamp_srgb": 38.03,
+   "linear": 37.99,
+   "linear_srgb": 95.83,
+   "hdr_raw": 52.77
+  },
+  {
+   "index": 5,
+   "name": "DSC_0711.JPG",
+   "default": 72.81,
+   "clamp": 21.82,
+   "clamp_srgb": 21.83,
+   "linear": 21.78,
+   "linear_srgb": 68.26,
+   "hdr_raw": 27.51
+  }
+ ]
+}

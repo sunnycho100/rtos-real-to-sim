@@ -71,12 +71,17 @@ def main():
     renderer = Renderer.from_checkpoint(ckpt, os.path.join(out, "render_tmp"), computes_extra_metrics=False)
     if os.environ.get("PP_STATIC"):  # card 26: a fixed post-process in place of PPISP's per-view controller
         renderer.post_processing = StaticPP(renderer.post_processing, os.environ["PP_STATIC"])
-    _, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
+    train, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
     names = [os.path.basename(p) for p in getattr(val, "image_paths", [])] or [None] * len(val)
+    items = val
+    if os.environ.get("SPLIT") == "train":  # card 28: 6 training views, every len/6th, to choose settings without the held-out photos
+        val, idx = train, [k * len(train) // 6 for k in range(6)]
+        names = [os.path.basename(train.image_paths[j]) if hasattr(train, "image_paths") else None for j in idx]
+        items = torch.utils.data.Subset(train, idx)
     rows, views = [], []
     hdr_from, png_from = os.environ.get("HDR_FROM"), os.environ.get("PNG_FROM")
     with torch.no_grad():
-        for i, batch in enumerate(torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=0)):
+        for i, batch in enumerate(torch.utils.data.DataLoader(items, batch_size=1, shuffle=False, num_workers=0)):
             b = val.get_gpu_batch_with_intrinsics(batch)
             o = renderer.model(b)  # then the steps of render.py's loop, in its order
             if renderer.feature_decoder is not None:

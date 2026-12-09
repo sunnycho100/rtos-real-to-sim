@@ -28,3 +28,7 @@
 ## Card 27 after (independent critic, 2026-12-09)
 
 Verdict changed from falsified to inconclusive: arm A was not run, B is confounded, C has no PPISP. Arm A's drop followed the declared gate, and its cause is our export (validation RenderProduct without a PPISP shader, the SPG auto usda not found). Arm B fed the controller Isaac's uncalibrated HdrColor with the background unmasked, so it does not test the torch controller. The tone evidence (no shift, 34 to 38 dB after a per-view per-channel cubic) shows a pointwise colour mapping, but a per-view fit can absorb per-view exposure; only one shared curve would show a fixed tone map, op 6 as the cause is a guess, and the LPIPS share is not shown. Next card: tone settings chosen before scoring, never fitted on held-out views; rerun B on a matched scale; fix A's export. Keep cap3m.usdz.
+
+## Card 28 after (independent critic, 2026-12-09)
+
+No leakage: the 6 choice views are training views (0676 to 0711), disjoint from the held-out set, and the choice compares Isaac against 3DGRUT renders without photos; only the chosen setting was rendered on held-out views. Falsified and keep follow the rule's middle branch. The 0.0031 miss is inside noise (per-view LPIPS spread about 0.05, one trial). Overclaims removed: the data shows sRGB-decoded values stored before the tone map but not whether the export or the renderer decodes, and the remaining gap's cause is untested (training residual 0.028 LPIPS). The mechanism half of the hypothesis (clamp or hdr_raw) was wrong. Handing the setting to manip is the lead's call.

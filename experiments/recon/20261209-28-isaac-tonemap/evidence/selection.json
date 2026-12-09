@@ -1,0 +1,29 @@
+{
+ "scores": {
+  "default": {
+   "lpips_vs_grut": 0.09281146650513013,
+   "psnr_vs_grut": 18.714458147684734
+  },
+  "clamp": {
+   "lpips_vs_grut": 0.25530456254879635,
+   "psnr_vs_grut": 12.816383043924967
+  },
+  "clamp_srgb": {
+   "lpips_vs_grut": 0.25494885941346485,
+   "psnr_vs_grut": 12.817278226216635
+  },
+  "linear": {
+   "lpips_vs_grut": 0.2552492121855418,
+   "psnr_vs_grut": 12.81034485499064
+  },
+  "linear_srgb": {
+   "lpips_vs_grut": 0.02819172323991855,
+   "psnr_vs_grut": 34.70807647705078
+  },
+  "hdr_raw": {
+   "lpips_vs_grut": 0.2542498583594958,
+   "psnr_vs_grut": 14.333836555480957
+  }
+ },
+ "chosen": "linear_srgb"
+}

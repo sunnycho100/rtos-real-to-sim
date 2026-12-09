@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "lpips_alex_isaac_cap3m_chosen": 0.2144
+ },
+ "prediction_error": {
+  "lpips_alex_isaac_cap3m_chosen": 0.0094
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/selection.json",
+   "sha256": "b8c8cca42e57fc82f5f00e219c7d18d22a879482662fbb3f8280d9ece4830836",
+   "what": "training-view choice: each candidate's Isaac render against 3DGRUT's render (mean LPIPS and PSNR), and the chosen one"
+  },
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/heldout_chosen.json",
+   "sha256": "959be147a5965f874d319d433f23402f5a6f1678ebd8eadb1079ab99f23609f6",
+   "what": "held-out score of the chosen setting against the photos (sealed scorer, per view)"
+  },
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/side_by_side_heldout_1_isaac_linear_srgb.jpg",
+   "sha256": "76122c3e8c7e50f92fc7a89641b5a7ceed8dcbf2fc7677d4e3d997f93e2bf971",
+   "what": "held-out DSC_0683 photo next to Isaac's render with Linear tone map and sRGB encoding: brightness now matches"
+  },
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/isaac_train.json",
+   "sha256": "cf7b464c2fa47d2672400de4f33079ee2986926f2381f61c001e25191aedccd7",
+   "what": "Isaac build and default settings (op 6, enableSrgbToGamma on), per-view means of every candidate"
+  },
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/isaac_held.json",
+   "sha256": "df2351c166bd711353fd01a914555b14bc326b958143110f629a2d8514c22589",
+   "what": "the held-out session, chosen setting only"
+  },
+  {
+   "path": "experiments/recon/20261209-28-isaac-tonemap/evidence/c28.log",
+   "sha256": "221dd7cdca1155d24b5300d5cdfe70c76746fbe8d7df60a7bb5351d5b8db91fa",
+   "what": "step log and smoke checks"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": null,
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "The training-view rule chose linear_srgb (tone map op 1, Linear, with sRGB encoding on) by a wide margin: LPIPS 0.0282 and PSNR 34.71 against 3DGRUT's render, with the default next at 0.0928. The choice never read a photo, and its 6 training views do not overlap the held-out ones. On the held-out views it scores LPIPS 0.2144, PSNR 23.297 and SSIM 0.8853 against the photos. PSNR now matches 3DGRUT (23.412), and LPIPS recovers 0.0576 of card 27's gap, but it misses the declared bar (0.1913 to 0.2113) by 0.0031, so the hypothesis is falsified as written. The miss is well inside noise: per-view LPIPS spreads about 0.05, one trial over 6 views. The mechanism half was also wrong: the card predicted clamp or hdr_raw, and Linear with sRGB encoding won. By the rule's middle branch the setting is kept as the best known Isaac render setting for the twin, and the remaining 0.0131 LPIPS has an untested cause. The one measured residual is 0.0282 LPIPS between Isaac and 3DGRUT on training views. From the training scores, something between the NuRec export and Isaac's renderer stores sRGB-decoded values before the tone map: clamp, linear and hdr_raw land at 12.8 to 14.3 dB, and only Linear plus sRGB encoding brings the render back. Which side does the decoding is open, and clamp is not a pure pass-through either (it differs from hdr_raw). Measured on Isaac 6.1.0-rc.26 only; manip's 6.0.1 venv is unmeasured. Handing the setting to manip was the lead's call, since the rule's first branch did not fire. Prediction: inside range (0.205, 0.195 to 0.225).",
+ "handoff": null
+}

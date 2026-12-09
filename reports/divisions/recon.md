@@ -2,6 +2,14 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261209-28-isaac-tonemap
+
+Tried: picked Isaac's render setting for cap3m.usdz on 6 training views, choosing the candidate whose Isaac render was closest to 3DGRUT's render. Six declared candidates (default ACES, Clamp and Linear tone maps with sRGB encoding off and on, raw HdrColor). Then scored only the chosen setting on the held-out views.
+Predicted: a pass-through setting, held-out LPIPS 0.205, within 0.01 of 3DGRUT's 0.2013.
+Observed: training views chose Linear with sRGB encoding by a wide margin (LPIPS 0.0282 against 3DGRUT's render, next best default 0.0928). On the held-out views it scores LPIPS 0.2144 and PSNR 23.297 against the photos: PSNR now matches 3DGRUT (23.412), and 0.0576 of card 27's gap is recovered. LPIPS misses the bar by 0.0031, well inside noise for one trial over 6 views. The predicted mechanism was wrong (Linear won, not a pass-through).
+Evidence: `experiments/recon/20261209-28-isaac-tonemap/evidence/side_by_side_heldout_1_isaac_linear_srgb.jpg` (brightness now matches the photo).
+Keep: tone map op 1 with sRGB encoding is the best known Isaac render setting for the twin; manip applied it (the lead's call). The remaining 0.0131 LPIPS has an untested cause. Measured on Isaac 6.1.0-rc.26; manip's 6.0.1 is unmeasured.
+
 ## 20261209-27-isaac-camera-exposure
 
 Tried: rendered the 6 delivery_area held-out views in Isaac Sim 6.1 and scored them against the photos: cap3m.usdz with default settings (R), and the PPISP Gaussians with PPISP's controller as exported Isaac shaders (A), the controller in torch on Isaac's HDR (B), and RTX auto-exposure (C).

@@ -130,6 +130,42 @@ json.dump(out, open(f"{I}/c27_summary.json", "w"), indent=1)
 PY
   exit 0
 fi
+if [ "$ARM" = c28_train ]; then  # card 28: 3DGRUT's cap3m render of 6 training views (the target the settings must match)
+  lock render; SPLIT=train python $CODE/grut_heldout.py $S/r5_cap3m/ckpt_last.pt $S/c28/grut_train > $S/c28/grut_train.log 2>&1; unlock; exit 0
+fi
+if [ "$ARM" = c28_select ]; then  # card 28: the declared rule, on training views only
+  lock select
+  python - $S/c28 $CODE <<'PY'
+import json, sys
+import numpy as np
+from PIL import Image
+I, code = sys.argv[1:]; sys.path.insert(0, code)
+import compare_eval
+from torchmetrics.image import StructuralSimilarityIndexMeasure
+from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
+met = {"ssim": StructuralSimilarityIndexMeasure(data_range=1.0).cuda(), "lpips": LearnedPerceptualImagePatchSimilarity(net_type="alex", normalize=True).cuda()}
+L = lambda p: np.asarray(Image.open(p).convert("RGB"), np.float32) / 255
+cands = json.load(open(f"{I}/candidates.json")); out = {}
+for c in cands:
+    rows = [compare_eval.scores(L(f"{I}/isaac_train/{c}_{i}.png"), L(f"{I}/grut_train/render_{i}.png"), np.ones((1378, 2069), bool), met) for i in range(6)]
+    out[c] = {"lpips_vs_grut": float(np.mean([r["lpips"] for r in rows])), "psnr_vs_grut": float(np.mean([r["psnr"] for r in rows]))}
+    print(c, round(out[c]["lpips_vs_grut"], 4), round(out[c]["psnr_vs_grut"], 2))
+eff = float(np.abs(L(f"{I}/isaac_train/clamp_0.png") - L(f"{I}/isaac_train/default_0.png")).mean())
+print("settings_effect", eff)
+if eff < 0.5 / 255:
+    print("NO_EFFECT: the tone map setting changes nothing"); sys.exit(0)
+pick = min(out, key=lambda c: out[c]["lpips_vs_grut"])
+json.dump({"scores": out, "chosen": pick}, open(f"{I}/selection.json", "w"), indent=1)
+json.dump({pick: cands[pick]}, open(f"{I}/chosen.json", "w"), indent=1)
+print("CHOSEN", pick)
+PY
+  unlock; exit 0
+fi
+if [ "$ARM" = c28_score ]; then  # card 28: the chosen setting on the held-out views, against the photos (and against 3DGRUT)
+  I=$S/c28; c=$(python -c "import json;print(next(iter(json.load(open('$I/chosen.json')))))"); lock score
+  PNG_FROM=$I/isaac_held:$c python $CODE/grut_heldout.py $S/r5_cap3m/ckpt_last.pt $I/score_held > $I/score_held.log 2>&1
+  unlock; grep "^mean" $I/score_held.log; exit 0
+fi
 lock train; t=$(date +%s)
 case $ARM in
   prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON ;;

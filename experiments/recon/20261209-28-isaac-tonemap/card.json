@@ -1,0 +1,53 @@
+{
+ "id": "20261209-28-isaac-tonemap",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-27-isaac-camera-exposure",
+ "hypothesis": "Isaac's default tone map (op 6, ACES) is what costs cap3m.usdz 0.07 LPIPS in Isaac: cap3m's colours are already display-referred, so a pass-through setting chosen on training views alone brings the held-out Isaac render within 0.01 LPIPS of 3DGRUT's 0.2013.",
+ "change": "No training. Six declared Isaac render candidates for cap3m.usdz (sim/sunny-scene-recon/chtc/c28_candidates.json): default (op 6), clamp (op 0) and linear (op 1), each with enableSrgbToGamma off and on, and hdr_raw (the HdrColor annotator clipped to [0, 1]). The choice is made on 6 training views only (every len/6th of 3DGRUT's train split): the candidate whose Isaac render is closest to 3DGRUT's render of the same view by mean LPIPS (sealed compare_eval.scores, render against render, no photos). Only the chosen candidate is then rendered on the 6 held-out views and scored against the photos.",
+ "baseline": {
+  "card": "20261209-27-isaac-camera-exposure",
+  "lpips_alex_isaac_cap3m_default": 0.272,
+  "psnr_isaac_cap3m_default": 16.174,
+  "grut_cap3m_lpips": 0.2013,
+  "grut_cap3m_psnr": 23.412
+ },
+ "metric": {
+  "name": "lpips_alex_isaac_cap3m_chosen",
+  "script": "sim/sunny-scene-recon/chtc/c28.sh; colab/isaac_c28.py; r5.sh arms c28_train, c28_select, c28_score; grut_heldout.py SPLIT=train and PNG_FROM with sealed compare_eval.scores",
+  "command": "on the AWS box from ~/recon/run: bash c28.sh",
+  "scene": "delivery_area",
+  "split": "choice on 6 training views; score on the 6 held-out views (every 8th) at 2069 px",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.205,
+  "low": 0.195,
+  "high": 0.225,
+  "chosen": "clamp or hdr_raw (pass-through)",
+  "behaviour": "The chosen render looks like 3DGRUT's: same brightness, no washed-out highlights."
+ },
+ "decision_rule": "Keep the chosen setting as the twin's Isaac render setting, and tell manip to use it, if its held-out LPIPS against the photos is within 0.01 of 3DGRUT's 0.2013 (0.1913 to 0.2113). If it improves on card 27's 0.272 but misses the bar, keep it as the best known setting and report the remaining gap as unexplained. If it does not improve on 0.272, the tone map is not the cause; report it and keep the default.",
+ "smoke_gate": "The run stops (C28_SMOKE_FAIL, P60) if any of the 36 training-view Isaac renders is missing, if 3DGRUT's training renders are missing, or if the clamp candidate differs from the default by less than 0.5 of 255 in mean (the setting has no effect).",
+ "out_of_scope": "Arm B rerun on a matched radiance scale and the arm A SPG export fix: they do not fit the 15 GPU minutes and get their own card.",
+ "isaac_build": "~/IsaacSim -> /opt/IsaacSim, VERSION 6.1.0-rc.26 (recorded in isaac_c28.json)",
+ "gpu_lock": "~/LOCK at 20 s polling, per step: 3DGRUT train renders, Isaac train session, selection, Isaac held-out session, scoring",
+ "no_install": "nothing installed into ~/IsaacSim or ~/.local (P49): PYTHONNOUSERSITE=1",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "aws_l40s",
+  "deadline": "box stop 12:30 UTC"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0"
+ },
+ "license_note": "Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

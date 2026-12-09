@@ -1,0 +1,47 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "cap3m.usdz",
+ "defaults": {
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/tonemap/op": 6
+ },
+ "auto_exposure": false,
+ "candidates": {
+  "linear_srgb": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true
+  }
+ },
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0675.JPG",
+   "linear_srgb": 100.17
+  },
+  {
+   "index": 1,
+   "name": "DSC_0683.JPG",
+   "linear_srgb": 123.66
+  },
+  {
+   "index": 2,
+   "name": "DSC_0691.JPG",
+   "linear_srgb": 102.92
+  },
+  {
+   "index": 3,
+   "name": "DSC_0699.JPG",
+   "linear_srgb": 102.34
+  },
+  {
+   "index": 4,
+   "name": "DSC_0707.JPG",
+   "linear_srgb": 124.19
+  },
+  {
+   "index": 5,
+   "name": "DSC_0715.JPG",
+   "linear_srgb": 100.74
+  }
+ ]
+}

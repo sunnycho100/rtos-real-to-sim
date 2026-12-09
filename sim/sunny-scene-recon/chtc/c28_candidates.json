@@ -1,0 +1,8 @@
+{
+ "default": {},
+ "clamp": {"/rtx/post/tonemap/op": 0, "/rtx/post/tonemap/enableSrgbToGamma": false},
+ "clamp_srgb": {"/rtx/post/tonemap/op": 0, "/rtx/post/tonemap/enableSrgbToGamma": true},
+ "linear": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": false},
+ "linear_srgb": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true},
+ "hdr_raw": {}
+}
