@@ -10,6 +10,9 @@
 #                             cap3m_mv (cap 3M plus R&D's multi-view photometric term, 0.15 from step 9000); mv_smoke
 #                             (cap3m_mv for 1200 steps with the term from step 600, train only); mv_resume (300 steps of
 #                             the term on card 07's converged checkpoint, train only: the gate stats on real geometry)
+#                             cap3m_ppisp (cap 3M plus PPISP post-processing with its controller; 35k steps so the
+#                             Gaussians get the same 30k, the last 5k distil only the controller; _s2: init seed 7); heldout_check (no
+#                             training: grut_heldout.py on card 07's checkpoint must give its recorded per-view scores)
 # Writes r5_<ARM>/ with metrics.json, the held-out pairs, svc_laser.json and the log; leaves r5_<ARM>.tar.
 set -x
 ARM=$1; EXP=$2
@@ -29,6 +32,17 @@ X=$S/pyextra_r5; PIP="uv pip install -q --target $X --python /opt/3dgrut/.venv/b
   $PIP --no-deps "moge @ git+https://github.com/microsoft/MoGe.git" "utils3d @ git+https://github.com/EasternJournalist/utils3d.git"; }
 export PYTHONPATH=$S/3dgrut:$S/pyextra_r5
 COMMON="--config-name apps/colmap_3dgut_mcmc.yaml path=$G out_dir=$O/runs experiment_name=$ARM dataset.downsample_factor=3 dataset.load_exif=false n_iterations=30000 num_workers=8 checkpoint.iterations=[30000] export_usd.enabled=false"
+if [ "$ARM" = heldout_check ]; then  # gate for a scorer change: identical per-view scores on a splat without post-processing
+  lock check; python $CODE/grut_heldout.py $S/r5_cap3m/ckpt_last.pt $O/heldout > $O/check.log 2>&1; unlock
+  python - $S/r5_cap3m/heldout/heldout.json $O/heldout/heldout.json <<'PY'
+import json, sys
+a, b = (json.load(open(p))["views"] for p in sys.argv[1:])
+d = max(abs(x[k] - y[k]) for x, y in zip(a, b) for k in ("lpips", "psnr", "ssim"))
+print("views", len(a), len(b), "max_abs_diff", d)
+print("CHECK_OK" if len(a) == len(b) and d <= 1e-6 else "CHECK_FAIL")  # 1e-6: cuDNN kernel choice only
+PY
+  exit 0
+fi
 lock train; t=$(date +%s)
 case $ARM in
   prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON ;;
@@ -37,6 +51,8 @@ case $ARM in
   cap3m_prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON strategy.add.max_n_gaussians=3000000 ;;
   cap3m_mv) python $CODE/grut_mv_train.py 0.15 9000 $COMMON strategy.add.max_n_gaussians=3000000 ;;
   mv_resume) python $CODE/grut_mv_train.py 0.15 30000 $COMMON strategy.add.max_n_gaussians=3000000 resume=$S/r5_cap3m/ckpt_last.pt n_iterations=30300 checkpoint.iterations=[30300] ;;  # the term on card 07's converged splat
+  cap3m_ppisp) python train.py $COMMON strategy.add.max_n_gaussians=3000000 post_processing.method=ppisp n_iterations=35000 checkpoint.iterations=[35000] ;;
+  cap3m_ppisp_s2) python train.py $COMMON strategy.add.max_n_gaussians=3000000 post_processing.method=ppisp n_iterations=35000 checkpoint.iterations=[35000] seed_initialization=7 ;;
   mv_smoke) python $CODE/grut_mv_train.py 0.15 600 $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;
   prior_smoke) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;
   *) echo "unknown arm $ARM"; exit 1 ;;

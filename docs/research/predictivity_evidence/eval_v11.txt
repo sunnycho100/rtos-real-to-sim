@@ -1,0 +1,3 @@
+Completenesses: 0.677555 0.761814
+Accuracies: 0.836933 0.940572
+F1-scores: 0.748858 0.841808

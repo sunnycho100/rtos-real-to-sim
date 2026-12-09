@@ -8,6 +8,8 @@ by compare_eval.scores (sealed) with the metrics it builds: torchmetrics LPIPS A
 with data_range 1. OUT/views.json keeps each view's camera-to-world (OpenCV axes, dataset frame) and PINHOLE
 intrinsics, so the Isaac Sim render (R2) can use the same six cameras. OUT/heldout.json has per-view scores and the
 means; OUT_METRICS.json, if given, gets the flat means (lpips_alex, psnr, ssim).
+After the model, each view goes through the same steps as threedgrut/render.py's render loop (feature decoder,
+background, post-processing such as PPISP in novel-view mode), so a PPISP checkpoint is scored as 3DGRUT renders it.
 """
 import json
 import os
@@ -33,6 +35,7 @@ def intrinsics(rays_dir):
 def main():
     import torch
     from threedgrut.render import Renderer
+    from threedgrut.utils.render import apply_background, apply_feature_decoder, apply_post_processing
     import threedgrut.datasets as datasets
     from torchmetrics.image import StructuralSimilarityIndexMeasure
     from torchmetrics.image.lpip import LearnedPerceptualImagePatchSimilarity
@@ -47,7 +50,13 @@ def main():
     with torch.no_grad():
         for i, batch in enumerate(torch.utils.data.DataLoader(val, batch_size=1, shuffle=False, num_workers=0)):
             b = val.get_gpu_batch_with_intrinsics(batch)
-            o = renderer.model(b)
+            o = renderer.model(b)  # then the steps of render.py's loop, in its order
+            if renderer.feature_decoder is not None:
+                o = apply_feature_decoder(renderer.feature_decoder, o, b, training=False, center_ray_encoding=bool(
+                    getattr(renderer.conf.model.nht_decoder, "center_ray_encoding", False)))
+            o = apply_background(renderer.model.background, o, b, training=False)
+            if renderer.post_processing is not None:
+                o = apply_post_processing(renderer.post_processing, o, b, training=False)
             pred = (o["pred_rgb"] if "pred_rgb" in o else o["pred_features"])[0, ..., :3].clip(0, 1).cpu().numpy()  # bb203b1 names it pred_features
             gt = b.rgb_gt[0].clip(0, 1).cpu().numpy()
             alpha = o["pred_opacity"][0, ..., 0].cpu().numpy()

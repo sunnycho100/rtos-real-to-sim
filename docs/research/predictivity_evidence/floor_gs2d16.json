@@ -1,0 +1,52 @@
+{
+ "laser_free_m2": 70.38,
+ "fused": {
+  "free_m2": 65.56,
+  "laser_recall": 0.865,
+  "laser_obstacle_share": 0.0019
+ },
+ "path": {
+  "free_m2": 41.44,
+  "laser_recall": 0.0195,
+  "laser_obstacle_share": 0.0
+ },
+ "path_union": {
+  "free_m2": 105.5,
+  "laser_recall": 0.865,
+  "laser_obstacle_share": 0.0012
+ },
+ "colliders": {
+  "/rnd/work_20261208-16-gs2d-mv-photo-opdetach/20261208-16-gs2d-mv-photo-opdetach/mesh.ply": {
+   "laser": {
+    "holes": 0.509,
+    "crack_m": 1.99,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.523,
+    "crack_m": 1.51,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.8709,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.966,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.005,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.7024,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.8709,
+    "same_verdicts": true
+   }
+  }
+ }
+}

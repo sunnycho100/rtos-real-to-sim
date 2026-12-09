@@ -54,7 +54,7 @@ unlock
 # 3. twin package
 FILL=floor_fill.py; [ -f $O/fill_report.json ] && export FILL_REPORT=$O/fill_report.json || FILL=""
 . /opt/3dgrut/.venv/bin/activate && export PYTHONPATH=$S/3dgrut:$O/pyextra:$S/pyextra
-SCENE=$SCENE GRUT_DESC="3DGRUT bb203b1, 3DGUT MCMC, 3M cap, 30k steps, NuRec export with --no-transform" \
+SCENE=$SCENE GRUT_DESC="3DGRUT bb203b1, 3DGUT MCMC, 3M cap, 30k steps, NuRec export with --no-transform --no-cameras" \
 COLLIDER_METHOD="PatchMatch geometric depth (3200 px, training photos only), TSDF 2 cm (Open3D 0.19)${FILL:+, floor filled from the measured floor (floor_fill.py, 2 cm vertex raster, REACH=blind, STEP_GUARD=signed, plane)}" \
   python $CODE/twin_pack.py da $O/collider.ply $D/dslr_calibration_undistorted $D/dslr_scan_eval $O/splat.usdz \
   $O/svc.json $O/frame.json $O/heldout $O/art $O/twin $O/exp/$EXP

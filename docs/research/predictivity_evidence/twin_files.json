@@ -1,0 +1,30 @@
+{
+ "root": "$RTOS_ARTIFACTS/twins/delivery_area/predictivity/",
+ "frame": "recon frame (ETH3D COLMAP), unscaled; base twin twins/delivery_area/v0.3",
+ "files": {
+  "cap3m.usdz": {
+   "sha256": "d68e65d594881f45dba48223b60bf441c104a6a2057432c34574a19b9e2c5871",
+   "what": "R and C1 to C3 appearance: card 07 cap-3M, 3DGRUT export_usd --format nurec --no-transform"
+  },
+  "cap3m_prior.usdz": {
+   "sha256": "87ec79f95a73a92c2957982eed6b9de74838c9910b0c6f5731de3f17360220c1",
+   "what": "S2 appearance: card 13"
+  },
+  "collider_R_card11.ply": {
+   "sha256": "91a9b9689f8b399e32eb789786727b3fcc81f6d5b58864e783cc9058fde64fd7",
+   "what": "R and S1 to S3 collider: card 11 vertex raster"
+  },
+  "collider_C1_v0.ply": {
+   "sha256": "0eb8bc35454db489c1856a5617f6d49f996263356cc8e850baae328c09ea4752",
+   "what": "C1 collider: card 02 TSDF plus Poisson (same file as twins/delivery_area/v0)"
+  },
+  "collider_C2_v03.ply": {
+   "sha256": "bb84a41dd207d1e20817a1e6cb1834a90f611b3dda384cd7d8ed884915f89203",
+   "what": "C2 collider: v0.3 (same file as twins/delivery_area/v0.3)"
+  }
+ },
+ "pending": {
+  "S1 appearance": "twins/delivery_area/v0 splat.usdz (v0 1M splat, already packed; its packed collider is ignored when --collider is passed)",
+  "C3 collider and S3 appearance": "rnd card 16 2DGS mesh and converted splat, after the render check"
+ }
+}

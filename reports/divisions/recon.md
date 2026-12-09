@@ -2,6 +2,17 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261208-20-courtyard-cap3m
+
+Tried: card 07's cap-3M 3DGRUT splat on a second scene, ETH3D courtyard, packed with the measured-floor collider.
+Predicted: held-out LPIPS 0.24 (0.17 to 0.33), PSNR 21.5, collider within 5 cm of the laser 0.75.
+Observed: LPIPS (Alex) 0.1981 on the sealed scorer, under the 0.20 photoreal bar, PSNR 22.798, collider within 5 cm of the laser 0.9143, and the frame check passes.
+It is one seed, and delivery_area's two seeds differed by 0.003, so the pass is real on this run but not settled. 3DGRUT's own print of 0.277 is VGG LPIPS on its test split, not this metric.
+The render error sits on open asphalt near the camera, which breaks into streaks in the worst view (0.2325); facades and furniture are sharp, and colour matches across courtyard's 4 cameras.
+Evidence: `experiments/recon/20261208-20-courtyard-cap3m/evidence/side_by_side_heldout_4.jpg` (worst held-out view next to the render).
+Keep cap-3M as the default appearance recipe. The twin does not ship: the floor still fails (holes 0.4702, crack 0.75 m, card 19). Exports now skip camera prims (`--no-cameras`), since courtyard's cameras collided in the first export.
+Needs from others: none.
+
 ## 20261208-22-camera-path-floor
 
 Tried: the capture walk as the free floor without a laser. Ground within 0.5 m of the path through the training cameras, plus what the path encloses, minus cells the fused points block. The arms were the path floor alone and its union with card 21's fused-points floor, graded on card 21's 10 colliders with the same bars. ETH3D's operators shot from standpoints, not the protocol's lanes, so this tests the signal, not the protocol.

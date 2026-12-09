@@ -1,0 +1,8 @@
+Downward rays (Open3D RaycastingScene on the trimesh-loaded mesh, twin_metrics.down_hits), 1 cm grid over manip's
+variant 4 boxes at base (4.8, -1.75, 210 deg), v0.3 twin frame. hit = any surface below; within10cm = |z| < 0.10 m.
+C1_v0    cube   hit 1.0    within10cm 0.063  z p10 p50 p90 -0.119 -0.115 -0.104
+C1_v0    target hit 1.0    within10cm 0.15   z p10 p50 p90 -0.12  -0.113 -0.095
+R_card11 cube   hit 0.999  within10cm 0.999  z p10 p50 p90 -0.0   -0.0    0.0
+R_card11 target hit 0.998  within10cm 0.998  z p10 p50 p90 -0.0   -0.0    0.0
+C2_v03   cube   hit 0.994  within10cm 0.994  z p10 p50 p90  0.0    0.001  0.001
+C2_v03   target hit 0.99   within10cm 0.99   z p10 p50 p90  0.0    0.001  0.001

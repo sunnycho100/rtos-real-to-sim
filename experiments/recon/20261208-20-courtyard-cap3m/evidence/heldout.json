@@ -1,0 +1,15 @@
+{
+ "lpips_alex": 0.1981,
+ "psnr": 22.798,
+ "ssim": 0.8493,
+ "n_views": 5,
+ "last_view_printed": {
+  "psnr": 20.6946,
+  "psnr_hit": 20.8007,
+  "ssim": 0.8177,
+  "lpips": 0.2325,
+  "coverage": 0.9993,
+  "view": "DSC_0318.JPG"
+ },
+ "note": "recon.sh tails grut_heldout to its last 2 lines, so only the last held-out view (DSC_0318) is logged per view; the full renders and photos are in the twin tar"
+}

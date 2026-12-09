@@ -6,7 +6,7 @@
 #     patchmatch  PatchMatch 3200 px, fusion, Poisson (pm_da.sh)  OUT/fused.ply, OUT/frames/mesh.ply
 #     tsdf        TSDF (VOXEL, default 2 cm) of the geometric depth (da_tsdf.sh), cracks filled from Poisson (fill_cracks.py)  OUT/collider.ply
 #     grut        3DGUT MCMC, 30k steps at 1/3 resolution (grut_run.sh)   OUT/grut/.../ckpt_last.pt
-#     pack        NuRec --no-transform, collider packed as /World/mesh (grut_post.sh)  OUT/splat.usdz
+#     pack        NuRec --no-transform --no-cameras, collider packed as /World/mesh (grut_post.sh)  OUT/splat.usdz
 #     checks      frame_check.py, splat_vs_collider.py (laser if SCAN_DIR), grut_heldout.py, ETH3D evaluator  OUT/checks.json
 # Outputs go to CAPTURE/out/NAME. Tools (defaults are the CHTC image's paths): COLMAP, O3D_PY (Open3D 0.19 python),
 # GRUT_DIR (a writable 3DGRUT source tree), GRUT_VENV, ETH3D_EVAL; SCAN_DIR (ETH3D dslr_scan_eval) enables laser scores.
@@ -116,7 +116,8 @@ echo "CKPT $CKPT"
 
 echo "== pack"
 if [ ! -f $O/splat.usdz ]; then
-  python -m threedgrut.export.scripts.export_usd -c $CKPT -o $O/splat_nurec.usdz --format nurec --no-transform 2>&1 | tail -3
+  # --no-cameras: COLMAP cameras sharing one image folder get one name and one USD prim, and the export throws (card 20)
+  python -m threedgrut.export.scripts.export_usd -c $CKPT -o $O/splat_nurec.usdz --format nurec --no-transform --no-cameras 2>&1 | tail -3
   python $CODE/grut_collider.py $O/splat_nurec.usdz $O/collider.ply $O/collider_usdframe.ply
   python -m threedgrut.export.scripts.add_mesh_to_usdz --input_usdz $O/splat_nurec.usdz \
     --output_usdz $O/splat.usdz --mesh_ply $O/collider_usdframe.ply --set_collision --set_invisible

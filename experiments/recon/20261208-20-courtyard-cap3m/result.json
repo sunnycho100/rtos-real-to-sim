@@ -1,0 +1,62 @@
+{
+ "observed": {
+  "lpips_alex": 0.1981,
+  "psnr": 22.798,
+  "collider_within_5cm_laser": 0.9143,
+  "splat_within_5cm_laser": 0.0944,
+  "frame_max_centre_err_m": 1.5e-05
+ },
+ "prediction_error": {
+  "lpips_alex": -0.0419,
+  "psnr": 1.298,
+  "collider_within_5cm_laser": 0.1643
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/side_by_side_heldout_4.jpg",
+   "sha256": "12eb32f1a5a20d95a96bf6e495dc48806824fc44768de37c8abaa58a53d54bfc",
+   "what": "held-out DSC_0318 (worst view, LPIPS 0.2325) next to the render: facades sharp, the open asphalt near the camera breaks into streaks"
+  },
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/side_by_side_heldout_1.jpg",
+   "sha256": "c799c1c4a953f8ef5a77c38faa516cc5c9080539517c283992e7f6f776ddc6de",
+   "what": "held-out DSC_0294 next to the render: wall, chairs and chalk on the ground match, colour and exposure match"
+  },
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/heldout.json",
+   "sha256": "b5ac6ea09f6bb57fcbd7ac037e859bbae76f5b364d01f91ef8bd1b2ba63b1c19",
+   "what": "sealed held-out scores, 5 views at 2069 px: LPIPS (Alex) 0.1981, PSNR 22.798, SSIM 0.8493"
+  },
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/svc.json",
+   "sha256": "0d7bcf324d051a8180ef6d8390b22213e4aac107c42292a767069fda0f0f96d4",
+   "what": "splat against collider on the 33 training views"
+  },
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/frame.json",
+   "sha256": "73b7866adcd0a159ca8586fec335bb28215d34850775d07a56b45cd183ad5dd4",
+   "what": "every camera centre within 1.5e-05 m of COLMAP's"
+  },
+  {
+   "path": "experiments/recon/20261208-20-courtyard-cap3m/evidence/twin.json",
+   "sha256": "5b467db421889439ed6de3e6bbb7efb3a7f4dedcbec39023e51351e40ac8c8a7",
+   "what": "twin manifest (appearance trainer string records --no-cameras)"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/twins/courtyard/c20/courtyard_v0.tar",
+   "sha256": "afcf12056c0738b2de5f78471f74187957ed6ccf8de1ba97e4c9b99584cb4475",
+   "what": "twin package: splat.usdz, collider.ply, held-out renders and photos, twin.json"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": null,
+  "after": null
+ },
+ "notes": "By the decision rule cap-3M meets the photoreal bar on a second scene (lpips_alex 0.1981, bar 0.20) and stays the default appearance recipe; the twin does not ship (card 19: holes 0.4702, crack 0.75 m on the measured floor). One seed: the 0.0019 margin under the bar is smaller than the 0.003 spread between delivery_area's two seeds (cards 07 and 12), so it is a pass on this run, not a settled one. 3DGRUT's own end-of-training print, 0.277, is VGG LPIPS on its downsampled test split, not this card's metric. The behaviour prediction missed: no sky is in the held-out views, and the error sits on open asphalt close to the camera, which breaks into streaks in the worst view (DSC_0318, 0.2325); facades and furniture are sharp. Colour and exposure match across the side-by-sides, so courtyard's 4 cameras did not visibly cost appearance here; card 23 (PPISP) measures that on delivery_area. Deviation from the card: the first pack stopped in the NuRec export, because the 4 cameras share one image folder and 3DGRUT writes them to one USD prim. The pack, checks and twin package were rerun on the same checkpoint with export_usd --no-cameras (c20pack.sh), now the default (af7c388d); nothing downstream reads the camera prims. collider_within_5cm_laser 0.9143 is above the predicted range (high 0.9).",
+ "handoff": null
+}

@@ -1,0 +1,72 @@
+{
+ "id": "20261208-23-grut-ppisp-cap3m",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-07-r5-cap3m",
+ "hypothesis": "delivery_area's photos drift in auto-exposure (sd 0.223 stops across the 44 photos, held-out views -0.367 to +0.235 stops from the training mean, scout's measurement), and the cap-3M splat stores that brightness as view-dependent colour. Training with 3DGRUT's PPISP post-processing moves per-photo exposure into the ISP model, and its controller predicts the correction for a held-out view from the render alone. So held-out LPIPS drops below the 0.20 bar that cap-3M misses narrowly (0.2013 and 0.2043 on two seeds).",
+ "change": "one variable against card 07 and card 12: post_processing.method=ppisp (controller on, 5000 distillation steps). n_iterations 35000 so the Gaussians get card 07's 30000 steps (the MCMC schedule uses absolute steps) and the last 5000 train only the controller. Two seeds as card 07 (default) and card 12 (init seed 7).",
+ "baseline": {
+  "cards": [
+   "20261208-07-r5-cap3m",
+   "20261208-12-r5-cap3m-seed2"
+  ],
+  "lpips_alex": [
+   0.2013,
+   0.2043
+  ],
+  "lpips_alex_mean": 0.2028,
+  "psnr": [
+   23.412,
+   22.905
+  ],
+  "head_to_head": "cap-3M without post-processing, same seeds"
+ },
+ "metric": {
+  "name": "lpips_alex_mean",
+  "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py with sealed compare_eval.scores, now applying 3DGRUT's post-processing in novel-view mode as render.py does; sealed splat_vs_collider.py)",
+  "command": "bash aws_run.sh r5.sh heldout_check 20261208-23-grut-ppisp-cap3m (gate), then r5.sh cap3m_ppisp and cap3m_ppisp_s2 (AWS L40S, v0 scratch)",
+  "scene": "delivery_area",
+  "split": "6 held-out views (every 8th) at 2069 px, as card 07",
+  "n_trials": 2,
+  "seeds": [
+   "default",
+   7
+  ]
+ },
+ "predicted": {
+  "value": 0.192,
+  "low": 0.183,
+  "high": 0.204,
+  "psnr_mean": {
+   "value": 23.7,
+   "low": 23.0,
+   "high": 24.6
+  },
+  "splat_within_5cm_laser": {
+   "value": 0.087,
+   "low": 0.07,
+   "high": 0.1
+  },
+  "behaviour": "Gains are largest on the held-out views furthest from the training-mean exposure; near zero on views near it. Geometry is unchanged, since PPISP acts after the render (scout's estimate; PPISP paper Table 1 gives 3DGUT on Tanks and Temples LPIPS 0.312 to 0.285, and no gain on Mip-NeRF 360 where exposure is locked)."
+ },
+ "smoke_gate": "Before any training, r5.sh heldout_check scores card 07's checkpoint (no post-processing) with the patched grut_heldout.py; every per-view LPIPS, PSNR and SSIM must equal the recorded heldout.json within 1e-6. CHECK_FAIL stops the card (lesson P60).",
+ "decision_rule": "Keep PPISP for the photoreal arm if the two-seed mean LPIPS is at most 0.1968 (card 07 and 12 mean 0.2028 less twice their seed spread, scout's bar) and splat_within_5cm_laser does not drop below 0.07. Ship photoreal only if each seed is at most 0.20 (check_twin is per twin). Otherwise drop.",
+ "limits": "Scores held-out photos only. Whether the gain reaches the robot cameras depends on 3DGRUT's PPISP USD export and Isaac Sim support, not tested here. The 35000-step run also stretches any learning-rate schedule tied to n_iterations.",
+ "budget": {
+  "gpu_minutes": 115,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "ppisp": "Apache-2.0"
+ },
+ "critic": {
+  "before": "docs/research/critic_ppisp.md"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb",
+  "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c",
+  "sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b"
+ }
+}

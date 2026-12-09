@@ -1,0 +1,71 @@
+{
+ "frame": "twin frame of twins/delivery_area/v0.3 (z up, floor z = 0); its recon frame differs by under 1 mm in x and y",
+ "suggested_base_pose": {
+  "x": 4.8,
+  "y": -1.75,
+  "yaw_deg": 210
+ },
+ "cube_box_hole_share": 1.0,
+ "target_box_hole_share": 1.0,
+ "clearance_in_laser_free_floor": 1.0,
+ "hole_polygon_within_1p5m": [
+  [
+   2.887,
+   -1.764
+  ],
+  [
+   2.867,
+   -2.004
+  ],
+  [
+   3.047,
+   -2.224
+  ],
+  [
+   5.187,
+   -3.104
+  ],
+  [
+   5.227,
+   -3.104
+  ],
+  [
+   5.287,
+   -3.044
+  ],
+  [
+   5.267,
+   -3.004
+  ],
+  [
+   5.067,
+   -2.704
+  ],
+  [
+   4.627,
+   -2.064
+  ],
+  [
+   4.327,
+   -1.644
+  ],
+  [
+   4.287,
+   -1.604
+  ],
+  [
+   3.907,
+   -1.264
+  ],
+  [
+   3.807,
+   -1.264
+  ],
+  [
+   3.307,
+   -1.504
+  ]
+ ],
+ "hole_polygon_area_m2": 1.358,
+ "definition": "1 cm downward rays over the laser free floor that miss v0's collider (or land over 5 cm below) and hit card 11's; boxes as manip's floor layout (cube 0.35-0.65 m ahead, +-0.15 m; target 0.35-0.65 m ahead, +-0.25 m); clearance: work area 1.0 by 0.8 m behind-edge base plus 0.3 m, share inside the laser free floor"
+}
