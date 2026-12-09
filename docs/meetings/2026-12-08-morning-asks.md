@@ -11,3 +11,5 @@
 ## For the record (no decision needed)
 - AWS g6e.2xlarge (L40S, credits) has run since about 02:10 CST; I moved its auto-stop to 23:15 UTC for the recon and R&D splat queue. I will stop it when the lock queue empties; say if you want a lower daily cap.
 - T1 v1's judge question ("inside the green target disc") is stricter than its sealed predicate (cube centre within 5 cm): a half-overhanging cube passes the predicate and can fail the judge. If a top-down end view still splits them, manip drafts a T1 v2 whose question matches the predicate; v1 stays sealed.
+
+6. **CHTC from the laptop (evening):** the laptop network has blocked ssh to CHTC since about 15:20 CST. Connect the UW VPN or campus Wi-Fi, then `ssh chtc` once for Duo. Every CHTC result (recon, manip, fleet, R&D) waits on it.
