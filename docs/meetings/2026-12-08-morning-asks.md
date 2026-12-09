@@ -14,6 +14,6 @@
 
 6. **CHTC from the laptop (evening):** the laptop network has blocked ssh to CHTC since about 15:20 CST. Connect the UW VPN or campus Wi-Fi, then `ssh chtc` once for Duo. Every CHTC result (recon, manip, fleet, R&D) waits on it.
 
-7. **CHTC (done 18:30 UTC Dec 9):** ap2002 came back and Sunghwan logged in; the relay runs again. Recon's 9323077 was held by the outage and was released.
+7. **CHTC login expired again (about 22:20 UTC Dec 9):** run `ssh chtc` once on the laptop and approve Duo. Jobs keep running on CHTC meanwhile; only fetching results waits (recon 9323077, manip card 16 X-VLA, fleet cards 33 and 38).
 
 8. **Floor recapture for the twin:** the delivery_area floor holes can't be fixed from ETH3D's photos (cards 11, 15, 16, 21, 22), so a physics-correct twin needs our own site captured to docs/capture_protocol.md: phone video plus a known length for scale, and ideally a laser or LiDAR floor reference. Which site, and who shoots it, is your call. Plan: docs/research/floor_recapture_plan.md (lands with recon's next merge): about 60 min on site (tape corners, 6 AprilTags, a phone video walk, an optional LiDAR pass if the phone is a Pro), then about 2 to 3 GPU hours, roughly $4 to 7, to a twin. Decide yes or no, which space, and whether the phone is a Pro.
