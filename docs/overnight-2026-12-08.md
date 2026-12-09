@@ -46,7 +46,7 @@ Recon needed a public scene with laser ground truth so every number is comparabl
 | Reference | delivery_area F1 at 2 cm | at 5 cm |
 |---|---|---|
 | COLMAP (ETH3D leaderboard) | 0.78 | 0.90 |
-| PGSR (arXiv 2406.06521) | 0.43 (splat surface) | |
+| PGSR (reported in 3D Gaussian Flats, arXiv 2509.16423, Fig. 10) | not reported | 0.43 (splat surface) |
 | 2DGS (arXiv 2403.17888) | 0.24 (splat surface) | |
 
 The LPIPS baseline was corrected early: the first 0.36 was measured with VGG, while the splat papers report AlexNet LPIPS. From then on recon reported AlexNet LPIPS (lower is better; the photoreal bar is 0.20 on held-out views).
@@ -128,7 +128,7 @@ To keep recon from depending on a capture decision, it started a full twin of ET
 | 15 | PGSR multi-view photometric term | 0.587 | | holes, dropped |
 | 16 | photometric term, opacity detached | **0.583** | 21.71 | kept; 0.523 of pixels within 5 cm of the laser vs 0.087 for 3DGRUT; handed to recon |
 
-PGSR (arXiv 2406.06521) was used as a written-from-the-paper reference only, because its code is non-commercial. Scout's published row for comparison: PGSR 0.43 at 2 cm on delivery_area.
+PGSR (arXiv 2406.06521) was used as a written-from-the-paper reference only, because its code is non-commercial. Published row for comparison: PGSR 0.43 at 5 cm on delivery_area (from 3D Gaussian Flats, arXiv 2509.16423); nothing is published at 2 cm. Card 17 at 30k reached 0.645 at 5 cm, but the evaluator behind the published number is not confirmed, so it is not quoted as beating PGSR.
 
 **Stall: shared interpreter on AWS (P49).** `isaaclab.sh --install` against the shared Isaac Sim wrote Isaac Lab into the shared `~/.local`, shadowing packages for every session's `python.sh`. Fix: moved to `~/rnd/userbase` with `PYTHONUSERBASE`; rule: never install into a shared interpreter without a private user base or venv.
 
