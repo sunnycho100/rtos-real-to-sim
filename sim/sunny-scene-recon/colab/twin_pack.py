@@ -128,19 +128,11 @@ def ws30(usd, sbs_dir, art, tdir, exp):
     print(json.dumps(m), f"{len(polys)} free_floor cells, {len(mesh.faces)} triangles")
 
 
-def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, tdir, exp):
-    """delivery_area v0: level the PatchMatch collider (COLMAP frame) with level_scene.level, free floor from the
-    laser scan, floor metrics on the collider, the rest copied from the sealed or checked scripts' JSON."""
-    import trimesh
+def level_T(mesh, calib):
+    """Twin frame from the reconstruction frame: level_scene.level on the collider with the cameras' mean up."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import compare_eval
     import level_scene
     import score_robot as sr
-    from splat_vs_collider import load_scans
-    os.makedirs(os.path.join(art, "eval", "heldout"), exist_ok=True)
-    shutil.copy(collider, os.path.join(art, "collider.ply"))
-    shutil.copy(usdz, os.path.join(art, "splat.usdz"))
-    mesh = trimesh.load(collider, force="mesh")
     images = os.path.join(calib, "images.txt")
     cams = sr.camera_centres(images)
     up = -np.mean([r[1] for _, r, _ in sr.read_images(images)], 0)
@@ -148,6 +140,24 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
     rot, t = level_scene.level(np.asarray(mesh.vertices), np.asarray(mesh.vertex_normals), cams, up)
     T = np.eye(4)
     T[:3, :3], T[:3, 3] = rot, t
+    return T, cams
+
+
+def level(collider, calib, out_json):
+    """Write {"frame": {"T_twin_from_recon": ...}} for floor_fill.py before the twin is packed."""
+    import trimesh
+    T, _ = level_T(trimesh.load(collider, force="mesh"), calib)
+    json.dump({"frame": {"T_twin_from_recon": T.tolist()}}, open(out_json, "w"), indent=1)
+    print("wrote", out_json)
+
+
+def laser_floor(mesh, calib, scan_dir):
+    """Level the collider, free floor from the ETH3D laser scan, sealed floor metrics on the collider."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import compare_eval
+    from splat_vs_collider import load_scans
+    T, cams = level_T(mesh, calib)
+    rot, t = T[:3, :3], T[:3, 3]
     poses, intr = compare_eval.read_model(calib)
     names = sorted(poses)
     c2w_t = [T @ poses[n] for n in names]
@@ -155,8 +165,37 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
     L = load_scans(scan_dir)
     free, lo = laser_free_floor(L @ rot.T + t, cams @ rot.T + t, K_list, c2w_t)
     polys = cell_polys(free, lo, 0.25)
-    scene = raycasting_scene(mesh)
-    m = floor_metrics(scene, polys, T)
+    return T, names, free, polys, floor_metrics(raycasting_scene(mesh), polys, T)
+
+
+def floor(collider, calib, scan_dir, out_json):
+    """Floor bars only, before the splat exists: the sealed floor_metrics and check_twin's floor height p95."""
+    import trimesh
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path[:0] = [here, os.path.join(here, "..", "..", "contracts")]
+    from check_twin import floor_errors
+    mesh = trimesh.load(collider, force="mesh")
+    T, _, free, polys, m = laser_floor(mesh, calib, scan_dir)
+    e = floor_errors(mesh.vertices @ T[:3, :3].T + T[:3, 3], polys)
+    m.update(floor_height_p95_m=round(float(np.percentile(e, 95)), 4) if len(e) else None,
+             free_floor_m2=round(float(free.sum()) * 0.0625, 2), faces=int(len(mesh.faces)))
+    print(json.dumps(m))
+    m.update(free_floor=polys, frame={"T_twin_from_recon": T.tolist()})  # so hole_widths.py and topdown read it like a twin.json
+    json.dump(m, open(out_json, "w"), indent=1)
+
+
+def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, tdir, exp):
+    """An ETH3D twin (env SCENE, default delivery_area): level the PatchMatch collider (COLMAP frame) with
+    level_scene.level, free floor from the laser scan, floor metrics on the collider, the rest copied from the sealed or
+    checked scripts' JSON."""
+    import trimesh
+    scene_name = os.environ.get("SCENE", "delivery_area")
+    os.makedirs(os.path.join(art, "eval", "heldout"), exist_ok=True)
+    shutil.copy(collider, os.path.join(art, "collider.ply"))
+    shutil.copy(usdz, os.path.join(art, "splat.usdz"))
+    mesh = trimesh.load(collider, force="mesh")
+    T, names, free, polys, m = laser_floor(mesh, calib, scan_dir)
+    rot, t = T[:3, :3], T[:3, 3]
     svc, frame = json.load(open(svc_json)), json.load(open(frame_json))
     held = json.load(open(os.path.join(heldout_dir, "heldout.json")))
     m.update({"collider_within_5cm_laser": round(svc["collider_within_5cm_laser"], 4),
@@ -178,7 +217,8 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
         elif name.startswith(("real_", "render_")) or name == "views.json":
             shutil.copy(src, os.path.join(art, "eval", "heldout", name))
     metrics = dict(run_id=os.path.basename(exp.rstrip("/")), script="sim/sunny-scene-recon/colab/twin_pack.py",
-                   commit=git_commit(), scene="delivery_area", split="free_floor; 6 held-out views; 38 training views",
+                   commit=git_commit(), scene=scene_name,
+                   split=f"free_floor; {held['n_views']} held-out views; {len(names) - held['n_views']} training views",
                    n_trials=1, seeds=[], **m)
     os.makedirs(exp, exist_ok=True)
     for p in (os.path.join(art, "eval", "metrics.json"), os.path.join(exp, "metrics.json")):
@@ -187,14 +227,14 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
     keys = ("collider_floor_holes", "floor_max_crack_m", "floor_z_median_err_m", "collider_within_5cm_laser",
             "splat_collider_gt10cm_share", "frame_max_centre_err_m", "lpips_alex", "psnr", "ssim")
     twin = {
-        "schema": "rtos.twin/1", "scene": "delivery_area", "version": os.environ.get("TWIN_VERSION", "v0"), "created": "2026-12-08",
+        "schema": "rtos.twin/1", "scene": scene_name, "version": os.environ.get("TWIN_VERSION", "v0"), "created": "2026-12-08",
         "commit": metrics["commit"], "grade": "physics",
-        "source": {"dataset": "ETH3D delivery_area DSLR", "license": "CC BY-NC-SA 4.0", "n_images": len(names),
+        "source": {"dataset": f"ETH3D {scene_name} DSLR", "license": "CC BY-NC-SA 4.0", "n_images": len(names),
                    "poses": "given", "n_registered": len(names), "scan": True},
         "frame": {"up": "+Z", "units": "m", "floor_z": 0.0, "recon_frame": "colmap", "T_twin_from_recon": T.tolist(),
                   "scale_source": "dataset_metric"},
         "appearance": {"kind": "nurec_usdz", "file": "splat.usdz", "sha256": sha(os.path.join(art, "splat.usdz")),
-                       "trainer": "3DGRUT bb203b1, 3DGUT MCMC, 30k steps, NuRec export with --no-transform",
+                       "trainer": os.environ.get("GRUT_DESC", "3DGRUT bb203b1, 3DGUT MCMC, 30k steps, NuRec export with --no-transform"),
                        "n_gaussians": None, "train_res_px": 2069},
         "collider": {"file": "collider.ply", "sha256": sha(os.path.join(art, "collider.ply")),
                      "method": os.environ.get("COLLIDER_METHOD", "PatchMatch geometric depth (3200 px), TSDF 2 cm (Open3D 0.19), cracks filled from Poisson (fill_cracks.py)"),
@@ -209,11 +249,12 @@ def da(collider, calib, scan_dir, usdz, svc_json, frame_json, heldout_dir, art, 
                          )(json.load(open(os.environ["FILL_REPORT"]))) if os.environ.get("FILL_REPORT") else None,
         "known_issues": [
             "The splat's depth sits behind real surfaces (median_splat_minus_laser_m in eval/metrics.json); the collider, not the splat, is the surface a robot touches.",
-            "The roofed area has no laser ground, so free_floor leaves it out even where the collider has floor.",
+        ] + (["The roofed area has no laser ground, so free_floor leaves it out even where the collider has floor."]
+             if scene_name == "delivery_area" else []) + [
             "free_floor holds only flat ground (laser floor within 1.5 cm of z = 0); real ground slopes elsewhere.",
-            "LPIPS is 3DGRUT's own render on the 6 held-out photos; the Isaac Sim render of splat.usdz is scored in R2.",
+            f"LPIPS is 3DGRUT's own render on the {held['n_views']} held-out photos; the Isaac Sim render of splat.usdz is scored in R2.",
             "ETH3D is CC BY-NC-SA: scoring and internal tests only, never customer material."],
-        "licenses": [{"item": "ETH3D delivery_area images and laser scan", "license": "CC BY-NC-SA 4.0"},
+        "licenses": [{"item": f"ETH3D {scene_name} images and laser scan", "license": "CC BY-NC-SA 4.0"},
                      {"item": "3DGRUT", "license": "Apache-2.0"}, {"item": "COLMAP", "license": "BSD-3-Clause"},
                      {"item": "Open3D 0.19", "license": "MIT"}],
         "product_ok": False}
@@ -260,6 +301,10 @@ if __name__ == "__main__":
         ws30(*sys.argv[2:7])
     elif sys.argv[1] == "da":
         da(*sys.argv[2:12])
+    elif sys.argv[1] == "floor":
+        floor(*sys.argv[2:6])
+    elif sys.argv[1] == "level":
+        level(*sys.argv[2:5])
     elif sys.argv[1] == "topdown":
         topdown(sys.argv[2], sys.argv[3])
     else:

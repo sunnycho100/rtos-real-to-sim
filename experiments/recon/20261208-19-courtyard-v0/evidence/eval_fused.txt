@@ -1,0 +1,9 @@
+Loading reconstruction: /scratch/cap/courtyard/out/v0/fused.ply
+Loading scan: /scratch/eth3d/courtyard/dslr_scan_eval/scan2.ply
+Loading scan: /scratch/eth3d/courtyard/dslr_scan_eval/scan1.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.74791 0.847796
+Accuracies: 0.87362 0.956899
+F1-scores: 0.805892 0.899049

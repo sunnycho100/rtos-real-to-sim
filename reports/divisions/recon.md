@@ -2,6 +2,42 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261208-22-camera-path-floor
+
+Tried: the capture walk as the free floor without a laser. Ground within 0.5 m of the path through the training cameras, plus what the path encloses, minus cells the fused points block. The arms were the path floor alone and its union with card 21's fused-points floor, graded on card 21's 10 colliders with the same bars. ETH3D's operators shot from standpoints, not the protocol's lanes, so this tests the signal, not the protocol.
+Predicted: at least 0.6 of the laser's hole rays inside the path floor and 0.8 inside the union, union recall 0.95, obstacle share 0.03.
+Observed: the path floor alone fails every bar (recall 0.0195 on delivery_area, 0.2546 on courtyard). The union matches the laser's pass or fail on all 10 colliders, and on courtyard it covers 0.8787, 0.837 and 0.9604 of the laser's hole rays with recall 0.9128. It fails on hole coverage on delivery_area (0.3504, no gain over the fused floor) and on obstacle share on courtyard (0.1855, bar 0.02). On delivery_area the operator stood in the roofed area, where the laser has no ground to compare against.
+Evidence: `experiments/recon/20261208-22-camera-path-floor/evidence/c22_courtyard.json` (three colliders under the four floors).
+Drop both arms. The capture protocol keeps the laser for check_twin's floor; where the walk reaches the floor's edge it does carry the signal (courtyard), so a capture walked in the protocol's lanes is the test that would settle it.
+Needs from others: none.
+
+## 20261208-21-collider-free-floor
+
+Tried: a free floor without a laser, so the capture acceptance test and check_twin can run on a customer capture: the sealed laser floor rule on fused PatchMatch points (candidate) and on each graded collider's own surface (head-to-head), enclosed holes added back, graded on seven delivery_area and three courtyard colliders against the laser floor. Revised before the run after the scout's critique that the first draft scored each collider on a floor built from itself.
+Predicted: at least 0.8 of the laser floor's hole rays inside the fused floor on every collider, laser recall 0.9.
+Observed: the fused floor gives the laser's pass or fail on holes and crack for all 10 colliders, but holds only 0.3504 to 0.8064 of the laser's hole rays (bar 0.90), and finds 0.865 and 0.7913 of the laser floor (bar 0.90); it almost never covers an obstacle (0.0019). The widest holes sit on the floor's outer edge, where points stop, so no floor built from points encloses them. The collider's own floor is worse: v0's floaters remove their own cells and its holes read 0.0323 against the laser's 0.1107, so it matches the laser on only 9 of 10.
+Evidence: `experiments/recon/20261208-21-collider-free-floor/evidence/c21_delivery_area.json` (all seven colliders under the three floors).
+Drop both arms. Next idea, as its own card: the capture walk marks walkable ground itself (the operator stood there), so camera positions give the floor an edge the points cannot.
+Needs from others: none.
+
+## 20261208-19-courtyard-v0
+
+Tried: the frozen delivery_area recipe on ETH3D courtyard, scene only changed: PatchMatch on training photos, TSDF, card 11's floor fill, floor bars scored against the laser free floor.
+Predicted: max crack 0.15 m (0.03 to 0.8), floor holes 0.03 (up to 0.12), because an open court seen from all sides should leave fewer gaps.
+Observed: the frozen fill fails the card's laser rule on courtyard: the laser sees 0.3262 of the fill and confirms only 0.3448 of that, and something stands on the fill in 0.5236, so the fill rules are scene-specific and the floor falls back to measured only. Measured floor: holes 0.4702, crack 0.75 m, floor height p95 0.021 m. The holes are wide regions with no surface in the middle of the court, not cracks. Fused PatchMatch points score F1 80.59 and 89.90 at 2 and 5 cm, level with COLMAP; the collider drops to 61.09 and 67.38. Two pipeline bugs surfaced on the way and are fixed: TSDF integration assumed one camera (courtyard has four) and the levelling plane fit was unseeded, which moved the fill from nothing to 222.99 m2 between runs.
+Evidence: `experiments/recon/20261208-19-courtyard-v0/evidence/fill_check.json` (the laser check of the fill).
+Drop: courtyard is not a twin with this capture and this fill. The splat stage was skipped since the floor already fails physics.
+Needs from others: none.
+
+## 20261208-05-tnt-meetingroom
+
+Tried: our geometry path on Tanks and Temples Meetingroom (GOF's poses, PatchMatch with every 8th photo held out, TSDF at 6 mm), scored by the official evaluator at 1 cm.
+Predicted: collider F-score 0.22, fused points 0.3.
+Observed: collider 0.1351 and fused points 0.1241, both under COLMAP's published 0.19. Precision stays low even at five times the threshold for both, which ordinary PatchMatch indoors does not do, so the alignment to the ground truth is the first suspect, not the collider.
+Evidence: `experiments/recon/20261208-05-tnt-meetingroom/evidence/Meetingroom.precision.txt` (precision against distance).
+Drop as run. Next: check the registration before any collider change and before the other scenes.
+Needs from others: none.
+
 ## 20261208-17-r5-cap3m-mv
 
 Tried: R&D's multi-view photometric term (from the PGSR paper, density detached) on the cap-3M 3DGRUT splat, from step 9000.

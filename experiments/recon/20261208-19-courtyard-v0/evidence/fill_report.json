@@ -1,0 +1,342 @@
+{
+ "raster": "vertex",
+ "cell_m": 0.02,
+ "reach": "blind",
+ "evidence": null,
+ "blind_radius_m": [
+  1.7,
+  3.37,
+  6.0
+ ],
+ "filled_m2_capture": 222.99,
+ "filled_m2_crack": 12.25,
+ "regions_filled": 3221,
+ "regions_skipped": 2358,
+ "fill_faces": 94728,
+ "ring_step_p99_m": 0.0292,
+ "ring_step_max_m": 0.03,
+ "regions": [
+  {
+   "kind": "capture",
+   "area_m2": 222.992,
+   "ring_residual_m": 0.0194,
+   "tilt_deg": 0.64,
+   "ring_step_p99_m": 0.0292,
+   "ring_step_max_m": 0.03,
+   "seam_cells": 12671,
+   "seam_up_over_3cm": 2819,
+   "seam_down_over_3cm": 2285,
+   "left_open_m2": 5.613,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.494,
+   "ring_residual_m": 0.0019,
+   "tilt_deg": 2.99,
+   "ring_step_p99_m": 0.0043,
+   "ring_step_max_m": 0.0054,
+   "seam_cells": 258,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.49,
+   "ring_residual_m": 0.0019,
+   "tilt_deg": 0.66,
+   "ring_step_p99_m": 0.0027,
+   "ring_step_max_m": 0.0046,
+   "seam_cells": 295,
+   "seam_up_over_3cm": 126,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.482,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 2.33,
+   "ring_step_p99_m": 0.004,
+   "ring_step_max_m": 0.0041,
+   "seam_cells": 34,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.379,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.357,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.328,
+   "ring_residual_m": 0.0024,
+   "tilt_deg": 2.45,
+   "ring_step_p99_m": 0.0063,
+   "ring_step_max_m": 0.0066,
+   "seam_cells": 133,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.301,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 0.17,
+   "ring_step_p99_m": 0.0062,
+   "ring_step_max_m": 0.015,
+   "seam_cells": 271,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.278,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.238,
+   "ring_residual_m": 0.0251,
+   "tilt_deg": 20.41,
+   "filled": false,
+   "why": "ring not planar"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.238,
+   "ring_residual_m": 0.0036,
+   "tilt_deg": 1.07,
+   "ring_step_p99_m": 0.0273,
+   "ring_step_max_m": 0.0274,
+   "seam_cells": 74,
+   "seam_up_over_3cm": 6,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.238,
+   "ring_residual_m": 0.0017,
+   "tilt_deg": 3.09,
+   "ring_step_p99_m": 0.006,
+   "ring_step_max_m": 0.0074,
+   "seam_cells": 134,
+   "seam_up_over_3cm": 10,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.238,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 0.59,
+   "ring_step_p99_m": 0.0051,
+   "ring_step_max_m": 0.0065,
+   "seam_cells": 128,
+   "seam_up_over_3cm": 36,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.23,
+   "ring_residual_m": 0.0022,
+   "tilt_deg": 2.87,
+   "ring_step_p99_m": 0.0056,
+   "ring_step_max_m": 0.0064,
+   "seam_cells": 242,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.222,
+   "ring_residual_m": 0.0014,
+   "tilt_deg": 1.66,
+   "ring_step_p99_m": 0.006,
+   "ring_step_max_m": 0.013,
+   "seam_cells": 252,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.215,
+   "ring_residual_m": 0.0021,
+   "tilt_deg": 2.81,
+   "ring_step_p99_m": 0.0057,
+   "ring_step_max_m": 0.0064,
+   "seam_cells": 220,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.212,
+   "ring_residual_m": 0.004,
+   "tilt_deg": 1.99,
+   "ring_step_p99_m": 0.0122,
+   "ring_step_max_m": 0.0122,
+   "seam_cells": 13,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 2,
+   "left_open_m2": 0.093,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.212,
+   "ring_residual_m": 0.0007,
+   "tilt_deg": 3.22,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "seam_cells": 0,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.199,
+   "ring_residual_m": 0.0021,
+   "tilt_deg": 1.35,
+   "ring_step_p99_m": 0.0084,
+   "ring_step_max_m": 0.0091,
+   "seam_cells": 246,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.185,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.153,
+   "ring_residual_m": 0.0038,
+   "tilt_deg": 0.1,
+   "ring_step_p99_m": 0.008,
+   "ring_step_max_m": 0.008,
+   "seam_cells": 17,
+   "seam_up_over_3cm": 3,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.152,
+   "ring_residual_m": 0.0039,
+   "tilt_deg": 1.14,
+   "ring_step_p99_m": 0.017,
+   "ring_step_max_m": 0.0181,
+   "seam_cells": 116,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.152,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.148,
+   "ring_residual_m": 0.0013,
+   "tilt_deg": 0.77,
+   "ring_step_p99_m": 0.0071,
+   "ring_step_max_m": 0.01,
+   "seam_cells": 191,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.143,
+   "ring_residual_m": 0.0018,
+   "tilt_deg": 0.27,
+   "ring_step_p99_m": 0.0036,
+   "ring_step_max_m": 0.0037,
+   "seam_cells": 4,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.142,
+   "filled": false,
+   "why": "no floor ring"
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.138,
+   "ring_residual_m": 0.0033,
+   "tilt_deg": 2.18,
+   "ring_step_p99_m": 0.025,
+   "ring_step_max_m": 0.029,
+   "seam_cells": 150,
+   "seam_up_over_3cm": 19,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.138,
+   "ring_residual_m": 0.0008,
+   "tilt_deg": 1.98,
+   "ring_step_p99_m": 0.0,
+   "ring_step_max_m": 0.0,
+   "seam_cells": 0,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.137,
+   "ring_residual_m": 0.0016,
+   "tilt_deg": 0.44,
+   "ring_step_p99_m": 0.007,
+   "ring_step_max_m": 0.0071,
+   "seam_cells": 112,
+   "seam_up_over_3cm": 4,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  },
+  {
+   "kind": "crack",
+   "area_m2": 0.131,
+   "ring_residual_m": 0.0015,
+   "tilt_deg": 2.05,
+   "ring_step_p99_m": 0.0085,
+   "ring_step_max_m": 0.0098,
+   "seam_cells": 167,
+   "seam_up_over_3cm": 0,
+   "seam_down_over_3cm": 0,
+   "filled": true
+  }
+ ]
+}

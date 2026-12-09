@@ -1,0 +1,20 @@
+{
+ "id": "20261208-19-courtyard-v0",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-11-floor-fill-raster",
+ "hypothesis": "The frozen delivery_area recipe (PatchMatch on training photos only, TSDF 2 cm, card 11's floor fill, the 3M-cap 3DGUT splat) gives a physics-grade twin of ETH3D courtyard, because courtyard is an open outdoor court photographed from all sides, so its ground is seen by several views and the gaps that blocked delivery_area (ground at long range seen by two views) are rarer; it is also the critic's required frozen-parameter rerun of the floor-fill rules on a second, non-planar scene.",
+ "change": "the scene only: courtyard instead of delivery_area, every parameter frozen (floor fill as card 11, 3M cap as card 07), PatchMatch on training photos only (benchmark protocol)",
+ "baseline": {"card": "20261208-11-floor-fill-raster", "scene": "delivery_area", "collider_floor_holes": 0.0321, "floor_max_crack_m": 0.39, "lpips_alex_cap3m_mean": 0.2028},
+ "metric": {"name": "floor_max_crack_m", "script": "sim/sunny-scene-recon/colab/twin_pack.py da (sealed twin_metrics.py floor_metrics); sim/contracts/check_twin.py", "command": "bash aws_run.sh eth3d_scene.sh 20261208-19-courtyard-v0 courtyard; python sim/contracts/check_twin.py twins/courtyard/v0", "scene": "courtyard", "split": "free_floor from the laser (sealed); every 8th photo held out", "n_trials": 1, "seeds": []},
+ "predicted": {"value": 0.15, "low": 0.03, "high": 0.8,
+   "collider_floor_holes": {"value": 0.03, "low": 0.0, "high": 0.12},
+   "collider_within_5cm_laser": {"value": 0.8, "low": 0.65, "high": 0.92},
+   "lpips_alex": {"value": 0.24, "low": 0.17, "high": 0.33},
+   "behaviour": "The collider's ground is complete near the facades and thins toward the middle of the court; the splat looks right except for sky and far roofs."},
+ "decision_rule": "Ship twins/courtyard/v0 to manip and fleet only if check_twin.py prints ok at physics with the sealed bars. If only the crack fails, run the delivery_area free checks (visibility, texture) on its gaps before any new fill rule (lesson P58). If the frozen floor fill adds fill the laser contradicts (under 0.95 of seen fill confirmed), the fill rules are scene-specific: report it and fall back to measured floor only.",
+ "budget": {"gpu_minutes": 120, "where": "aws_l40s"},
+ "license": {"3DGRUT": "Apache-2.0", "COLMAP": "BSD-3-Clause", "Open3D": "MIT"},
+ "sealed_sha256": {"sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b", "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c", "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c"}
+}

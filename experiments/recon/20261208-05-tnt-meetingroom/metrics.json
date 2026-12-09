@@ -1,0 +1,15 @@
+{
+ "run_id": "20261208-05-tnt-meetingroom",
+ "script": "sim/sunny-scene-recon/chtc/tnt.sh (official TanksAndTemples python_toolbox/evaluation/run.py)",
+ "scene": "Meetingroom",
+ "split": "every 8th photo held out of PatchMatch",
+ "n_trials": 1,
+ "seeds": [],
+ "voxel_m": 0.006,
+ "collider_precision": 0.1042,
+ "collider_recall": 0.1922,
+ "collider_fscore": 0.1351,
+ "fused_precision": 0.1104,
+ "fused_recall": 0.1417,
+ "fused_fscore": 0.1241
+}

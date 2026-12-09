@@ -1,0 +1,16 @@
+# Usage (from ~/rtos-recon on CHTC): condor_submit tnt_check.sub scene=Meetingroom
+universe = container
+container_image = rtos_recon.sif
+executable = tnt_check.sh
+arguments = $(scene)
+transfer_input_files = code.tgz, tnt_$(scene).tar
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files = tnt_check_$(scene).json
+request_cpus = 8
+request_memory = 64GB
+request_disk = 40GB
+log = logs/tnt_check_$(scene).log
+output = logs/tnt_check_$(scene).out
+error = logs/tnt_check_$(scene).err
+queue

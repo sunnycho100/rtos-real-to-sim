@@ -7,6 +7,6 @@ set -u
 S=$1; shift
 cd ~/recon/run
 nohup nice -n 10 docker run --rm --gpus all --shm-size=16g --user $(id -u):$(id -g) -v ~/recon/run:/scratch -v $HOME:/hosthome \
-  -e _CONDOR_SCRATCH_DIR=/scratch -e LOCKDIR=/hosthome/LOCK -e RTOS_COMMIT=${RTOS_COMMIT:-} -w /scratch \
+  -e _CONDOR_SCRATCH_DIR=/scratch -e LOCKDIR=/hosthome/LOCK -e RTOS_COMMIT=${RTOS_COMMIT:-} -e FLOOR_FILL=${FLOOR_FILL:-1} -e STAGE=${STAGE:-} -w /scratch \
   rtos-recon bash /scratch/$S "$@" > run_${S%.sh}${1:+_$1}.log 2>&1 < /dev/null &  # one log per script and first argument
 echo "started $S pid $!"

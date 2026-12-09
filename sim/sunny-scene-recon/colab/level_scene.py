@@ -25,6 +25,7 @@ def level(pts, normals, cams, up):
     h = pts @ up
     sel = (np.abs(normals @ up) > 0.95) & (h < (cams @ up).min() - 0.5)
     pc = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(pts[sel]))
+    o3d.utility.random.seed(0)  # RANSAC: on sloped ground (ETH3D courtyard) unseeded draws pick different floors
     (a, b, c, d), inl = pc.segment_plane(0.03, 3, 2000)
     n = np.array([a, b, c])
     if n @ (cams.mean(0) - pts[sel][inl].mean(0)) < 0:

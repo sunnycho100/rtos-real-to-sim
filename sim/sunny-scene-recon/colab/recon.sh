@@ -18,6 +18,7 @@ GRUT_VENV=${GRUT_VENV:-/opt/3dgrut/.venv}; ETH3D_EVAL=${ETH3D_EVAL:-/opt/eth3d/E
 SCAN_DIR=${SCAN_DIR:-}; ITERS=${ITERS:-30000}; DS=${DS:-3}; VOXEL=${VOXEL:-0.02}
 HOLDOUT=${HOLDOUT:-0}    # 8: PatchMatch and the collider use only training photos (every 8th by name held out, as 3DGRUT and compare_eval split)
 STOP_AFTER=${STOP_AFTER:-}  # tsdf: geometry only
+GRUT_EXTRA=${GRUT_EXTRA:-}  # extra train.py args, e.g. strategy.add.max_n_gaussians=3000000
 O=$CAP/out/$NAME; mkdir -p $O; export COLMAP
 clock() { echo "TIME $1 $(( $(date +%s) - $2 ))" | tee -a $O/timing.txt; }
 eval_pts() {  # ETH3D F1 at 2 and 5 cm of a point cloud against the laser scan
@@ -107,7 +108,7 @@ PY
   fi
   python train.py --config-name apps/colmap_3dgut_mcmc.yaml path=$CAP out_dir=$O/grut experiment_name=$NAME \
     dataset.downsample_factor=$DS dataset.load_exif=false n_iterations=$ITERS num_workers=8 \
-    "checkpoint.iterations=[$ITERS]" export_usd.enabled=false 2>&1 | grep -a -v "it/s\]" | tail -15
+    "checkpoint.iterations=[$ITERS]" export_usd.enabled=false $GRUT_EXTRA 2>&1 | grep -a -v "it/s\]" | tail -15
   clock grut $t
   CKPT=$(ls -t $O/grut/$NAME/*/ckpt_last.pt | head -1)
 fi

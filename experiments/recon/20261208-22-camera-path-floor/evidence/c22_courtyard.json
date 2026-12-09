@@ -1,0 +1,116 @@
+{
+ "laser_free_m2": 27.25,
+ "fused": {
+  "free_m2": 47.69,
+  "laser_recall": 0.7913,
+  "laser_obstacle_share": 0.0
+ },
+ "path": {
+  "free_m2": 60.19,
+  "laser_recall": 0.2546,
+  "laser_obstacle_share": 0.3167
+ },
+ "path_union": {
+  "free_m2": 102.75,
+  "laser_recall": 0.9128,
+  "laser_obstacle_share": 0.1855
+ },
+ "colliders": {
+  "/scratch/cap/courtyard/out/v0/tsdf/tsdf_mesh.ply": {
+   "laser": {
+    "holes": 0.4702,
+    "crack_m": 0.75,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.3513,
+    "crack_m": 0.41,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.6221,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.9693,
+    "crack_m": 2.99,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4588,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.6978,
+    "crack_m": 2.99,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.8787,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/cap/courtyard/out/v0/collider_poisson.ply": {
+   "laser": {
+    "holes": 0.3085,
+    "crack_m": 0.75,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.1646,
+    "crack_m": 0.15,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4614,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.928,
+    "crack_m": 2.99,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.5133,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.6055,
+    "crack_m": 2.99,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.837,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/cap/courtyard/out/v0/collider_filled_seeded.ply": {
+   "laser": {
+    "holes": 0.1003,
+    "crack_m": 0.31,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.119,
+    "crack_m": 0.29,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.6442,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.059,
+    "crack_m": 0.33,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.7233,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.0722,
+    "crack_m": 0.33,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.9604,
+    "same_verdicts": true
+   }
+  }
+ }
+}

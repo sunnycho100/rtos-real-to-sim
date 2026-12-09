@@ -1,0 +1,138 @@
++ cd /var/lib/condor/execute/slot2/dir_3187834/scratch/tnt_toolbox/python_toolbox/evaluation
++ /var/lib/condor/execute/slot2/dir_3187834/scratch/ev/bin/python run.py --dataset-dir /var/lib/condor/execute/slot2/dir_3187834/scratch/gt/Meetingroom --traj-path /var/lib/condor/execute/slot2/dir_3187834/scratch/TNT_GOF/TrainingSet/Meetingroom/Meetingroom_COLMAP_SfM.log --ply-path /var/lib/condor/execute/slot2/dir_3187834/scratch/cap/Meetingroom/out/tnt/fused.ply --out-dir /var/lib/condor/execute/slot2/dir_3187834/scratch/eval_fused
+Format = auto
+Extension = ply
+Format = auto
+Extension = ply
+
+===========================
+Evaluating Meetingroom
+===========================
+/var/lib/condor/execute/slot2/dir_3187834/scratch/cap/Meetingroom/out/tnt/fused.ply
+/var/lib/condor/execute/slot2/dir_3187834/scratch/gt/Meetingroom/Meetingroom.ply
+[Registration] voxel_size: 0.010000, threshold: 0.800000
+[Open3D DEBUG] Pointcloud down sampled from 17702146 points to 15920881 points.
+[Open3D DEBUG] Pointcloud down sampled from 15920881 points to 8087798 points.
+[Open3D DEBUG] Pointcloud down sampled from 44452218 points to 44437563 points.
+[Open3D DEBUG] Pointcloud down sampled from 44437563 points to 9704070 points.
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.8972, RMSE 0.3929
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.9026, RMSE 0.3805
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.9061, RMSE 0.3709
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.9087, RMSE 0.3627
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.9103, RMSE 0.3551
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.9123, RMSE 0.3482
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.9141, RMSE 0.3408
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.9163, RMSE 0.3336
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.9189, RMSE 0.3271
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.9212, RMSE 0.3209
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.9222, RMSE 0.3145
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.9231, RMSE 0.3093
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.9244, RMSE 0.3056
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.9256, RMSE 0.3029
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.9266, RMSE 0.3007
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.9274, RMSE 0.2991
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.9284, RMSE 0.2980
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.9295, RMSE 0.2974
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.9307, RMSE 0.2971
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.9321, RMSE 0.2971
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.9335, RMSE 0.2972
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.9350, RMSE 0.2974
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.9364, RMSE 0.2975
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.9377, RMSE 0.2976
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.9392, RMSE 0.2977
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.9410, RMSE 0.2978
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.9428, RMSE 0.2978
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.9447, RMSE 0.2976
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.9468, RMSE 0.2970
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.9490, RMSE 0.2960
+[Registration] voxel_size: 0.005000, threshold: 0.200000
+[Open3D DEBUG] Pointcloud down sampled from 17702146 points to 15941369 points.
+[Open3D DEBUG] Pointcloud down sampled from 15941369 points to 13408828 points.
+[Open3D DEBUG] Pointcloud down sampled from 44452218 points to 44437563 points.
+[Open3D DEBUG] Pointcloud down sampled from 44437563 points to 34670133 points.
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.5526, RMSE 0.1038
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.5636, RMSE 0.1017
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.5736, RMSE 0.0997
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.5782, RMSE 0.0968
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.5805, RMSE 0.0945
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.5822, RMSE 0.0928
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.5835, RMSE 0.0916
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.5847, RMSE 0.0907
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.5855, RMSE 0.0899
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.5860, RMSE 0.0891
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.5863, RMSE 0.0884
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.5866, RMSE 0.0879
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.5870, RMSE 0.0874
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.5873, RMSE 0.0869
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.5876, RMSE 0.0865
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.5878, RMSE 0.0861
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.5879, RMSE 0.0857
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.5880, RMSE 0.0853
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.5882, RMSE 0.0850
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.5883, RMSE 0.0846
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.5884, RMSE 0.0843
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.5885, RMSE 0.0840
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.5886, RMSE 0.0838
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.5888, RMSE 0.0835
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.5890, RMSE 0.0833
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.5892, RMSE 0.0831
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.5895, RMSE 0.0829
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.5897, RMSE 0.0828
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.5900, RMSE 0.0826
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.5902, RMSE 0.0825
+[Registration] threshold: 0.020000
+[Open3D DEBUG] Pointcloud down sampled from 17702146 points to 16190410 points.
+[Open3D DEBUG] Pointcloud down sampled from 16190410 points to 4047603 points.
+[Open3D DEBUG] Pointcloud down sampled from 44452218 points to 44437563 points.
+[Open3D DEBUG] Pointcloud down sampled from 44437563 points to 4039779 points.
+[Open3D DEBUG] ICP Iteration #0: Fitness 0.1227, RMSE 0.0130
+[Open3D DEBUG] ICP Iteration #1: Fitness 0.1255, RMSE 0.0130
+[Open3D DEBUG] ICP Iteration #2: Fitness 0.1286, RMSE 0.0130
+[Open3D DEBUG] ICP Iteration #3: Fitness 0.1316, RMSE 0.0129
+[Open3D DEBUG] ICP Iteration #4: Fitness 0.1352, RMSE 0.0129
+[Open3D DEBUG] ICP Iteration #5: Fitness 0.1387, RMSE 0.0129
+[Open3D DEBUG] ICP Iteration #6: Fitness 0.1420, RMSE 0.0128
+[Open3D DEBUG] ICP Iteration #7: Fitness 0.1449, RMSE 0.0127
+[Open3D DEBUG] ICP Iteration #8: Fitness 0.1474, RMSE 0.0126
+[Open3D DEBUG] ICP Iteration #9: Fitness 0.1497, RMSE 0.0126
+[Open3D DEBUG] ICP Iteration #10: Fitness 0.1517, RMSE 0.0125
+[Open3D DEBUG] ICP Iteration #11: Fitness 0.1533, RMSE 0.0125
+[Open3D DEBUG] ICP Iteration #12: Fitness 0.1547, RMSE 0.0125
+[Open3D DEBUG] ICP Iteration #13: Fitness 0.1557, RMSE 0.0124
+[Open3D DEBUG] ICP Iteration #14: Fitness 0.1565, RMSE 0.0124
+[Open3D DEBUG] ICP Iteration #15: Fitness 0.1572, RMSE 0.0124
+[Open3D DEBUG] ICP Iteration #16: Fitness 0.1577, RMSE 0.0124
+[Open3D DEBUG] ICP Iteration #17: Fitness 0.1582, RMSE 0.0124
+[Open3D DEBUG] ICP Iteration #18: Fitness 0.1586, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #19: Fitness 0.1590, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #20: Fitness 0.1593, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #21: Fitness 0.1596, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #22: Fitness 0.1599, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #23: Fitness 0.1602, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #24: Fitness 0.1605, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #25: Fitness 0.1608, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #26: Fitness 0.1611, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #27: Fitness 0.1614, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #28: Fitness 0.1617, RMSE 0.0123
+[Open3D DEBUG] ICP Iteration #29: Fitness 0.1619, RMSE 0.0123
+[EvaluateHisto]
+[Open3D DEBUG] Pointcloud down sampled from 17702146 points to 16227587 points.
+[Open3D DEBUG] Pointcloud down sampled from 16227587 points to 13500165 points.
+/var/lib/condor/execute/slot2/dir_3187834/scratch/eval_fused/Meetingroom.precision.ply
+[Open3D DEBUG] Pointcloud down sampled from 44452218 points to 44437563 points.
+[Open3D DEBUG] Pointcloud down sampled from 44437563 points to 34670133 points.
+[compute_point_cloud_to_point_cloud_distance]
+[compute_point_cloud_to_point_cloud_distance]
+[ViewDistances] Add color coding to visualize error
+[Open3D DEBUG] Write geometry::PointCloud: 13500165 vertices.
+[ViewDistances] Add color coding to visualize error
+[Open3D DEBUG] Write geometry::PointCloud: 34670133 vertices.
+[get_f1_score_histo2]
+==============================
+evaluation result : Meetingroom
+==============================
+distance tau : 0.010
+precision : 0.1104
+recall : 0.1417
+f-score : 0.1241
+==============================

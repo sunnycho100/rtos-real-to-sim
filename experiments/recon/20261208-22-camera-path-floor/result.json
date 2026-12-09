@@ -1,0 +1,37 @@
+{
+ "observed": {
+  "hole_rays_inside_min": 0.0,
+  "path_union_hole_rays_inside_min": 0.3504,
+  "path_union_laser_recall": 0.865,
+  "path_union_laser_obstacle_share": 0.1855
+ },
+ "prediction_error": {
+  "hole_rays_inside_min": -0.6,
+  "path_union_hole_rays_inside_min": -0.4496,
+  "path_union_laser_recall": -0.085,
+  "path_union_laser_obstacle_share": 0.1555
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-22-camera-path-floor/evidence/c22_courtyard.json",
+   "sha256": "8a5fbc8c4464dd73f63b1d41eec657fa7139e12f2c7bfb95502394fa235b3ceb",
+   "what": "courtyard: the union lifts hole-ray coverage over the fused floor on all three colliders (to 0.8787, 0.837, 0.9604) and laser recall to 0.9128, but 0.1855 of its floor has laser points 5 cm to 1.8 m up"
+  },
+  {
+   "path": "experiments/recon/20261208-22-camera-path-floor/evidence/c22_delivery_area.json",
+   "sha256": "7c12d3a21505cdb87098ffd044fa7911c9d63f3b5071e8fcf44e47d80fbc96ac",
+   "what": "delivery_area: the path floor lies almost entirely outside the laser floor (recall 0.0195); it sits in the roofed area, where colliders without a capture fill have no surface under the cameras"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_collider_floor.md",
+  "after": "docs/research/critic_collider_floor.md"
+ },
+ "notes": "Neither arm is kept. The path arm alone fails every bar. The union matches the laser's pass or fail on all 10 colliders and passes recall on courtyard, but fails hole coverage on delivery_area (no gain over the fused floor there) and obstacle share on courtyard. Where the walk reaches the floor's edge the signal is real: on courtyard the union covers 0.26 to 0.38 more of the laser's hole rays than the fused floor. Its obstacle share is likely courtyard's slope and kerbs (the sealed laser rule counts anything above 5 cm), not checked here. On delivery_area the operator stood in the roofed area, which has no laser ground, so the laser reference cannot judge the path floor there; what it does show is that colliders without a capture fill have no surface under the cameras (path holes up to 0.963), the camera's own blind area. The ETH3D captures were shot from standpoints, not the protocol's lanes, so this does not test the protocol; it is not added to capture_protocol.md.",
+ "handoff": null
+}

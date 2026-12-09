@@ -1,0 +1,37 @@
+{
+ "observed": {
+  "hole_rays_inside_min": 0.3504,
+  "fused_laser_recall": 0.865,
+  "fused_laser_obstacle_share": 0.0019,
+  "verdict_mismatches_fused": 0
+ },
+ "prediction_error": {
+  "hole_rays_inside_min": -0.4496,
+  "fused_laser_recall": -0.035,
+  "fused_laser_obstacle_share": -0.0081,
+  "verdict_mismatches_fused": -1
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-21-collider-free-floor/evidence/c21_delivery_area.json",
+   "sha256": "9799c4e70f498ace3b4bdbc034e08154c98f0f9c91e14a7156d5e278cba886d6",
+   "what": "seven delivery_area colliders under the laser, fused and collider floors: fused gives the laser's pass or fail on all seven but holds only 0.35 to 0.81 of the laser's hole rays; the collider arm passes v0 on holes (0.0323) that the laser fails (0.1107)"
+  },
+  {
+   "path": "experiments/recon/20261208-21-collider-free-floor/evidence/c21_courtyard.json",
+   "sha256": "2939e901b904e1df42baccb99a0b740374d0c3efd8d50137c8b299216e9fd726",
+   "what": "three courtyard colliders: fused gives the laser's verdicts but holds 0.46 to 0.64 of its hole rays and only 0.79 of the laser floor"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_collider_floor.md",
+  "after": "docs/research/critic_collider_floor.md"
+ },
+ "notes": "Both arms fail, so neither is kept. The fused arm matches the laser's pass or fail on holes and crack for all 10 colliders, but bar 2 fails everywhere (0.35 to 0.81 of hole rays inside, bar 0.90) and bar 3 fails on recall (0.865 and 0.7913, bar 0.90); obstacle share passes (0.0019 and 0.0). The verdicts match only because every collider here is far from the bars on at least one of them (all fail the crack bar under the laser); the readings do not: holes and cracks come out lower because the widest holes sit on the outer edge of the floor, where points stop and nothing encloses them. A floor built from reconstructed points cannot tell where floor continues past the last point, which is where the holes are. Courtyard's fused floor is larger than the laser's (47.69 against 27.25 m2) because the laser rule only takes ground within 1.5 cm of the fitted plane and courtyard slopes, while points near the plane in each cell still pass. The collider arm is worse, as the critic warned: v0's floaters and Poisson patches remove their own cells, turning a laser fail into a pass. Next idea, a separate card: the capture walk itself marks walkable ground (the operator stood there), so camera positions projected to the floor give an edge the points cannot.",
+ "handoff": null
+}

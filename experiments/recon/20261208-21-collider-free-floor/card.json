@@ -1,0 +1,73 @@
+{
+ "id": "20261208-21-collider-free-floor",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-19-courtyard-v0",
+ "hypothesis": "A free floor built from points we always have, with no laser, grades colliders the same way the laser free floor does: the same pass or fail on the holes and crack bars for every collider, because the floor rule (flat ground within 5 cm of the fitted plane, clearance to 1.8 m, two camera views) is the sealed laser rule on our own points, and the holes a collider leaves are added back as cells the floor encloses. Built from the fused PatchMatch points it does not depend on the collider being graded, so a worse collider cannot shrink the region it is scored on.",
+ "change": "free floor from points instead of the laser: candidate arm from the fused PatchMatch points, head-to-head arm from each graded collider's own surface; points thinned to one per 1 cm voxel so counts are areas (floor at least 30 cm2 within 5 cm of z = 0, median within 1.5 cm, 90th percentile within 2 cm, 2 or more training views; blocked above 25 cm2 between 5 cm and 1.8 m); non-blocked cells the floor encloses added back",
+ "baseline": {
+  "reference": "laser free floor (sealed laser_free_floor), one frame per scene",
+  "delivery_area_colliders": {
+   "20261208-02 (v0)": 0.111,
+   "20261208-08 (v0.1)": 0.181,
+   "20261208-09 (v0.2)": 0.183,
+   "20261208-10 (v0.3)": 0.041,
+   "20261208-11 vertex": 0.032,
+   "20261208-11 rays": 0.0258,
+   "measured TSDF only": null
+  },
+  "courtyard_colliders": {
+   "20261208-19 measured floor": 0.4702,
+   "20261208-19 TSDF plus Poisson crack fill": null,
+   "20261208-19 floor fill (seeded)": 0.0776
+  },
+  "head_to_head": "collider arm (each graded collider's own surface)"
+ },
+ "metric": {
+  "name": "hole_rays_inside_min",
+  "script": "sim/sunny-scene-recon/colab/collider_floor.py (sealed twin_metrics.py laser_free_floor and floor_metrics)",
+  "command": "python collider_floor.py CALIB FLOOR_JSON SCAN_DIR FUSED.ply OUT.json COLLIDERS... per scene (AWS box CPU)",
+  "scene": "delivery_area (7 colliders) and courtyard (3 colliders)",
+  "split": "the laser free floor is the reference; neither arm sees the laser",
+  "n_trials": 1,
+  "seeds": []
+ },
+ "predicted": {
+  "value": 0.8,
+  "low": 0.5,
+  "high": 0.95,
+  "fused_laser_recall": {
+   "value": 0.9,
+   "low": 0.75,
+   "high": 0.98
+  },
+  "fused_laser_obstacle_share": {
+   "value": 0.01,
+   "low": 0.0,
+   "high": 0.04
+  },
+  "verdict_mismatches_fused": {
+   "value": 1,
+   "low": 0,
+   "high": 3
+  },
+  "behaviour": "The fused arm agrees on the far-from-bar colliders and may disagree on the ones near 0.05 holes (v0.3, card 11); holes on the floor's outer edge, worst on courtyard, are lost by both arms; the collider arm loses more hole rays on the colliders with floaters and Poisson patches."
+ },
+ "decision_rule": "Keep an arm as the free floor for captures without a laser only if, on both scenes: (1) for every graded collider its pass or fail on the holes bar (0.05) and the crack bar (0.03 m) under the arm's floor equals that under the laser floor; (2) for every collider with laser holes, at least 0.90 of the laser floor's hole rays fall inside the arm's floor; (3) laser_recall at least 0.90 and laser_obstacle_share at most 0.02 (fused arm per scene, collider arm for every collider). If both arms pass, keep the fused arm (it does not depend on the collider graded). If neither passes, drop and report which bar failed on which collider.",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "aws box cpu"
+ },
+ "license": {
+  "Open3D": "MIT",
+  "trimesh": "MIT"
+ },
+ "critic": {
+  "before": "docs/research/critic_collider_floor.md"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c",
+  "sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b"
+ }
+}

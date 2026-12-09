@@ -1,0 +1,59 @@
+{
+ "id": "20261208-20-courtyard-cap3m",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-07-r5-cap3m",
+ "hypothesis": "The cap-3M 3DGRUT splat (card 07's settings) meets the photoreal LPIPS bar on a second scene, because the cap was set by fine texture at 2069 px rather than by anything particular to delivery_area; courtyard is outdoor with sky and far facades, which held-out views see from new angles, so it may land somewhat higher.",
+ "change": "the scene only: card 07's 3DGRUT 3DGUT MCMC with the 3M cap, 30k steps, on ETH3D courtyard (training photos only, every 8th held out), packed with card 19's measured-floor collider (FLOOR_FILL=0)",
+ "baseline": {
+  "card": "20261208-07-r5-cap3m",
+  "scene": "delivery_area",
+  "lpips_alex_cap3m_mean": 0.2028,
+  "seed_cards": [
+   "20261208-07-r5-cap3m",
+   "20261208-12-r5-cap3m-seed2"
+  ]
+ },
+ "metric": {
+  "name": "lpips_alex",
+  "script": "sim/sunny-scene-recon/chtc/eth3d_scene.sh (recon.sh grut stage: grut_heldout.py with sealed compare_eval.scores; sealed splat_vs_collider.py; frame_check.py; twin_pack.py da)",
+  "command": "FLOOR_FILL=0 bash aws_run.sh eth3d_scene.sh 20261208-20-courtyard-cap3m courtyard (AWS L40S, card 19 scratch, under ~/LOCK after fleet card 34)",
+  "scene": "courtyard",
+  "split": "every 8th photo held out (5 of 38) at 2069 px; 33 training views for splat_vs_collider",
+  "n_trials": 1,
+  "seeds": []
+ },
+ "predicted": {
+  "value": 0.24,
+  "low": 0.17,
+  "high": 0.33,
+  "psnr": {
+   "value": 21.5,
+   "low": 18.5,
+   "high": 24.5
+  },
+  "collider_within_5cm_laser": {
+   "value": 0.75,
+   "low": 0.55,
+   "high": 0.9
+  },
+  "behaviour": "Facades and ground sharp in the held-out side-by-sides; sky and far roofs soft or blotchy, where most of the LPIPS gap sits."
+ },
+ "decision_rule": "If lpips_alex is at most 0.20, cap-3M meets the photoreal bar on a second scene and stays the default appearance recipe. If above 0.20, the bar is scene-dependent: report where the error sits (sky, far facades, ground) from the side-by-sides before any new appearance card. The twin does not ship either way (card 19: the floor fails physics).",
+ "budget": {
+  "gpu_minutes": 90,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "COLMAP": "BSD-3-Clause",
+  "Open3D": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b",
+  "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c",
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb",
+  "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c"
+ }
+}

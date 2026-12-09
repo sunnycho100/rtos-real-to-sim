@@ -1,0 +1,34 @@
+{
+ "run_id": "20261208-22-camera-path-floor",
+ "script": "sim/sunny-scene-recon/colab/collider_floor.py (sealed twin_metrics.py laser_free_floor and floor_metrics)",
+ "commit": "5e0d4646",
+ "scene": "delivery_area and courtyard",
+ "split": "laser free floor as reference; card 21's 7 delivery_area and 3 courtyard colliders",
+ "n_trials": 1,
+ "seeds": [],
+ "hole_rays_inside_min": 0.0,
+ "path_union_hole_rays_inside_min": 0.3504,
+ "path_union_laser_recall": 0.865,
+ "path_union_laser_obstacle_share": 0.1855,
+ "path_union_laser_recall_courtyard": 0.9128,
+ "path_union_laser_obstacle_share_delivery_area": 0.0012,
+ "path_laser_recall_delivery_area": 0.0195,
+ "path_laser_recall_courtyard": 0.2546,
+ "path_laser_obstacle_share_courtyard": 0.3167,
+ "path_free_m2_delivery_area": 41.44,
+ "same_verdicts_path": 6,
+ "same_verdicts_path_union": 10,
+ "same_verdicts_fused": 10,
+ "colliders_graded": 10,
+ "fused_hole_rays_inside_courtyard": [
+  0.6221,
+  0.4614,
+  0.6442
+ ],
+ "path_union_hole_rays_inside_courtyard": [
+  0.8787,
+  0.837,
+  0.9604
+ ],
+ "path_holes_v0_delivery_area": 0.9627
+}

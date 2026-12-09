@@ -1,0 +1,244 @@
+{
+ "laser_free_m2": 70.38,
+ "fused": {
+  "free_m2": 65.56,
+  "laser_recall": 0.865,
+  "laser_obstacle_share": 0.0019
+ },
+ "path": {
+  "free_m2": 41.44,
+  "laser_recall": 0.0195,
+  "laser_obstacle_share": 0.0
+ },
+ "path_union": {
+  "free_m2": 105.5,
+  "laser_recall": 0.865,
+  "laser_obstacle_share": 0.0012
+ },
+ "colliders": {
+  "/scratch/out/art/collider.ply": {
+   "laser": {
+    "holes": 0.1107,
+    "crack_m": 0.77,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.0514,
+    "crack_m": 0.15,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.3504,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.9627,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.0029,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.4096,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.3504,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/v01/collider.ply": {
+   "laser": {
+    "holes": 0.179,
+    "crack_m": 1.01,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.1146,
+    "crack_m": 0.25,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4788,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.0001,
+    "crack_m": 0.03,
+    "pass_holes": true,
+    "pass_crack": true,
+    "hole_rays_inside": 0.0,
+    "same_verdicts": false
+   },
+   "path_union": {
+    "holes": 0.0712,
+    "crack_m": 0.25,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4788,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/v02/collider.ply": {
+   "laser": {
+    "holes": 0.1823,
+    "crack_m": 1.01,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.1198,
+    "crack_m": 0.25,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4866,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.9671,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.0047,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.453,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4866,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/v03/collider.ply": {
+   "laser": {
+    "holes": 0.0418,
+    "crack_m": 0.39,
+    "pass_holes": true,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.0457,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.8064,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.0001,
+    "crack_m": 0.03,
+    "pass_holes": true,
+    "pass_crack": true,
+    "hole_rays_inside": 0.0001,
+    "same_verdicts": false
+   },
+   "path_union": {
+    "holes": 0.0284,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.8064,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/v11/collider_vertex.ply": {
+   "laser": {
+    "holes": 0.0322,
+    "crack_m": 0.39,
+    "pass_holes": true,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.0351,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.7632,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.0,
+    "crack_m": 0.01,
+    "pass_holes": true,
+    "pass_crack": true,
+    "hole_rays_inside": 0.0,
+    "same_verdicts": false
+   },
+   "path_union": {
+    "holes": 0.0218,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.7632,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/v11/collider_rays.ply": {
+   "laser": {
+    "holes": 0.0258,
+    "crack_m": 0.39,
+    "pass_holes": true,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.0243,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.7072,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.0,
+    "crack_m": 0.0,
+    "pass_holes": true,
+    "pass_crack": true,
+    "hole_rays_inside": 0.0,
+    "same_verdicts": false
+   },
+   "path_union": {
+    "holes": 0.0151,
+    "crack_m": 0.25,
+    "pass_holes": true,
+    "pass_crack": false,
+    "hole_rays_inside": 0.7072,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/work/pm_da/tsdf/tsdf_mesh.ply": {
+   "laser": {
+    "holes": 0.1863,
+    "crack_m": 1.01,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "fused": {
+    "holes": 0.1262,
+    "crack_m": 0.25,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4976,
+    "same_verdicts": true
+   },
+   "path": {
+    "holes": 0.9671,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.0046,
+    "same_verdicts": true
+   },
+   "path_union": {
+    "holes": 0.457,
+    "crack_m": 3.75,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4976,
+    "same_verdicts": true
+   }
+  }
+ }
+}

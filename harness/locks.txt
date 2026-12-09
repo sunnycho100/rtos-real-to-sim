@@ -186,3 +186,9 @@
 20261208-15-floor-prior
 20261208-17-r5-cap3m-mv
 20261208-18-splat-readout
+# verified on claude/nostalgic-cohen-1ff3d8 at deaff092 before its squash merge
+20261208-05-tnt-meetingroom
+20261208-19-courtyard-v0
+20261208-20-courtyard-cap3m
+20261208-21-collider-free-floor
+20261208-22-camera-path-floor

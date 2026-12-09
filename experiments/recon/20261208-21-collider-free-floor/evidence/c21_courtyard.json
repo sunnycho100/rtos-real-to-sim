@@ -1,0 +1,91 @@
+{
+ "laser_free_m2": 27.25,
+ "fused": {
+  "free_m2": 47.69,
+  "laser_recall": 0.7913,
+  "laser_obstacle_share": 0.0
+ },
+ "colliders": {
+  "/scratch/cap/courtyard/out/v0/tsdf/tsdf_mesh.ply": {
+   "laser": {
+    "holes": 0.4702,
+    "crack_m": 0.75,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "collider": {
+    "holes": 0.3403,
+    "crack_m": 0.37,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.583,
+    "free_m2": 47.0,
+    "laser_recall": 0.7752,
+    "laser_obstacle_share": 0.0,
+    "same_verdicts": true
+   },
+   "fused": {
+    "holes": 0.3513,
+    "crack_m": 0.41,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.6221,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/cap/courtyard/out/v0/collider_poisson.ply": {
+   "laser": {
+    "holes": 0.3085,
+    "crack_m": 0.75,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "collider": {
+    "holes": 0.1735,
+    "crack_m": 0.21,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4927,
+    "free_m2": 48.56,
+    "laser_recall": 0.8073,
+    "laser_obstacle_share": 0.0,
+    "same_verdicts": true
+   },
+   "fused": {
+    "holes": 0.1646,
+    "crack_m": 0.15,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.4614,
+    "same_verdicts": true
+   }
+  },
+  "/scratch/cap/courtyard/out/v0/collider_filled_seeded.ply": {
+   "laser": {
+    "holes": 0.1003,
+    "crack_m": 0.31,
+    "pass_holes": false,
+    "pass_crack": false
+   },
+   "collider": {
+    "holes": 0.109,
+    "crack_m": 0.29,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.5314,
+    "free_m2": 48.06,
+    "laser_recall": 0.7477,
+    "laser_obstacle_share": 0.0195,
+    "same_verdicts": true
+   },
+   "fused": {
+    "holes": 0.119,
+    "crack_m": 0.29,
+    "pass_holes": false,
+    "pass_crack": false,
+    "hole_rays_inside": 0.6442,
+    "same_verdicts": true
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "observed": {
+  "floor_max_crack_m": 0.75,
+  "collider_floor_holes": 0.4702
+ },
+ "prediction_error": {
+  "floor_max_crack_m": 0.6,
+  "collider_floor_holes": 0.4402
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/fill_check.json",
+   "sha256": "9e772028246c5903ff7fa99be657d0e2bd52748dd9e19c082e1980aefd43a90e",
+   "what": "laser check of the frozen floor fill: the laser sees 0.33 of the fill and confirms only 0.34 of that (bar 0.95); something stands on the fill in 0.52"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/floor_measured.json",
+   "sha256": "a21fbdf7b16b20dd9ac51126ff3833dc6c7b2ce884904d48183e5f691b041335",
+   "what": "measured floor only (the card's fallback): holes 0.4702, crack 0.75 m, height 95th percentile 0.021 m over 27.25 m2 of laser free floor"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/floor.json",
+   "sha256": "03d78f9d207a8a6c641e498091edbb7725d483048ef2a13c70d82c6d8c91a6d7",
+   "what": "with the frozen fill: holes 0.0776, crack 0.31 m, height 95th percentile 0.0266 m, lid share 0.0469 (fill over obstacles)"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/holes.json",
+   "sha256": "014a11908289319c3af8e2cb8e2554f5d66b523e921e01ad41f0bfecea3d8deb",
+   "what": "holes left on the filled collider by width: 5 wider than 3 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/fill_report.json",
+   "sha256": "10d9792eb75d4ef56835fc67a470a595d16c0e6f4b546248808ba97fb37e3521",
+   "what": "frozen fill (card 11 settings): 222.99 m2 under the cameras' blind reach, 12.25 m2 of cracks"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/eval_fused.txt",
+   "sha256": "46409041c838dd9d55677d787adb86c0e7b031dfd292dcf910993dc6ec00ca36",
+   "what": "ETH3D evaluator, fused PatchMatch points: F1 80.59 at 2 cm, 89.90 at 5 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-19-courtyard-v0/evidence/eval_collider.txt",
+   "sha256": "b10a226df892c4ab22974636fab1d8a2f45f4d2e8588365a8e76ff8c6151f47a",
+   "what": "ETH3D evaluator, filled collider: F1 57.95 at 2 cm, 65.77 at 5 cm"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_floor_fill.md",
+  "after": "docs/research/critic_floor_fill.md"
+ },
+ "notes": "The first run stopped at TSDF: tsdf_mesh.py took the first camera's intrinsics and courtyard's undistorted rig has four cameras 2131 to 2134 rows tall; fixed (84fbc782, a no-op on single-camera delivery_area) and rerun from the saved PatchMatch output. The levelling RANSAC was unseeded, so the fill and the score drew different floors (an unseeded run filled 0 m2 under the cameras, the seeded one 223 m2); seeded in 99daabdd, two runs then match exactly and delivery_area keeps 0.0322 holes and 0.39 m crack. By the card's rule the fill is scene-specific here (laser confirms 0.34 of what it sees, under the 0.95 bar), so the observed floor is the measured floor only. Holes 0.47 fail the bar and are wide regions with no surface (largest about 5 m2 in the middle of the court), not cracks. The splat stage was not run: physics already fails on the floor, so collider agreement with the laser, frame error and LPIPS are left unmeasured. Fused PatchMatch points match COLMAP's leaderboard entry (80.59 and 89.90 against 80.49 and 90.96); the collider loses about 20 points of completeness in TSDF fusion from 33 views.",
+ "handoff": null
+}

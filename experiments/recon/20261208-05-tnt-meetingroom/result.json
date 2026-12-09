@@ -1,0 +1,45 @@
+{
+ "observed": {
+  "collider_fscore": 0.1351,
+  "fused_fscore": 0.1241
+ },
+ "prediction_error": {
+  "collider_fscore": -0.0849,
+  "fused_fscore": -0.1759
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-05-tnt-meetingroom/evidence/Meetingroom.precision.txt",
+   "sha256": "2716dfb1b05b4180534c846c8ce5d4a8790060e2920d412a46126fa7a0ad7853",
+   "what": "collider precision against distance (0 to 5 cm): 0.104 at 1 cm, only 0.332 at 5 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-05-tnt-meetingroom/evidence/Meetingroom.recall.txt",
+   "sha256": "6792c1377ddd7a6531a28a5d4c9a69ad92e2a57a3f28a4502633d745d7a6c7c4",
+   "what": "collider recall against distance: 0.192 at 1 cm, 0.566 at 5 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-05-tnt-meetingroom/evidence/eval_collider.log",
+   "sha256": "5e13570926798a635e9184b10efc65e0b4951f182dc6c9a2cd21b18795627dbc",
+   "what": "official evaluator log for the collider: registration cascade ran (0.8, 0.2, 0.02 m thresholds), F 0.1351 at 1 cm"
+  },
+  {
+   "path": "experiments/recon/20261208-05-tnt-meetingroom/evidence/eval_fused.log",
+   "sha256": "1d2a0f1388f40b051cf8b31a65f82549a43f6cc21e9de8b9fd283ba159bf54f7",
+   "what": "the same for the fused PatchMatch points: F 0.1241"
+  },
+  {
+   "path": "experiments/recon/20261208-05-tnt-meetingroom/evidence/timing.txt",
+   "sha256": "9a78e1623831e1e1b6926ebd249510c542d8a59ffcc02c883c2fb0dd408750a6",
+   "what": "PatchMatch 16595 s, TSDF 656 s"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {},
+ "notes": "Collider F 0.1351 and fused points F 0.1241 at the official 1 cm threshold, both under COLMAP's published 0.19, so the hypothesis (at least COLMAP's number) is falsified; the fused prediction missed below its range. The decision rule says to open a card on the collider settings, but the evidence points elsewhere first: precision is only 0.332 even at 5 cm for the collider and as poor for the fused points, and indoor PatchMatch on 3200 px photos is not normally that far off, so the likeliest cause is the registration to the ground truth (our reconstruction is in GOF's COLMAP frame and scored through GOF's regenerated trajectory log). The next card checks the registration first (the evaluator's alignment, or scoring a mesh with a published number through the same path) before any collider change, and before Church, Barn or Courthouse.",
+ "handoff": null
+}

@@ -1,0 +1,63 @@
+{
+ "id": "20261208-22-camera-path-floor",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-21-collider-free-floor",
+ "hypothesis": "The capture walk marks walkable ground independently of the reconstruction: the operator stood at every photo and walked between consecutive ones, so ground within 0.5 m of that path, plus what the path encloses, minus cells the fused points block, reaches the floor's outer edge where card 21's point floors stopped, and so holds the laser floor's edge holes.",
+ "change": "free floor from the camera path (polyline through the training cameras in name order, which is capture order; cells within 0.5 m, enclosed cells added, cells with more than 25 cm2 of fused points 5 cm to 1.8 m up removed); second arm: its union with card 21's fused-points floor, enclosed again; head-to-head: card 21's fused-points arm, recomputed by the same script",
+ "baseline": {
+  "card": "20261208-21-collider-free-floor",
+  "fused_hole_rays_inside_min": 0.3504,
+  "fused_laser_recall_delivery_area": 0.865,
+  "fused_laser_recall_courtyard": 0.7913,
+  "head_to_head": "fused arm"
+ },
+ "metric": {
+  "name": "hole_rays_inside_min",
+  "script": "sim/sunny-scene-recon/colab/collider_floor.py (sealed twin_metrics.py laser_free_floor and floor_metrics)",
+  "command": "python collider_floor.py CALIB FLOOR_JSON SCAN_DIR FUSED.ply OUT.json COLLIDERS... per scene (AWS box CPU), the same 10 colliders as card 21",
+  "scene": "delivery_area (7 colliders) and courtyard (3 colliders)",
+  "split": "the laser free floor is the reference; no arm sees the laser",
+  "n_trials": 1,
+  "seeds": []
+ },
+ "predicted": {
+  "value": 0.6,
+  "low": 0.3,
+  "high": 0.9,
+  "path_union_hole_rays_inside_min": {
+   "value": 0.8,
+   "low": 0.5,
+   "high": 0.97
+  },
+  "path_union_laser_recall": {
+   "value": 0.95,
+   "low": 0.85,
+   "high": 0.99
+  },
+  "path_union_laser_obstacle_share": {
+   "value": 0.03,
+   "low": 0.0,
+   "high": 0.08
+  },
+  "behaviour": "The path arm alone reaches the edge only where the operator walked; ETH3D's handheld standpoints ring the courtyard, so its middle is enclosed, while delivery_area's west edge holes may lie outside the walk. The union covers more and also takes in sloped or cluttered ground the laser rule leaves out, which shows up as obstacle share."
+ },
+ "decision_rule": "Keep an arm (path or path_union) as the no-laser free floor only if, on both scenes, it meets card 21's bars: (1) the same pass or fail as the laser floor on the holes (0.05) and crack (0.03 m) bars for every collider; (2) at least 0.90 of the laser floor's hole rays inside its floor for every collider with laser holes; (3) laser_recall at least 0.90 and laser_obstacle_share at most 0.02 per scene. If both pass, keep the one with the lower obstacle share (path on a tie). If it passes, add the camera-path edge to docs/capture_protocol.md as the no-laser acceptance floor. Otherwise drop and report which bar failed where.",
+ "limits": "ETH3D's operators did not walk the protocol's crossed lanes; they shot from standpoints, mostly near the walls and facades. This card tests whether the path carries the signal; on a real capture the protocol's lanes are what would make the path cover the floor.",
+ "budget": {
+  "gpu_minutes": 0,
+  "where": "aws box cpu"
+ },
+ "license": {
+  "Open3D": "MIT",
+  "trimesh": "MIT"
+ },
+ "critic": {
+  "before": "docs/research/critic_collider_floor.md"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/twin_metrics.py": "d011eebfcf79c3e8855e911821efa0e926ed7efa53fdb19fab1f50ec6fd4387c",
+  "sim/contracts/check_twin.py": "93c8f78bc5244236ea86d3cdcbcd73bdc045034ee23222b2f6ddac31c685a49b"
+ }
+}

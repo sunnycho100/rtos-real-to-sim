@@ -1,0 +1,9 @@
+Loading reconstruction: /scratch/cap/courtyard/out/v0/collider_points.ply
+Loading scan: /scratch/eth3d/courtyard/dslr_scan_eval/scan2.ply
+Loading scan: /scratch/eth3d/courtyard/dslr_scan_eval/scan1.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.458375 0.521797
+Accuracies: 0.787594 0.889197
+F1-scores: 0.57949 0.657664

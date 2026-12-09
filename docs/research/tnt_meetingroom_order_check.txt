@@ -1,0 +1,14 @@
+entries gt 371 gof 371 images.bin 371
+gt headers first/last [0, 0, 0] [370, 370, 0] gof [0, 0, 0] [370, 370, 0]
+gt header ids contiguous True gof True
+names first/last ['000001.jpg', '000002.jpg', '000003.jpg'] ['000369.jpg', '000370.jpg', '000371.jpg'] ids sorted by name == 1..n True
+gof log centre vs images.bin centre (by sorted name), max abs diff 5.009326287108706e-13
+by name max diff to gof log 5.009326287108706e-13
+by image id max diff to gof log 5.009326287108706e-13
+index pairing gof->gt: scale 0.9793 residual median 0.0055 p90 0.0110 max 0.0166
+shift -2: residual median 0.4042
+shift -1: residual median 0.2133
+shift +1: residual median 0.2144
+shift +2: residual median 0.4086
+nearest gt index == own index for 371 of 371 ; gt camera spacing median 0.2262526210841616
+rotation diff deg median 0.055053667823632614 max 0.22197559627486832
