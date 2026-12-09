@@ -1,0 +1,39 @@
+{
+ "views": [
+  {
+   "view": "DSC_0286.JPG",
+   "lpips_seed42": 0.2255,
+   "lpips_seed7": 0.2262,
+   "psnr_seed42": 24.411,
+   "psnr_seed7": 23.399
+  },
+  {
+   "view": "DSC_0294.JPG",
+   "lpips_seed42": 0.177,
+   "lpips_seed7": 0.1688,
+   "psnr_seed42": 26.118,
+   "psnr_seed7": 26.158
+  },
+  {
+   "view": "DSC_0302.JPG",
+   "lpips_seed42": 0.1506,
+   "lpips_seed7": 0.1494,
+   "psnr_seed42": 21.609,
+   "psnr_seed7": 21.191
+  },
+  {
+   "view": "DSC_0310.JPG",
+   "lpips_seed42": 0.205,
+   "lpips_seed7": 0.2116,
+   "psnr_seed42": 21.159,
+   "psnr_seed7": 20.92
+  },
+  {
+   "view": "DSC_0318.JPG",
+   "lpips_seed42": 0.2325,
+   "lpips_seed7": 0.2355,
+   "psnr_seed42": 20.695,
+   "psnr_seed7": 20.16
+  }
+ ]
+}

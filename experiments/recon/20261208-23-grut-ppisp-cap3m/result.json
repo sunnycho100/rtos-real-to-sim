@@ -1,0 +1,50 @@
+{
+ "observed": {
+  "lpips_alex_mean": 0.1638,
+  "psnr_mean": 25.7415,
+  "splat_within_5cm_laser_mean": 0.106
+ },
+ "prediction_error": {
+  "lpips_alex": -0.0282,
+  "psnr_mean": 2.0415,
+  "splat_within_5cm_laser": 0.019
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/heldout_check.txt",
+   "sha256": "7b0354ef2dd5991a38ece1a62bbe3675de439fe6b5bcb41b62477bc904847765",
+   "what": "smoke gate: the patched scorer reproduces card 07's 6 per-view scores, max abs diff 0.0"
+  },
+  {
+   "path": "experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/metrics_cap3m_ppisp.json",
+   "sha256": "b695a1cebb35acd635da68d5593d2d4b019f889d4154414672b1d378c83a2816",
+   "what": "seed 42: LPIPS 0.1648, PSNR 25.805"
+  },
+  {
+   "path": "experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/metrics_cap3m_ppisp_s2.json",
+   "sha256": "ff51c9e3625d8e4914cba06789ffde0e0cbc325f7e83dca48b6379f9fb2caf6e",
+   "what": "seed 7: LPIPS 0.1627, PSNR 25.678"
+  },
+  {
+   "path": "experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/per_view_gain.json",
+   "sha256": "9c73afd9bf6b2f5055b8485d2c933ec8bce7445d7143ce346708189dd265efac",
+   "what": "per-view LPIPS for cards 07, 12 and both PPISP seeds, with the plain render's brightness gap to the photo (sim/sunny-scene-recon/chtc/pv23.py): every view gains, not the drifting ones most"
+  },
+  {
+   "path": "experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/side_by_side_heldout_4_ppisp.jpg",
+   "sha256": "6295eb2156016555c32f170ecbfca9b7da2608bc99f4e4b4495a0eb38d28e57c",
+   "what": "held-out DSC_0707 (largest gain, 0.0984) next to the PPISP render; compare card 07's side-by-sides"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Keep under the locked rule: two-seed mean LPIPS 0.1638 against the 0.1968 bar (cap-3M 0.2028), both seeds under 0.20, splat_within_5cm_laser 0.106 above the 0.07 floor. Every held-out view gains in both seeds (12 of 12 paired comparisons, 0.02 to 0.0984); DSC_0707 carries the largest share, and without it the mean gain is 0.027. The prediction is only partly borne out: LPIPS landed below its range (low 0.183), PSNR and the laser share above theirs, and two named expectations failed. Geometry was expected unchanged, but the PPISP arm's Gaussians differ: median splat depth behind the laser 0.3471 and 0.3444 against 0.1028 and 0.0863. The exposure mechanism is not shown: five of six views sit within 0.07 stops of the plain render, so the per-view test (Spearman -0.257, n 6) is noise. Confound named before the run and still open: the PPISP arms ran 35000 steps against 30000, and the photometric loss still steps the Gaussians during distillation, so the gain may be PPISP's per-camera vignetting and response curve, the extra steps, or both. Not tested: whether the gain survives the NuRec export into Isaac; the correction runs in 3DGRUT's render chain. The delivery_area twin still fails the crack bar (card 11), so nothing ships. Checkpoints stay on the box (~/recon/run/r5_cap3m_ppisp*/ckpt_last.pt) for the follow-up.",
+ "handoff": null
+}

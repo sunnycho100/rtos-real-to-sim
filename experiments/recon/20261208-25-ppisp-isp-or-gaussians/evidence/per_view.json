@@ -1,0 +1,70 @@
+{
+ "views": [
+  {
+   "view": "DSC_0675.JPG",
+   "cap3m_30k": 0.1193,
+   "cap3m_35k": 0.1624,
+   "ppisp_s1_on": 0.0954,
+   "ppisp_s1_off": 0.1402,
+   "ppisp_s1_off_psnr": 15.929,
+   "ppisp_s2_on": 0.1078,
+   "ppisp_s2_off": 0.155,
+   "ppisp_s2_off_psnr": 15.687
+  },
+  {
+   "view": "DSC_0683.JPG",
+   "cap3m_30k": 0.1732,
+   "cap3m_35k": 0.1787,
+   "ppisp_s1_on": 0.158,
+   "ppisp_s1_off": 0.2156,
+   "ppisp_s1_off_psnr": 15.024,
+   "ppisp_s2_on": 0.1517,
+   "ppisp_s2_off": 0.2085,
+   "ppisp_s2_off_psnr": 15.142
+  },
+  {
+   "view": "DSC_0691.JPG",
+   "cap3m_30k": 0.2152,
+   "cap3m_35k": 0.2095,
+   "ppisp_s1_on": 0.1848,
+   "ppisp_s1_off": 0.2055,
+   "ppisp_s1_off_psnr": 20.082,
+   "ppisp_s2_on": 0.1814,
+   "ppisp_s2_off": 0.2009,
+   "ppisp_s2_off_psnr": 20.298
+  },
+  {
+   "view": "DSC_0699.JPG",
+   "cap3m_30k": 0.23,
+   "cap3m_35k": 0.22,
+   "ppisp_s1_on": 0.1972,
+   "ppisp_s1_off": 0.1982,
+   "ppisp_s1_off_psnr": 24.355,
+   "ppisp_s2_on": 0.1953,
+   "ppisp_s2_off": 0.1979,
+   "ppisp_s2_off_psnr": 24.797
+  },
+  {
+   "view": "DSC_0707.JPG",
+   "cap3m_30k": 0.2759,
+   "cap3m_35k": 0.284,
+   "ppisp_s1_on": 0.1819,
+   "ppisp_s1_off": 0.1792,
+   "ppisp_s1_off_psnr": 23.812,
+   "ppisp_s2_on": 0.167,
+   "ppisp_s2_off": 0.1662,
+   "ppisp_s2_off_psnr": 23.714
+  },
+  {
+   "view": "DSC_0715.JPG",
+   "cap3m_30k": 0.1945,
+   "cap3m_35k": 0.1874,
+   "ppisp_s1_on": 0.1713,
+   "ppisp_s1_off": 0.1641,
+   "ppisp_s1_off_psnr": 22.921,
+   "ppisp_s2_on": 0.1732,
+   "ppisp_s2_off": 0.1606,
+   "ppisp_s2_off_psnr": 22.881
+  }
+ ]
+}

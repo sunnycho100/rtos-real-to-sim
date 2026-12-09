@@ -1,0 +1,16 @@
+{
+ "run_id": "20261208-25-ppisp-isp-or-gaussians",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh (grut_heldout.py, splat_vs_collider.py, frame_check.py)",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+ "n_trials": 1,
+ "seeds": [],
+ "arm": "cap3m_35k",
+ "lpips_alex": 0.207,
+ "psnr": 22.856,
+ "ssim": 0.8921,
+ "median_splat_minus_laser_m": 0.1598,
+ "splat_within_5cm_laser": 0.0881,
+ "splat_collider_gt10cm_share": 0.8572,
+ "frame_max_centre_err_m": 1.1e-05
+}

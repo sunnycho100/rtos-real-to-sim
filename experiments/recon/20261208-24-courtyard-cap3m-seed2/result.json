@@ -1,0 +1,44 @@
+{
+ "observed": {
+  "lpips_alex": 0.1983,
+  "two_seed_mean_lpips_alex": 0.1982,
+  "splat_within_5cm_laser": 0.0997
+ },
+ "prediction_error": {
+  "lpips_alex": -0.0017,
+  "splat_within_5cm_laser": 0.0057
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-24-courtyard-cap3m-seed2/evidence/per_view_two_seeds.json",
+   "sha256": "b061532ecfc9eb25362ebef7d0edc48ac8acec77ff802e0e49d6030f09bf5a48",
+   "what": "per-view LPIPS and PSNR of both courtyard seeds: the same view ranks worst in both (DSC_0318)"
+  },
+  {
+   "path": "experiments/recon/20261208-24-courtyard-cap3m-seed2/evidence/side_by_side_heldout_4_seed7.jpg",
+   "sha256": "33192c59e95e1986ee7d16d375caf51ec8a78ab5a68db2ad4e872d07f99bbd1b",
+   "what": "held-out DSC_0318 next to the seed 7 render: the same near-ground streaks as card 20"
+  },
+  {
+   "path": "experiments/recon/20261208-24-courtyard-cap3m-seed2/evidence/heldout_seed7.json",
+   "sha256": "2c10b6a6ba44191e4468fe255b631dd56f2bafa4935fe95646a6801c2545c590",
+   "what": "sealed held-out scores, seed 7: LPIPS 0.1983, PSNR 22.366, SSIM 0.8457"
+  },
+  {
+   "path": "experiments/recon/20261208-24-courtyard-cap3m-seed2/evidence/svc_seed7.json",
+   "sha256": "663ab4c0a6aba1bd4dacca6c12a55f7eccaff7aa8e30fed11d9599940b4c3386",
+   "what": "splat against collider and laser on the 33 training views, seed 7"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": null,
+  "after": null
+ },
+ "notes": "Run-to-run noise on courtyard is 0.0002 (0.1983 against card 20's 0.1981), well under delivery_area's 0.003. Both seeds are at or below 0.20, so by the rule cap-3M meets the photoreal bar on courtyard; the two-seed mean 0.1982 is courtyard's cap-3M number. The same held-out view is worst in both seeds (DSC_0318, 0.2325 and 0.2355), with the same near-ground streaks, so that error belongs to the capture's coverage of the open asphalt, not to one optimization. The twin still does not ship (card 19's floor). Card 23's PPISP result suggests the next courtyard appearance step, once card 25 says whether the gain is in the ISP or the Gaussians.",
+ "handoff": null
+}

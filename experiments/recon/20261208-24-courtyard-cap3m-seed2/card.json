@@ -1,0 +1,50 @@
+{
+ "id": "20261208-24-courtyard-cap3m-seed2",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-20-courtyard-cap3m",
+ "hypothesis": "Courtyard's cap-3M held-out LPIPS repeats within the run-to-run noise seen on delivery_area (0.003 between cards 07 and 12) when only the initialization seed changes, so card 20's 0.1981 is not a lucky seed; the near-ground streaks are a property of the scene's coverage, not of one optimization, and recur.",
+ "change": "the model initialization seed only (seed_initialization 42 -> 7); card 20's grut settings, collider, held-out views and scoring code otherwise identical",
+ "baseline": {
+  "card": "20261208-20-courtyard-cap3m",
+  "lpips_alex": 0.1981,
+  "psnr": 22.798,
+  "splat_within_5cm_laser": 0.0944,
+  "delivery_area_seed_spread_lpips": 0.003
+ },
+ "metric": {
+  "name": "lpips_alex",
+  "script": "sim/sunny-scene-recon/chtc/c24.sh (card 20's grut_heldout.py with sealed compare_eval.scores; sealed splat_vs_collider.py)",
+  "command": "bash aws_run.sh c24.sh (AWS L40S, card 20 scratch, under ~/LOCK)",
+  "scene": "courtyard",
+  "split": "every 8th photo held out (5 of 38) at 2069 px; 33 training views for splat_vs_collider",
+  "n_trials": 1,
+  "seeds": [
+   7
+  ]
+ },
+ "predicted": {
+  "value": 0.2,
+  "low": 0.193,
+  "high": 0.207,
+  "splat_within_5cm_laser": {
+   "value": 0.094,
+   "low": 0.08,
+   "high": 0.11
+  },
+  "behaviour": "Same near-ground streaks in the worst held-out view; facades indistinguishable from card 20's by eye."
+ },
+ "decision_rule": "Run-to-run noise is the absolute LPIPS difference between this run and card 20. Report the two-seed mean as courtyard's cap-3M number. Claim the 0.20 photoreal bar on courtyard only if both seeds are at or below 0.20 (card 12's rule); otherwise courtyard sits at the bar within noise and cap-3M is called borderline there. If the noise exceeds 0.01, more than three times delivery_area's, report seed sensitivity as a finding before any courtyard appearance card.",
+ "budget": {
+  "gpu_minutes": 40,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c",
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

@@ -13,6 +13,8 @@
 #                             cap3m_ppisp (cap 3M plus PPISP post-processing with its controller; 35k steps so the
 #                             Gaussians get the same 30k, the last 5k distil only the controller; _s2: init seed 7); heldout_check (no
 #                             training: grut_heldout.py on card 07's checkpoint must give its recorded per-view scores)
+#                             ppisp_off (no training: card 23's PPISP checkpoints scored again as recorded, the gate, then
+#                             with NO_POST=1, the Gaussians without the ISP); cap3m_35k (cap 3M, 35k steps, no post-processing)
 # Writes r5_<ARM>/ with metrics.json, the held-out pairs, svc_laser.json and the log; leaves r5_<ARM>.tar.
 set -x
 ARM=$1; EXP=$2
@@ -43,6 +45,24 @@ print("CHECK_OK" if len(a) == len(b) and d <= 1e-6 else "CHECK_FAIL")  # 1e-6: c
 PY
   exit 0
 fi
+if [ "$ARM" = ppisp_off ]; then  # card 25: is card 23's gain in the ISP or in the Gaussians? no training
+  lock score
+  for a in cap3m_ppisp cap3m_ppisp_s2; do
+    python $CODE/grut_heldout.py $S/r5_$a/ckpt_last.pt $O/$a/on > $O/$a.on.log 2>&1
+    NO_POST=1 python $CODE/grut_heldout.py $S/r5_$a/ckpt_last.pt $O/$a/off $O/$a.off.json > $O/$a.off.log 2>&1
+  done
+  unlock
+  python - $S $O <<'PY'
+import json, sys
+s, o = sys.argv[1:]
+for a in ("cap3m_ppisp", "cap3m_ppisp_s2"):
+    rec, on, off = (json.load(open(p))["views"] for p in (f"{s}/r5_{a}/heldout/heldout.json", f"{o}/{a}/on/heldout.json", f"{o}/{a}/off/heldout.json"))
+    d = max(abs(x[k] - y[k]) for x, y in zip(rec, on) for k in ("lpips", "psnr", "ssim"))
+    print(a, "gate_max_abs_diff", d, "lpips_on", round(sum(v["lpips"] for v in on) / len(on), 4), "lpips_off", round(sum(v["lpips"] for v in off) / len(off), 4))
+    print("GATE_OK" if len(rec) == len(on) and d <= 1e-6 else "GATE_FAIL")
+PY
+  exit 0
+fi
 lock train; t=$(date +%s)
 case $ARM in
   prior) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON ;;
@@ -52,6 +72,7 @@ case $ARM in
   cap3m_mv) python $CODE/grut_mv_train.py 0.15 9000 $COMMON strategy.add.max_n_gaussians=3000000 ;;
   mv_resume) python $CODE/grut_mv_train.py 0.15 30000 $COMMON strategy.add.max_n_gaussians=3000000 resume=$S/r5_cap3m/ckpt_last.pt n_iterations=30300 checkpoint.iterations=[30300] ;;  # the term on card 07's converged splat
   cap3m_ppisp) python train.py $COMMON strategy.add.max_n_gaussians=3000000 post_processing.method=ppisp n_iterations=35000 checkpoint.iterations=[35000] ;;
+  cap3m_35k) python train.py $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=35000 checkpoint.iterations=[35000] ;;  # card 23's step count, no PPISP
   cap3m_ppisp_s2) python train.py $COMMON strategy.add.max_n_gaussians=3000000 post_processing.method=ppisp n_iterations=35000 checkpoint.iterations=[35000] seed_initialization=7 ;;
   mv_smoke) python $CODE/grut_mv_train.py 0.15 600 $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;
   prior_smoke) python $CODE/grut_prior_train.py 0.2 0.1 1000 $D/dslr_calibration_undistorted $COMMON strategy.add.max_n_gaussians=3000000 n_iterations=1200 checkpoint.iterations=[1200] ;;

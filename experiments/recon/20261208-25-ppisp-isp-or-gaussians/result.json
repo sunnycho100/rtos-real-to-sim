@@ -1,0 +1,44 @@
+{
+ "observed": {
+  "lpips_alex": 0.207,
+  "lpips_alex_ppisp_off_mean": 0.18265,
+  "isp_share_of_gain": 0.483
+ },
+ "prediction_error": {
+  "lpips_alex": 0.007,
+  "lpips_alex_ppisp_off_mean": -0.0323
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261208-25-ppisp-isp-or-gaussians/evidence/ppisp_off_gate_and_means.txt",
+   "sha256": "a6fd02e35d0b01e9f8d7982e71f7e73e4a65d9148507fbdda88240c290eec361",
+   "what": "gate (both checkpoints reproduce card 23 exactly, max abs diff 0.0) and the ISP-off means: LPIPS 0.1838 and 0.1815, PSNR 20.354 and 20.42"
+  },
+  {
+   "path": "experiments/recon/20261208-25-ppisp-isp-or-gaussians/evidence/per_view.json",
+   "sha256": "32e5829bbf4e9404b6fa65e32dca2d55b68fcf7286fb53572c425ea579a922e9",
+   "what": "per-view LPIPS for cap-3M at 30k and 35k and both PPISP checkpoints with the ISP on and off, plus ISP-off PSNR"
+  },
+  {
+   "path": "experiments/recon/20261208-25-ppisp-isp-or-gaussians/evidence/metrics_cap3m_35k.json",
+   "sha256": "cf58dc7e2cdbf6ac3d41ddbad222ffec1802fe427ca6fcaae29a0e6be4a0d8fd",
+   "what": "cap-3M at 35000 steps without PPISP: LPIPS 0.207, PSNR 22.856"
+  },
+  {
+   "path": "experiments/recon/20261208-25-ppisp-isp-or-gaussians/evidence/side_by_side_heldout_1_ppisp_off.jpg",
+   "sha256": "b20bbf91f3c92983b32fde7dde51d60f98b894584441828d8ead9a3c56f62be3",
+   "what": "held-out DSC_0683 next to the PPISP seed 42 Gaussians rendered without the ISP: geometry and texture sharp, tone darker and greyer than the photo (PSNR about 15)"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Extra steps carry none of card 23's gain: cap-3M at 35000 steps scores 0.207, worse than 0.2013 at 30000 on the same seed (one seed; most of the gap is one view, DSC_0675, 0.1193 to 0.1624). The step confound is closed and cap-3M stays at 30000 steps. The hypothesis that the ISP carries most of the gain is narrowly falsified: scored without post-processing, the PPISP checkpoints average 0.18265, an ISP share of 0.483 (0.521 and 0.452 by seed), inside seed noise of one half. That share is not cleanly identifiable: PPISP's response curve, vignetting and exposure were trained jointly with the Gaussians, so post-processing off reads the Gaussians in whatever tone space the ISP expects, an arbitrary point. LPIPS barely penalises a global tone shift, so it flatters the ISP-off render: PSNR falls to 20.354 and 20.42 (25.7415 with the ISP, cap-3M 23.412), two views drop to about 15 dB, darker and greyer than the photos, and ISP-off even beats ISP-on on two views. So the LPIPS-only rule calls the PPISP Gaussians photoreal on their own, but the tone says they are not ready to ship without a correction. Keep means: PPISP stays the photoreal arm (card 23) and cap-3M stays at 30000 steps. Not settled: whether one static per-camera tone curve, applied as a post-process in Isaac, recovers the dark views (vignetting is image-space and cannot be baked into the Gaussians; the dark views may be per-frame exposure). Geometry matters more than LPIPS for the robot: PPISP's median splat depth behind the laser is 0.3471 against 0.1028 for cap-3M; the 35000-step arm moved it to 0.1598 (n 1). Next, no training: rescore both PPISP checkpoints with the static tone curve on and exposure and colour correction neutral, with that plus vignetting, and ISP-off with one global gamma and gain fitted to the photos. The NuRec export check stays with the predictivity benchmark.",
+ "handoff": null
+}

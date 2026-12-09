@@ -1,0 +1,59 @@
+{
+ "run_id": "20261208-25-ppisp-isp-or-gaussians",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh arms ppisp_off and cap3m_35k (c25.sh)",
+ "commit": "cba4dc3e",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+ "n_trials": 1,
+ "seeds": [
+  42
+ ],
+ "lpips_alex": 0.207,
+ "psnr": 22.856,
+ "ssim": 0.8921,
+ "median_splat_minus_laser_m": 0.1598,
+ "splat_within_5cm_laser": 0.0881,
+ "frame_max_centre_err_m": 1.1e-05,
+ "laser_tolerance_cm": 5,
+ "gate_max_abs_diff": 0.0,
+ "lpips_alex_ppisp_off": [
+  0.1838,
+  0.1815
+ ],
+ "lpips_alex_ppisp_off_mean": 0.18265,
+ "psnr_ppisp_off": [
+  20.354,
+  20.42
+ ],
+ "psnr_ppisp_on_mean": 25.7415,
+ "ssim_ppisp_off": [
+  0.8844,
+  0.8849
+ ],
+ "isp_share_of_gain": 0.483,
+ "gaussian_share_of_gain": 0.517,
+ "baseline_lpips_alex_cap3m_30k_seed42": 0.2013,
+ "baseline_lpips_alex_cap3m_30k_mean": 0.2028,
+ "baseline_lpips_alex_ppisp_mean": 0.1638,
+ "baseline_median_splat_minus_laser_m_30k": 0.1028,
+ "baseline_median_splat_minus_laser_m_ppisp": [
+  0.3471,
+  0.3444
+ ],
+ "ppisp_off_psnr_min_view": 15.024,
+ "isp_share_by_seed": [
+  0.521,
+  0.452
+ ],
+ "baseline_lpips_alex_cap3m_30k_seed7": 0.2043,
+ "baseline_lpips_alex_ppisp": [
+  0.1648,
+  0.1627
+ ],
+ "view_0675_lpips_30k_35k": [
+  0.1193,
+  0.1624
+ ],
+ "baseline_steps": 30000,
+ "steps_35k_arm": 35000
+}

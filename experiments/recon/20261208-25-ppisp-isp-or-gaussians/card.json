@@ -1,0 +1,64 @@
+{
+ "id": "20261208-25-ppisp-isp-or-gaussians",
+ "division": "recon",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-23-grut-ppisp-cap3m",
+ "hypothesis": "Card 23's LPIPS gain (0.2028 to 0.1638) lives in PPISP's render-time correction (per-camera vignetting, response curve, controller), not in extra optimization: cap-3M trained to card 23's 35000 steps without PPISP stays within noise of 0.2028, and card 23's PPISP checkpoints scored without the ISP lose most of the gain.",
+ "change": "two arms, no new method: (a) ppisp_off, no training: card 23's two PPISP checkpoints scored with post-processing off (grut_heldout.py NO_POST=1), the Gaussians alone; (b) cap3m_35k: card 07's cap-3M config with n_iterations 35000 (card 23's step count) and no post-processing, seed 42 as card 07 and card 23 seed 1",
+ "baseline": {
+  "cards": [
+   "20261208-07-r5-cap3m",
+   "20261208-12-r5-cap3m-seed2",
+   "20261208-23-grut-ppisp-cap3m"
+  ],
+  "lpips_alex_cap3m_30k": [
+   0.2013,
+   0.2043
+  ],
+  "lpips_alex_cap3m_30k_mean": 0.2028,
+  "lpips_alex_ppisp_35k": [
+   0.1648,
+   0.1627
+  ],
+  "lpips_alex_ppisp_35k_mean": 0.1638,
+  "seed_spread": 0.003
+ },
+ "metric": {
+  "name": "lpips_alex",
+  "script": "sim/sunny-scene-recon/chtc/r5.sh arms ppisp_off and cap3m_35k (grut_heldout.py with sealed compare_eval.scores; sealed splat_vs_collider.py)",
+  "command": "bash c25.sh on the AWS box: aws_run.sh r5.sh ppisp_off, then aws_run.sh r5.sh cap3m_35k (each under ~/LOCK)",
+  "scene": "delivery_area",
+  "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.2,
+  "low": 0.19,
+  "high": 0.206,
+  "lpips_alex_ppisp_off_mean": {
+   "value": 0.215,
+   "low": 0.17,
+   "high": 0.27
+  },
+  "behaviour": "Without the ISP the PPISP Gaussians render with a flatter tone and visible vignetting falloff; the 35k cap-3M renders indistinguishable from card 07's."
+ },
+ "decision_rule": "Primary: cap3m_35k LPIPS. If it is at most 0.1968 (card 23's keep bar), extra steps carry a real share of the gain: cap-3M's default becomes 35000 steps and card 23's gain is credited to PPISP only beyond it. ISP share = (ppisp_off mean minus 0.1638) / (0.2028 minus 0.1638). If the ppisp_off mean is at most 0.20, the PPISP-trained Gaussians are photoreal on their own and can ship through the NuRec export without the ISP; if above 0.20, the photoreal arm needs the ISP at render time, and shipping waits on the export check. The ppisp_off scores count only if the gate passes: each checkpoint scored with post-processing on reproduces card 23's per-view numbers within 1e-6; a failed gate stops the card (P60). Both arms run whatever the first shows.",
+ "out_of_scope": "The NuRec export check of the PPISP checkpoint (whether Isaac's renderer carries the ISP) goes to the predictivity benchmark (recon and manip thread), not to this card.",
+ "smoke_gate": "ppisp_off re-scores card 23's two checkpoints with post-processing on; every per-view LPIPS, PSNR and SSIM must equal card 23's recorded heldout.json within 1e-6, else GATE_FAIL stops the card before the 35k arm.",
+ "budget": {
+  "gpu_minutes": 50,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "PPISP": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/splat_vs_collider.py": "6e8535443112b4f847095bb8deafa863cc3994aa089538d37b9539a45a40241c",
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

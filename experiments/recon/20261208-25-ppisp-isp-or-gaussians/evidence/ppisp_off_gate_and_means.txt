@@ -1,0 +1,15 @@
+cap3m_ppisp gate_max_abs_diff 0.0 lpips_on 0.1648 lpips_off 0.1838
+GATE_OK
+cap3m_ppisp_s2 gate_max_abs_diff 0.0 lpips_on 0.1627 lpips_off 0.1815
+GATE_OK
+{
+ "lpips_alex": 0.1838,
+ "psnr": 20.354,
+ "ssim": 0.8844,
+ "n_views": 6
+}{
+ "lpips_alex": 0.1815,
+ "psnr": 20.42,
+ "ssim": 0.8849,
+ "n_views": 6
+}

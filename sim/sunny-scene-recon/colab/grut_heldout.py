@@ -55,7 +55,7 @@ def main():
                 o = apply_feature_decoder(renderer.feature_decoder, o, b, training=False, center_ray_encoding=bool(
                     getattr(renderer.conf.model.nht_decoder, "center_ray_encoding", False)))
             o = apply_background(renderer.model.background, o, b, training=False)
-            if renderer.post_processing is not None:
+            if renderer.post_processing is not None and not os.environ.get("NO_POST"):  # NO_POST=1: the Gaussians alone (card 25)
                 o = apply_post_processing(renderer.post_processing, o, b, training=False)
             pred = (o["pred_rgb"] if "pred_rgb" in o else o["pred_features"])[0, ..., :3].clip(0, 1).cpu().numpy()  # bb203b1 names it pred_features
             gt = b.rgb_gt[0].clip(0, 1).cpu().numpy()

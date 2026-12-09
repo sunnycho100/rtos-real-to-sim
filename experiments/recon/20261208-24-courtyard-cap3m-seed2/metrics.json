@@ -1,0 +1,25 @@
+{
+ "run_id": "20261208-24-courtyard-cap3m-seed2",
+ "script": "sim/sunny-scene-recon/chtc/c24.sh (card 20's grut_heldout.py, sealed splat_vs_collider.py)",
+ "commit": "0d402446",
+ "scene": "courtyard",
+ "split": "every 8th photo held out (5 of 38) at 2069 px; 33 training views for splat_vs_collider",
+ "n_trials": 1,
+ "seeds": [
+  7
+ ],
+ "lpips_alex": 0.1983,
+ "psnr": 22.366,
+ "ssim": 0.8457,
+ "splat_within_5cm_laser": 0.0997,
+ "median_splat_minus_laser_m": 0.4187,
+ "collider_within_5cm_laser": 0.9146,
+ "card20_lpips_alex": 0.1981,
+ "run_to_run_noise_lpips": 0.0002,
+ "two_seed_mean_lpips_alex": 0.1982,
+ "two_seed_mean_psnr": 22.582,
+ "worst_view_lpips_alex": 0.2355,
+ "grut_train_s": 1870,
+ "delivery_area_seed_spread_lpips": 0.003,
+ "laser_tolerance_cm": 5
+}

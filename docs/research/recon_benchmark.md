@@ -45,7 +45,7 @@ Sealed check_twin physics bars: holes at most 0.05, crack at most 0.03 m, floor 
 | Scene | Collider | Card | Free floor m2 | Holes | Max crack m | Height p95 m | Within 5 cm | LPIPS (Alex) | check_twin |
 |---|---|---|---|---|---|---|---|---|---|
 | delivery_area | TSDF plus floor fill, 2 cm vertex raster | 20261208-11 | 70.38 | 0.0322 | 0.39 | 0.0139 | 0.8696 (v0.3) | 0.2028 (3M cap, two seeds) | fails crack |
-| courtyard | TSDF, measured floor only (fill rejected by the laser) | 20261208-19, 20261208-20 | 27.25 | 0.4702 | 0.75 | 0.021 | 0.9143 | 0.1981 (3M cap, one seed) | fails holes, crack, height |
+| courtyard | TSDF, measured floor only (fill rejected by the laser) | 20261208-19, 20261208-20, 20261208-24 | 27.25 | 0.4702 | 0.75 | 0.021 | 0.9143 | 0.1982 (3M cap, two seeds) | fails holes, crack, height |
 
 delivery_area's free floor and floor bars are its card 11 collider re-scored with `twin_pack.py floor` (0.0321 holes as recorded unseeded); its 5 cm agreement is v0.3's packed number. Courtyard's splat stage was not run because the floor already fails.
 

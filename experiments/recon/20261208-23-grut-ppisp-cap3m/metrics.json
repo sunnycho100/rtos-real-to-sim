@@ -1,0 +1,54 @@
+{
+ "run_id": "20261208-23-grut-ppisp-cap3m",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh (heldout_check, cap3m_ppisp, cap3m_ppisp_s2; grut_heldout.py, splat_vs_collider.py, frame_check.py)",
+ "commit": "019b57d3",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px; 38 training views for splat_vs_collider",
+ "n_trials": 2,
+ "seeds": [
+  42,
+  7
+ ],
+ "heldout_check_max_abs_diff": 0.0,
+ "lpips_alex": [
+  0.1648,
+  0.1627
+ ],
+ "lpips_alex_mean": 0.1638,
+ "psnr": [
+  25.805,
+  25.678
+ ],
+ "psnr_mean": 25.7415,
+ "ssim": [
+  0.9118,
+  0.9108
+ ],
+ "splat_within_5cm_laser": [
+  0.1066,
+  0.1054
+ ],
+ "splat_within_5cm_laser_mean": 0.106,
+ "median_splat_minus_laser_m": [
+  0.3471,
+  0.3444
+ ],
+ "splat_collider_gt10cm_share": [
+  0.8435,
+  0.8451
+ ],
+ "frame_max_centre_err_m": 1.1e-05,
+ "baseline_lpips_alex_mean": 0.2028,
+ "lpips_gain_vs_baseline": 0.039,
+ "per_view_gain_min": 0.02,
+ "per_view_gain_max": 0.0984,
+ "spearman_gain_vs_abs_brightness_gap": -0.257,
+ "baseline_median_splat_minus_laser_m": [
+  0.1028,
+  0.0863
+ ],
+ "per_view_paired_gains": "12 of 12",
+ "view_0707_gain": 0.0984,
+ "mean_gain_without_0707": 0.027,
+ "laser_tolerance_cm": 5
+}

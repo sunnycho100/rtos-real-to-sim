@@ -199,3 +199,12 @@
 20261208-21-collider-free-floor
 20261208-22-camera-path-floor
 20261208-23-grut-ppisp-cap3m
+# verified on claude/nostalgic-cohen-1ff3d8 at cec5b9fb before its squash merge
+20261208-05-tnt-meetingroom
+20261208-19-courtyard-v0
+20261208-20-courtyard-cap3m
+20261208-21-collider-free-floor
+20261208-22-camera-path-floor
+20261208-23-grut-ppisp-cap3m
+20261208-24-courtyard-cap3m-seed2
+20261208-25-ppisp-isp-or-gaussians

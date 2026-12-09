@@ -2,6 +2,35 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261208-25-ppisp-isp-or-gaussians
+
+Tried: two arms to place card 23's PPISP gain: its checkpoints scored without the ISP (no training, gated on reproducing card 23 exactly), and cap-3M trained to 35000 steps without PPISP.
+Predicted: 35000-step cap-3M LPIPS 0.2 (0.19 to 0.206); PPISP Gaussians without the ISP 0.215.
+Observed: the 35000-step arm scores 0.207, worse than 0.2013 at 30000, so extra steps carry none of the gain. Without the ISP the PPISP Gaussians average 0.18265, an ISP share of 0.483 of the gain, inside seed noise of one half, so the "ISP carries most" hypothesis is narrowly falsified.
+LPIPS flatters the ISP-off render: PSNR falls to 20.354, with two views near 15 dB, darker and greyer than the photos. The Gaussians have the right structure in the wrong tone.
+Evidence: `experiments/recon/20261208-25-ppisp-isp-or-gaussians/evidence/side_by_side_heldout_1_ppisp_off.jpg` (photo next to the Gaussians without the ISP).
+Keep: PPISP stays the photoreal arm and cap-3M stays at 30000 steps. Not ship-ready without a tone correction; the NuRec export check stays with the predictivity benchmark.
+Needs from others: none. Next, no training: rescore with the static tone curve alone, with vignetting, and with one fitted global gamma and gain.
+
+## 20261208-24-courtyard-cap3m-seed2
+
+Tried: a second courtyard cap-3M seed (seed 7), everything else as card 20, because card 20 cleared the 0.20 bar by less than delivery_area's seed spread.
+Predicted: LPIPS 0.2 (0.193 to 0.207), splat within 5 cm of the laser 0.094.
+Observed: LPIPS 0.1983 against card 20's 0.1981, so the run-to-run noise is 0.0002; both seeds are under the bar, and the two-seed mean 0.1982 is courtyard's cap-3M number. The same held-out view is worst in both seeds, with the same near-ground streaks.
+Evidence: `experiments/recon/20261208-24-courtyard-cap3m-seed2/evidence/per_view_two_seeds.json` (per-view scores of both seeds).
+Keep: cap-3M meets the photoreal bar on courtyard. The twin still does not ship: the measured floor fails.
+Needs from others: none.
+
+## 20261208-23-grut-ppisp-cap3m
+
+Tried: cap-3M with 3DGRUT's PPISP post-processing (learned per-camera vignetting, response curve and an exposure controller that reads only the render), two seeds on delivery_area, against cards 07 and 12. The scorer was patched first to apply post-processing as render.py does, and the gate reproduced card 07's scores exactly.
+Predicted: two-seed mean LPIPS 0.192 (0.183 to 0.204), PSNR 23.7, splat within 5 cm of the laser 0.087.
+Observed: mean LPIPS 0.1638 (0.1648 and 0.1627), under the 0.1968 keep bar and both seeds under 0.20; PSNR 25.7415; splat within 5 cm of the laser 0.106. Every held-out view gains in both seeds (12 of 12).
+Two expectations failed. The gain does not follow per-photo exposure drift, and the Gaussians changed (median depth behind the laser 0.3471 from 0.1028), so the 35000 against 30000 step difference named before the run is still open.
+Evidence: `experiments/recon/20261208-23-grut-ppisp-cap3m/evidence/per_view_gain.json` (per-view LPIPS of all four runs).
+Keep PPISP for the photoreal arm. Nothing ships: the delivery_area twin fails the crack bar, and the gain is not yet checked through the NuRec export into Isaac.
+Needs from others: none. Next: score the PPISP checkpoints with post-processing off, then cap-3M at 35000 steps without PPISP.
+
 ## 20261208-20-courtyard-cap3m
 
 Tried: card 07's cap-3M 3DGRUT splat on a second scene, ETH3D courtyard, packed with the measured-floor collider.
