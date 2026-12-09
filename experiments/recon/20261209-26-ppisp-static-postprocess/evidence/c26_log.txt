@@ -1,0 +1,11 @@
+Wed Dec  9 07:05:24 UTC 2026 ppisp_static pid 291264
+cap3m_ppisp gain,gamma 0.8328,0.8487
+cap3m_ppisp_s2 gain,gamma 0.8337,0.8535
+cap3m_ppisp gate_max_abs_diff 0.0
+GATE_OK
+cap3m_ppisp_s2 gate_max_abs_diff 0.0
+GATE_OK
+crf {"cap3m_ppisp": [12.842, 0.1855], "cap3m_ppisp_s2": [12.637, 0.1831]} FAIL
+crf_vig {"cap3m_ppisp": [11.387, 0.1795], "cap3m_ppisp_s2": [10.949, 0.1769]} FAIL
+gg {"cap3m_ppisp": [10.958, 0.1849], "cap3m_ppisp_s2": [10.517, 0.1824]} FAIL
+C26_DONE Wed Dec  9 07:38:54 UTC 2026

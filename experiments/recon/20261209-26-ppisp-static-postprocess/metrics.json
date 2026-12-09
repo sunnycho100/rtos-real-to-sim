@@ -1,0 +1,108 @@
+{
+ "run_id": "20261209-26-ppisp-static-postprocess",
+ "script": "sim/sunny-scene-recon/chtc/r5.sh arm ppisp_static (c26.sh)",
+ "commit": "1f434b2e",
+ "scene": "delivery_area",
+ "split": "6 held-out views (every 8th) at 2069 px",
+ "n_trials": 2,
+ "seeds": [
+  42,
+  7
+ ],
+ "gate_max_abs_diff": 0.0,
+ "pass_rule_db": 1.0,
+ "lpips_bar": 0.2,
+ "max_view_psnr_deficit_db_crf_vig": 11.387,
+ "max_view_psnr_deficit_db_crf": 12.842,
+ "max_view_psnr_deficit_db_gg": 10.958,
+ "lpips_mean": {
+  "crf": [
+   0.1855,
+   0.1831
+  ],
+  "crf_vig": [
+   0.1795,
+   0.1769
+  ],
+  "gg": [
+   0.1849,
+   0.1824
+  ]
+ },
+ "psnr_deficit_db": {
+  "crf": {
+   "cap3m_ppisp": [
+    12.842,
+    9.938,
+    10.912,
+    1.768,
+    2.594,
+    -1.178
+   ],
+   "cap3m_ppisp_s2": [
+    12.637,
+    9.488,
+    10.953,
+    2.624,
+    2.14,
+    -2.35
+   ]
+  },
+  "crf_vig": {
+   "cap3m_ppisp": [
+    10.939,
+    11.387,
+    7.271,
+    -0.695,
+    -2.054,
+    -5.08
+   ],
+   "cap3m_ppisp_s2": [
+    10.764,
+    10.949,
+    7.239,
+    -0.025,
+    -2.139,
+    -6.571
+   ]
+  },
+  "gg": {
+   "cap3m_ppisp": [
+    8.191,
+    10.958,
+    6.276,
+    0.892,
+    0.75,
+    -3.625
+   ],
+   "cap3m_ppisp_s2": [
+    8.093,
+    10.517,
+    6.305,
+    1.866,
+    0.261,
+    -4.709
+   ]
+  }
+ },
+ "gg_fit_gain_gamma": [
+  [
+   0.8328,
+   0.8487
+  ],
+  [
+   0.8337,
+   0.8535
+  ]
+ ],
+ "views": [
+  "DSC_0675.JPG",
+  "DSC_0683.JPG",
+  "DSC_0691.JPG",
+  "DSC_0699.JPG",
+  "DSC_0707.JPG",
+  "DSC_0715.JPG"
+ ],
+ "arms_passing": 0,
+ "max_overshoot_db": 6.571
+}

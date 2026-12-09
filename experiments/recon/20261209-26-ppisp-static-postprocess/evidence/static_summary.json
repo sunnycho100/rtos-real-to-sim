@@ -1,0 +1,128 @@
+{
+ "crf": {
+  "cap3m_ppisp": {
+   "psnr_deficit_db": [
+    12.842,
+    9.938,
+    10.912,
+    1.768,
+    2.594,
+    -1.178
+   ],
+   "max_deficit_db": 12.842,
+   "lpips_mean": 0.1855,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  },
+  "cap3m_ppisp_s2": {
+   "psnr_deficit_db": [
+    12.637,
+    9.488,
+    10.953,
+    2.624,
+    2.14,
+    -2.35
+   ],
+   "max_deficit_db": 12.637,
+   "lpips_mean": 0.1831,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  }
+ },
+ "crf_vig": {
+  "cap3m_ppisp": {
+   "psnr_deficit_db": [
+    10.939,
+    11.387,
+    7.271,
+    -0.695,
+    -2.054,
+    -5.08
+   ],
+   "max_deficit_db": 11.387,
+   "lpips_mean": 0.1795,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  },
+  "cap3m_ppisp_s2": {
+   "psnr_deficit_db": [
+    10.764,
+    10.949,
+    7.239,
+    -0.025,
+    -2.139,
+    -6.571
+   ],
+   "max_deficit_db": 10.949,
+   "lpips_mean": 0.1769,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  }
+ },
+ "gg": {
+  "cap3m_ppisp": {
+   "psnr_deficit_db": [
+    8.191,
+    10.958,
+    6.276,
+    0.892,
+    0.75,
+    -3.625
+   ],
+   "max_deficit_db": 10.958,
+   "lpips_mean": 0.1849,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  },
+  "cap3m_ppisp_s2": {
+   "psnr_deficit_db": [
+    8.093,
+    10.517,
+    6.305,
+    1.866,
+    0.261,
+    -4.709
+   ],
+   "max_deficit_db": 10.517,
+   "lpips_mean": 0.1824,
+   "views": [
+    "DSC_0675.JPG",
+    "DSC_0683.JPG",
+    "DSC_0691.JPG",
+    "DSC_0699.JPG",
+    "DSC_0707.JPG",
+    "DSC_0715.JPG"
+   ]
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "20261209-26-ppisp-static-postprocess",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261208-25-ppisp-isp-or-gaussians",
+ "hypothesis": "PPISP's per-view controller does work no static post-process can: with the ISP off, the per-view PSNR drop ranges from about +2 dB to -12 dB across the 6 held-out views, which a single fixed curve applied to every view cannot undo, so none of the static arms brings every view within 1 dB of card 23's ISP-on PSNR.",
+ "change": "no training: card 23's two PPISP checkpoints scored with fixed post-processes in place of the controller (grut_heldout.py PP_STATIC): crf (exposure and colour neutral, vignetting off, the learned per-camera response curve), crf_vig (crf plus the learned vignetting), and gg (no PPISP, one global gain * x**gamma fitted per checkpoint on the held-out photos, an oracle upper bound for a 2-parameter tone map)",
+ "baseline": {
+  "card": "20261208-25-ppisp-isp-or-gaussians",
+  "isp_on_psnr_mean": 25.7415,
+  "isp_off_psnr": [
+   20.354,
+   20.42
+  ],
+  "isp_on_lpips": [
+   0.1648,
+   0.1627
+  ],
+  "isp_off_lpips": [
+   0.1838,
+   0.1815
+  ]
+ },
+ "metric": {
+  "name": "max_view_psnr_deficit_db_crf_vig",
+  "script": "sim/sunny-scene-recon/chtc/r5.sh arm ppisp_static (grut_heldout.py PP_STATIC with sealed compare_eval.scores; fit_gain_gamma.py)",
+  "command": "bash c26.sh on the AWS box: aws_run.sh r5.sh ppisp_static (under ~/LOCK)",
+  "scene": "delivery_area",
+  "split": "6 held-out views (every 8th) at 2069 px",
+  "n_trials": 2,
+  "seeds": [
+   42,
+   7
+  ]
+ },
+ "predicted": {
+  "value": 8.0,
+  "low": 3.0,
+  "high": 12.0,
+  "max_view_psnr_deficit_db_crf": {
+   "value": 8.0,
+   "low": 3.0,
+   "high": 12.0
+  },
+  "max_view_psnr_deficit_db_gg": {
+   "value": 5.0,
+   "low": 2.0,
+   "high": 10.0
+  },
+  "behaviour": "The static curves brighten every view alike: DSC_0675 and 0683 stay dark relative to the photo, DSC_0715 overshoots."
+ },
+ "decision_rule": "An arm fixes the dark views if, on both checkpoints, every held-out view's PSNR is within 1 dB of card 23's ISP-on PSNR for that view and mean LPIPS is at most 0.20. First passing arm in this order sets the Isaac twin's post-process: crf (a static tone curve), else crf_vig (tone curve plus an image-space vignetting pass on the robot camera). If only gg passes, a 2-parameter global tone map suffices but must be refit on training views before it is deployable. If none passes, no static post-process replaces the controller: the photoreal twin needs per-view exposure in Isaac (the controller or an auto-exposure model on the robot camera), and the predictivity export check uses the plain cap-3M or ISP-off render until then. The arms count only if the gate passes: PP_STATIC replica (the controller through the same wrapper) reproduces card 25's ISP-on per-view scores within 1e-6, else GATE_FAIL stops the card (P60).",
+ "smoke_gate": "PP_STATIC replica must reproduce card 25's ISP-on per-view LPIPS, PSNR and SSIM within 1e-6 on both checkpoints.",
+ "out_of_scope": "The NuRec export and Isaac render of whichever post-process wins belong to the predictivity benchmark.",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "aws_l40s"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "PPISP": "Apache-2.0",
+  "SciPy": "BSD-3-Clause"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ }
+}

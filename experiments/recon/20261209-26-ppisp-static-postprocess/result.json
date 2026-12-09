@@ -1,0 +1,40 @@
+{
+ "observed": {
+  "max_view_psnr_deficit_db_crf_vig": 11.387,
+  "max_view_psnr_deficit_db_crf": 12.842,
+  "max_view_psnr_deficit_db_gg": 10.958
+ },
+ "prediction_error": {
+  "max_view_psnr_deficit_db_crf_vig": 3.387,
+  "max_view_psnr_deficit_db_crf": 4.842,
+  "max_view_psnr_deficit_db_gg": 5.958
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-26-ppisp-static-postprocess/evidence/static_summary.json",
+   "sha256": "3a528e99cd3a33c1fcc338c196b606e42fa9c74b3b3368b7e1194e5cfc2c37cb",
+   "what": "per-view PSNR deficit against card 23's ISP-on render and mean LPIPS for each static arm on both checkpoints"
+  },
+  {
+   "path": "experiments/recon/20261209-26-ppisp-static-postprocess/evidence/c26_log.txt",
+   "sha256": "97a4e29bb6efa1a537c36157a6e5d345262472265af57cfbb9470f55d952e385",
+   "what": "gate (controller through the wrapper reproduces card 25 exactly, 0.0), fitted gain and gamma, PASS or FAIL per arm"
+  },
+  {
+   "path": "experiments/recon/20261209-26-ppisp-static-postprocess/evidence/side_by_side_heldout_1_gg.jpg",
+   "sha256": "8612054d8fb93442134aabe5610b8b34addfe2697355f4eb0ab393bf2c4ccff9",
+   "what": "held-out DSC_0683 next to the oracle gain-and-gamma render: still far darker than the photo (deficit near 11 dB)"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": null,
+  "after": null
+ },
+ "notes": "No static post-process replaces PPISP's controller: every arm fails the 1 dB rule on both checkpoints, the oracle gain and gamma included (worst views 12.842, 11.387 and 10.958 dB short for crf, crf_vig and gg). The failure has one shape in every arm: DSC_0675, 0683 and 0691 stay 6 to 13 dB darker than with the controller while DSC_0715 overshoots by up to 6.571 dB, so the held-out photos sit at different exposures and a curve shared by all views cannot follow them. LPIPS stays under 0.20 in every arm (0.1769 to 0.1855), which is why the LPIPS-only rule of card 25 missed this. Drop the static post-process. The controller is a learned auto-exposure model: it picks each view's exposure from the render alone. So the photoreal Isaac twin needs per-view exposure on the robot camera, the controller itself or an auto-exposure model; until then the predictivity export check uses the plain cap-3M render, which bakes the capture's exposure into view-dependent colour. Predictions: crf_vig landed inside its range; crf and gg missed high (the oracle did less than expected).",
+ "handoff": null
+}

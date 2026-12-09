@@ -32,6 +32,31 @@ def intrinsics(rays_dir):
     return float(fx), float(fy), float(cx), float(cy), int(w), int(h)
 
 
+class StaticPP:
+    """PP_STATIC modes on a PPISP checkpoint (card 26). replica: the controller's exposure and colour with the learned
+    vignetting and response curve, PPISP's own novel-view path (the gate); crf: exposure and colour neutral, vignetting
+    off, the learned per-camera response curve; crf_vig: crf plus the learned vignetting; gg:GAIN,GAMMA: no PPISP, the
+    Gaussians' render mapped by one global gain * x**gamma."""
+
+    def __init__(self, pp, mode):
+        self.pp, self.mode = pp, mode
+
+    def __call__(self, rgb, pixel_coords, resolution, camera_idx, frame_idx, exposure_prior=None):
+        import torch
+        from ppisp import ppisp_apply
+        if self.mode.startswith("gg:"):
+            gain, gamma = (float(x) for x in self.mode[3:].split(","))
+            return gain * rgb.clamp(min=0) ** gamma
+        pp, (w, h), cam = self.pp, resolution, int(camera_idx)
+        if self.mode == "replica":
+            e, c = pp.controllers[cam](rgb.view(h, w, 3), exposure_prior)
+            e, c = e.unsqueeze(0), c.unsqueeze(0)
+        else:
+            e, c = torch.zeros(1, device=rgb.device), torch.zeros(1, 8, device=rgb.device)
+        vig = pp.vignetting_params if self.mode in ("replica", "crf_vig") else torch.zeros_like(pp.vignetting_params)
+        return ppisp_apply(e, vig, c, pp.crf_params, rgb, pixel_coords, w, h, cam, 0)
+
+
 def main():
     import torch
     from threedgrut.render import Renderer
@@ -44,6 +69,8 @@ def main():
     metrics = {"ssim": StructuralSimilarityIndexMeasure(data_range=1.0).cuda(),
                "lpips": LearnedPerceptualImagePatchSimilarity(net_type="alex", normalize=True).cuda()}
     renderer = Renderer.from_checkpoint(ckpt, os.path.join(out, "render_tmp"), computes_extra_metrics=False)
+    if os.environ.get("PP_STATIC"):  # card 26: a fixed post-process in place of PPISP's per-view controller
+        renderer.post_processing = StaticPP(renderer.post_processing, os.environ["PP_STATIC"])
     _, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
     names = [os.path.basename(p) for p in getattr(val, "image_paths", [])] or [None] * len(val)
     rows, views = [], []

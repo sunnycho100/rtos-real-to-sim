@@ -2,6 +2,15 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
+## 20261209-26-ppisp-static-postprocess
+
+Tried: scored card 23's PPISP checkpoints with fixed post-processes in place of its per-view controller: the learned tone curve, the tone curve plus vignetting, and an oracle global gain and gamma fitted on the held-out photos. Gate: the controller through the same wrapper reproduced card 25 exactly.
+Predicted: none brings every view within 1 dB of the controller's PSNR; worst view 8 dB short for tone curve plus vignetting.
+Observed: every arm fails on both checkpoints, the oracle included (worst views 12.842, 11.387 and 10.958 dB short). Three views stay 6 to 13 dB too dark and one overshoots by up to 6.571 dB, so the held-out photos sit at different exposures and one shared curve cannot follow them. LPIPS stays under 0.20 throughout, which is why card 25's LPIPS-only rule missed it.
+Evidence: `experiments/recon/20261209-26-ppisp-static-postprocess/evidence/side_by_side_heldout_1_gg.jpg` (the oracle tone map still far darker than the photo).
+Drop the static post-process. The photoreal Isaac twin needs per-view exposure on the robot camera (the controller or an auto-exposure model); the predictivity export check uses the plain cap-3M render until then.
+Needs from others: manip, for the predictivity splat axis: use the cap-3M splat, not the PPISP one.
+
 ## 20261208-25-ppisp-isp-or-gaussians
 
 Tried: two arms to place card 23's PPISP gain: its checkpoints scored without the ISP (no training, gated on reproducing card 23 exactly), and cap-3M trained to 35000 steps without PPISP.

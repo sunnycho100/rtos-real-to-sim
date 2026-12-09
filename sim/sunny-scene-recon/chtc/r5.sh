@@ -15,6 +15,8 @@
 #                             training: grut_heldout.py on card 07's checkpoint must give its recorded per-view scores)
 #                             ppisp_off (no training: card 23's PPISP checkpoints scored again as recorded, the gate, then
 #                             with NO_POST=1, the Gaussians without the ISP); cap3m_35k (cap 3M, 35k steps, no post-processing)
+#                             ppisp_static (card 26, no training: PP_STATIC replica as the gate, then crf, crf_vig and the
+#                             fitted global gain and gamma on card 23's checkpoints, against card 25's ISP-on scores)
 # Writes r5_<ARM>/ with metrics.json, the held-out pairs, svc_laser.json and the log; leaves r5_<ARM>.tar.
 set -x
 ARM=$1; EXP=$2
@@ -22,7 +24,7 @@ S=$_CONDOR_SCRATCH_DIR; export HOME=$S UV_PYTHON_INSTALL_DIR=/opt/uv-python TORC
 CODE=$S/code; D=$S/eth3d/delivery_area; W=$S/work/pm_da; G=$S/grut_da; O=$S/r5_$ARM
 mkdir -p $CODE $O && tar xzf code.tgz -C $CODE
 HELD=0
-lock() { [ -n "${LOCKDIR:-}" ] || return 0; until mkdir $LOCKDIR 2>/dev/null; do sleep 60; done; HELD=1; echo "recon $EXP $1" > $LOCKDIR/owner; }
+lock() { [ -n "${LOCKDIR:-}" ] || return 0; until mkdir $LOCKDIR 2>/dev/null; do sleep 20; done; HELD=1; echo "recon $EXP $1" > $LOCKDIR/owner; }
 unlock() { [ "$HELD" = 1 ] || return 0; rm -f $LOCKDIR/owner; rmdir $LOCKDIR; HELD=0; }
 trap unlock EXIT
 [ -d $G/images_3 ] && [ -f $W/fill/collider.ply ] || { echo "run da_v0.sh first: no $G/images_3 or collider"; exit 1; }
@@ -60,6 +62,38 @@ for a in ("cap3m_ppisp", "cap3m_ppisp_s2"):
     d = max(abs(x[k] - y[k]) for x, y in zip(rec, on) for k in ("lpips", "psnr", "ssim"))
     print(a, "gate_max_abs_diff", d, "lpips_on", round(sum(v["lpips"] for v in on) / len(on), 4), "lpips_off", round(sum(v["lpips"] for v in off) / len(off), 4))
     print("GATE_OK" if len(rec) == len(on) and d <= 1e-6 else "GATE_FAIL")
+PY
+  exit 0
+fi
+if [ "$ARM" = ppisp_static ]; then  # card 26: does one fixed post-process replace PPISP's per-view controller?
+  lock score
+  for a in cap3m_ppisp cap3m_ppisp_s2; do
+    for m in replica crf crf_vig; do
+      PP_STATIC=$m python $CODE/grut_heldout.py $S/r5_$a/ckpt_last.pt $O/$a/$m > $O/$a.$m.log 2>&1
+    done
+    gg=$(python $CODE/fit_gain_gamma.py $S/r5_ppisp_off/$a/off); echo "$a gain,gamma $gg"
+    PP_STATIC=gg:$gg python $CODE/grut_heldout.py $S/r5_$a/ckpt_last.pt $O/$a/gg > $O/$a.gg.log 2>&1
+  done
+  unlock
+  python - $S $O <<'PY'
+import json, sys
+s, o = sys.argv[1:]
+V = lambda p: json.load(open(p))["views"]
+out = {}
+for a in ("cap3m_ppisp", "cap3m_ppisp_s2"):
+    on = V(f"{s}/r5_ppisp_off/{a}/on/heldout.json")
+    rep = V(f"{o}/{a}/replica/heldout.json")
+    d = max(abs(x[k] - y[k]) for x, y in zip(on, rep) for k in ("lpips", "psnr", "ssim"))
+    print(a, "gate_max_abs_diff", d); print("GATE_OK" if len(on) == len(rep) and d <= 1e-6 else "GATE_FAIL")
+    for m in ("crf", "crf_vig", "gg"):
+        v = V(f"{o}/{a}/{m}/heldout.json")
+        deficit = [round(x["psnr"] - y["psnr"], 3) for x, y in zip(on, v)]
+        out.setdefault(m, {})[a] = {"psnr_deficit_db": deficit, "max_deficit_db": max(deficit),
+                                     "lpips_mean": round(sum(y["lpips"] for y in v) / len(v), 4), "views": [y["view"] for y in v]}
+for m, r in out.items():
+    ok = all(x["max_deficit_db"] <= 1.0 and x["lpips_mean"] <= 0.20 for x in r.values())
+    print(m, json.dumps({a: (x["max_deficit_db"], x["lpips_mean"]) for a, x in r.items()}), "PASS" if ok else "FAIL")
+json.dump(out, open(f"{o}/static_summary.json", "w"), indent=1)
 PY
   exit 0
 fi
