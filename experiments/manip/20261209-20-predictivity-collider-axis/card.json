@@ -1,0 +1,131 @@
+{
+ "id": "20261209-20-predictivity-collider-axis",
+ "division": "manip",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "method_source": "H2RBench (Xiao ... Held, arXiv 2609.24778): rank policy-task pairs in sim and compare the ranking against a reference with Pearson r, Spearman rho and MMRV; we vary the reconstruction, which H2RBench holds fixed. MMRV as defined in SIMPLER (Li et al., arXiv 2405.05941). Staged progress so failures are not all ties, as in PolaRiS. Design: docs/research/predictivity_design.md (recon with manip), stage 1.",
+ "sim_to_sim": "This is sim-to-sim. The reference is our cleanest twin R (card 11 collider, cap-3M splat), not a real robot; every number is labelled that way.",
+ "source_card": "dev runs on the AWS L40S, 2026-12-09 (not cards): with the yaw grasp, the floor layout on stock ground reproduces card 10's table errors seed for seed on seeds 0 to 4 (4 of 5, 0.052, 0.020, 0.012, 0.022, 0.004 m against 0.055, 0.019, 0.008, 0.021, 0.007); at the floor-holes pose collider R gives 0.057 and 0.024 m (cube at rest z 0.024) and v0's collider fails 'resting' on both seeds (cube at rest z -0.088 and -0.094). Dev runs used report seeds 0 to 4 (stock ground) and 0 to 1 (variant 4 with R and C1), which this card reuses; they were a pipeline check, not tuning, and nothing in the card was changed after them except the progress lift baseline, which they did not record. A second dev on R (yaw grasp, seeds 0 to 1) checked v2 (2 of 2, 0.012 and 0.006 m) and v3 (1 of 2, 0.061 and 0.023 m); it recorded cube_max_lift_m 0.52 to 0.58 m on grasps and tone map op 1.",
+ "hypothesis": "The collider changes the policy ranking only where its floor is wrong. Twin C1 (v0 collider, floor surface sunk 0.115 m under the holes region) flips the order of the floor-holes pairs against R, beyond the R-against-R noise ceiling; twin C2 (v0.3 collider, floor at z 0 over 0.99 of both boxes, same F1 as R) stays within the ceiling.",
+ "change": "Four twins, one variable: the collider file. All use base twin twins/delivery_area/v0.3 (frame, free floor, placement), appearance cap3m.usdz (sha256 d68e65d5...5871), isaac_t1.py, the sealed task, predicates and 1/60 s PhysX. Twin R: collider_R_card11.ply (91a9b968...) on seeds 0 to 39. Twin R2: the same files on seeds 40 to 79 (noise ceiling). Twin C1: collider_C1_v0.ply (0eb8bc35...) on seeds 0 to 39. Twin C2: collider_C2_v03.ply (bb84a41d...) on seeds 0 to 39. In each twin, 8 policy-task pairs: policies stock (FrankaPickPlace as shipped) and yaw (card 10's --yaw-grasp); variants v1 table near (sealed T1 sampler), v2 table far (tasks/pick_place_cube_far.json: cube 0.65 to 0.70 m ahead of the base, |y| <= 0.1 m, all else sealed), v3 floor measured (--layout floor at the pose load_twin.place picks on v0.3's free floor; v1 to v3 all pass that pose, x -2.608, y 1.241, yaw 180 degrees, as --place, because the grid search costs minutes of CPU per Isaac start and returns the same pose for the table and floor footprints), v4 floor holes (--layout floor --place 4.8,-1.75,210, both boxes over v0's sunk region). 40 trials per pair, 1280 in all. C3 (2DGS mesh) is not in this card: rnd's file is not delivered; it is a follow-up card against this card's R and R2 runs with the same rule. Splat render: Isaac's linear tone map (op 1, sRGB to gamma on, exposure default), recon card 28's setting, so the contact sheets match 3DGRUT's colours; the state policies never read pixels.",
+ "baseline": {
+  "card": "dev runs above plus card 10 (yaw grasp, table, 19 of 20) and card 06 (stock controller, table, 15 of 20)",
+  "note": "No earlier card ranks pairs across twins; the ceiling R2 against R is this card's own baseline."
+ },
+ "metric": {
+  "name": "verdict",
+  "definition": "per trial progress = (grasped + in_zone + success) / 3, grasped = behaviour.cube_max_lift_m > 0.02 m, the lift measured from the cube's height when the fingers first close (so a cube that settles into a dip before the grasp is measured from the dip); pair score = mean progress over its 40 trials. Reference = R2 (seeds 40 to 79), so every comparison uses independent seeds: ceiling = R (seeds 0 to 39) against R2; C1 and C2 (seeds 0 to 39) against R2 the same way. Per twin over the 8 pairs: Spearman rho (average ranks) and MMRV (SIMPLER: mean over pairs i of max |ref_i - ref_j| over pairs j whose order sign the twin differs on; a tie the reference lacks counts as a flip). A twin changes the ranking if rho < ceiling rho - 0.2 or MMRV > ceiling MMRV + 0.05, and the flag survives with the twin's table pairs (v1, v2) set to R's on the same seeds; a flag that does not survive is table noise and makes the run 'invalid'. Verdict: 'collider bar supported' if C1 changes the ranking and C2 does not; 'neither'; 'C2 only changes the ranking'; 'both change the ranking'; 'invalid'. Paired stats against R are reported beside, outside the rule.",
+  "script": "sim/manip/predictivity_stats.py ROOT 20261209-20-predictivity-collider-axis (self-check: --self-check)",
+  "command": "on the AWS L40S, from ~/manip, one run per (twin, pair), each under ~/LOCK via aws_isaac.sh (mkdir lock polled every 20 s, released after the run): bash aws_isaac.sh 20261209-20-predictivity-collider-axis-<twin>-<policy>-<variant> <seeds> --twin twins/delivery_area/v0.3 --appearance $P/cap3m.usdz --collider $P/<collider> [--yaw-grasp] [--task pick_place_cube_far.json | --layout floor | --layout floor --place 4.8,-1.75,210], P = ~/rtos-artifacts/twins/delivery_area/predictivity; driver sim/manip/predictivity_run.sh (twins in order R, C1, C2, R2; within a twin v4, v3, v1, v2)",
+  "scene": "delivery_area_twin_v0.3_floor_and_table",
+  "split": "R, C1, C2 on seeds 0 to 39 (paired with each other); R2 on seeds 40 to 79 is the reference",
+  "n_trials": 1280,
+  "seeds": [
+   0,
+   79
+  ],
+  "seeds_per_pair_rationale": "power.py in this folder runs this exact rule through the sealed predictivity_stats.compare with the predicted pair rates (output power.txt). With floor-pair outcomes on C twins decorrelating from R's seeds (a different floor contact): a C1-sized defect is caught with probability 0.90 at 20 trials per pair, 0.94 at 30, 0.96 at 40 (0.99 if the cube in the dip is never grasped); an unchanged C2 is falsely flagged 0.11, 0.075 and 0.046 (0.031 if every pair drifts, as a non-repeatable simulator would); the predicted verdict comes out with probability 0.79, 0.86 and 0.92. 40 trials per pair is the choice. A milder defect (a quarter of floor-holes trials lost) is caught only about 0.2 of the time at any n: the rank rule cannot see it, so per-pair success and progress gaps are reported beside it. With 3 colliders no correlation is taken across colliders (n = 3 gives no test); each twin gets its own over 8 pairs against R2.",
+  "also_reported": "per pair and twin: success rate, grasp rate, mean progress, mean final xy error; per twin: Pearson r and the paired stats against R; per-seed outcome flips between R and C1, C2 on v3 and v4; restarts per run (a resumed run starts a fresh Isaac process mid-run, breaking the seed-for-seed match for its later seeds); contact sheets judged blind for every trial"
+ },
+ "predicted": {
+  "value": "collider bar supported",
+  "note": "value is the verdict; probability 0.92 under the predicted rates (power.txt)",
+  "pair_success_R": {
+   "stock-v1": 0.75,
+   "stock-v2": 0.6,
+   "stock-v3": 0.75,
+   "stock-v4": 0.75,
+   "yaw-v1": 0.95,
+   "yaw-v2": 0.8,
+   "yaw-v3": 0.95,
+   "yaw-v4": 0.95,
+   "range": "each within plus or minus 0.15"
+  },
+  "pair_success_C1": {
+   "stock-v4": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "yaw-v4": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.1
+   },
+   "stock-v3": {
+    "value": 0.7,
+    "low": 0.4,
+    "high": 0.85
+   },
+   "yaw-v3": {
+    "value": 0.9,
+    "low": 0.6,
+    "high": 1.0
+   },
+   "v1_v2": "as R within 0.05 (the table never touches the collider)"
+  },
+  "pair_success_C2": "as R within 0.05 on every pair",
+  "C1": {
+   "spearman": {
+    "value": 0.43,
+    "low": 0.12,
+    "high": 0.71
+   },
+   "mmrv": {
+    "value": 0.18,
+    "low": 0.1,
+    "high": 0.25
+   },
+   "changes_ranking": true
+  },
+  "C2": {
+   "spearman": {
+    "value": 0.86,
+    "low": 0.68,
+    "high": 0.97
+   },
+   "mmrv": {
+    "value": 0.05,
+    "low": 0.01,
+    "high": 0.12
+   },
+   "changes_ranking": false
+  },
+  "behaviour": "On v4 with C1 the cube starts above v0's sunk floor and drops about 0.1 m before the arm moves. Predicted, not yet verified at this progress definition: the arm still grasps it (the controller reads the cube pose), carries it to the disc, and after the open it drops into the dip and fails 'resting' (the dev runs saw the end state only: rest z -0.088 and -0.094). If instead the grasp misses, C1's floor-holes scores fall further and the verdict is the same. With R and C2 the cube rests at z near 0.025. On v1 and v2 the four twins look the same.",
+  "ceiling_R_vs_R2": {
+   "spearman": {
+    "value": 0.85,
+    "low": 0.68,
+    "high": 0.97
+   },
+   "mmrv": {
+    "value": 0.05,
+    "low": 0.01,
+    "high": 0.12
+   }
+  }
+ },
+ "decision_rule": "If the verdict is 'collider bar supported', the collider floor-holes bar (holes <= 0.05) is shown to matter for the ranking at this accuracy (sim-to-sim), R and C2 count as interchangeable for state policies, and later twin cards may use either. If 'neither', the report says the bar is not shown to matter for state policies at these accuracies and it stays a geometry bar only. If 'C2 only changes the ranking', the result contradicts the floor mechanism: recon and manip check C2's flipped floor pairs per seed before any conclusion. If 'both change the ranking', the 0.05 holes bar is too loose: recon's next twin targets C2's remaining 0.042 holes, and C2 is not interchangeable with R. If 'invalid' (a flag only from table pairs, which never touch the collider), the run measured simulator noise, not colliders: no conclusion, and a rerun needs a new card. If R's pair success rates miss their predicted ranges, the verdict still stands (the rule compares rankings, not levels), and the report states which predictions missed. Stage 2 (splat axis), fixed now: twins R, R2, S1, S2, S3 with the vision policies (two DP checkpoints, full and half demos), same metric and thresholds; splat bar supported if S3 changes the ranking and S1 and S2 do not; it runs in its own card after the DP card. C3 follow-up, fixed now: same rule, expected to change the ranking.",
+ "budget": {
+  "gpu_minutes": 420,
+  "where": "aws",
+  "note": "32 runs of 40 seeds, about 11 min each (about 90 s Isaac start plus 13 to 15 s per seed on the v2 and v3 dev runs), plus a 60 s gap per run for other divisions; about 6.4 h on the box"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal",
+  "eth3d_delivery_area_twin": "NC-internal"
+ },
+ "license_note": "Isaac Sim is a tool we run. The twin derives from ETH3D delivery_area (CC BY-NC-SA 4.0), so the card is NC-internal; no twin binaries are committed.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/tasks/pick_place_cube_far.json": "2879d2714aee34c9ae1f56d880b2c68a47cd006e2b428062d9ae4e7502e79548",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42",
+  "sim/manip/predictivity_stats.py": "e4ca0ea568a3adfe7ee6bc7bcc3d19fd5af8f1afed485404532f8fa2a853f140",
+  "sim/manip/isaac_t1.py": "8cbc2d96595b9d086762e202ddf1aa096b5ecef368db96f54a51d2ce127cdab7",
+  "sim/manip/load_twin.py": "5ca7e2d75eb6247c0957cddb471867a8ce7b2318caa6960c3f96872bb8bd2d45",
+  "sim/manip/aws_isaac.sh": "fe9bd5c23828d32dc16e85a2b49367ae221bd728fae1c40a22240e6375adcc71",
+  "sim/manip/predictivity_run.sh": "f83bce50bc5a3efef2a8e6e44c31e4399bba8f0bd99f026dc60ec2660f105d30",
+  "experiments/manip/20261209-20-predictivity-collider-axis/power.py": "25eaeebdea5b604764c70dec540b0379b9694a78dcf75e393d8fd2bcae2879ef"
+ },
+ "sealed_note": "Every run-time file the AWS box runs is sealed. predictivity_run.sh first checks the box copies against these hashes (the card is shipped as <card>.card.json) and the twin files against recon's manifest 356aea4f, writes <card>.sealcheck.txt, and aborts on any mismatch."
+}

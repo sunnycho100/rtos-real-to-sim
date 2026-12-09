@@ -1,0 +1,61 @@
+{
+ "id": "20261208-15-isaac-yawgrasp-open-on-arrival",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-14-isaac-yawgrasp-120hz: placement error tracks the cube's slide after the timed open (Pearson 0.81), and on seeds 0 and 16 the fingertip opened 0.0709 and 0.0448 m above the resting cube",
+ "hypothesis": "The stock controller's carry phase lasts a fixed 80 updates, so on some seeds the fingers open while the hand is still above its target and the cube falls and slides. Holding the carry until the hand is within 3 mm of its target removes the high releases and most of the slide, so the mean placement error falls well below card 10's on the same seeds.",
+ "change": "one variable: the stock carry phase ends when panda_hand is within 3 mm of its target (isaac_t1.py --open-on-arrival-mm 3, at most 3 s extra), instead of after a fixed 80 updates; controller otherwise unchanged, PhysX at the scene's 1/60 s, seeds, cameras, task and predicates as card 10. Logged per seed: the release record of card 14 plus the extra carry updates.",
+ "baseline": {
+  "card": "20261208-10-isaac-t1-yawgrasp-r2",
+  "success_rate": 0.95,
+  "mean_final_xy_err_m": 0.0142,
+  "note": "release split from card 14 (same controller at 1/120 s): mean slide 0.009 m, mean aim error 0.0057 m"
+ },
+ "metric": {
+  "name": "mean_final_xy_err_m",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "bash submit_isaac.sh run=20261208-15-isaac-yawgrasp-open-on-arrival seeds=0-19 \"extra=--yaw-grasp --open-on-arrival-mm 3\"",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.008,
+  "low": 0.004,
+  "high": 0.012,
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "mean_release_slide_m": {
+   "value": 0.004,
+   "low": 0.001,
+   "high": 0.008
+  },
+  "max_tcp_height_above_rest_m": {
+   "value": 0.006,
+   "low": 0.0,
+   "high": 0.012
+  },
+  "behaviour": "every seed opens with the fingertip within about a centimetre of the cube's resting height; the cube settles where it was put, with no fall or bounce on seeds 0 and 16"
+ },
+ "decision_rule": "keep open-on-arrival for the Isaac T1 controller (M4) if mean_final_xy_err_m is at most 0.011 with success at least 0.9 and no seed hitting the 3 s cap; otherwise drop it and look at the fingers' opening (contact settings).",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship. Container ecm-sim-v4.sif used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

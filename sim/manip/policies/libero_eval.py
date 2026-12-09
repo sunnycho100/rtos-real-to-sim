@@ -18,9 +18,9 @@ import time
 
 import imageio
 import numpy as np
-from PIL import Image, ImageDraw
 
 import main as ol  # openpi examples/libero/main.py
+import contact_sheet  # harness/contact_sheet.py, in the job folder
 from libero.libero import benchmark
 from openpi_client import image_tools
 from openpi_client import websocket_client_policy
@@ -32,18 +32,6 @@ WAIT, SEED, RESIZE, REPLAN, FPS = 10, 7, 224, 5, 20
 def sha(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
-
-
-def sheet(frames, path, label):
-    idx = np.linspace(0, len(frames) - 1, 12).round().astype(int)
-    h, w = frames[0].shape[:2]
-    out = Image.new("RGB", (4 * w, 3 * h))
-    for k, i in enumerate(idx):
-        im = Image.fromarray(frames[i])
-        ImageDraw.Draw(im).text((4, 2), "%d  step %d" % (k + 1, i), fill=(255, 255, 255))
-        out.paste(im, ((k % 4) * w, (k // 4) * h))
-    ImageDraw.Draw(out).text((4, 3 * h - 12), label[:150], fill=(255, 255, 0))
-    out.save(path, quality=85)
 
 
 def vram_peaks(run):
@@ -123,9 +111,10 @@ def main():
             video = os.path.join(a.run, "videos", name + ".mp4")
             imageio.mimwrite(video, frames, fps=FPS)
             sh = os.path.join(a.run, "evidence", name + "_sheet.jpg")
-            sheet(frames, sh, lang)
+            contact_sheet.build(video, sh, len(frames) - 1 if done else None)  # an episode ends on its success step
             trials.append({"seed": seed, "task_id": task_id, "init_state": ep, "instruction": lang,
                            "success": bool(done), "predicates": {"libero_done": bool(done)}, "steps": t,
+                           "success_within_common_cap": bool(done) and t <= 220,
                            "sim_seconds": round(t / FPS, 2),
                            "video": "$RTOS_ARTIFACTS/evidence/%s/%s.mp4" % (run_id, name), "video_sha256": sha(video),
                            "sheet": "experiments/manip/%s/evidence/%s_sheet.jpg" % (run_id, name), "sheet_sha256": sha(sh),
@@ -145,7 +134,11 @@ def main():
          "seeds": [x["seed"] for x in trials], "n_success": n_succ, "success_rate": n_succ / len(trials),
          "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None,
          "peak_vram_total_mib": total, "peak_vram_policy_mib": policy,
-         "mean_infer_ms": round(float(np.mean(infer_ms)), 1) if infer_ms else None, "wall_s": round(time.time() - t_start),
+         "mean_infer_ms": round(float(np.mean(infer_ms)), 1) if infer_ms else None,
+         "infer_ms_mean": round(float(np.mean(infer_ms[1:])), 1) if len(infer_ms) > 1 else None,  # first call (JIT) apart
+         "infer_ms_p95": round(float(np.percentile(infer_ms[1:], 95)), 1) if len(infer_ms) > 1 else None,
+         "infer_ms_first": round(infer_ms[0], 1) if infer_ms else None, "policy_calls": len(infer_ms),
+         "n_success_within_common_cap": sum(x.get("success_within_common_cap", x["success"]) for x in trials), "common_cap_steps": 220, "wall_s": round(time.time() - t_start),
          "job_starts": sum(1 for _ in open(os.path.join(a.run, "attempts.log"))) if os.path.exists(os.path.join(a.run, "attempts.log")) else 1}
     for tid in tasks:
         tt = [x for x in trials if x["task_id"] == tid]

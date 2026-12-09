@@ -1,0 +1,136 @@
+{
+ "id": "20261208-16-libero-spatial-vla-ranking",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-02-pi05-libero-spatial (pi0.5, 39 of 40 on tasks 0 and 1) and rnd 20261208-05-smolvla-libero (SmolVLA, 20 of 20 on tasks 0 and 1): both too small to rank, and X-VLA has not run here",
+ "hypothesis": "On the same 100 LIBERO-Spatial episodes (10 tasks by init states 0 to 9), each policy run through its authors' own LIBERO loop scores within 10 points of its published number. Ranked on success within a common 220-step cap, pi0.5 and X-VLA are statistically tied and both beat SmolVLA, so X-VLA is the strongest policy we can ship under a permissive license.",
+ "change": "three policies, one episode set: pi0.5 (openpi pi05_libero, openpi examples/libero/main.py loop through libero_eval.py), SmolVLA (lerobot/smolvla_libero through lerobot-eval 0.7.0, batch 1), X-VLA (full 2toINF/X-VLA-Libero checkpoint, absolute EEF actions, through the X-VLA repo's own libero_client via xvla_eval.py). Every loop sets LIBERO's fixed init state k for episode k of a task, waits 10 settle steps and scores with the LIBERO env's own success check. Loops keep their own horizons (220, 280, 800 steps) and env seeds; the common-cap score counts a success only if the env reports it within 220 policy steps after the settle steps (for SmolVLA, the step comes from the episode video's frame count). All three jobs run on the same GPU model (NVIDIA L40S) with CUDADriverVersion at least 13.0, and each job asserts torch.cuda.is_available() before its eval (lesson P56).",
+ "baseline": {
+  "card": null,
+  "published": {
+   "pi05": {
+    "source": "openpi examples/libero/README.md at 215abfb, pi0.5 @ 30k, 50 trials per task",
+    "libero_spatial": 0.988
+   },
+   "smolvla": {
+    "source": "SmolVLA paper (arXiv 2506.01844), 0.45B model",
+    "libero_spatial": 0.9
+   },
+   "xvla": {
+    "source": "X-VLA repo README, full X-VLA-Libero checkpoint, LIBERO four-suite average",
+    "libero_average": 0.981
+   }
+  },
+  "measured_here": {
+   "pi05": "20261208-02-pi05-libero-spatial: 0.975 on tasks 0 and 1 by 20 init states, peak policy VRAM 8650 MiB",
+   "smolvla": "rnd 20261208-05-smolvla-libero: 1.0 on tasks 0 and 1 by 10 init states, peak 2.03 GB"
+  }
+ },
+ "metric": {
+  "name": "success_rate_common_cap",
+  "script": "sim/manip/policies/libero_eval.py (pi0.5), sim/manip/policies/xvla_eval.py (X-VLA), sim/manip/policies/smolvla_eval.py (SmolVLA, lerobot-eval with a forward timer); a merge script then writes the card's metrics.json with Wilson intervals",
+  "command": "condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' -a 'requirements = (CUDADriverVersion >= 13.0)' libero.sub run=20261208-16-libero-spatial-vla-ranking-pi05 suite=libero_spatial tasks=0,1,2,3,4,5,6,7,8,9 trials=10 ckpt=pi05_libero; condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' -a 'requirements = (CUDADriverVersion >= 13.0)' xvla.sub run=20261208-16-libero-spatial-vla-ranking-xvla suite=libero_spatial tasks=0,1,2,3,4,5,6,7,8,9 trials=10; condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' -a 'requirements = (CUDADriverVersion >= 13.0)' smolvla.sub run=20261208-16-libero-spatial-vla-ranking-smolvla tasks=[0,1,2,3,4,5,6,7,8,9] trials=10",
+  "scene": "libero_spatial",
+  "split": "all 10 LIBERO-Spatial tasks, init states 0 to 9 each, identical for all three policies",
+  "n_trials": 300,
+  "episodes_per_policy": 100,
+  "seeds": [
+   0,
+   9
+  ],
+  "also_reported": "per policy: success within its own horizon, Wilson 95% interval on both success rates, per-task success, mean steps to success, median and p95 latency of one forward pass that returns an action chunk (first call apart, timed on the policy side, GPU synchronised), peak GPU memory of the job (NVML), license of code and weights"
+ },
+ "predicted": {
+  "value": 0.97,
+  "low": 0.92,
+  "high": 1.0,
+  "note": "value, low and high are pi0.5's success_rate_common_cap",
+  "pi05": {
+   "success_rate_common_cap": {
+    "value": 0.97,
+    "low": 0.92,
+    "high": 1.0
+   },
+   "own_horizon": {
+    "value": 0.97,
+    "low": 0.92,
+    "high": 1.0
+   },
+   "latency_ms_median": {
+    "value": 70,
+    "low": 40,
+    "high": 150
+   },
+   "peak_vram_mib": {
+    "value": 8700,
+    "low": 6500,
+    "high": 14000
+   }
+  },
+  "xvla": {
+   "success_rate_common_cap": {
+    "value": 0.94,
+    "low": 0.85,
+    "high": 0.99
+   },
+   "own_horizon": {
+    "value": 0.97,
+    "low": 0.9,
+    "high": 1.0
+   },
+   "latency_ms_median": {
+    "value": 120,
+    "low": 50,
+    "high": 300
+   },
+   "peak_vram_mib": {
+    "value": 5000,
+    "low": 3000,
+    "high": 12000
+   }
+  },
+  "smolvla": {
+   "success_rate_common_cap": {
+    "value": 0.88,
+    "low": 0.78,
+    "high": 0.95
+   },
+   "own_horizon": {
+    "value": 0.9,
+    "low": 0.8,
+    "high": 0.97
+   },
+   "latency_ms_median": {
+    "value": 60,
+    "low": 20,
+    "high": 150
+   },
+   "peak_vram_mib": {
+    "value": 2100,
+    "low": 1500,
+    "high": 4000
+   }
+  },
+  "behaviour": "all three pick the named black bowl and set it on the plate; SmolVLA's failures are missed or rim grasps like rnd's t1 ep07, X-VLA's late successes (past 220 steps) are slow re-grasps rather than wrong bowls"
+ },
+ "decision_rule": "First, a policy whose own-horizon success is more than 10 points under its published LIBERO-Spatial number (pi0.5 below 0.888, SmolVLA below 0.80) is a loop mismatch: its row is reported but not ranked, and its loop is checked against the authors' line by line (X-VLA has no published Spatial-only number, so its row needs own-horizon success at least 0.881, 10 points under the 0.981 average). Then rank on success_rate_common_cap: policy A beats policy B only if A's Wilson 95% interval lies wholly above B's, otherwise they are tied. Keep X-VLA as the default permissive VLA for M6 and the twin if it is tied with or beats pi0.5 and is not beaten by SmolVLA; keep SmolVLA instead if it beats X-VLA or X-VLA's row is a mismatch; pi0.5 stays the reference only (Gemma terms). The blind judge must agree with LIBERO's success on at least 90% of each policy's sheets, else that policy's ranking is inconclusive.",
+ "budget": {
+  "gpu_minutes": 300,
+  "where": "chtc"
+ },
+ "license": {
+  "openpi_code": "Apache-2.0",
+  "pi05_libero_weights": "NC-internal",
+  "lerobot_code": "Apache-2.0",
+  "smolvla_libero_weights": "Apache-2.0",
+  "xvla_code": "Apache-2.0",
+  "xvla_libero_weights": "Apache-2.0",
+  "florence2_backbone": "MIT",
+  "libero_code": "MIT",
+  "robosuite": "MIT",
+  "mujoco": "Apache-2.0"
+ },
+ "license_note": "pi0.5 weights are under the Gemma Terms of Use (R&D audit D1): benchmark reference only. SmolVLA and X-VLA are Apache-2.0 code and weights (X-VLA's Florence-2 backbone is MIT), so either can ship.",
+ "sealed_sha256": {}
+}

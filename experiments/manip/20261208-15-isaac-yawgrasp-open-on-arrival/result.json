@@ -1,0 +1,6 @@
+{
+ "superseded_by": "20261208-17-isaac-open-on-arrival-cube-motion",
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "note": "replaced before any trial ran: its slide prediction used slide_m, measured from the fingertip, not the cube's own motion"
+}

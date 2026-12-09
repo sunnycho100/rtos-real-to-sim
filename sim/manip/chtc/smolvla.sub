@@ -1,0 +1,26 @@
+# SmolVLA LIBERO eval (smolvla_job.sh). From ~/rtos-manip on CHTC:
+#   condor_submit smolvla.sub run=<id> tasks=[0,1,2,3,4,5,6,7,8,9] trials=10
+batch_name = rtos_manip_smolvla
++RtosId = "$(run)"
+universe = container
+container_image = osdf:///chtc/staging/s/$ENV(USER)/rtos/rtos_openpi_v1.sif
+executable = smolvla_job.sh
+arguments = "$(run) $(tasks) $(trials)"
+transfer_input_files = smolvla_eval.py, contact_sheet.py, gpumem.py
+should_transfer_files = YES
+when_to_transfer_output = ON_EXIT_OR_EVICT
+transfer_output_files = $(run)
+# lerobot 0.7.0's torch 2.15 needs a CUDA 13 driver (P56)
+requirements = (CUDADriverVersion >= 13.0) && (Arch == "X86_64")
+request_gpus = 1
+require_gpus = (Capability >= 8.0) && (GlobalMemoryMb >= 23000)
++WantGPULab = true
++GPUJobLength = "short"
++is_resumable = true
+request_cpus = 4
+request_memory = 32GB
+request_disk = 50GB
+log = logs/$(run).log
+output = logs/$(run).out
+error = logs/$(run).err
+queue

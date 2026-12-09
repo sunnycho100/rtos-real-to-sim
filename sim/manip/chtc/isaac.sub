@@ -1,4 +1,4 @@
-# Isaac Sim T1, one job per run. From ~/rtos-manip on CHTC:
+# Isaac Sim T1, one job per run (T2: isaac_t2.sub). From ~/rtos-manip on CHTC:
 #   bash submit_isaac.sh run=<card id> seeds=0-19 [extra=--yaw-grasp]
 # Needs RT cores and a CUDA 12.8+ driver (L40, L40S, A40, RTX PRO 6000); A100 and H100 cannot render (ecm eval.sub).
 batch_name = rtos_manip_isaac

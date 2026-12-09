@@ -30,3 +30,10 @@ Things that cost a run each, so the next arm or job does not repeat them. The ca
 - robosuite reads `CUDA_VISIBLE_DEVICES` as an index; HTCondor sets a GPU UUID. Set it to 0 for the rendering client.
 - A held job (status 5) stays in the queue: background waits must watch for it as well as for the job leaving.
 - GPU jobs need `+is_resumable = true`: most free L40S slots are on owner-prioritized nodes that take other jobs only as backfill. Without it a job sat idle for 30 minutes with 0 matching slots. [card 13 dev]
+- X-VLA on LIBERO (for the VLA ranking card; read from its repo's evaluation/libero/libero_client.py and deploy.py): actions are
+  absolute EEF targets (client sets robot.controller.use_delta = False), 10 dims per step (xyz, 6D rotation, gripper; gripper
+  > 0.5 maps to 1.0, else -1.0), 6D turned into axis-angle by Gram-Schmidt then robosuite mat2quat and quat2axisangle. Only the
+  agentview image is flipped (both axes); 256 x 256, no resize. Proprio after the first query is the model's own last
+  predicted pose (not the measured state), padded to 20 dims. The whole 30-action chunk runs before the next query. Settle with 10
+  gripper -1 steps; horizon 800 for Spatial. Server: FastAPI POST /act (json_numpy), fp32, transformers<=4.51.3; full checkpoint
+  2toINF/X-VLA-Libero reports 98.1 average. Run it with its own client settings, not openpi's delta OSC wrapper.

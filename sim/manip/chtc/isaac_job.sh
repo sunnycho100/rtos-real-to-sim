@@ -25,14 +25,21 @@ if ! vulkaninfo --summary 2>/dev/null | grep -q "deviceName.*NVIDIA"; then
 fi
 # opencv for harness/contact_sheet.py; --no-deps keeps the image's numpy (4.10 wheels work with numpy 1 and 2)
 python -c "import cv2" 2>/dev/null || python -m pip install -q --target pydeps --no-deps opencv-python-headless==4.10.0.84 || exit 31
+# T2 (isaac_t2.sub sends isaac_t2.py instead of isaac_t1.py): MuJoCo is its kinematic solver; pure-python deps, no-deps
+if [ -f isaac_t2.py ]; then
+  S="isaac_t2.py --task lift_box.json"
+  python -c "import mujoco" 2>/dev/null || python -m pip install -q --target pydeps --no-deps mujoco==3.14.0 absl-py etils glfw pyopengl || exit 31
+else
+  S="isaac_t1.py --task pick_place_cube.json --cameras delivery_area.json"
+fi
 export PYTHONPATH=$J/pydeps
 python gpumem.py $RUN &  # the container has no nvidia-smi
 VR=$!
 sleep 2; cat $RUN/gpu.txt
 echo "$(date -u +%FT%TZ) start on $(hostname), $(cat $RUN/gpu.txt), $(ls $RUN/trials 2>/dev/null | wc -l) seeds already done" >> $RUN/attempts.log
 cat $RUN/attempts.log
-stamp "start isaac_t1"
-python isaac_t1.py $RUN --seeds $SEEDS --task pick_place_cube.json --cameras delivery_area.json --predicates . "$@" > $RUN/isaac.log 2>&1
+stamp "start ${S%% *}"
+python $S $RUN --seeds $SEEDS --predicates . "$@" > $RUN/isaac.log 2>&1
 rc=$?; [ -s $RUN/metrics.json ] || rc=3  # Kit can exit 0 after a Python traceback
 # exit 7: this node's Vulkan failed before any seed ran (some L40S nodes do, on drivers 570 and 590); isaac.sub retries elsewhere
 grep -q "never produced a frame" $RUN/isaac.log && rc=7

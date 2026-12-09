@@ -1,0 +1,3 @@
+20 {'C2 paired': 0.0, 'C2 v3v4 drift': 0.114, 'C2 all drift': 0.065, 'C1 v3v4 drift': 0.897, 'C1 miss v3v4 drift': 0.949, 'C1 mild v3v4 drift': 0.24, "verdict 'collider bar supported' (v3v4 drift)": 0.787}
+30 {'C2 paired': 0.0, 'C2 v3v4 drift': 0.075, 'C2 all drift': 0.046, 'C1 v3v4 drift': 0.937, 'C1 miss v3v4 drift': 0.976, 'C1 mild v3v4 drift': 0.209, "verdict 'collider bar supported' (v3v4 drift)": 0.864}
+40 {'C2 paired': 0.0, 'C2 v3v4 drift': 0.046, 'C2 all drift': 0.031, 'C1 v3v4 drift': 0.96, 'C1 miss v3v4 drift': 0.989, 'C1 mild v3v4 drift': 0.194, "verdict 'collider bar supported' (v3v4 drift)": 0.915}

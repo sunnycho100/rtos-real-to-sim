@@ -241,3 +241,10 @@
 20261209-26-ppisp-static-postprocess
 20261209-27-isaac-camera-exposure
 20261209-28-isaac-tonemap
+# verified on claude/inspiring-hawking-c04b9a at 2c21f126 after its squash merge (sealed files new to main)
+20261208-15-isaac-yawgrasp-open-on-arrival
+20261208-16-libero-spatial-vla-ranking
+20261208-17-isaac-open-on-arrival-cube-motion
+20261208-18-isaac-spi-sysid-mujoco-ref
+20261208-19-t1-scripted-demos-act-dp-scale
+20261209-20-predictivity-collider-axis

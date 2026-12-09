@@ -1,0 +1,76 @@
+{
+ "id": "20261208-17-isaac-open-on-arrival-cube-motion",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-15-isaac-yawgrasp-open-on-arrival, superseded before it ran: its slide prediction used card 14's slide_m, which isaac_t1.py measures from the fingertip and so includes the cube's offset in the fingers (scout report 20261208-164643, div/scout eb5aab7a). Scout's split of card 14's error: aim 0.0057 m, offset in fingers 0.0033 m, the cube's own motion after the open 0.0066 m, about half of it while the fingers open and half while the hand rises",
+ "hypothesis": "The stock controller's carry phase lasts a fixed 80 updates, so on some seeds the fingers open while the hand is still above its target and the cube falls. Holding the carry until the hand is within 3 mm of its target cuts the aim error and the cube's motion while the fingers open, so the mean placement error falls below card 10's on the same seeds. The retract still drags the cube on some seeds, because this card does not change the rise.",
+ "change": "one variable, as card 15: the stock carry phase ends when panda_hand is within 3 mm of its target (isaac_t1.py --open-on-arrival-mm 3, at most 3 s extra), instead of after a fixed 80 updates; controller otherwise unchanged, PhysX at the scene's 1/60 s, seeds, cameras, task and predicates as card 10 (cube mass and friction stay Isaac's defaults, as in card 10, so the comparison keeps one variable). Logged per seed on top of card 14's release record: the cube's offset in the fingers at the open, the cube's own xy motion from the open to rest, and its xy motion from the start of the retract to rest.",
+ "baseline": {
+  "card": "20261208-10-isaac-t1-yawgrasp-r2",
+  "success_rate": 0.95,
+  "mean_final_xy_err_m": 0.0142,
+  "note": "release split from card 14 (same controller at 1/120 s): mean slide 0.009 m, mean aim error 0.0057 m"
+ },
+ "metric": {
+  "name": "mean_final_xy_err_m",
+  "script": "sim/manip/isaac_t1.py",
+  "command": "bash submit_isaac.sh run=20261208-17-isaac-open-on-arrival-cube-motion seeds=0-19 \"extra=--yaw-grasp --open-on-arrival-mm 3\"",
+  "scene": "bare_table_isaac",
+  "split": "report",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   19
+  ]
+ },
+ "predicted": {
+  "value": 0.0095,
+  "low": 0.006,
+  "high": 0.013,
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "mean_tcp_aim_err_m": {
+   "value": 0.003,
+   "low": 0.001,
+   "high": 0.005
+  },
+  "mean_cube_offset_in_fingers_m": {
+   "value": 0.0033,
+   "low": 0.002,
+   "high": 0.005
+  },
+  "mean_cube_move_after_open_m": {
+   "value": 0.005,
+   "low": 0.003,
+   "high": 0.008
+  },
+  "max_cube_move_in_rise_m": {
+   "value": 0.015,
+   "low": 0.005,
+   "high": 0.025
+  },
+  "max_tcp_height_above_rest_m": {
+   "value": 0.006,
+   "low": 0.0,
+   "high": 0.012
+  },
+  "behaviour": "every seed opens with the fingertip within about a centimetre of the cube's resting height and the cube does not fall on seeds 0 and 16; on a few seeds the rising hand still nudges the cube"
+ },
+ "decision_rule": "keep open-on-arrival for the Isaac T1 controller (M4) if mean_final_xy_err_m is at most 0.011 with success at least 0.9 and no seed hitting the 3 s cap; otherwise drop it. Either way, if max_cube_move_in_rise_m is above 0.005, run scout's open-before-retract card next on top of the kept controller.",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal"
+ },
+ "license_note": "Isaac Sim is NVIDIA Omniverse licensed: a tool we run, not code we ship. Container ecm-sim-v4.sif used read-only.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

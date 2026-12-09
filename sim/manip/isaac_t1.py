@@ -22,12 +22,20 @@ ap.add_argument("run")
 ap.add_argument("--seeds", default="0-19")
 ap.add_argument("--task", default="pick_place_cube.json")
 ap.add_argument("--twin", help="recon twin package dir (twins/<scene>/<version>): the table is set on its free floor (M4)")
+ap.add_argument("--appearance", help="with --twin: another appearance file in the twin's recon frame (predictivity runs)")
+ap.add_argument("--collider", help="with --twin: another collider .ply in the twin's recon frame (predictivity runs)")
+ap.add_argument("--layout", choices=("table", "floor"), default="table",
+                help="floor: no table; robot base, cube and target on the floor (twin collider or stock ground), same offsets from the base")
+ap.add_argument("--place", help="with --twin: fixed base pose x,y,yaw_deg in the twin frame instead of load_twin.place")
 ap.add_argument("--cameras", default="delivery_area.json")
 ap.add_argument("--predicates", default=".")
 ap.add_argument("--yaw-grasp", action="store_true", help="turn the stock controller's hand by the cube yaw (wrapped to 45 deg)")
 ap.add_argument("--policy", default=None, help="host:port of an openpi policy server; it drives the arm instead of the stock controller")
 ap.add_argument("--policy-s", type=float, default=15.0, help="seconds of policy control per episode before the hold window")
 ap.add_argument("--prompt", default="pick up the red cube and place it on the green disc")
+ap.add_argument("--open-on-arrival-mm", type=float, default=None,
+                help="hold the stock controller's carry phase until panda_hand is within this many mm of its target, then open")
+ap.add_argument("--arrival-cap-s", type=float, default=3.0, help="longest extra carry time for --open-on-arrival-mm")
 ap.add_argument("--physics-hz", type=int, default=None, help="PhysX steps per second (default: the scene's own); control and video stay at 60 Hz updates")
 a = ap.parse_args()
 
@@ -68,6 +76,7 @@ POLICY_STEP_M = 0.05  # LIBERO's OSC controller scales a position action of 1 to
 REPLAN = 5
 
 TABLE = np.array([0.5, 0.0])
+FLOOR_FOOTPRINT = [(-0.1, -0.4), (0.9, -0.4), (0.9, 0.4), (-0.1, 0.4)]  # floor layout work area, base at its back edge
 TCP = 0.1034          # panda_hand origin to fingertip centre
 FPS_EVERY = 2         # record every 2nd update: 30 fps at the default 60 Hz
 EXT_WH, WRIST_WH = (1280, 720), (640, 480)
@@ -165,7 +174,9 @@ def write_video(frames, path, fps):
 def main():
     task = json.load(open(a.task))
     cams = {c["name"]: c for c in json.load(open(a.cameras))}
-    top = task["table"]["top_z_m"]
+    floor = a.layout == "floor"
+    drop = task["table"]["top_z_m"] if floor else 0.0  # floor layout: everything the table carried sits this much lower
+    top = task["table"]["top_z_m"] - drop
     rest_z = top + task["objects"]["cube"]["size_m"] / 2
     run_id = os.path.basename(os.path.abspath(a.run))
     for d in ("evidence", "videos", "trials"):
@@ -175,13 +186,26 @@ def main():
     scene = "bare_table_isaac"
     if a.twin:  # world stays the table frame; the twin goes where load_twin.place puts the T1 footprint in it
         import load_twin
-        twin = load_twin.load(a.twin)
-        twin["_T"] = np.linalg.inv(load_twin.place(twin)) @ twin["_T"]
+        twin = load_twin.load(a.twin, appearance=a.appearance, collider=a.collider)
+        if a.place:
+            x, y, yaw = (float(v) for v in a.place.split(","))
+            c, s_ = np.cos(np.radians(yaw)), np.sin(np.radians(yaw))
+            T_place = np.array([[c, -s_, 0, x], [s_, c, 0, y], [0, 0, 1, twin["frame"]["floor_z"]], [0, 0, 0, 1]])
+        else:
+            T_place = load_twin.place(twin, footprint=FLOOR_FOOTPRINT if floor else load_twin.T1_FOOTPRINT)
+        twin["_T"] = np.linalg.inv(T_place) @ twin["_T"]
         load_twin.add_to_stage(stage, twin)
+        if twin["appearance"]["kind"] == "nurec_usdz":  # recon card 28: the splat colours are display-referred, so a
+            import carb  # linear tone map (not Isaac's default ACES) matches 3DGRUT's render; exposure stays default
+            carb.settings.get_settings().set("/rtx/post/tonemap/op", 1)
+            carb.settings.get_settings().set("/rtx/post/tonemap/enableSrgbToGamma", True)
         scene = f"twin_{twin['scene']}_{twin['version']}"
+    if floor:
+        scene += "_floor"
     sx, sy, sz = task["table"]["size_m"]
-    Cube("/World/table", sizes=1.0, scales=[sx, sy, sz], positions=[TABLE[0], TABLE[1], top - sz / 2], colors=[0.55, 0.42, 0.3])
-    GeomPrim(paths="/World/table", apply_collision_apis=True)
+    if not floor:
+        Cube("/World/table", sizes=1.0, scales=[sx, sy, sz], positions=[TABLE[0], TABLE[1], top - sz / 2], colors=[0.55, 0.42, 0.3])
+        GeomPrim(paths="/World/table", apply_collision_apis=True)
     disc = UsdGeom.Cylinder.Define(stage, "/World/target")
     disc.CreateRadiusAttr(task["objects"]["target"]["radius_m"])
     disc.CreateHeightAttr(0.001)
@@ -205,7 +229,9 @@ def main():
     cube_prim = stage.GetPrimAtPath("/World/Cube")
     UsdShade.MaterialBindingAPI(cube_prim).UnbindAllBindings()
     UsdGeom.Gprim(cube_prim).CreateDisplayColorAttr([Gf.Vec3f(*task["objects"]["cube"]["rgba"][:3])])
-    e = cams["franka_exterior"]
+    e = dict(cams["franka_exterior"])
+    e["T_twin_from_cam"] = np.array(e["T_twin_from_cam"], float)
+    e["T_twin_from_cam"][2, 3] -= drop
     ext_op = camera(stage, "/World/exterior_cam", e["T_twin_from_cam"], e["fx"], *EXT_WH)
     ext_op.Set(usd_matrix(e["T_twin_from_cam"]))
     Tw = np.eye(4)  # OpenCV axes equal to the hand's: looks along hand +z, towards the fingers
@@ -247,7 +273,7 @@ def main():
         raise SystemExit("RTX cameras never produced a frame (Vulkan or GPU foundation failed); no seeds run")
     print(f"cameras ready after {warm + 1} updates", flush=True)
     if a.twin:  # evidence: one wide frame of the table in the twin, from 5 m out and 2.5 m up
-        ext_op.Set(usd_matrix(look([-4.5, -2.0, 2.5], [0.5, 0.0, 0.6])))
+        ext_op.Set(usd_matrix(look([-4.5, -2.0, 2.5 - drop], [0.5, 0.0, 0.6 - drop])))
         for _ in range(8):  # RTX annotator output trails the scene by a few updates
             app.update()
         Image.fromarray(frame(ann_ext)).save(os.path.join(a.run, "evidence", "twin_overview.jpg"), quality=85)
@@ -273,12 +299,16 @@ def main():
             pp.robot.get_downward_orientation = lambda g=g: [0.0, math.cos(g / 2), math.sin(g / 2), 0.0]
         disc_t.Set(Gf.Vec3d(tgt_w[0], tgt_w[1], top + 0.0005))
         ext, snaps, wrist, hold, drops, t, n, empty = [], [], [], None, 0, 0.0, 0, 0
+        # progress score: grasped = the cube rose > 0.02 m above where it sat when the fingers first closed (a cube that
+        # settles into a dip before the grasp is measured from the dip, not from the nominal rest height)
+        zbase, zmax, wtop, closed_once = None, -1e9, 0.0, False
         t0 = time.time()
         limit = int(task["time_limit_s"] / dt)
         hold_n = int(task["success"]["hold_s"] / dt)
         finish = None
         rel.update(closed=False, n=None, src=None)
-        lifted, wmin, at_open, trace, s0 = False, 1.0, None, [], len(steps)
+        arrival, cap_n = {"wait": 0}, int(a.arrival_cap_s / dt)
+        lifted, wmin, at_open, at_rise, trace, s0 = False, 1.0, None, None, [], len(steps)
         plan = collections.deque() if a.policy else None
         while n < limit:
             rel["n_now"] = n
@@ -305,6 +335,11 @@ def main():
                         pp.robot.close_gripper() if act[6] > 0 else pp.robot.open_gripper()
             elif not pp.is_done():
                 pp.forward()
+                # the stock carry phase (4) lasts a fixed 80 updates; on arrival mode it ends only when the hand is there
+                if a.open_on_arrival_mm and pp._event == 5 and pp._step == 0 and arrival["wait"] < cap_n:
+                    if np.linalg.norm(np.asarray(pp.robot.get_current_state()[1])[0] - pp.target_position) > a.open_on_arrival_mm / 1000:
+                        pp._event, pp._step = 4, pp.events_dt[4] - 1
+                        arrival["wait"] += 1
             elif finish is None:
                 finish, hold = t, []
             app.update()
@@ -316,6 +351,11 @@ def main():
             dof, hpos, hq = np.asarray(dof)[0], np.asarray(hpos)[0], np.asarray(hq)[0]
             tip = hpos + quat_to_R(hq)[:, 2] * TCP
             width = float(dof[7] + dof[8])
+            if not closed_once:
+                zbase, wtop = float(cpos[2]), max(wtop, width)
+                closed_once = width < wtop - 0.005
+            else:
+                zmax = max(zmax, float(cpos[2]))
             drops += bool(cvel[2] < -0.3 and width < 0.06 and cpos[2] > rest_z + 0.02 and finish is None)
             if rel["n"] is None and finish is None:  # fallback: the fingers part by 2 mm after the cube was lifted
                 lifted |= bool(cpos[2] > rest_z + 0.02)
@@ -325,6 +365,8 @@ def main():
             if rel["n"] is not None:
                 if at_open is None:
                     at_open = (t, tip.copy(), cpos.copy())
+                if at_rise is None and not a.policy and pp._event >= 6:  # stock retract (phase 6) has started
+                    at_rise = cpos.copy()
                 trace.append([round(t, 4), *(round(float(v), 4) for v in cpos)])
             tick = {"t": t, "cube_pos": cpos, "cube_vel": cvel, "finger_width": width, "tip_pos": tip, "others_disp": []}
             if n % FPS_EVERY == 0:
@@ -357,7 +399,11 @@ def main():
             "tcp_at_open": [round(float(v), 4) for v in at_open[1]], "cube_at_open": [round(float(v), 4) for v in at_open[2]],
             "cube_rest": [round(float(v), 4) for v in final],
             "tcp_aim_err_m": round(float(np.linalg.norm(at_open[1][:2] - tgt_w)), 4),
-            "slide_m": round(float(np.linalg.norm(np.asarray(final)[:2] - at_open[1][:2])), 4),
+            "slide_m": round(float(np.linalg.norm(np.asarray(final)[:2] - at_open[1][:2])), 4),  # from the fingertip (card 14)
+            "cube_offset_in_fingers_m": round(float(np.linalg.norm(at_open[2][:2] - at_open[1][:2])), 4),
+            "cube_move_after_open_m": round(float(np.linalg.norm(np.asarray(final)[:2] - at_open[2][:2])), 4),
+            "cube_move_in_rise_m": None if at_rise is None else round(float(np.linalg.norm(np.asarray(final)[:2] - at_rise[:2])), 4),
+            "tcp_height_above_rest_m": round(float(at_open[1][2] - final[2]), 4), "arrival_wait_updates": arrival["wait"],
             "trace_t_x_y_z": trace}
         trials.append({"seed": seed, "success": all(preds.values()), "predicates": preds, "steps": n,
                        "sim_seconds": round(t, 3),
@@ -367,7 +413,8 @@ def main():
                        "traj": None, "cube_start_in_table": [round(float(x), 4) for x in (*cube_xy, yaw)],
                        "target_in_table": [round(float(x), 4) for x in target_xy],
                        "final_xy_err_m": round(float(np.linalg.norm(np.asarray(final)[:2] - tgt_w)), 4),
-                       "behaviour": {"drop_ticks": drops, "time_to_finish_s": finish, "penetration": None},
+                       "behaviour": {"drop_ticks": drops, "time_to_finish_s": finish, "penetration": None,
+                                     "cube_max_lift_m": round(max(0.0, zmax - zbase), 4) if closed_once else 0.0},
                        "release": release,
                        "physics_steps": len(st), "physics_dt_s": round(float(np.median(st)), 6) if st else None, "empty_camera_frames": empty, "black_frames": int(sum(f.max() < 10 for f in ext)), "updates": n, "wall_s": round(wall, 3), "updates_per_s": round(n / wall, 2)})
         json.dump(trials[-1], open(done_path + ".tmp", "w"))
@@ -387,6 +434,9 @@ def main():
          "gpu": open(os.path.join(a.run, "gpu.txt")).read().strip() if os.path.exists(os.path.join(a.run, "gpu.txt")) else None, "physics_dt_s": float(np.median([x["physics_dt_s"] for x in trials if x.get("physics_dt_s")] or [dt])),
          "physics_steps_per_update": round(sum(x.get("physics_steps", 0) for x in trials) / upd_total, 3),
          "cameras": {"exterior": list(EXT_WH), "wrist": list(WRIST_WH)},
+         "layout": a.layout, "place": a.place,
+         "tonemap_op": 1 if a.twin and twin["appearance"]["kind"] == "nurec_usdz" else "isaac default (6, ACES)",
+         "twin_files": {k: {"file": twin[k]["file"], "sha256": twin[k]["sha256"]} for k in ("appearance", "collider")} if a.twin else None,
          # the first call includes the policy's JIT compile: reported apart, left out of mean and p95
          "policy_first_call_ms": round(latency[0], 1) if latency else None,
          "policy_latency_ms_mean": round(float(np.mean(latency[1:])), 1) if len(latency) > 1 else None,
@@ -398,7 +448,13 @@ def main():
     r = [x["release"] for x in trials if x.get("release")]
     m.update({"n_release_logged": len(r), "release_src": sorted({x["src"] for x in r}),
               "mean_tcp_aim_err_m": round(float(np.mean([x["tcp_aim_err_m"] for x in r])), 4) if r else None,
-              "mean_release_slide_m": round(float(np.mean([x["slide_m"] for x in r])), 4) if r else None})
+              "mean_release_slide_m": round(float(np.mean([x["slide_m"] for x in r])), 4) if r else None,
+              "mean_cube_offset_in_fingers_m": round(float(np.mean([x["cube_offset_in_fingers_m"] for x in r])), 4) if r else None,
+              "mean_cube_move_after_open_m": round(float(np.mean([x["cube_move_after_open_m"] for x in r])), 4) if r else None,
+              "max_cube_move_in_rise_m": round(float(max(x["cube_move_in_rise_m"] or 0 for x in r)), 4) if r else None,
+              "open_on_arrival_mm": a.open_on_arrival_mm,
+              "max_tcp_height_above_rest_m": round(float(max(x.get("tcp_height_above_rest_m", 0) for x in r)), 4) if r else None,
+              "n_arrival_capped": sum(x.get("arrival_wait_updates", 0) >= int(a.arrival_cap_s * 60) for x in r)})
     json.dump(m, open(os.path.join(a.run, "metrics.json"), "w"), indent=1)
     print(f"{n_succ} of {len(trials)} succeeded, {m['sim_updates_per_s']} updates/s with 2 RTX cameras", flush=True)
 

@@ -1,0 +1,188 @@
+{
+ "id": "20261208-19-t1-scripted-demos-act-dp-scale",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "method_source": "ARSTAG (Li, Zhang, Liu, arXiv 2609.24563): scripted expert programs in sim generate randomized demonstrations, then ACT, Diffusion Policy and pi0.5 are trained on them. Bars from its Sec. IV-C data-scale run (Diffusion Policy, grasp the screw, 40 held-out sim episodes: 0% at 50 demos, 27.5% at 200, 62.5% at 1000) and its Table II (sim, 40 layouts per cell: geometry out of distribution 62.5% with randomization against 40.0% without; execution 75.0 against 40.0).",
+ "source_card": "20261208-01-scripted-t1-bare (MuJoCo scripted T1, 20 of 20) and 20261208-13-isaac-pi05-beside (pi0.5 LIBERO checkpoint zero-shot on T1 in Isaac, 0 of 20). RTOS has scripted experts but has never trained a policy on their demos.",
+ "hypothesis": "Policies trained only on the scripted expert's T1 demos follow ARSTAG's curve: Diffusion Policy improves steeply from 50 to 1000 demos and passes 0.5 at 1000, ACT trails it, and both beat pi0.5 zero-shot. Demos randomized in cube position, mass and friction cost little in distribution and lift success on out-of-distribution layouts by at least 0.2, as ARSTAG's Table II reports.",
+ "change": "policy class and training data, everything else fixed. Data (minilab, MuJoCo, sim/manip/controllers/scripted_panda.py, LeRobot dataset format, successful episodes only): nominal sets of 50, 200 and 1000 demos (nested, first 50 and 200 of the 1000; seeds from 1000 up; the sealed task sampler and the task's cube mass 0.1 kg and friction 1.0) and one randomized set of 1000 demos (cube xy box widened to plus or minus 0.17 m, target box to plus or minus 0.17 by 0.27 m with the task's 0.12 m minimum distance, cube mass uniform 0.05 to 0.2 kg, friction uniform 0.5 to 1.2). Features: exterior and wrist RGB 224 by 224, state as 7 joint angles plus finger width, action as 7 absolute joint targets plus a gripper command, 20 fps. Policies: ACT and Diffusion Policy from lerobot 0.7.0 with their default configs, 100k steps each, training seed 0, one run per policy and set (8 runs), as ARSTAG trains its data-scale subsets for a fixed 100k steps. Reference arm: pi0.5 zero-shot through openpi with the pi05_droid checkpoint (the Franka generalist; card 13's LIBERO checkpoint scored 0 of 20 in Isaac), same cameras, joint velocity actions integrated to position targets at 15 Hz, prompt as card 13. Evaluation in MuJoCo, the engine the demos come from, with EGL rendering, the 20 s task limit and the sealed predicates: in distribution on report seeds 0 to 19 (card 10's and card 01's layouts, nominal physics); out of distribution on 20 layouts from seeds 200 to 219 outside both training ranges (cube xy within plus or minus 0.20 m but outside the plus or minus 0.17 box, target outside the widened box, cube mass 0.2 to 0.3 kg, friction 0.35 to 0.5), each kept only if the scripted expert itself succeeds on it, resampled otherwise and logged.",
+ "baseline": {
+  "card": "20261208-01-scripted-t1-bare",
+  "scripted_expert_in_distribution": 1.0,
+  "pi05_libero_zero_shot_isaac": {
+   "card": "20261208-13-isaac-pi05-beside",
+   "success_rate": 0.0
+  },
+  "published_arstag": {
+   "dp_by_demos_sec_IV_C": {
+    "50": 0.0,
+    "100": 0.075,
+    "200": 0.275,
+    "500": 0.525,
+    "1000": 0.625
+   },
+   "table_II_geometry_ood": {
+    "randomized": 0.625,
+    "not_randomized": 0.4
+   },
+   "table_II_execution_ood": {
+    "randomized": 0.75,
+    "not_randomized": 0.4
+   }
+  }
+ },
+ "metric": {
+  "name": "success_rate_in_distribution",
+  "definition": "sealed T1 success over report seeds 0 to 19 in MuJoCo, per policy and training set; the headline value is Diffusion Policy on the 1000 nominal demos",
+  "script": "lerobot-train (lerobot 0.7.0) in sim/manip/chtc/t1_train_job.sh, then sim/manip/policies/t1_policy_eval.py (MuJoCo T1 loop for lerobot and openpi policies, video and contact sheet per trial); a merge script writes the card's metrics.json with Wilson intervals",
+  "command": "for p in act diffusion; do for d in nominal50 nominal200 nominal1000 random1000; do condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' t1_train.sub run=20261208-19-t1-scripted-demos-act-dp-scale-$p-$d policy=$p data=$d steps=100000; done; done; condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' t1_pi05.sub run=20261208-19-t1-scripted-demos-act-dp-scale-pi05 ckpt=pi05_droid",
+  "scene": "bare_table_mujoco",
+  "split": "report seeds 0 to 19 (in distribution) and seeds 200 to 219 (out of distribution)",
+  "n_trials": 360,
+  "episodes_per_policy": 40,
+  "seeds": [
+   0,
+   219
+  ],
+  "also_reported": "per arm: out-of-distribution success, Wilson 95% intervals, mean steps to success, failed predicates, training wall time and peak GPU memory, policy forward latency; the success curve against demo count beside ARSTAG's"
+ },
+ "predicted": {
+  "value": 0.8,
+  "low": 0.55,
+  "high": 0.95,
+  "note": "value, low and high are Diffusion Policy on 1000 nominal demos, in distribution",
+  "diffusion": {
+   "nominal50": {
+    "in": {
+     "value": 0.25,
+     "low": 0.0,
+     "high": 0.55
+    },
+    "ood": {
+     "value": 0.05,
+     "low": 0.0,
+     "high": 0.25
+    }
+   },
+   "nominal200": {
+    "in": {
+     "value": 0.6,
+     "low": 0.3,
+     "high": 0.85
+    },
+    "ood": {
+     "value": 0.15,
+     "low": 0.0,
+     "high": 0.4
+    }
+   },
+   "nominal1000": {
+    "in": {
+     "value": 0.8,
+     "low": 0.55,
+     "high": 0.95
+    },
+    "ood": {
+     "value": 0.25,
+     "low": 0.05,
+     "high": 0.5
+    }
+   },
+   "random1000": {
+    "in": {
+     "value": 0.75,
+     "low": 0.5,
+     "high": 0.95
+    },
+    "ood": {
+     "value": 0.5,
+     "low": 0.25,
+     "high": 0.75
+    }
+   }
+  },
+  "act": {
+   "nominal50": {
+    "in": {
+     "value": 0.3,
+     "low": 0.05,
+     "high": 0.6
+    },
+    "ood": {
+     "value": 0.05,
+     "low": 0.0,
+     "high": 0.25
+    }
+   },
+   "nominal200": {
+    "in": {
+     "value": 0.55,
+     "low": 0.25,
+     "high": 0.8
+    },
+    "ood": {
+     "value": 0.1,
+     "low": 0.0,
+     "high": 0.35
+    }
+   },
+   "nominal1000": {
+    "in": {
+     "value": 0.7,
+     "low": 0.45,
+     "high": 0.9
+    },
+    "ood": {
+     "value": 0.2,
+     "low": 0.0,
+     "high": 0.45
+    }
+   },
+   "random1000": {
+    "in": {
+     "value": 0.65,
+     "low": 0.4,
+     "high": 0.9
+    },
+    "ood": {
+     "value": 0.4,
+     "low": 0.15,
+     "high": 0.65
+    }
+   }
+  },
+  "pi05_droid_zero_shot": {
+   "in": {
+    "value": 0.05,
+    "low": 0.0,
+    "high": 0.25
+   },
+   "ood": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.2
+   }
+  },
+  "behaviour": "low-data policies reach toward the cube but close early or place off the disc; out-of-distribution failures are misses at the edge positions and slips of the heavier, slicker cube"
+ },
+ "decision_rule": "ARSTAG's data-scale result reproduces here if Diffusion Policy's in-distribution success rises by at least 0.3 from 50 to 1000 nominal demos and is at least 0.5 at 1000. Its randomization result reproduces if Diffusion Policy on random1000 beats nominal1000 out of distribution by at least 0.2 while losing at most 0.1 in distribution. For RTOS: the best learned arm becomes manip's learned T1 baseline (M5) if its in-distribution success is at least 0.8 and its Wilson interval lies wholly above pi0.5 zero-shot's; minilab's demo generator defaults to randomized if the randomization result reproduces, otherwise to nominal, and the out-of-distribution gap gets its own card. A cell whose judge agreement is under 90% is not scored.",
+ "budget": {
+  "gpu_minutes": 1700,
+  "where": "chtc",
+  "note": "8 training runs (ACT about 90 min, Diffusion Policy about 240 min at 100k steps on an L40S) plus 360 evaluation episodes"
+ },
+ "license": {
+  "lerobot_0.7.0": "Apache-2.0",
+  "mujoco": "Apache-2.0",
+  "mujoco_menagerie_franka_panda": "Apache-2.0",
+  "openpi": "Apache-2.0",
+  "pi05_droid_weights": "NC-internal"
+ },
+ "license_note": "ACT and Diffusion Policy are trained by us from lerobot's Apache-2.0 code on our own demos. pi05_droid weights carry Gemma terms, so pi0.5 is a reference arm only, as in card 16.",
+ "depends_on": "minilab's four LeRobot datasets with the features above and its seed 200 to 219 out-of-distribution layout list (cube xy, yaw, target xy, mass, friction, expert success)",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

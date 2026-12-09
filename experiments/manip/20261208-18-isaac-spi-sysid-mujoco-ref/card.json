@@ -1,0 +1,115 @@
+{
+ "id": "20261208-18-isaac-spi-sysid-mujoco-ref",
+ "division": "manip",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "method_source": "SPI-Active (Sobanbabu ... Shi, arXiv 2505.14266; code LeCAR-Lab/SPI-Active, method only, no code reused): physical parameters fit with CMA-ES to minimise a trajectory loss against the reference system plus a pull toward the prior, Eq. (4). Protocol from RoboFin3D (Wen ... Liu, arXiv 2609.37560): calibrate on one pass, test on a held-out pass.",
+ "sim_to_sim": "This is sim-to-sim. MuJoCo stands in for the real robot; no real trial is involved. The task's MuJoCo values (cube 0.1 kg, friction 1.0) are the ground truth the fit should recover.",
+ "source_card": "minilab 20261208-41-cross-engine-t1-yawgrasp: the same 20 T1 seed layouts in MuJoCo (scripted_panda, mean final error 0.0041 m, 20 of 20) and Isaac (card 10, 0.0142 m, 19 of 20); per-seed Pearson r -0.439, Spearman -0.14. Isaac's cube runs on Isaac's default mass and friction (scout report 20261208-164643).",
+ "hypothesis": "Part of the Isaac against MuJoCo gap is physics: Isaac's cube never gets the task's mass and friction, and scout's split of card 14 puts 0.0066 m of Isaac's error in the cube's own motion after the open. Fitting Isaac's cube mass, cube friction and finger drive gains to MuJoCo's T1 trajectories on 5 seeds shrinks the mean gap on the 15 held-out seeds by at least 30%, and the fit recovers mass and friction near MuJoCo's values. The rest of the gap is the controller (RMPflow in Isaac, damped least squares IK waypoints in MuJoCo; aim error 0.0057 m in card 14), which no physics fit removes.",
+ "change": "three arms of the Isaac T1 scene, card 10's controller (stock PickPlace with --yaw-grasp, 1/60 s PhysX), cameras, task and predicates; only the cube's mass and friction and the two finger drives' stiffness and damping differ. Arm default: Isaac's defaults (our current method). Arm nominal: the task's values copied in (0.1 kg, friction 1.0), finger drives default. Arm fit: theta fit by CMA-ES (pycma, x0 = Isaac defaults in log space, sigma0 0.5, population 8, 12 generations, bounds mass 0.02 to 0.5 kg, friction 0.2 to 2.0 with static = dynamic, each finger drive gain 0.1 to 10 times its default) on calibration seeds 0 to 4 only. Loss per SPI Eq. (4), with phase-aligned features instead of raw time samples because the two controllers time their phases differently: for each calibration seed, squared xy distance between Isaac and MuJoCo of (a) the cube's offset from the TCP at the open command, (b) the cube's xy motion from the open to the start of the rise, (c) its xy motion from the rise to rest, plus (d) the mean cube height relative to the TCP during the carry (grip slip), each over a 0.002 m scale, plus 0.01 times the squared log distance from the defaults. MuJoCo features come from minilab's card 41 states (minilab writes mujoco_ref.json with MuJoCo forward kinematics). Then all three arms run test seeds 5 to 19 with videos, and calibration seeds 0 to 4 for the record.",
+ "baseline": {
+  "card": "minilab 20261208-41-cross-engine-t1-yawgrasp",
+  "test_seeds_5_19": {
+   "mean_err_mujoco_m": 0.0041,
+   "mean_err_isaac_m": 0.0116,
+   "mean_gap_m": 0.0076,
+   "pearson_r": -0.342
+  },
+  "calibration_seeds_0_4": {
+   "mean_err_mujoco_m": 0.0041,
+   "mean_err_isaac_m": 0.0219,
+   "mean_gap_m": 0.0178,
+   "pearson_r": -0.614
+  },
+  "note": "MuJoCo's per-seed error is nearly constant (std 0.0009 m on seeds 5 to 19), so Pearson r against it is mostly noise. The mean gap is the decision metric; r is reported as asked. The default arm is rerun in this job with the same code, so before and after share one build."
+ },
+ "metric": {
+  "name": "mean_gap_test_m",
+  "definition": "mean over seeds 5 to 19 of the Isaac final xy error minus the MuJoCo final xy error (card 41's MuJoCo errors), arm fit",
+  "script": "sim/manip/isaac_spi.py (CMA-ES loop over isaac_t1.py episodes in one Isaac process, new flags --cube-mass, --cube-friction, --finger-gain-scale), then sim/manip/release_stats.py for the per-seed release fields",
+  "command": "condor_submit -a 'require_gpus = (DeviceName == \"NVIDIA L40S\")' isaac_spi.sub run=20261208-18-isaac-spi-sysid-mujoco-ref cal_seeds=0-4 test_seeds=5-19 ref=mujoco_ref.json",
+  "scene": "bare_table_isaac",
+  "split": "calibration seeds 0 to 4 (pass 1), test seeds 5 to 19 (pass 2), report split",
+  "n_trials": 60,
+  "seeds": [
+   0,
+   19
+  ],
+  "also_reported": "per arm on test seeds: success rate, mean final xy error, mean gap, Pearson and Spearman r against MuJoCo, mean gap of each release feature (a) to (d); for arm fit: theta, the loss per generation, and the calibration-seed gap"
+ },
+ "predicted": {
+  "value": 0.005,
+  "low": 0.002,
+  "high": 0.008,
+  "note": "value, low and high are arm fit's mean_gap_test_m",
+  "default": {
+   "mean_gap_test_m": {
+    "value": 0.0076,
+    "low": 0.006,
+    "high": 0.0095
+   },
+   "pearson_r": {
+    "value": -0.3,
+    "low": -0.6,
+    "high": 0.2
+   }
+  },
+  "nominal": {
+   "mean_gap_test_m": {
+    "value": 0.0055,
+    "low": 0.003,
+    "high": 0.0085
+   }
+  },
+  "fit": {
+   "mean_gap_test_m": {
+    "value": 0.005,
+    "low": 0.002,
+    "high": 0.008
+   },
+   "pearson_r": {
+    "value": 0.0,
+    "low": -0.5,
+    "high": 0.5
+   },
+   "success_rate": {
+    "value": 1.0,
+    "low": 0.87,
+    "high": 1.0
+   },
+   "cube_mass_kg": {
+    "value": 0.1,
+    "low": 0.05,
+    "high": 0.2
+   },
+   "cube_friction": {
+    "value": 1.0,
+    "low": 0.6,
+    "high": 1.6
+   },
+   "mean_cube_move_after_open_gap_m": {
+    "value": 0.002,
+    "low": 0.0,
+    "high": 0.004
+   }
+  },
+  "behaviour": "with the fitted values the cube stops sliding after the fingers open on most seeds; the remaining error is the hand arriving off target, which looks the same in all three arms"
+ },
+ "decision_rule": "keep the fitted parameters for every later Isaac T1 card (M4) if arm fit's mean_gap_test_m is at most 70% of the default arm's measured gap (0.0053 m if the default arm measures 0.0076 m) with test success at least the default arm's. If arm nominal is within 0.001 m of arm fit, keep the nominal values instead (cheaper, same answer) and record that CMA-ES recovered them. If neither cuts the gap by 30%, the gap is mostly the controller: keep nominal values for honesty, and the next card puts the same IK controller in both engines rather than fitting more physics. SPI-Active's Fisher-information probe arm (its active exploration against random probe pushes) is a follow-up card, written only if this card keeps a fit: it needs a probe controller in both engines, a second variable.",
+ "budget": {
+  "gpu_minutes": 330,
+  "where": "chtc",
+  "note": "96 candidates by 5 seeds, about 30 s each without cameras, then 60 recorded episodes"
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal",
+  "pycma": "BSD-3-Clause",
+  "mujoco": "Apache-2.0"
+ },
+ "license_note": "Isaac Sim is a tool we run, not code we ship. SPI-Active is used as a method; none of its code is copied.",
+ "sealed_sha256": {
+  "sim/manip/tasks/pick_place_cube.json": "fcc5a090d303d003a2fa491a51f403b3262030aa975fff68cc551f840b10c4e1",
+  "sim/manip/predicates.py": "a9c76409e48258f9acb3b477fc2b34972ddd86651d7506aef886e454195b6a42"
+ }
+}

@@ -45,7 +45,9 @@ for i in $(seq 1 360); do nc -z localhost 8000 && break; kill -0 $SRV 2>/dev/nul
 stamp "server up"
 # robosuite parses CUDA_VISIBLE_DEVICES as integer indices; HTCondor sets it to the GPU UUID. The container shows only
 # the assigned GPU, so the client (EGL rendering only, no CUDA) uses device 0. The policy server keeps HTCondor's value.
-CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0 PYTHONPATH=/opt/openpi/packages/openpi-client/src:/opt/openpi/third_party/libero:/opt/openpi/examples/libero \
+# opencv for harness/contact_sheet.py (rule-built sheets)
+/opt/libero-venv/bin/python -c "import cv2" 2>/dev/null || /opt/libero-venv/bin/python -m pip install -q --target pydeps --no-deps opencv-python-headless==4.10.0.84
+CUDA_VISIBLE_DEVICES=0 MUJOCO_EGL_DEVICE_ID=0 PYTHONPATH=$HOME/pydeps:/opt/openpi/packages/openpi-client/src:/opt/openpi/third_party/libero:/opt/openpi/examples/libero \
   /opt/libero-venv/bin/python libero_eval.py $RUN --suite $SUITE --tasks $TASKS --trials $TRIALS --checkpoint $CKPT > $RUN/client.log 2>&1
 rc=$?; stamp "client exit $rc"; tail -5 $RUN/client.log
 kill $SRV $VR 2>/dev/null
