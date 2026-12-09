@@ -15,3 +15,5 @@
 6. **CHTC from the laptop (evening):** the laptop network has blocked ssh to CHTC since about 15:20 CST. Connect the UW VPN or campus Wi-Fi, then `ssh chtc` once for Duo. Every CHTC result (recon, manip, fleet, R&D) waits on it.
 
 7. **CHTC ap2002 is down (Dec 9 morning):** the UW VPN works, but ap2002 answers on neither 22 nor 443, from the laptop or the Mac mini; ap2001 answers but has no account for us. If it is still down later today, CHTC support (chtc@cs.wisc.edu) can say whether it is planned maintenance. AWS carries the GPU work meanwhile; its stop is 18:30 UTC.
+
+8. **Floor recapture for the twin:** the delivery_area floor holes can't be fixed from ETH3D's photos (cards 11, 15, 16, 21, 22), so a physics-correct twin needs our own site captured to docs/capture_protocol.md: phone video plus a known length for scale, and ideally a laser or LiDAR floor reference. Which site, and who shoots it, is your call.
