@@ -1,0 +1,85 @@
+{
+ "id": "20261208-19-gs2d-mv-photo-two-scenes",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-17-gs2d-mv-photo-30k",
+ "milestone": "D3: is the photometric term's gain specific to delivery_area",
+ "hypothesis": "The term constrains each surfel by a second view through the plane homography, which needs texture and overlap, not a particular scene. It should lift F1 at 5 cm on a second indoor scene (kicker) and a second outdoor scene (terrace) as it did on delivery_area (0.369 to 0.583 at 7000 steps). Low-texture indoor surfaces and wide-baseline outdoor sparse views could shrink or remove the gain.",
+ "change": "Same two runs as cards 03 and 16 (7000 steps, MoGe-2 prior, with and without --mv_photo_loss --mv_photo_detach_opacity) on kicker and terrace: four runs. The one variable is the term, scene by scene.",
+ "baseline": {
+  "arm": "card 03 flags (no term) on the same scene and split",
+  "delivery_area_reference": {
+   "card03_f1_5cm": 0.368694,
+   "card16_f1_5cm": 0.583308,
+   "gain": 0.214614
+  }
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "accuracy_5cm",
+   "completeness_5cm",
+   "psnr",
+   "coverage",
+   "lpips_alex",
+   "train_seconds"
+  ],
+  "definition": "Same as card 03 per scene: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the training views; appearance from the sealed compare_eval.scores() on the held-out views.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "SCENE=kicker or terrace; bash d3_docker.sh run 20261208-19-SCENE-noterm and -term with card 03 flags (--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss) and, for the term arm, --mv_photo_loss --mv_photo_detach_opacity; smoke first per scene: STEPS=100 with the term flags plus --mv_start_iter 50 (AWS L40S, the run subcommand takes ~/LOCK)",
+  "scene": "ETH3D kicker (indoor) and terrace (outdoor), dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8 per scene",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.1,
+  "low": 0.0,
+  "high": 0.25,
+  "metric_note": "gain in f1_5cm (term minus no-term) on each of kicker and terrace; absolute F1 per scene is not predicted (no prior run)",
+  "kicker_gain": {
+   "value": 0.1,
+   "low": -0.02,
+   "high": 0.25
+  },
+  "terrace_gain": {
+   "value": 0.1,
+   "low": 0.0,
+   "high": 0.25
+  },
+  "psnr_change": {
+   "value": -0.3,
+   "low": -0.8,
+   "high": 0.2
+  },
+  "behaviour": "Gain positive on both scenes but smaller than delivery_area's 0.21, since delivery_area has the densest view overlap."
+ },
+ "decision_rule": "General if f1_5cm gain is at least 0.05 on both scenes and PSNR drops by under 1 dB on both: tell recon the term is not scene specific. If the gain is at least 0.05 on one scene only: report it as scene dependent and name which. If under 0.05 on both: delivery_area specific; the card 16 and 17 hand-offs to recon are withdrawn.",
+ "alternatives": "No-term arm on each scene (card 03 flags). Published numbers exist only for delivery_area (arXiv 2509.16423 reports ETH3D scenes at 5 cm in Fig. 10 for others, unverified), so no external comparison is claimed here.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss [--mv_photo_loss --mv_photo_detach_opacity]",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "aws g6e.2xlarge (shared L40S) under ~/LOCK; four runs of about 16 minutes plus two smokes"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge_code_and_weights": "MIT",
+  "mv_geo_loss": "none"
+ },
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "command": "SCENE=kicker or terrace; bash d3_docker.sh run 20261208-19-SCENE-noterm and -term with card 03 flags (--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss) and, for the term arm, --mv_photo_loss --mv_photo_detach_opacity; smoke first per scene: STEPS=100 with the term flags plus --mv_start_iter 50 (AWS L40S, the run subcommand takes ~/LOCK)"
+}

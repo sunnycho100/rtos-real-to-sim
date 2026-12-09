@@ -5,13 +5,13 @@
 # Output: RUN_ID.tar.gz (metrics.json, evidence/, logs, eval txt).
 set -x
 export PATH=/opt/gs/bin:/usr/local/bin:$PATH ETH3D_EVAL=/opt/eth3d/ETH3DMultiViewEvaluation GSPLAT_EXAMPLES=/opt/gsplat/examples UV_PYTHON_INSTALL_DIR=/opt/uv-python  # the image has no %environment (sandbox build)
-ID=$1; N=$2; shift 2; K=$((N-1)); S=$PWD
+ID=$1; N=$2; shift 2; K=$((N-1)); S=$PWD; SCENE=${SCENE:-delivery_area}  # card 19: another ETH3D DSLR scene
 export HF_HOME=$S/hf PYTHONUNBUFFERED=1
 nvidia-smi --query-gpu=name,memory.total --format=csv
 mkdir -p eth3d && cd eth3d  # skipped when the data is already there (d3_docker.sh prep mounts it)
-[ -d delivery_area/images ] || for f in delivery_area_dslr_undistorted.7z delivery_area_dslr_scan_eval.7z; do wget -q https://www.eth3d.net/data/$f && 7z x -y $f > /dev/null && rm $f; done
+[ -d $SCENE/images ] || for f in ${SCENE}_dslr_undistorted.7z ${SCENE}_dslr_scan_eval.7z; do wget -q https://www.eth3d.net/data/$f && 7z x -y $f > /dev/null && rm $f; done
 cd $S
-D=$S/eth3d/delivery_area; G=$S/gs_da; W=$S/$ID
+D=$S/eth3d/$SCENE; G=$S/gs_da; W=$S/$ID
 mkdir -p $G/sparse $W $G/images_3_png/dslr_images_undistorted
 ln -s $D/dslr_calibration_undistorted $G/sparse/0; ln -s $D/images $G/images
 # the Parser insists on images_3; pointing it at the JPEGs makes it resize the originals into images_3_png (frozen gs2d_run.sh did the same)

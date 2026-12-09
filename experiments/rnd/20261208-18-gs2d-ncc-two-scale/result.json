@@ -1,0 +1,40 @@
+{
+ "observed": {
+  "f1_2cm": 0.398211,
+  "f1_5cm": 0.585837,
+  "accuracy_2cm": 0.368898,
+  "completeness_2cm": 0.432585,
+  "accuracy_5cm": 0.552277,
+  "completeness_5cm": 0.623739,
+  "psnr": 21.857879638671875,
+  "coverage": 0.9999782538699343,
+  "lpips_alex": 0.2812887504696846,
+  "train_seconds": 975.0
+ },
+ "prediction_error": {
+  "f1_2cm": -0.06178900000000004,
+  "f1_5cm": -0.004162999999999917,
+  "psnr": 0.1578796386718757,
+  "train_seconds": -75.0,
+  "delta_f1_2cm_vs_card16": 0.001676999999999984
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-18-gs2d-ncc-two-scale/evidence/heldout_sheet.jpg",
+   "sha256": "05d01b85f0d242db8226685e483b7ae5a3cbaf8a7a76318f2473fbe26d3a9205",
+   "what": "6 held-out views"
+  },
+  {
+   "path": "experiments/rnd/20261208-18-gs2d-ncc-two-scale/evidence/eval_mesh_points.txt",
+   "sha256": "6a42ab3302d27a014865513e6711f758270aa2c658da872e230e8dc09e11ef33",
+   "what": "ETH3D evaluator output"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "A second 5x5 NCC scale averaged with the 7x7 term left the finer tolerance where card 16 had it: F1 0.398 against 0.397 (predicted 0.46, range 0.40 to 0.52, so just under the low end), coarse F1 0.586 against 0.583, PSNR 21.86 against 21.71, training 975 s. Patch size is not what limits accuracy at the finer tolerance. Left untested: the term at full image resolution (images are at 1/3 scale, where 2 cm is under one pixel at the nearest views) and more neighbours per step. The cheaper reading is that the finer tolerance is capped by the 1/3-resolution inputs and the 1 cm TSDF, not by the loss."
+}

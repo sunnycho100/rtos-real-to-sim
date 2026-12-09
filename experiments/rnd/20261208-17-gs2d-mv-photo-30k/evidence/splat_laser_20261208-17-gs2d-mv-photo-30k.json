@@ -1,0 +1,17 @@
+{
+ "views": 38,
+ "pixels": 6775537,
+ "readout_note": "ed = recon's readout; median = 2DGS surface",
+ "ed": {
+  "laser_coverage": 0.748885143716284,
+  "splat_within_5cm_laser": 0.5747390817561896,
+  "median_splat_minus_laser_m": 0.002115992883451767,
+  "median_abs_splat_minus_laser_m": 0.03062772577896755
+ },
+ "median": {
+  "laser_coverage": 0.748885143716284,
+  "splat_within_5cm_laser": 0.5707271379608478,
+  "median_splat_minus_laser_m": 0.004976316746946097,
+  "median_abs_splat_minus_laser_m": 0.03405785427721231
+ }
+}

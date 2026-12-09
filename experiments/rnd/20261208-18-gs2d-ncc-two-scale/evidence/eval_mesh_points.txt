@@ -1,0 +1,9 @@
+Loading reconstruction: /w/run/20261208-18-gs2d-ncc-two-scale/mesh_points.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan1.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.432585 0.623739
+Accuracies: 0.368898 0.552277
+F1-scores: 0.398211 0.585837

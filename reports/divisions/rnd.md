@@ -2,6 +2,43 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/rnd.md`).
 
+## 20261209-20-gs2d-mv-photo-terrace
+
+- Tried (D3): card 19's terrace pair (outdoor scene) at 7000 steps, with and without the photometric term, after the prior self-check skipped non-finite cosines and the contact-sheet stacking handled unequal tile widths.
+- Predicted: gain in F1 at the coarse tolerance of 0.10 (0.0 to 0.25), PSNR change -0.3.
+- Observed: `f1_5cm` 0.7531 with the term against `0.5228` without, `f1_2cm` 0.6123 against `0.3041`, PSNR 23.966 against `24.27`. Gain in the coarse F1 is `0.230`, inside the range and above the point value; PSNR cost matches the prediction.
+- Evidence: `experiments/rnd/20261209-20-gs2d-mv-photo-terrace/evidence/heldout_sheet_terrace_term.jpg` and `heldout_sheet_terrace_noterm.jpg`, `evidence/metrics_terrace_noterm.json`.
+- Keep or drop: keep. With delivery_area and kicker (card 19) the term helps on three scenes, indoor and outdoor; the gain tracks baseline headroom. One seed and 3 held-out views here. The earlier recon hand-off stands.
+- Needs from others: none.
+
+## 20261208-19-gs2d-mv-photo-two-scenes
+
+- Tried (D3): the photometric term with and without, at 7000 steps, on a second indoor scene (kicker) and an outdoor scene (terrace).
+- Predicted: gain in F1 at the coarse tolerance of 0.10 on each scene (kicker range -0.02 to 0.25), PSNR change -0.3.
+- Observed: kicker `f1_5cm` 0.7731 with the term against `0.721` without, `f1_2cm` 0.5808 against `0.5005`, PSNR 24.4234 (below the no-term arm, inside the guard). Gain `0.052` against 0.10 predicted, a miss at the low end; delivery_area's gain was far larger from a much lower baseline, so headroom looks like the driver (unproven from two scenes). Terrace not run: its 100-step smoke failed in the prior self-check (NaN cosine at the mask edge); the stop stands, the check is fixed in the trainer patch and terrace moves to a new card with its own smoke.
+- Evidence: `experiments/rnd/20261208-19-gs2d-mv-photo-two-scenes/evidence/heldout_sheet_kicker_term.jpg` and `heldout_sheet_kicker_noterm.jpg`, `evidence/metrics_kicker_noterm.json`.
+- Keep or drop: inconclusive as a two-scene test (drop of this card), the term still helps on both scenes run. The recon hand-offs of cards 16 and 17 stand.
+- Needs from others: AWS lock for the terrace card after recon's queue clears.
+
+## 20261208-18-gs2d-ncc-two-scale
+
+- Tried (D3): card 16's run with a second 5x5 NCC patch scale averaged with the 7x7 term, aimed at the finer-tolerance gap.
+- Predicted: `f1_2cm` 0.46 (0.40 to 0.52), `f1_5cm` 0.59 (0.54 to 0.64), PSNR 21.7.
+- Observed: `f1_2cm` 0.398211 against card 16's 0.396534, `f1_5cm` 0.585837, PSNR 21.857879638671875, training 975 s. The finer tolerance did not move; prediction missed by just under the low end.
+- Evidence: `experiments/rnd/20261208-18-gs2d-ncc-two-scale/evidence/heldout_sheet.jpg`, `evidence/eval_mesh_points.txt`.
+- Keep or drop: drop. Patch size does not limit the finer tolerance. Untested and cheaper to read as a limit of the inputs (images at one third resolution) and the 1 cm TSDF than of the loss; next candidates are the term at full resolution and more neighbours.
+- Needs from others: none.
+
+## 20261208-17-gs2d-mv-photo-30k
+
+- Tried (D3): card 16's photometric term with detached opacity at 30000 steps, head to head with the same flags without the term at 30000 steps (card 10's prior arm, rerun on AWS as `20261208-17b-prior-30k-baseline` because card 10 never left the CHTC queue).
+- Predicted: `f1_5cm` 0.64 (0.55 to 0.72), gain over the baseline 0.08 (0.02 to 0.15), PSNR 22.3 (21.3 to 23.3), training 4200 s (3000 to 6000).
+- Observed: `f1_5cm` 0.644655 and `f1_2cm` 0.481658. Same-length baseline without the term (`metrics_17b_baseline.json`): `0.358218` and `0.187806`. PSNR 21.354809761047363, about 0.4 dB under the baseline's `21.77` and inside the guard. Training 6731 s, above the predicted range. The gain is several times the predicted one. Without the term, 30000 steps give no more than 7000 (card 03 `0.368694` at 7000 steps). Splat-to-laser: `0.575` of opaque pixels within the laser tolerance against `0.288` without the term.
+- Evidence: `experiments/rnd/20261208-17-gs2d-mv-photo-30k/evidence/heldout_sheet.jpg`, `evidence/eval_mesh_points.txt`, `evidence/splat_laser_20261208-17-gs2d-mv-photo-30k.json` and the baseline's `splat_laser_20261208-17b-prior-30k-baseline.json` and `metrics_17b_baseline.json`.
+- Keep or drop: keep. The F1 gain survives the like-for-like length and the published reference points (0.24, 0.43) are passed, though their protocol is unmatched. Next: the 2 cm gap and a second scene, as in the design notes.
+- Protocol check against the published `0.4287` (PGSR, arXiv 2509.16423 Figure 10): matched are the scene, the every-8th split, the tolerance of the coarse threshold and the median-depth TSDF; unknown or different are the evaluator, point sampling, crop, resolution and the paper's ETH3D training length. The paper reports no figure at the finer tolerance, so our finer-tolerance number has nothing to be quoted against. Details in `result.json` under `protocol_comparison`; quote the comparison only as unmatched.
+- Needs from others: recon now has the 30000-step recipe as its geometry layer (`handoff` in `result.json`); the 30000-step numbers raise its expected lift. RTOS: the two CHTC jobs are still queued after most of a day and the mini cannot reach CHTC; if they never run, card 10 can be closed as superseded by this baseline.
+
 ## 20261208-16-gs2d-mv-photo-opdetach
 
 - Tried (D3): card 15's photometric term fed a render whose opacities are detached, so it can move and turn surfels but not thin them (card 15's holes came from opacity).

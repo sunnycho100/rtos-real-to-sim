@@ -39,8 +39,9 @@ for i in range(n):
     tiles.append(np.concatenate([(gt * 255).astype(np.uint8), (pr * 255).astype(np.uint8), dcol], 1))
 ev = work / "evidence"
 ev.mkdir(exist_ok=True)
-sheet = np.concatenate(tiles, 0)
-sheet = cv2.resize(sheet, None, fx=900 / sheet.shape[1], fy=900 / sheet.shape[1])
+tiles = [cv2.resize(t, None, fx=900 / t.shape[1], fy=900 / t.shape[1]) for t in tiles]  # card 20: terrace views differ by a few pixels in width
+w0 = min(t.shape[1] for t in tiles)
+sheet = np.concatenate([t[:, :w0] for t in tiles], 0)
 cv2.imwrite(str(ev / "heldout_sheet.jpg"), cv2.cvtColor(sheet, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 g = eth3d(work / "eval_mesh_points.txt")  # tolerances 0.02, 0.05
@@ -49,8 +50,8 @@ own = json.load(open(stats[-1])) if stats else {}
 sc = json.load(open(work / "depth_selfcheck.json"))
 prior = json.load(open(work / "prior_check.json")) if (work / "prior_check.json").exists() else None
 mean = lambda k: float(np.mean([r[k] for r in rows]))
-out = {"run_id": run_id, "script": "sim/rnd/gs2d/score.py", "scene": "eth3d_delivery_area",
-       "split": "gsplat test_every=8: 38 train, 6 held-out", "n_trials": n, "seeds": [0],
+out = {"run_id": run_id, "script": "sim/rnd/gs2d/score.py", "scene": "eth3d_" + os.environ.get("SCENE", "delivery_area"),
+       "split": "gsplat test_every=8: 38 train, 6 held-out" if os.environ.get("SCENE", "delivery_area") == "delivery_area" else f"gsplat test_every=8: {n} held-out", "n_trials": n, "seeds": [0],
        "commit": os.environ.get("RND_COMMIT", ""),
        "f1_2cm": g["f1"][0], "f1_5cm": g["f1"][1], "accuracy_2cm": g["accuracy"][0], "accuracy_5cm": g["accuracy"][1],
        "completeness_2cm": g["completeness"][0], "completeness_5cm": g["completeness"][1],

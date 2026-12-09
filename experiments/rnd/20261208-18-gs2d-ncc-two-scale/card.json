@@ -1,0 +1,89 @@
+{
+ "id": "20261208-18-gs2d-ncc-two-scale",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-16-gs2d-mv-photo-opdetach",
+ "milestone": "D3: the finer-tolerance gap of the photometric term",
+ "hypothesis": "Card 16 reaches 0.583 at 5 cm but only 0.397 at 2 cm while the SfM points reach 0.79 accuracy at 2 cm. A 7x7 patch at 1/3 resolution averages over about 7 pixels of surface, which is about the size of the 2 cm error; the term cannot tell a surfel 2 cm off from one on the surface. Adding a 5x5 patch scale (averaged with the 7x7 loss) sharpens the NCC peak around the true depth, so accuracy at 2 cm should rise without costing the 5 cm result.",
+ "change": "Card 16's run with one change: the photometric loss is the mean of the 7x7 NCC and a 5x5 NCC on the same sampled pixels (--mv_photo_half2 2). Everything else identical, 7000 steps.",
+ "baseline": {
+  "card": "20261208-16-gs2d-mv-photo-opdetach",
+  "f1_5cm": 0.583308,
+  "f1_2cm": 0.396534,
+  "psnr": 21.70968023935954,
+  "train_seconds": 954.0
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_2cm",
+  "also": [
+   "f1_5cm",
+   "accuracy_2cm",
+   "completeness_2cm",
+   "psnr",
+   "coverage",
+   "lpips_alex",
+   "train_seconds"
+  ],
+  "definition": "Same as card 03: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5); appearance from the sealed compare_eval.scores() on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "bash d3_docker.sh run 20261208-18-gs2d-ncc-two-scale --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity --mv_photo_half2 2 (AWS L40S, the run subcommand takes ~/LOCK); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.59,
+  "low": 0.54,
+  "high": 0.64,
+  "f1_2cm": {
+   "value": 0.46,
+   "low": 0.4,
+   "high": 0.52
+  },
+  "coverage": {
+   "value": 1.0,
+   "low": 0.98,
+   "high": 1.0
+  },
+  "psnr": {
+   "value": 21.7,
+   "low": 21.2,
+   "high": 22.2
+  },
+  "train_seconds": {
+   "value": 1050,
+   "low": 900,
+   "high": 1400
+  },
+  "behaviour": "The finer-tolerance F1 rises by about 0.06; the coarse one stays within 0.03 of card 16."
+ },
+ "decision_rule": "Keep if f1_2cm is at least 0.03 above card 16 (0.426534), f1_5cm is not more than 0.02 under card 16 (0.563308) and PSNR is within 0.5 dB of card 16. If f1_2cm gains under 0.03, drop: patch size is not what limits the finer tolerance, and the next candidates are full-resolution images or more neighbours.",
+ "alternatives": "Head to head with card 16 (7x7 only). Not run: photometric term at full image resolution (needs full-size images), more neighbours per step (about 1.5x step time).",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity --mv_photo_half2 2",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "aws g6e.2xlarge (shared L40S) under ~/LOCK; 100-step smoke first"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge_code_and_weights": "MIT",
+  "mv_geo_loss": "none"
+ },
+ "license_note": "mv_geo.py (geometric and photometric terms) is rnd's own code written from the PGSR paper text (arXiv 2406.06521, paper under CC BY-NC-SA 4.0); the PGSR repository (zju3dv/PGSR, LICENSE.md: educational, research and non-profit use only) was not read or copied.",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "command": "bash d3_docker.sh run 20261208-18-gs2d-ncc-two-scale --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity --mv_photo_half2 2 (AWS L40S, the run subcommand takes ~/LOCK); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50"
+}

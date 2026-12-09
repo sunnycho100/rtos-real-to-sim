@@ -1,0 +1,75 @@
+{
+ "run_id": "20261208-19-kicker-term",
+ "script": "sim/rnd/gs2d/score.py",
+ "scene": "eth3d_kicker",
+ "split": "gsplat test_every=8: 4 held-out",
+ "n_trials": 4,
+ "seeds": [
+  0
+ ],
+ "commit": "95123eee",
+ "f1_2cm": 0.580781,
+ "f1_5cm": 0.773132,
+ "accuracy_2cm": 0.816382,
+ "accuracy_5cm": 0.941731,
+ "completeness_2cm": 0.450709,
+ "completeness_5cm": 0.655735,
+ "psnr": 24.42337656021118,
+ "psnr_hit": 24.42337656021118,
+ "ssim": 0.8303987830877304,
+ "lpips_alex": 0.34207747131586075,
+ "coverage": 1.0,
+ "per_view": [
+  {
+   "psnr": 20.81326675415039,
+   "psnr_hit": 20.81326675415039,
+   "ssim": 0.7684094905853271,
+   "lpips": 0.45454320311546326,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 22.405900955200195,
+   "psnr_hit": 22.405900955200195,
+   "ssim": 0.8103518486022949,
+   "lpips": 0.32702040672302246,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 27.06064224243164,
+   "psnr_hit": 27.06064224243164,
+   "ssim": 0.8697397708892822,
+   "lpips": 0.2980489134788513,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 27.4136962890625,
+   "psnr_hit": 27.4136962890625,
+   "ssim": 0.8730940222740173,
+   "lpips": 0.28869736194610596,
+   "coverage": 1.0
+  }
+ ],
+ "gsplat_val": {
+  "psnr": 24.425233840942383,
+  "ssim": 0.8311750292778015,
+  "lpips": 0.3504776656627655,
+  "num_GS": 524503,
+  "ellipse_time": 0.015085995197296143
+ },
+ "depth_selfcheck": {
+  "centre": 1.0001490116119385,
+  "edge": 0.9997782111167908,
+  "n_centre": 13240,
+  "n_edge": 9496,
+  "train_alpha_gt05_share": 1.0,
+  "pass": true
+ },
+ "prior_check": {
+  "prior": "moge-2-vitl-normal",
+  "normal_frame": "opencv",
+  "normal_depth_agree": 0.9940780401229858,
+  "scale_median": 0.9734506011009216
+ },
+ "train_seconds": 628.0,
+ "gpu": "NVIDIA L40S"
+}

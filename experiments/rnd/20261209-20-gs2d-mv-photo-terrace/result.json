@@ -1,0 +1,54 @@
+{
+ "observed": {
+  "f1_5cm": 0.753051,
+  "f1_2cm": 0.612316,
+  "accuracy_5cm": 0.790607,
+  "completeness_5cm": 0.718902,
+  "psnr": 23.965991338094074,
+  "lpips_alex": 0.2620832920074463,
+  "coverage": 1.0,
+  "train_seconds": 843.0
+ },
+ "terrace_noterm": {
+  "f1_5cm": 0.522819,
+  "f1_2cm": 0.304055,
+  "accuracy_5cm": 0.511896,
+  "completeness_5cm": 0.534219,
+  "psnr": 24.274452209472656,
+  "lpips_alex": 0.26268573602040607,
+  "train_seconds": 530.0
+ },
+ "terrace_gain": {
+  "f1_5cm": 0.230232,
+  "f1_2cm": 0.30826099999999995,
+  "psnr": -0.3084608713785819
+ },
+ "prediction_error": {
+  "gain_f1_5cm": 0.130232,
+  "psnr_change": -0.008460871378581925
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261209-20-gs2d-mv-photo-terrace/evidence/heldout_sheet_terrace_term.jpg",
+   "sha256": "d04108258355d85c7e9f303d34a57a834cb7c2b0e66ada359775724da5e299db",
+   "what": "terrace, 3 held-out views, with the term"
+  },
+  {
+   "path": "experiments/rnd/20261209-20-gs2d-mv-photo-terrace/evidence/heldout_sheet_terrace_noterm.jpg",
+   "sha256": "60ffdf39eda90e1ac380254435a469f0b27d15628e114327b69b46e741ef2d23",
+   "what": "terrace, 3 held-out views, no term"
+  },
+  {
+   "path": "experiments/rnd/20261209-20-gs2d-mv-photo-terrace/evidence/metrics_terrace_noterm.json",
+   "sha256": "fd807ca4596441a6e89b8878b4678bf8a7ae0a2973cc6982ea3c9774654efc28",
+   "what": "scorer output of the terrace no-term arm"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Terrace (outdoor, 3 held-out views): the term lifts F1 at 5 cm from 0.523 to 0.753 (+0.230, predicted +0.10 with range 0.0 to 0.25) and at 2 cm from 0.304 to 0.612; PSNR 0.31 dB lower (predicted -0.3). With delivery_area (+0.215 at 7000 steps) and kicker (+0.052, card 19) the term helps on three scenes, indoor and outdoor, and the size of the gain follows the baseline's headroom (baselines 0.369, 0.721, 0.523). Not scene specific; the recon hand-off of cards 16 and 17 stands with this evidence. Caveats: one seed per arm, 3 to 6 held-out views, training length 7000 only except delivery_area. Terrace's first smoke (card 19) was stopped by the prior self-check's NaN; this card ran after that check skipped non-finite cosines, and a second smoke stop on the contact-sheet stacking (tiles of unequal width) was fixed in score.py without touching any metric."
+}

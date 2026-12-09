@@ -1,0 +1,9 @@
+Loading reconstruction: /w/run/20261208-17-gs2d-mv-photo-30k/mesh_points.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan1.ply
+Loading scan: /w/run/eth3d/delivery_area/dslr_scan_eval/scan2.ply
+Computing completeness
+Computing accuracy
+Tolerances: 0.02 0.05
+Completenesses: 0.514289 0.670999
+Accuracies: 0.45292 0.620301
+F1-scores: 0.481658 0.644655

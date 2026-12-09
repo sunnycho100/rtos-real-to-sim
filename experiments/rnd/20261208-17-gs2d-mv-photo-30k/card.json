@@ -1,0 +1,100 @@
+{
+ "id": "20261208-17-gs2d-mv-photo-30k",
+ "division": "rnd",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-16-gs2d-mv-photo-opdetach",
+ "milestone": "D3: does card 16's gain survive the like-for-like 30000-step length",
+ "hypothesis": "Card 16's term (photometric NCC through the plane homography, opacities detached in its render) lifted f1_5cm from 0.369 to 0.583 at 7000 steps. Longer training lets the baseline's own depth and normal losses converge, so part of the gain should vanish; the surfel position and orientation constraint from a second view is not something more steps supply, so a gain should remain.",
+ "change": "Card 16's run (card 10's prior arm plus the term) at 30000 steps instead of 7000. Head to head against card 10's prior arm (30000 steps, same flags without the term); card 10 is queued on CHTC (9321523) and its number is read from its metrics.json when it exists.",
+ "baseline": {
+  "card": "20261208-10-gs2d-prior-full",
+  "arm": "20261208-10-prior (card 03 flags, 30000 steps)",
+  "f1_5cm": "pending: card 10 not finished at lock time; read from its metrics.json, and run the arm on AWS if it has not come back by the time this result is written",
+  "same_length_reference": {
+   "card16_7k_f1_5cm": 0.583308,
+   "card16_7k_f1_2cm": 0.396534,
+   "card03_7k_f1_5cm": 0.368694
+  }
+ },
+ "bars": {
+  "reproduced_2dgs_published": 0.2366,
+  "state_of_the_art_published": 0.4287,
+  "source": "arXiv 2509.16423 Fig. 10, delivery_area, protocols not matched (docs/research/eth3d_protocol_vs_published.md)"
+ },
+ "metric": {
+  "name": "f1_5cm",
+  "also": [
+   "f1_2cm",
+   "accuracy_5cm",
+   "completeness_5cm",
+   "psnr",
+   "psnr_hit",
+   "ssim",
+   "lpips_alex",
+   "train_seconds",
+   "coverage",
+   "train_alpha_gt05_share"
+  ],
+  "definition": "Same as card 03: ETH3D multi-view evaluator (tolerances 0.02, 0.05) on the vertices of a 1 cm TSDF fused from the 2DGS median depth of the 38 training views (alpha > 0.5); appearance from the sealed compare_eval.scores() on the 6 held-out views, rendered alpha > 0.5 as the hit mask.",
+  "script": "sim/rnd/gs2d/score.py",
+  "command": "STEPS=30000 bash d3_docker.sh run 20261208-17-gs2d-mv-photo-30k --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity (AWS L40S under ~/LOCK, taken by the run subcommand); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50",
+  "scene": "ETH3D delivery_area, dslr undistorted, ETH3D poses and sparse points",
+  "split": "gsplat test_every=8: 38 train, 6 held-out (every 8th)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ]
+ },
+ "predicted": {
+  "value": 0.64,
+  "low": 0.55,
+  "high": 0.72,
+  "f1_2cm": {
+   "value": 0.48,
+   "low": 0.38,
+   "high": 0.58
+  },
+  "coverage": {
+   "value": 1.0,
+   "low": 0.98,
+   "high": 1.0
+  },
+  "psnr": {
+   "value": 22.3,
+   "low": 21.3,
+   "high": 23.3
+  },
+  "train_seconds": {
+   "value": 4200,
+   "low": 3000,
+   "high": 6000
+  },
+  "gain_over_card10_prior": {
+   "value": 0.08,
+   "low": 0.02,
+   "high": 0.15
+  },
+  "behaviour": "Gain over the same-length baseline smaller than card 16's 0.21 at 7k."
+ },
+ "decision_rule": "Keep (hand to recon as a 30k recipe) if f1_5cm beats card 10's prior arm by at least 0.03 and PSNR is within 0.5 dB of it. If the gain is under 0.03, the term is a short-schedule shortcut: report it and drop for long runs. Splat-to-laser offset (splat_within_5cm_laser) reported beside it for recon.",
+ "alternatives": "Head to head with card 10 prior arm (no term, 30000 steps) and card 16 (7000 steps). Published bars 0.2366 (reproduced 2DGS) and 0.4287 (state of the art) are reference points only.",
+ "flags": "--normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "aws g6e.2xlarge (shared L40S) under ~/LOCK; 100-step smoke first"
+ },
+ "license": {
+  "gsplat": "Apache-2.0",
+  "open3d": "MIT",
+  "torchmetrics": "Apache-2.0",
+  "eth3d_evaluator": "BSD-3-Clause",
+  "moge_code_and_weights": "MIT",
+  "mv_geo_loss": "none"
+ },
+ "license_note": "mv_geo.py (geometric and photometric terms) is rnd's own code written from the PGSR paper text (arXiv 2406.06521, paper under CC BY-NC-SA 4.0); the PGSR repository (zju3dv/PGSR, LICENSE.md: educational, research and non-profit use only) was not read or copied.",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "command": "STEPS=30000 bash d3_docker.sh run 20261208-17-gs2d-mv-photo-30k --normal_loss --normal_start_iter 2000 --dist_loss --dist_lambda 0.0038 --dist_start_iter 1000 --reset_every 1000000 --prior_loss --mv_photo_loss --mv_photo_detach_opacity (AWS L40S under ~/LOCK, taken by the run subcommand); smoke first: STEPS=100 with the same flags plus --mv_start_iter 50"
+}

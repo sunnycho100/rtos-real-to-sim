@@ -1,0 +1,89 @@
+{
+ "run_id": "20261208-17-gs2d-mv-photo-30k",
+ "script": "sim/rnd/gs2d/score.py",
+ "scene": "eth3d_delivery_area",
+ "split": "gsplat test_every=8: 38 train, 6 held-out",
+ "n_trials": 6,
+ "seeds": [
+  0
+ ],
+ "commit": "41292d47",
+ "f1_2cm": 0.481658,
+ "f1_5cm": 0.644655,
+ "accuracy_2cm": 0.45292,
+ "accuracy_5cm": 0.620301,
+ "completeness_2cm": 0.514289,
+ "completeness_5cm": 0.670999,
+ "psnr": 21.354809761047363,
+ "psnr_hit": 21.354809761047363,
+ "ssim": 0.8529594242572784,
+ "lpips_alex": 0.27040209372838336,
+ "coverage": 1.0,
+ "per_view": [
+  {
+   "psnr": 23.008853912353516,
+   "psnr_hit": 23.008853912353516,
+   "ssim": 0.917481541633606,
+   "lpips": 0.18734492361545563,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 23.079450607299805,
+   "psnr_hit": 23.079450607299805,
+   "ssim": 0.8334011435508728,
+   "lpips": 0.24079878628253937,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 21.486112594604492,
+   "psnr_hit": 21.486112594604492,
+   "ssim": 0.809741199016571,
+   "lpips": 0.3211943507194519,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 24.14141082763672,
+   "psnr_hit": 24.14141082763672,
+   "ssim": 0.8819772005081177,
+   "lpips": 0.2677208483219147,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 16.151418685913086,
+   "psnr_hit": 16.151418685913086,
+   "ssim": 0.8322704434394836,
+   "lpips": 0.3579995632171631,
+   "coverage": 1.0
+  },
+  {
+   "psnr": 20.261611938476562,
+   "psnr_hit": 20.261611938476562,
+   "ssim": 0.8428850173950195,
+   "lpips": 0.24735409021377563,
+   "coverage": 1.0
+  }
+ ],
+ "gsplat_val": {
+  "psnr": 21.35573387145996,
+  "ssim": 0.8538193106651306,
+  "lpips": 0.27486154437065125,
+  "num_GS": 4295578,
+  "ellipse_time": 0.05438947677612305
+ },
+ "depth_selfcheck": {
+  "centre": 0.9993035793304443,
+  "edge": 0.9999018907546997,
+  "n_centre": 22225,
+  "n_edge": 22024,
+  "train_alpha_gt05_share": 1.0,
+  "pass": true
+ },
+ "prior_check": {
+  "prior": "moge-2-vitl-normal",
+  "normal_frame": "opencv",
+  "normal_depth_agree": 0.9960886538028717,
+  "scale_median": 0.9786217510700226
+ },
+ "train_seconds": 6731.0,
+ "gpu": "NVIDIA L40S"
+}

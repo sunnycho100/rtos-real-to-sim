@@ -25,6 +25,9 @@ prep)
     python -c "from moge.model.v2 import MoGeModel; MoGeModel.from_pretrained(\"Ruicheng/moge-2-vitl-normal\")"
     python -c "import torchvision; torchvision.models.alexnet(weights=\"DEFAULT\")"
     ls delivery_area; echo D3_PREP_DONE' ;;
+sceneprep)  # card 19: another ETH3D DSLR scene into ~/rnd/data/eth3d (no GPU, no lock): sceneprep NAME
+  docker run --rm $DATA rnd_gs:sm89 bash -c "cd /w/eth3d; [ -d $2/images ] || for f in $2_dslr_undistorted.7z $2_dslr_scan_eval.7z; do
+      wget -q https://www.eth3d.net/data/\$f && 7z x -y \$f > /dev/null && rm \$f; done; ls $2; echo SCENE_PREP_DONE" ;;
 da3prep)  # DA3 Metric-Large depth for every delivery_area image, on CPU (no GPU, no lock); own venv (numpy<2)
   mkdir -p data/da3 data/da3venv && cp da3_prior.py data/
   docker run --rm -v $HOME/rnd/data:/d -e HF_HOME=/d/hf -e UV_CACHE_DIR=/d/uvc rnd_gs:sm89 bash -c 'export PATH=/usr/local/bin:$PATH
@@ -54,8 +57,8 @@ splatlaser)  # splat-to-laser offset of finished runs (recon's metric), GPU rend
 run)
   ID=$2; shift 2
   mkdir -p work_$ID && cp run.sh patch_trainer.py mv_geo.py depth_fuse.py score.py compare_eval.py da3_prior.py work_$ID/
-  until mkdir ~/LOCK 2>/dev/null; do sleep 30; done; echo "rnd $ID $(date)" > ~/LOCK/owner
-  docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -e PRIOR_MODEL=${PRIOR_MODEL:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
+  until mkdir ~/LOCK 2>/dev/null; do sleep 5; done; echo "rnd $ID $(date)" > ~/LOCK/owner
+  docker run --rm --device nvidia.com/gpu=all --shm-size 16g -e RND_COMMIT=${RND_COMMIT:-} -e SCENE=${SCENE:-delivery_area} -e PRIOR_MODEL=${PRIOR_MODEL:-} -v ~/rnd/work_$ID:/w/run $RDATA -w /w/run \
     rnd_gs:sm89 bash run.sh $ID ${STEPS:-7000} "$@" > run_$ID.log 2>&1
   rm -f ~/LOCK/owner; rmdir ~/LOCK
   echo "aws g6e.2xlarge" > work_$ID/$ID/instance.txt; cp work_$ID/$ID.tar.gz . 2>/dev/null

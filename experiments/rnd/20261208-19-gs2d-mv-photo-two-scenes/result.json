@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "f1_5cm": 0.773132,
+  "f1_2cm": 0.580781,
+  "psnr": 24.42337656021118,
+  "lpips_alex": 0.34207747131586075,
+  "coverage": 1.0,
+  "train_seconds": 628.0
+ },
+ "prediction_error": {
+  "kicker_gain_f1_5cm": -0.04786499999999996,
+  "kicker_psnr_change": -0.34685487747192384
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/rnd/20261208-19-gs2d-mv-photo-two-scenes/evidence/heldout_sheet_kicker_term.jpg",
+   "sha256": "835d85e532dffe5632c6e5dacf9c4740744d72c1d8224a89a0447016356a0cfc",
+   "what": "kicker, 4 held-out views, with the term"
+  },
+  {
+   "path": "experiments/rnd/20261208-19-gs2d-mv-photo-two-scenes/evidence/heldout_sheet_kicker_noterm.jpg",
+   "sha256": "620b7c5dc5ab614106c3f0c1956f325ce92551f62e666ac053c2c043beeef221",
+   "what": "kicker, 4 held-out views, no term"
+  },
+  {
+   "path": "experiments/rnd/20261208-19-gs2d-mv-photo-two-scenes/evidence/metrics_kicker_noterm.json",
+   "sha256": "c7f14a427be26d7a87bd25686d8e0127467c0bc9f3fdd73c58107d0adc3baa24",
+   "what": "scorer output of the kicker no-term arm"
+  }
+ ],
+ "instance": "aws g6e.2xlarge (L40S), shared box, Docker image rnd_gs:sm89",
+ "colab_units": 0,
+ "judge": null,
+ "critic": null,
+ "notes": "Kicker (indoor): the term lifts F1 at 5 cm from 0.721 to 0.773 (+0.052, predicted +0.10, so a miss at the low end) and at 2 cm from 0.501 to 0.581, PSNR 0.65 dB lower, inside the 1 dB guard. By the decision rule the gain clears 0.05 on kicker, but only by 0.002, and the baseline there is already high (accuracy 0.918), so there is far less room than on delivery_area (0.369 baseline). Terrace was not run: the 100-step smoke failed in the prior self-check (median cosine between MoGe-2 normals and the normals of the prior depth was NaN, so the assertion on 0.6 failed), a legitimate stop under the smoke-gate rule, not a waived one. The NaN comes from the check itself (non-finite cosines at the mask edge on that scene's sky or far regions); the check now skips non-finite cosines (committed) and terrace goes into a new card with its own smoke, not into this one. Verdict: scene dependence is not settled; the term helps on both scenes run (delivery_area +0.21, kicker +0.05) and the size of the gain follows the baseline's headroom. recon's card 16 and 17 hand-offs stand. Decision drop is for this card as a general-claim test; the follow-up is the terrace card.",
+ "kicker_noterm": {
+  "f1_5cm": 0.720997,
+  "f1_2cm": 0.500521,
+  "psnr": 25.070231437683105,
+  "lpips_alex": 0.33221619576215744,
+  "train_seconds": 439.0
+ },
+ "kicker_gain": {
+  "f1_5cm": 0.05213500000000004,
+  "f1_2cm": 0.08026,
+  "psnr": -0.6468548774719238
+ },
+ "terrace": "not run: the 100-step smoke failed in the prior self-check"
+}

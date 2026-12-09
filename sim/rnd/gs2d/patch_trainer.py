@@ -33,7 +33,8 @@ sub("    # Distortion loss. (experimental)\n",
     "    mv_geo_loss: bool = False\n    mv_geo_lambda: float = 0.03\n    mv_start_iter: int = 2000\n"
     "    # Multi-view photometric NCC (PGSR paper Eq. 11; rnd card 15), gated by the geometric weight\n"
     "    mv_photo_loss: bool = False\n    mv_photo_lambda: float = 0.15\n    mv_photo_samples: int = 8192\n"
-    "    mv_photo_detach_opacity: bool = False  # card 16: photometric term sees a render with opacities detached\n\n    # Distortion loss. (experimental)\n")
+    "    mv_photo_detach_opacity: bool = False  # card 16: photometric term sees a render with opacities detached\n"
+    "    mv_photo_half2: int = 0  # card 18: second NCC patch half-width (2 = 5x5), loss averaged with the 7x7 term; 0 = off\n\n    # Distortion loss. (experimental)\n")
 
 sub("    def train(self):\n", '''    def build_priors(self):
         from moge.model.v2 import MoGeModel
@@ -84,7 +85,7 @@ sub("    def train(self):\n", '''    def build_priors(self):
             inner[:2], inner[-2:], inner[:, :2], inner[:, -2:] = False, False, False, False
             nd = n_dep[0] if n_dep.dim() == 4 else n_dep
             for k, nw in cand.items():
-                agree[k].append(float((nw * nd).sum(-1).abs()[inner].median()))
+                cs = (nw * nd).sum(-1).abs()[inner]; agree[k].append(float(cs[torch.isfinite(cs)].median()))  # card 19: terrace has NaN normals at the mask edge
             out[i] = [dep, cand, msk]
             scales.append(s)
             print(f"prior view {i} {name} scale {s:.3f} sfm pts {int(ok.sum())} valid {float(msk.float().mean()):.2f}", flush=True)
@@ -156,6 +157,11 @@ sub("            loss.backward()\n", '''            if cfg.prior_loss:
                         pdep, pnrm = rd[0][0, ..., 3], rd[2][0]
                     mpl, mps = mv_photo_loss(mv_gray[i_r], mv_gray[j], pdep, pnrm, mvw, Ks[0],
                                              camtoworlds[0], K_n, c2w_n, n_samples=cfg.mv_photo_samples)
+                    if cfg.mv_photo_half2 > 0:  # card 18: second, smaller patch scale; the two NCC losses are averaged
+                        mpl2, mps2 = mv_photo_loss(mv_gray[i_r], mv_gray[j], pdep, pnrm, mvw, Ks[0], camtoworlds[0], K_n, c2w_n,
+                                                   n_samples=cfg.mv_photo_samples, half=cfg.mv_photo_half2)
+                        mpl = 0.5 * (mpl + mpl2)
+                        mps = {**mps, "ncc_mean_small": mps2["ncc_mean"]}
                     loss += cfg.mv_photo_lambda * mpl
                     mvs = {**mvs, "photo_loss": float(mpl), **mps}
                 if (step - cfg.mv_start_iter) % 250 == 0:  # first mv step, then every 250

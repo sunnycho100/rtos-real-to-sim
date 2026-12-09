@@ -1,0 +1,34 @@
+# ASAP-style delta-action card for the Go2: design note (2026-12-09, no GPU used)
+
+Sources read: arXiv 2502.01143 (ASAP, HTML text, last 10 kB unread) and arXiv 2505.14266 (SPI-Active, HTML text). Scout read both repos (`docs/research/scout/asap_spi_active.md` on `div/scout`): ASAP is MIT (LICENSE file read, depends on IsaacGym Preview 4); SPI-Active declares MIT in `pyproject.toml` but has no LICENSE file, so treat it as NC-internal until the authors add one. Scout's delta network: MLP 512, 256, 128 (about 223k actor parameters), 108 inputs (G1: base height, feet forces, base velocities, gravity, joint positions and velocities, last action, recorded action), 23 joint offsets out; neither paper nor README gives the GPU or wall time. Anything marked (unverified) is my estimate or a gap in the text.
+
+## What the papers say
+- ASAP: stage 1 pre-trains tracking policies in sim A; stage 2 records the target (real) trajectories, trains a delta-action policy by PPO in sim A (reset to the recorded state s_t, reward for matching the recorded next states plus an action-norm term, delta added to the recorded action), freezes it, fine-tunes the stage-1 policy in sim A with the delta inside, deploys without the delta. Delta model input is (state, action). Data: 100 real clips for a 4-DoF ankle model, over 400 for the 23-DoF model, 4300 simulated episodes in the dataset ablation; training horizon 1.0 s was best of 0.25 to 1.5 s.
+- ASAP Table IV (closed loop, G1, Eg-mpjpe / Empjpe in mm, IsaacGym policy run in another engine): Genesis hard Vanilla 175 / 80.7 with 82.9% success, SysID 186 / 93.0, DeltaDynamics 190 / 89.6 with 60.0%, ASAP 129 / 77.0 with 100%; IsaacSim hard Vanilla 148 / 51.6, ASAP 129 / 56.5. So on the easier engine pair the gain on the second metric is nil and SysID is not worse; the gain appears where the gap is large.
+- SPI-Active (Go2 and G1): identifies base inertial parameters (10 values, mass, CoM, inertia) and per-motor tanh actuator gain by CMA-ES (Optuna, 5 iterations, population not stated) on short real clips (60 s of teleoperation cut into 1.5 s clips). Go2 task error normalised to Vanilla: SPI 0.60 forward jump, 0.64 yaw jump, 0.80 velocity tracking; SPI-Active 0.48, 0.37, 0.58. The active-exploration stage is a second step we skip.
+
+## Our case and the pair
+The stock Isaac Sim Go2 policy was trained in Isaac Lab and runs in the Isaac Sim 6.0.1 runner, where it crouches (base 0.139 m) and freezes after big pivots (P50). Two engine pairs:
+1. **Isaac Lab (sim A, where the policy was trained) and Isaac Sim 6.0.1 runner (target B).** This is the pair that matches the failure. Target trajectories: the stock policy driven by a fixed command script (forward, lateral, yaw rates, small and large pivots) in B, 1.0 to 1.5 s clips, 400 clips; recorded state, action, next state at 50 Hz. A single B robot runs near 43 updates per second (P47 dev job), so 400 clips of 1.5 s is about 25 min of wall time.
+2. **Isaac Lab to MuJoCo Menagerie Go2** (`sim/menagerie/unitree_go2` in the minilab worktree). Target data is cheap CPU on the mini, and it is ASAP's cross-engine case. It does not address the freeze, so it is the second arm only, to test whether a delta model transfers.
+Recommendation: pair 1 first. Free check before any card: diff the runner's Go2 spec (default joint positions, action scale, kp and kd, observation order and scaling) against the Isaac Lab env config. A crouch at 0.139 m looks like a configuration mismatch, not dynamics; a delta model would hide such a bug, so fix it if found and only then measure what is left.
+
+## Cards
+1. **Config diff (CPU, no GPU).** Predicted: at least one mismatch in default pose, action scale or gains explains the crouch. Decision: if the diff fixes the crouch, the later cards use the fixed runner and the pivot freeze alone is the target.
+2. **SPI arm (cheaper baseline).** CMA-ES on the 400 clips: base mass, CoM, inertia (10 values) and one tanh gain per joint, simulator A, loss on joint position, joint velocity and base pose over the clip. 5 iterations as in the paper, population 64 to 128 (unverified choice, parallel envs). GPU cost: small, about 5 to 10 GPU minutes (unverified estimate).
+3. **ASAP arm.** Delta MLP 512, 256, 128 as in ASAP's config (G1 had 23 outputs; ours 12 joint offsets), PPO with 4096 envs reset to recorded states, horizon 1.0 s, then fine-tune the policy with the delta in the loop. Needs a custom Isaac Lab env (reset to a recorded state, replay recorded actions); that engineering is the main cost, not compute.
+
+## Metric and bar (set before running)
+Held-out 20 percent of clips plus a closed-loop test in B. ASAP's Table IV analogue for the Go2: joint position error (rad), base position and yaw error (m, rad) after 1.0 s in B, and success (no freeze, base height over 0.20 m, a 180 degree pivot at 1.0 rad/s completed).
+- Open-loop (one-step and 1.0 s rollout): the arm must cut mean 1.0 s joint position error versus Vanilla by at least 20 percent (SPI paper: Jrpos 0.87 for SPI and 0.67 for SPI-Active relative to Vanilla; ASAP's own best relative gain is 26 percent mpjpe on its hardest pair).
+- Closed loop: pivot success 10 of 10 seeds at 1.0 rad/s in B. P50's workaround (arc turns) already gets 10 of 10 at 345.4 deliveries per hour, so the arm is only worth keeping if it does that without the arc command constraint.
+- Heads to head: Vanilla, SPI arm, ASAP arm, plus Heavy DR (double randomisation range) as the third baseline, which SPI-Active also uses. Same clips, same split.
+Predictions to lock with each card: SPI cuts 1.0 s joint error 15 percent (5 to 30); ASAP 25 percent (10 to 45); pivot success rises only for the ASAP arm.
+
+## GPU budget and the CHTC day
+Estimates (unverified, no number in either paper): Isaac Lab Go2 flat PPO is about 20 min on one modern GPU, so the delta policy plus policy fine-tuning is about 40 to 60 min, SPI 10 min, trajectory collection 25 min wall. Total under 2 GPU hours per pair, far inside one CHTC GPU-day (L40S or A100, RTX PRO 6000). Isaac Lab without cameras needs no Vulkan on CHTC (P47 only hit camera nodes), but this is untested for Isaac Lab here; the Isaac Sim 6.0.1 collection job should use the bad-node exclusion list. Risk is the engineering and the check that Isaac Lab and runner both load on CHTC, not hours.
+
+## Risks
+- Same engine family (PhysX): the gap may be small, as ASAP's IsaacSim columns show (gain nil on Empjpe); the Genesis-like large-gap case is pair 2.
+- A delta model fitted to scripted-command clips may not cover large pivots unless those clips are in the set; include pivots at 0.5, 1.0 and 2.0 rad/s explicitly.
+- ASAP is MIT, so its delta code may be read and adapted; it is written for IsaacGym Preview 4, so the Isaac Lab env is still ours. SPI-Active has no LICENSE file: reimplement from the paper.
