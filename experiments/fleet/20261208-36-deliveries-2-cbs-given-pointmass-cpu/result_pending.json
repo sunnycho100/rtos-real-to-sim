@@ -1,0 +1,85 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 525.8064,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.672,
+  "collisions": 0,
+  "near_misses": 20,
+  "idle_share": 0.199,
+  "mean_end_s": 41.08
+ },
+ "seeds_faster_than_scripted": 10,
+ "prediction_error": {
+  "throughput_tasks_per_hour": 5.8,
+  "collisions": 0,
+  "min_separation_m": 0.002
+ },
+ "judge": {
+  "agree": 9,
+  "of": 10,
+  "disagree_seeds": [
+   0
+  ]
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "0 collisions over 10 seeds, success 1.0, faster than scripted nearest-first on 10 of 10 seeds (bar 7 of 10), and fewer collisions than card 31's IPPO policy (7 of 10 trials) at higher throughput.",
+ "notes": "This is a planning ceiling in the point-mass abstraction: the planner knows the env dynamics and the start jitter and replays open loop, with the tasks split as scripted gave them. Near misses are 20 against scripted's 4 because the plan holds 0.67 m (0.65 plus a 0.02 m margin) and no more. The judge disagrees on seed 0 only (it saw contact; the plan's closest approach is 0.705 m, so the discs look close on the sheet). Window-constraint CBS written here, not the VAMP-MR or LoRR code; neither was run.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "e86e28b2a9c3ece352198d35c5fe76e36c1b88c8e15160017737d5e3bd7c7283",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "04e8929569d7f64aab29bd9d0d4dc9db4b37739c8ace4258a578836825102968",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "a92d9acbbbf32c6c86f83f24d3c75dfa283f828fef17a027aa3e78db00d20c70",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "d2b451adf74428cdf777429b1941ec40ba037fbf69da4afe941e500d69b38dea",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "9e463608c3bf28f85ac49f52fc9edda890fb771f3f8d5c69c745b1e152d1f28f",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "cdc0e00c51525869f01d7ae66c9a17cbc75fd8ccb1e22f6451aa414784f3e812",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "cfde0ca81ca5081bfd335005603491e8a8d4086811e8639b8dabf5a5c8e07371",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "54e08f1b40fd91f21ca614021cd439a6a526cf0cd02339c02e85effdc928831b",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "4a113fd04d84714d60542ab9b7586d8f4547893b648f4587cd9af6468afd65f6",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "f7634b0698c7257d591f4bfd3af400c3a5734815e06080e561127d7cf771a2f2",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-36-deliveries-2-cbs-given-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "run_id": "20261208-28-coohoi-pair-strip-flat-aws",
+ "script": "sim/fleet/score_coohoi.py",
+ "commit": "5b630f29",
+ "scene": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (AWS L40S), CooHOI TwoAgent.pth at 3183d99",
+ "split": "seeds",
+ "n_trials": 20,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "n_success": 16,
+ "success_rate": 0.8,
+ "mean_box_to_target_m": 0.0942,
+ "mean_max_box_height_m": 1.0128,
+ "early_terminations": 1,
+ "judge_agree": 15,
+ "judge_disagree_seeds": [
+  1,
+  3,
+  4,
+  10,
+  17
+ ]
+}

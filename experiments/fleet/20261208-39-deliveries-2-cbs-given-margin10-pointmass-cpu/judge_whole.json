@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots meet at the dock early; blue then goes to dropB and red visits dropA, returns to the dock, and ends at dropC. The discs come close at the dock in frames 2 and 5 but a small gap stays visible, and both sit still at their drop squares for the last five frames.",
+  "success_by_video": true
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Red goes to the dock, then dropA, back to the dock, then dropC. Blue goes to the dock and then dropB, and both sit still on their drop squares from frame 1022 to the end. The two discs pass close together near the dock (frames 149 and 594) but never seem to touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Red goes to the dock, drops at dropA, returns to the dock and finishes at dropC. Blue visits the dock and finishes at dropB. Both discs sit still on their drop squares through the last several frames, and the closest they get is near the dock, where they come close but do not touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots visit the dock and then deliver: red goes to dropA, back to the dock, then dropC, and blue goes from the dock to dropB. The discs pass very close near the dock in frames 149 and 594 but don't visibly touch, and both are parked on dropB (blue) and dropC (red) in the last frames.",
+  "success_by_video": true
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Red goes to the dock, then dropA, back to the dock, and ends at dropC. Blue reaches the dock and ends at dropB. The two discs come close near the dock in frames 2 and 5 but never touch, and both stay still at their drop squares from frame 8 onward.",
+  "success_by_video": true
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots pass the dock and go out to drops: red goes to dropA, back to the dock, then to dropC, and blue goes from the dock to dropB. Both sit on their drop squares through the last frames, and they come close near the dock in two frames but a small gap stays between them.",
+  "success_by_video": true
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots pass the dock (blue around frames 2 and 5, red around frames 2 and 7); red also reaches dropA mid-run, then blue settles on dropB and red on dropC and both stay still to the end. The discs come close near the dock in frames 2 and 5 but leave a visible gap and never touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go back and forth near the dock. Red reaches dropA and later dropC, and blue ends at dropB. The discs come close near the dock in frames 2 and 5 but do not appear to touch, and both stay still at their drop squares in the last frames.",
+  "success_by_video": true
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Red goes to the dock, then dropA, back to the dock, then dropC. Blue goes to the dock, then dropB, and both sit still on their drop squares through the last frames. The discs come close near the dock in frames 2 and 5, but a visible gap stays between them.",
+  "success_by_video": true
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Red goes to the dock, then dropA, back to the dock, and ends at dropC. Blue passes the dock and ends at dropB, where both robots sit still through the last frames. The discs come close near the dock in two frames but never seem to touch.",
+  "success_by_video": true
+ }
+]

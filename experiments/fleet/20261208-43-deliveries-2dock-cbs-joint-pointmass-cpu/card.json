@@ -1,0 +1,80 @@
+{
+ "id": "20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-42-deliveries-2dock-cbs-given-pointmass-cpu",
+ "hypothesis": "Searching the task split together with the conflicts (every split of the six tasks planned with the CBS planner at margin 0.10 m, the best end time kept; a brute-force stand-in for Omega-CBSA, arXiv 2607.22020) reaches at least the dock-aware rule's throughput with fewer near misses. Scout's enumerated optimum for this job was 2.1 percent above the rule on the kinematic model, so the claim to test is fewer conflicts at about equal throughput, not a large throughput gain.",
+ "change": "Against card 42 only the assignment: cbs_plan assign joint (train.py export cbs-joint --two-dock --margin 0.10).",
+ "baseline": {
+  "note": "scripted nearest_free on the same scene (card 41), the dock-aware rule; Isaac's two-dock numbers (card 25: 443.0 tasks per hour, nearest 259.0) are another backend",
+  "isaac_card_25_throughput": 443.0
+ },
+ "alternatives": "Card 41 (dock-aware rule) and card 42 (same planner, the rule's split) are the head to head; scout's enumerated optimum (dock_enum_optimum.md, kinematic model) for the bound.",
+ "metric": {
+  "name": "collisions",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "collisions",
+   "tasks_done_share"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu cbs-joint --two-dock --margin 0.10 --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json",
+  "scene": "grid_deliveries_2dock (two docks, six tasks alternating between them), two robots, point-mass",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (delivery_env.py two_dock), CPU, Mac mini, commit e277895b"
+ },
+ "predicted": {
+  "value": 575,
+  "low": 520,
+  "high": 620,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 0
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "min_separation_m": {
+   "value": 0.8,
+   "low": 0.75,
+   "high": 0.95
+  },
+  "basis": "single-dock card 40 searched the split for 14 percent over scripted; scout's two-dock optimum was only 2 percent over the rule on another backend, so the range is wide",
+  "behaviour": "A different task split from the rule's, no contact."
+ },
+ "decision_rule": "Keep if collisions are 0 and near misses are lower than card 41's on at least 7 of 10 seeds with throughput at least 97 percent of card 41's; report throughput against card 41 and card 42 and against scout's enumerated optimum number (another backend, for reference only). Judge at least 9 of 10 on the whole scene and a close-up. Bars declared before the run.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 60,
+  "where": "mac mini, one process"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

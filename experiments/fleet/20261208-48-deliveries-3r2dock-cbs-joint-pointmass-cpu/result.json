@@ -1,0 +1,130 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 796.4124,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.706,
+  "collisions": 0,
+  "near_misses": 27,
+  "idle_share": 0.2109,
+  "mean_end_s": 27.138
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": 46.4
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "views": "close-up 10 of 10 and whole scene 10 of 10"
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "0 collisions over 10 seeds and judge 10 of 10 on both the close-up and the whole scene. Throughput is above every scripted arm on the same seeds, including plain nearest, which has a collision in 7 of 10 trials.",
+ "planner_notes": "Joint search = the nearest_free split plus 200 seeded random splits of the six tasks over three robots, each planned with CBS (margin 0.10 m, 60 nodes per split); the given-split planner is card 47. My window-constraint CBS, a stand-in for Omega-CBSA (arXiv 2607.22020) and not the published algorithm or the VAMP-MR / CBS-MP code.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "a1cfeb7f1585f26f5e6e608550e85edfc5a6917d76814e13fb2992f219d5461c",
+   "what": "top-down sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "b0617cf0cc5ad6a71258966b9d3da8ffe0fe7f831917beb2bfce9f78afff899e",
+   "what": "top-down sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "d0aacf51a090384ff194fd8032a50fc714f4b5c9fe8df8080ef5ab4ac59d9f3f",
+   "what": "top-down sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "8405a690a529238239208a0d2e2e22883c9172702b073952d8c3753e6749c48a",
+   "what": "top-down sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "b4345bfbf1aae610b0ec42d4d7edede2f99936fa1b0f7a386ba8b6a8da837f20",
+   "what": "top-down sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "1121877423b134411e395d3bb8e2a92ec4cdeda3613bba792dbbdda1dc1edbb9",
+   "what": "top-down sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "b6bd6c7da970d2a957b99eeb5274755626f71b2bd6566baa8fb6d6abae05dcea",
+   "what": "top-down sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "5011a7057dc6c33f64f5c155566858d4d7731bba806b1d6da8c4cdd453cca20a",
+   "what": "top-down sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "48556636e63efe367939d9a7a626f3101672febfdb07727a0f6ff4ac4af9e5ab",
+   "what": "top-down sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "7e74cdd5c12db81ab4e742b41c8cbab3d5a3c5a0ee7176f16af7c88428522a74",
+   "what": "top-down sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "3934efd58b8cffe1a54b810280194c2aeea4de9f271162903e030f4146114d88",
+   "what": "top-down sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "697edde14913a16576670aa45fdfaa81394e7f5ef5d13feb3e6ac155a8e71160",
+   "what": "top-down sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "2edca2dbd5723711170a9a38b4ce103e491a4987ab17afba4c3721e606273f10",
+   "what": "top-down sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "6eef5cd9b261fbbece2700bdd1d0af421c4cb2dae20ca42620c1fc6584c2ba50",
+   "what": "top-down sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "a477133d5196fccd727129bd1f5a850e5e6fe3e335c1d2b670615a670451edf3",
+   "what": "top-down sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "712a5d669fca5ce66022c92a12697095320f00cfc7499db5f0604829c1983219",
+   "what": "top-down sheet seed_07_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "ecef66c442ee562fce2e186f9ab6fdb7382c3db8eaf33ed2f06ec0dcf4c77d80",
+   "what": "top-down sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "e9866776a09a54d91eda9b2109ee3cadb68e0e54c351a2f3f1299b0ca49fa716",
+   "what": "top-down sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "af3e5c25e833055dd783d131401465f35b03840331d357d737a3e25df169a4a8",
+   "what": "top-down sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "5b8ad5ff33bf0b6c855477e2a1f7600631a3f2f6089b52f6c8de0a9e9416c3ba",
+   "what": "top-down sheet seed_09_top_sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

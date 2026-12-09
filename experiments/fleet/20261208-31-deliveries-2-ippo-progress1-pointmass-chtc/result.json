@@ -1,0 +1,165 @@
+{
+ "observed": {
+  "success_rate": 0.3,
+  "throughput_tasks_per_hour": 439.9197,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.649,
+  "collisions": 7,
+  "near_misses": 13,
+  "idle_share": 0.0249,
+  "mean_end_s": 49.1
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "tasks_done_share": 1.0,
+   "success_rate": 1.0,
+   "throughput_tasks_per_hour": 255.68,
+   "collisions": 0,
+   "mean_end_s": 84.48,
+   "min_separation_m": 1.223
+  },
+  "44": "running at write time (CHTC 9322605)"
+ },
+ "training": {
+  "chtc_clusters": [
+   9322603,
+   9322604,
+   9322605
+  ],
+  "episode_length_steps": 900
+ },
+ "judge": {
+  "agree": 7,
+  "of": 10,
+  "disagree_seeds": [
+   5,
+   7,
+   9
+  ],
+  "view": "close-up top-down window at the closest approach (dock_view.py --follow, half width 1.5 m)",
+  "q1_yes_seeds": [
+   1,
+   3,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "q1_unclear_seeds": [
+   0,
+   2,
+   4
+  ]
+ },
+ "verdict": "supported",
+ "decision": "drop",
+ "decision_reason": "Drop. The trained policy does not beat scripted nearest-first (0 of 10 seeds faster, 49.1 s against 42.1 s) and the close-up judge agrees with the scorer on 7 of 10 trials, below the 90% bar, so the result is not backed by the video. Seed 42 does deliver every task (tasks_done_share 1.0).",
+ "notes": "First working seed-42 policy after cards 23, 27, 29 and 30 with no entropy bonus. Seed 43 also finishes every task with no collisions but takes 84.5 s; the training seed changes the policy a lot. Collision entries sit at 0.649 m separation, 1 mm inside the 0.65 m disc-contact threshold, so the judge (q4 no on all 10) disagrees on seeds 0, 1, 2 and 6 because sparse sheet frames cannot show a 1 mm contact; the scorer's number stands. Judge q3 (circling or hovering near a square) was unclear on seeds 3, 4 and 8 (blue overshoots dropB and settles) and no on the other seven. A non-potential progress term can change the optimal policy (for example circling near targets); this run shows overshoot and settle near dropB on three seeds, not sustained circling, and the shaping is not potential-based, so card 33 tests the strict potential form. Pointmass env, not PhysX. Rejudged on close-up views at the closest approach: the discs read as touching on seeds 1, 3, 5, 6, 7, 8 and 9 and unclear on 0, 2 and 4, so the judge disagrees with the scorer on seeds 5, 7 and 9, where the scorer found no contact. Unclear counts as a fail.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "718bbfee875436b05284fbd7a51dd38ecb45194cea9c44a4805177e0536df420",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "a566633ae2c5194a6f7d057cebb200508e34f56093415d80dbaebbcb7f2dcac2",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "0bfb774416cc668b9291ad34b9f50979b7fda7a9b32c76bae119c7e4d7f789f9",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "e2df05951ce65bea8103c37fedf1463c368c07442e166170973709d872ca9eb3",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "6ff4889863a44134d03f68e8b0f53a73dc53f0856e06a5b4dd97b2d1a22d26ae",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "652399fe5be6aa854ee8b906f7511d131ea51cbd24423ecbb8af9b210c29c089",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "f3cd3a816dc7c30acfa0eedbfb15d5caa8cc33592a7e9c3ccce29f816cf0dd23",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "eb44e7a8e8dba60b36547797786216c9c434444814c1b957577b98b58840abcf",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "7170e50f1c57680c76154b263c0c82cf0615e01766ed45ab0b3069e25269ac85",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "6d937aa7932bc4e9797de741b939b51f801bc627f1e768bb245b2bcc50e0bbe9",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/seed_00.mp4",
+   "what": "video seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "7e20d2f5a37088e3d7e2b9fc103a55975249db7de26c534c25e97c15a8335dcf",
+   "what": "close-up top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "8d3ad6bd78c7449e2e5e435230ed48130ff1c1697cdf23cdaf3ad8931870cd97",
+   "what": "close-up top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "c3d1f67500e96598a7cf0f06cb37fbbb337aa055b91007b0b292df9c9cb26d0c",
+   "what": "close-up top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "d739c9aced423a52eff423af2a2a0fdac2a60f3e7678668868c1c9f018ea5aa5",
+   "what": "close-up top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "00cdf008f31265b8aca61686fc67d217cb7f137f0b10047a2b5a093aa90b447b",
+   "what": "close-up top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "179d4e7f93dfef2bfcbb3be4d6d7c9c9d19ef1e3cb335c27fb18019401900479",
+   "what": "close-up top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "f64aa47a5c2932e00fa1f2d962f43ad9b6ba38901d64c05a14604d022f9678f1",
+   "what": "close-up top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "2ba8a03356d865dfc1d0fe8b93a86711fb0486dc9bd0821a952c1e05a541953a",
+   "what": "close-up top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "c61728cfa42d06f60419cb197276f3578f83a69cbdbcbc03170bf469a5d4f021",
+   "what": "close-up top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "6f2ca93957ae3d35055b12206cf5e8d03b7e7dd885b49ca55814c14dd078d46d",
+   "what": "close-up top-down contact sheet seed 09"
+  }
+ ]
+}

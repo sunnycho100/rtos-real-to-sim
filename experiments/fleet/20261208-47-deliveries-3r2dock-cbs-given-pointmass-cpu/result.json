@@ -1,0 +1,122 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 734.3885,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.708,
+  "collisions": 0,
+  "near_misses": 35,
+  "idle_share": 0.2352,
+  "mean_end_s": 29.4556
+ },
+ "seeds_scored": 9,
+ "seed_without_a_plan": {
+  "seed": 7,
+  "detail": "no conflict-free plan within 300 high-level nodes, and none within 3000 (about 3 hours of CPU, stopped); counted as a failed trial, so success over the 10 sealed seeds is 0.9, not the 1.0 the scorer prints over the 9 trials it has"
+ },
+ "judge": {
+  "agree": 9,
+  "of": 9,
+  "views": "close-up 9 of 9 and whole scene 9 of 9"
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "0 collisions on the 9 planned seeds and judge 9 of 9 on both views (bar: 9 of 10, with the seed that has no plan counted as a miss). Success over 10 seeds is 0.9 because seed 7 had no plan within the node budget.",
+ "notes": "The planner keeps the nearest_free split; the joint search (card 48) solves all ten seeds because some other split has a plan. Near misses are higher than on the scripted arms because the plan holds 0.10 m beyond contact and no more. My window-constraint CBS, not the published code.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "75b0079b0ca2b683f7b328c296b655792104ee4042c576db290b8bf1b9d8d427",
+   "what": "top-down sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "e506b845222164817bb55a7fda9a129cb32808c61f9ccfffda0eb754c514fbc8",
+   "what": "top-down sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "7ae1f390c2577b15f4d47da438a59503de0145f2a1fbad9779113c5b13f4da63",
+   "what": "top-down sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "4c25df254f6dabd98f08cfadb1d92d1500ad258d6ff4a018ffd97876d1805283",
+   "what": "top-down sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "b5ebf7eb584153232adfd28a96e3624b90d359ad2d4de1fa636d6ae0f707935a",
+   "what": "top-down sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "beb976d2722b71be8bd9193fc555379c158de3a83348fc254f925d0334590702",
+   "what": "top-down sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "78f26decc3464d2d31be81f7e953acf75f84d52090435ac9f4e4246a0fbb4460",
+   "what": "top-down sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "0618c9aecd35b4c744c0d5a870e73d21ba43b9e6821455b67ee27bacbaae5597",
+   "what": "top-down sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "4f2dacc972886c927252ea429246099fa30f642779adc09134089eefc9371d08",
+   "what": "top-down sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "d9f1f1a095ef4a90ed3231632f9f2d8d6d4bc964793227da978d7c985a81fdd6",
+   "what": "top-down sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "76956294328411df95ea9128b9b9d53ad135bee41080e8fef8683689c80ec9ff",
+   "what": "top-down sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "65e08f8d6ba3e8c605e827c21c6332a1dfa4895ac1a0d62a61f898350c955399",
+   "what": "top-down sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "d11cd83e0fe90c83f05056ffd6d6c7710d8fff7a7307c4cac8c17f6bf6df06b2",
+   "what": "top-down sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "0de42fe1d8acf0268c685c8ead77ac74e5efd1fe48968e51b9e9d9c066896fd2",
+   "what": "top-down sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "17e82ff6bd4513965d10527e148b1abf687309e811490c6ba07127089725c360",
+   "what": "top-down sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "1511b98abf3c9a3e2c92edc8732ee228bbd46a7f1ecac96e371dac9939f07511",
+   "what": "top-down sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "eee0cc3c2fb6a71d8b2f6bc61f19a80df1a1c0b5f4c63f7d223e5657db9527b5",
+   "what": "top-down sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "5b3012b9498df5a5a143abab8b26a2b0ea22e0dfcba6356eb4f2f17e0d2598af",
+   "what": "top-down sheet seed_09_top_sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

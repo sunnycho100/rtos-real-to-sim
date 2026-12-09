@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots move back and forth between the dock and drop squares. Blue visits dropA and dropB, red visits dropB and dropC, and from frame 723 to 944 both sit still at dropB (blue) and dropC (red). The closest approach is frame 136 near the dock, where the two discs are about 20 px apart at their edges and do not touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go dock then drop twice (red to dropB then dropC, blue to dropA then dropB) and end parked at dropB (blue) and dropC (red) from frame 801 on. The closest approach is frame 134 at the dock, where the discs sit side by side with a small visible gap of a few pixels.",
+  "success_by_video": true
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots cycle between the dock and drop squares: red goes dock to dropB, back to dock and on to dropC, and blue goes dock to dropA, back to dock and on to dropB, where both sit still through the final frames 924 to 939. The closest approach is frame 135 next to the dock, where the discs sit side by side with a clear gap of about 15 px, and frame 671 is the next closest, with blue at the dock and red at dropC.",
+  "success_by_video": true
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go back and forth between the dock and the drops: blue goes dock, dropA, dock, dropB, and red goes dock, dropB, dock, dropC, and in the final frames 924 to 939 they sit still on dropB and dropC. The closest approach is frame 135 at the dock, where the blue and red discs are side by side with a visible gap of about 14 px, so they never touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots alternate between the dock and drops (red goes to dropB then dropC, blue goes to dropA then dropB), and in frames 9 to 12 they sit still, blue on dropB and red on dropC. The closest approach is frame 2 (135/939) at the dock: the blue and red discs are side by side with a visible gap of about 15 px, so they do not touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go back and forth between the dock and drop squares (blue to dropA and later dropB, red to dropB and later dropC), and they end parked at dropB (blue) and dropC (red) from frame 724 through 939. The closest approach is frame 135 next to the dock, where the two discs sit side by side with a visible gap of roughly 10 pixels; frame 671 (blue at the dock, red at dropC) is clearly apart.",
+  "success_by_video": true
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots cycle between the dock and drop squares: red goes to dropB and then dropC, blue goes to dropA twice and ends at dropB, and from frame 8 on both sit still at their final drops. The closest approach is frame 2 (135/939) beside the dock, where blue and red are about 16 px apart edge to edge, so they do not touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots cycle between the dock and drops (red to dropB then dropC, blue to dropA then dropB) and finish parked at dropB (blue) and dropC (red) from about frame 8 to the last frame. The closest approach is frame 2 (135/939) near the dock, where the discs sit side by side with a clear gap of roughly 14 px between their edges.",
+  "success_by_video": true
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots take turns between the dock and several drop squares: blue goes to dropA, the dock and then dropB, and red goes to the dock, dropB, the dock again and then dropC, where both are parked from frame 803 to 939. The closest approach is frame 135 near the dock, where a gap of about 10 px is still visible between the discs, and they keep clearly apart in every other frame.",
+  "success_by_video": true
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go back and forth between the dock and drop squares (blue to dropA and dropB, red to dropB and dropC) and finish parked with blue on dropB and red on dropC. The closest approach is frame 2 (135/939) at the dock, where the discs sit side by side with roughly a 10 px gap and never touch.",
+  "success_by_video": true
+ }
+]

@@ -1,0 +1,80 @@
+{
+ "id": "20261208-41-deliveries-2dock-nearestfree-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-22-deliveries-2-scripted-pointmass",
+ "hypothesis": "The point-mass two-dock scene needs its own scripted reference: the dock-aware rule (nearest_free, as run_fleet: the open task with the nearest first stop, skipping a dock the other robot holds) against plain nearest and the listed order. In Isaac the dock-aware rule is 71 percent above plain nearest (443.0 against 259.0 tasks per hour, cards 25 and 24); the point-mass backend should keep the ordering nearest below nearest_free.",
+ "change": "Reference run, no planner: train.py export scripted --two-dock --alloc nearest_free on the sealed seeds 0 to 9, scorer grid_deliveries_2dock.json. Plain nearest and the list order are run beside it as export reads (the metrics of those two are reported in this card's result as the reference rows).",
+ "baseline": {
+  "note": "scripted nearest_free on the same scene (card 41), the dock-aware rule; Isaac's two-dock numbers (card 25: 443.0 tasks per hour, nearest 259.0) are another backend",
+  "isaac_card_25_throughput": 443.0
+ },
+ "alternatives": "Isaac's cards 24 and 25 (another backend) for the ordering.",
+ "metric": {
+  "name": "collisions",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "collisions",
+   "tasks_done_share"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu scripted --two-dock --alloc nearest_free --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json",
+  "scene": "grid_deliveries_2dock (two docks, six tasks alternating between them), two robots, point-mass",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (delivery_env.py two_dock), CPU, Mac mini, commit e277895b"
+ },
+ "predicted": {
+  "value": 546,
+  "low": 480,
+  "high": 580,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 0
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 1.0,
+   "high": 1.0
+  },
+  "min_separation_m": {
+   "value": 0.7,
+   "low": 0.65,
+   "high": 1.0
+  },
+  "basis": "a dev rollout of the scripted rule on seeds 0 to 9 (nearest 514, nearest_free 546, list order 562 tasks per hour), run before this card was locked; so this prediction is not blind",
+  "behaviour": "The two robots load at different docks most of the run."
+ },
+ "decision_rule": "Reference card, no keep rule: the ordering plain nearest below nearest_free must hold (nearest_free above nearest on at least 7 of 10 seeds), else the point-mass backend does not reproduce Isaac's dock-contention effect and the two-dock arm is reported with that caveat.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 5,
+  "where": "mac mini, one process"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

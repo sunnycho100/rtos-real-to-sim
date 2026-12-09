@@ -1,0 +1,91 @@
+{
+ "id": "20261208-36-deliveries-2-cbs-given-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-22-deliveries-2-scripted-pointmass",
+ "hypothesis": "A conflict-based search planner (the CBS family of VAMP-MR / CBS-MP, Huang, Gao and Li, arXiv 2607.13478, and the LoRR MAPF-LRR2023 planners scout documented) gives the two robots collision-free timed paths on the sealed delivery scene while taking the same tasks the scripted rule gives them, so it keeps scripted nearest-first's zero collisions and does not lose throughput; card 31's IPPO policy collided in 7 of 10 runs, so collisions are the deciding metric. The planner knows the env's dynamics and the start jitter, so this is a planning ceiling for the abstraction, not a learned or onboard method.",
+ "change": "A different controller on the same scene, seeds and scorer as cards 22 and 31: cbs_plan.py plans each robot's timed path (straight legs at top speed, waits before a leg, a 0.9 m sidestep option, dock hold 3 s, drop hold 1 s) and resolves the first swept contact by CBS branching with a 12-step avoidance window; tasks go to the robots as scripted nearest-first assigned them (read from a scripted rollout of the same seed); the env replays the plan open loop (train.py export cbs-given). Nothing else changes.",
+ "baseline": {
+  "card": "20261208-22-deliveries-2-scripted-pointmass",
+  "collisions": 0,
+  "min_separation_m": 0.799,
+  "throughput_tasks_per_hour": 513.07,
+  "ippo_card": "20261208-31-deliveries-2-ippo-progress1-pointmass-chtc",
+  "ippo_collisions": 7,
+  "ippo_success_rate": 0.3,
+  "ippo_throughput_tasks_per_hour": 439.92
+ },
+ "alternatives": "Head to head on the same seeds and scorer: scripted nearest-first (card 22: 0 collisions, 513/h) and card 31's IPPO policy (7 of 10 with a contact, 440/h). Published: VAMP-MR / CBS-MP and LoRR planners run on warehouse grids at hundreds of agents (scout, lorr_pibt_repro.md); not reproduced here.",
+ "metric": {
+  "name": "collisions",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "on the Mac mini (CPU, one process) python sim/fleet/marl/train.py export experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu cbs-given --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (delivery_env.py), planner replayed open loop on the sealed start jitter; CPU, Mac mini, commit 75c7e2c2"
+ },
+ "predicted": {
+  "value": 0,
+  "low": 0,
+  "high": 1,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 1
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 520,
+   "low": 490,
+   "high": 540
+  },
+  "min_separation_m": {
+   "value": 0.67,
+   "low": 0.65,
+   "high": 0.8
+  },
+  "basis": "the planner holds 0.67 m (0.65 plus a 0.02 m margin) at every swept step, scripted keeps 0.8 m and ends at 42.1 s; waits cost a little, sidesteps nothing, and the planned dock hold is exact",
+  "behaviour": "The same task split as scripted; the h1 or go2 waits or sidesteps near the dock hand-off instead of the scripted give-way."
+ },
+ "decision_rule": "Beats scripted nearest-first only if throughput is higher on at least 7 of 10 seeds with 0 collisions; it beats IPPO (card 31) if it has fewer collisions at equal or higher throughput. Both must hold for a keep; a plan that takes a seed over 180 s or finds no plan is a drop. Bars declared before the run; the planner never edits the scorer.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 10,
+  "where": "mac mini, one process"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

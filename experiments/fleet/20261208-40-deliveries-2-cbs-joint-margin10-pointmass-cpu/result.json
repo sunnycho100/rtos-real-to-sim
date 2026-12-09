@@ -1,0 +1,132 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 581.8999,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.753,
+  "collisions": 0,
+  "near_misses": 11,
+  "idle_share": 0.1496,
+  "mean_end_s": 37.12
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": 6.9,
+  "min_separation_m": -0.017
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "views": "close-up of the closest approach (judge.json) and whole scene (judge_whole.json), both 10 of 10"
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "0 collisions, throughput within 3 percent of card 37 (582 against 586 tasks per hour), judge 10 of 10 on both the close-up and the whole-scene sheets. Supersedes card 37 as the joint-search planner.",
+ "notes": "A 0.10 m margin keeps the closest approach at 0.753 m. Single-dock point-mass scene; the split search is brute force over 64 splits, a stand-in for the Omega-CBSA idea, not its algorithm; my window-constraint CBS, not the published code.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "f3f4eefc0bdff8015d9488084328422df82ce6a1b92c531fca9dc828c3ce53d4",
+   "what": "top-down sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "b80852a70bdf215f6110c58ce5c16e0e379909a5516515cea78d2c13c4171a36",
+   "what": "top-down sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "d560dea5981fbb382abbaa8928afc2a1c891795f60370d649c009db490adca31",
+   "what": "top-down sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "42fd1501c2131b71cb78ddc829e3ad41538a12e5f797a41d8b8572066d121fe7",
+   "what": "top-down sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "d577ac48fe1fa63cdf0d9e46365541cdab5dee60e2c13505115ef5268ff01597",
+   "what": "top-down sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "c0fba2c72e0f74161a04c176aa996fe932dca8cf8d640939547fe8abac58d7e4",
+   "what": "top-down sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "96723cdc1fea7d01c19a18aae843964da4645a5aba643f37f6e528611d2f69b9",
+   "what": "top-down sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "2edebee2fe9367a21fe42445b7d5fd64d000930aa4354d0299251b4bf7a4e53a",
+   "what": "top-down sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "010a04f779746b71e7347650bcd3ea8d129ea8a5e815a2a7316415d882dd874d",
+   "what": "top-down sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "85adfabb65f6bc6eb82e2b3514bf07bf2adb124a86ddfbb463e59675137a33c4",
+   "what": "top-down sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "58bd3ee42c6c00111f15216919dc49f49fb607e9a7e57a94f2d2d479fd6881d4",
+   "what": "top-down sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "ba133dca95184b4ca2de78e604d84950dcd66de98a1d1b875e35816f742fa48f",
+   "what": "top-down sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "0cd772fd58e4f303c9699354afce233c11d4b37cc0b4eca62dbab1bec98e29f5",
+   "what": "top-down sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "8ac9451b538e1e5c5061e7ef1a98618c3cd6062ba2b80f95035a2b0eb639a44a",
+   "what": "top-down sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "c217816837a41ed3a61ee90cf3d6a0db0a74e547b2464ef913c093cdf4c422fd",
+   "what": "top-down sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "eec769d76e54fd0bd74f11455cb187ef960c889656691da2ef7fa8d70414450a",
+   "what": "top-down sheet seed_07_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "0ca7e18283d25d90ed61874b6102d336d160b580e49d30ba1eb0960915031c9b",
+   "what": "top-down sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "33584ca2f1fcac0c430172707cd8511458bf734ff788eb30b1616d78088eb651",
+   "what": "top-down sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "b3f655a62f677b15e6baa53111ab8a06ce6eec5e6673bee5eca4a1db932526b3",
+   "what": "top-down sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "3bae8535105a7422229b75a014fe0b483894b9c1415f59fe82a34bfcedbfa178",
+   "what": "top-down sheet seed_09_top_sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

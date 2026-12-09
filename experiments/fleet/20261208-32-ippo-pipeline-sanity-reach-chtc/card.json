@@ -1,0 +1,56 @@
+{
+ "id": "20261208-32-ippo-pipeline-sanity-reach-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "probe",
+ "source_card": "20261208-23-deliveries-2-ippo-pointmass-chtc",
+ "hypothesis": "The IPPO training pipeline itself works (observations, action scaling, skrl's isaaclab-multi-agent wrapper, card 20's config): on a trivial dense-reward task, one point-mass agent reaching the dock from a random start in the delivery grid's box, it learns to reach the dock from nearly every start. If it does not, the delivery failures in cards 23 to 31 come from a broken pipeline, not the reward.",
+ "change": "Task only: sim/fleet/marl/reach_env.py (one agent, h1 speed 0.6 m/s, 5 Hz velocity actions as delivery_env; reward = progress toward the dock in metres - 0.002 + 1 on arrival within 0.35 m, which ends the episode; 30 s cap; starts uniform in the box x -10.5 to -3.0, y -3.0 to 4.5). Card 20's IPPO config with entropy 0, 2048 envs, 20000 timesteps, training seed 42, one CHTC job (commit 2e97fa2b).",
+ "baseline": {
+  "straight_line_policy": {
+   "reach_rate": 1.0,
+   "mean_time_to_dock_s": 4.268
+  },
+  "standing_still": {
+   "reach_rate_below": 0.05
+  },
+  "note": "reference policies scored by the same evaluate() on the same 200 seeded starts"
+ },
+ "alternatives": "The straight-line policy is the reference; the delivery cards 23 to 31 are what this probe diagnoses.",
+ "metric": {
+  "name": "reach_rate",
+  "also": [
+   "mean_time_to_dock_s"
+  ],
+  "definition": "share of 200 seeded random starts (evaluate(seed=0)) where the deterministic trained policy brings the agent within 0.35 m of the dock inside 30 s, and the mean arrival time of those",
+  "script": "sim/fleet/marl/train.py evalreach",
+  "command": "bash sim/fleet/marl/submit.sh 20261208-32-ippo-pipeline-sanity-reach-chtc 20000 2048 '42' '--env reach'; on the Mac mini python sim/fleet/marl/train.py evalreach <seed 42 agent_20000.pt> experiments/fleet/20261208-32-ippo-pipeline-sanity-reach-chtc/metrics.json",
+  "scene": "reach_env (point mass, no physics engine)",
+  "split": "200 seeded random starts",
+  "n_trials": 200,
+  "seeds": [
+   0
+  ],
+  "training_seed": 42
+ },
+ "predicted": {
+  "value": 0.98,
+  "low": 0.9,
+  "high": 1.0,
+  "mean_time_to_dock_s": {
+   "value": 5.0,
+   "low": 4.268,
+   "high": 7.0
+  },
+  "basis": "dense progress reward and a 4-number observation; any working PPO pipeline solves this"
+ },
+ "decision_rule": "pipeline works if reach_rate is at least 0.9: go on to the strict potential-based shaping card on the delivery task; below 0.9, stop training cards and review the pipeline (observation scaling, action clipping, wrapper shapes, reset handling) first",
+ "budget": {
+  "gpu_minutes": 15,
+  "where": "chtc"
+ },
+ "license": {
+  "skrl": "MIT",
+  "ippo_cfg.yaml (Isaac Lab)": "BSD-3-Clause"
+ }
+}

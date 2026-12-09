@@ -1,0 +1,146 @@
+{
+ "observed": {
+  "success_rate": 0.8,
+  "mean_box_to_target_m": 0.0942,
+  "mean_max_box_height_m": 1.0128,
+  "early_terminations": 1
+ },
+ "seeds_with_a_humanoid_beyond_0p6_m_of_centreline": {
+  "count": 6,
+  "seeds": [
+   0,
+   5,
+   10,
+   11,
+   12,
+   18
+  ],
+  "max_m": 0.943
+ },
+ "prediction_error": {
+  "success_rate": 0.0,
+  "early_terminations": -1,
+  "seeds_beyond_0p6_m": -2
+ },
+ "judge": {
+  "agree": 15,
+  "of": 20,
+  "disagree_seeds": [
+   1,
+   3,
+   4,
+   10,
+   17
+  ]
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "decision_reason": "Success 0.8 passes the 0.6 bar but the judge agrees on 15 of 20 seeds (bar 18), so the card is not kept as the strip-aligned control by the rule. Of the five disagreements, seeds 1, 10 and 17 are unclear answers from the sheet view; seeds 3 and 4 are real (judge says the box is not lifted together on seed 3, and a humanoid on the ground on seed 4, which also had the early termination).",
+ "notes": "Success is the same as card 21's layout (0.8), so the axial layout changes nothing measurable at 20 seeds. 6 of 20 seeds had a humanoid beyond 0.6 m of the strip centreline, so those carries would leave a 0.6 m half-width strip: the twin strip run must report off-strip seeds separately.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_00_sheet.jpg",
+   "sha256": "9df517c630d1bd7075dc181cbdc4880ba3908303e97570ef685681352fc08246",
+   "what": "contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_01_sheet.jpg",
+   "sha256": "422d65c6ab4581476d06446bd12422b0a35b6625b3e4dcd9c61c88331585de29",
+   "what": "contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_02_sheet.jpg",
+   "sha256": "5c3e0140f71201cc7bb4cfe9acbae1b3b30feaefb38c682e7a7c020b26f3eb01",
+   "what": "contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_03_sheet.jpg",
+   "sha256": "a769ef63e40bb885c583e95d82d49151d702bab09c4bf99d70d6dd0a81d1d2ec",
+   "what": "contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_04_sheet.jpg",
+   "sha256": "6a4140b7562aea499fbd0896d661aec997155fe3c8ebb917f2e64185c494463a",
+   "what": "contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_05_sheet.jpg",
+   "sha256": "e56837b9394bfa2a5a723a8e9943ba2bb6151489544d8bc7cc4c36ade23e33f7",
+   "what": "contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_06_sheet.jpg",
+   "sha256": "9927f1947abad316e0809a9e78405311be749a7ebe382d3405f165195a20ec42",
+   "what": "contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_07_sheet.jpg",
+   "sha256": "e0decbff7dd174d0c7a6ce990712ecc9b0074490fe6614446ea5a25dea397760",
+   "what": "contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_08_sheet.jpg",
+   "sha256": "e8d3a2b6d7fa15875896d02b06421da9b5ae26487acf87fef155a99061fbfd1e",
+   "what": "contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_09_sheet.jpg",
+   "sha256": "b2d9084b8f76a8f99d8ad1efacf8f034a3ae913a019a547adac9f5ac268f8d32",
+   "what": "contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_10_sheet.jpg",
+   "sha256": "716f23f5578bb4a2e0e5f85197727bc8991a4e4d5df553e4b24d5f1e9480afb9",
+   "what": "contact sheet seed 10"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_11_sheet.jpg",
+   "sha256": "db441e40972b7c82b8d2d93a140176d77302ec3b577e5c1eea6934773a55c4cf",
+   "what": "contact sheet seed 11"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_12_sheet.jpg",
+   "sha256": "c0089e31dbf32f2a9519ec91e4329d26a5d25479e039438cb559a75a471b1f0b",
+   "what": "contact sheet seed 12"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_13_sheet.jpg",
+   "sha256": "4f3f832980b8c60e355cd8b7903fd177210744310a86cefadf79ffaf1e061e69",
+   "what": "contact sheet seed 13"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_14_sheet.jpg",
+   "sha256": "402a686de594bb46d59e17318a50107002d60dd384018e53cd16d964b71f4bc4",
+   "what": "contact sheet seed 14"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_15_sheet.jpg",
+   "sha256": "ba1431efe2589b46642e54585386a9f8c972ad4c08f362c3bf71c385e953087c",
+   "what": "contact sheet seed 15"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_16_sheet.jpg",
+   "sha256": "1c82352109be75be8a5e27e25b35468738b1b8da12b9a472506ea36fcb28b477",
+   "what": "contact sheet seed 16"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_17_sheet.jpg",
+   "sha256": "4dbf9123c3214344473eec693435192f70a2499f3f566af90cb05a5eef4787ea",
+   "what": "contact sheet seed 17"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_18_sheet.jpg",
+   "sha256": "e445e71cb06c5bc5c8564e588674bc7ef3c43543523b383ef3d118635e670252",
+   "what": "contact sheet seed 18"
+  },
+  {
+   "path": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_19_sheet.jpg",
+   "sha256": "6b561682f1a1afc50c8c49ff8b0c9a46cd1dcd20a9f3b9cc72691a2a2c897286",
+   "what": "contact sheet seed 19"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-28-coohoi-pair-strip-flat-aws/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

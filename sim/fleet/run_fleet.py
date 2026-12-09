@@ -232,12 +232,15 @@ def run_kin(scen, robots, fleet, frame_cb):
 class TopDown:
     """Top-down frames of stations and robots (kin backend video). ponytail: PIL circles, no scene geometry."""
 
-    def __init__(self, scen, robots, size=480):
+    def __init__(self, scen, robots, size=480, window=None):
         from PIL import Image, ImageDraw
         self.Image, self.Draw, self.scen, self.robots, self.size = Image, ImageDraw, scen, robots, size
-        pts = [s[:2] for s in scen["stations"].values()] + [(r["x"], r["y"]) for r in robots]
-        lo, hi = np.min(pts, 0) - 1.5, np.max(pts, 0) + 1.5
-        self.lo, self.scale = lo, size / max(hi - lo)
+        if window:  # (x, y, half width in metres): a close view centred there
+            self.lo, self.scale = np.array([window[0] - window[2], window[1] - window[2]]), size / (2 * window[2])
+        else:
+            pts = [s[:2] for s in scen["stations"].values()] + [(r["x"], r["y"]) for r in robots]
+            lo, hi = np.min(pts, 0) - 1.5, np.max(pts, 0) + 1.5
+            self.lo, self.scale = lo, size / max(hi - lo)
         self.frames, self.frame_t, self.every = [], [], int(round(1 / 25 / CTRL_DT)) or 1
         self.n = 0
 

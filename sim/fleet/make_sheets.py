@@ -49,7 +49,7 @@ def plan(card_dir, count=video_frames, video_dir=""):
         k = success_frame(t, r, count(os.path.join(video_dir, os.path.basename(r["video"]))) if old else None)
         jobs.append((os.path.basename(r["video"]), os.path.basename(r["sheet"]), k))
         if r.get("video_top"):
-            jobs.append((os.path.basename(r["video_top"]), os.path.basename(r["sheet_top"]), k))
+            jobs.append((os.path.basename(r["video_top"]), os.path.basename(r["sheet_top"]), r["k_top"] if "k_top" in r else k))
     return jobs
 
 

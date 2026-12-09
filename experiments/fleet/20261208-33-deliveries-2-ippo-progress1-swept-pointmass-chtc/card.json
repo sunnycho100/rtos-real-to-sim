@@ -1,0 +1,84 @@
+{
+ "id": "20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-31-deliveries-2-ippo-progress1-pointmass-chtc",
+ "hypothesis": "Card 31's seed 42 policy touches at 0.649 m on 7 of 10 seeds because the env charges the -0.5 contact penalty only at step ends: a replay on unrounded positions (scout, docs/research/scout/fleet_step_end_contact.md) puts every contact one step beside the dock at about 25 s, closest approach 0.6495 m inside a step whose two ends are at 0.656 to 0.658 m. Charging the penalty on the closest approach inside each step makes those contacts cost what they should, so the retrained seed 42 policy keeps all the deliveries and clears 0.65 m, with at most 1 collision over the sealed seeds.",
+ "change": "One setting against card 31: delivery_env.py charges the -0.5 contact penalty on the closest approach of the two discs inside each 0.2 s step (straight-line motion, train.py --swept-contact, commit e709aa2a) instead of the step-end separation. Progress weight 1.0, entropy 0, timesteps 100000 x 2048 envs, training seeds 42, 43, 44, evaluation (seed 42 final checkpoint, deterministic, sealed seeds 0 to 9) and scorer as card 31.",
+ "baseline": {
+  "card": "20261208-31-deliveries-2-ippo-progress1-pointmass-chtc",
+  "success_rate": 0.3,
+  "collisions": 7,
+  "tasks_done_share": 1.0,
+  "mean_end_s": 49.1,
+  "scripted_card": "20261208-22-deliveries-2-scripted-pointmass"
+ },
+ "alternatives": "No-bonus card 23 and the three entropy doses (cards 27, 29, 30) on the same seeds; scripted nearest-first on identical seeds (card 22). Training seeds 43 and 44 reported beside 42. Scout's ceiling: a trained policy can at best tie scripted within about 3%; the aim is a trained policy that works at all.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "tasks_done_share",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/marl/submit.sh 20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc_s<S> 100000 2048 '<S>' '--progress 1.0 --swept-contact' for S in 42 43 44; on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc <seed 42 agent_100000.pt> --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (sim/fleet/marl/delivery_env.py: two holonomic discs, H1 radius 0.3 m at up to 0.6 m/s and Go2 radius 0.35 m at up to 0.8 m/s, 5 Hz velocity actions, run_fleet's task rules: dock holds one robot, 3 s load, 1 s drop, tasks handed out in order; torch, Isaac Lab DirectMARLEnv interface, no physics engine). Rows written at 50 Hz along the straight segments the discs move on; top-down video from run_fleet's TopDown; training on a CHTC GPU, evaluation on the Mac mini CPU"
+ },
+ "predicted": {
+  "value": 440,
+  "low": 250,
+  "high": 520,
+  "success_rate": {
+   "value": 0.8,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "tasks_done_share": {
+   "value": 1.0,
+   "low": 0.3,
+   "high": 1.0
+  },
+  "collisions": {
+   "value": 1,
+   "low": 0,
+   "high": 7
+  },
+  "basis": "scout's draft card predicts 0.8 (0.0 to 1.0, the low end being retraining variance) with at most 1 collision; card 31's seed 43 already cleared 1.22 m, so a policy without the gap exists",
+  "behaviour": "Same deliveries as card 31, with the h1 and go2 passing the dock apart by more than 0.65 m."
+ },
+ "decision_rule": "Keep the swept penalty for trained fleet cards if seed 42's tasks_done_share is at least 0.5 and collisions are at most 2 over the 10 seeds; trained beats scripted only if faster on at least 7 of 10 seeds with no more collisions, else scripted nearest-first stays. The judge view for the contact question is a top-down sheet with the closest-approach step as its event frame (a later card); not relaxed here.",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "chtc (three jobs in parallel)"
+ },
+ "license": {
+  "skrl": "MIT",
+  "ippo_cfg.yaml (Isaac Lab)": "BSD-3-Clause"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 552.8479,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.679,
+  "collisions": 0,
+  "near_misses": 16,
+  "idle_share": 0.1406,
+  "mean_end_s": 39.1
+ },
+ "reference_rows_same_seeds_not_cards": {
+  "nearest": {
+   "throughput_tasks_per_hour": 520.99,
+   "near_misses": 30,
+   "min_separation_m": 0.682
+  },
+  "list_order": {
+   "throughput_tasks_per_hour": 568.73,
+   "near_misses": 0,
+   "min_separation_m": 1.642
+  }
+ },
+ "nearest_free_faster_than_nearest_seeds": 8,
+ "judge": {
+  "agree": 9,
+  "of": 10,
+  "disagree_seeds": [
+   2
+  ],
+  "view": "close-up top-down window at the closest pair (dock_view.py --follow, half width 0.9 m)",
+  "q1_yes_seeds": [],
+  "q1_unclear_seeds": [
+   2
+  ]
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "Reference card. The ordering the rule needs holds: nearest_free is faster than plain nearest on 8 of 10 seeds (bar 7), so the point-mass backend keeps Isaac's dock-contention ordering. The list order beats both nearest rules here because the tasks alternate between the two docks.",
+ "notes": "The whole-scene judge agrees on 1 of 10 seeds, almost all on the question whether either robot circles or hovers near a square without moving on: a robot queuing at a dock reads as hovering, and a few contact answers were unclear. The robots visit docks and drops and the scorer finds no contact; kept as a reference with the judge miss disclosed, and the hover question does not fit a dock queue. Not relaxed or rephrased after the answers. Rejudged on a closer view of the closest pair: agreement 9 of 10.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "ccd48d7e0638496591aa7e4629b78c60202e53cdb923256451a7032c4451e06b",
+   "what": "top-down sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "e19357df2ccaaea9cb0255af993d30abc8d82cfbb7fe0a1f1f53f40ca3faabab",
+   "what": "top-down sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "8436355c4729bd51fca1f4ccc55340ad632a8f32c0a8389349537cd9207bec02",
+   "what": "top-down sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "96b1853fb347d7b3744ea005866b5b604b9171c04da796749db4ef25c3b55fc2",
+   "what": "top-down sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "53571d5c433a4425a671c04aa3738dad0bc5bf145b429ead3eca1df2b2da18d4",
+   "what": "top-down sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "212c4c7ed3ada364a83223e7d2d77e86db7fea5ff1a15d7b339e2124d4a4b0d6",
+   "what": "top-down sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "8e331e1872fd48da64cb716aac1d638a954ff0994dabb4e942037b83374c5315",
+   "what": "top-down sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "d7449613381fba859d4ee6c5c4dbb9df4c188c95ee917affb54a259615204b91",
+   "what": "top-down sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "bb5a7fca1073b0295370839831ce0ae2fc7fa6db6bafc765ce28f306a2651e08",
+   "what": "top-down sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "c39ffc73e88f54304987f87be8b748ae7ee8b62da5f002e89834cbe5b54cdae6",
+   "what": "top-down sheet seed_09_sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "d29ad7a9366a9b5641962c81dd3fdcb27db36e42dd599286c1633803a91e1fab",
+   "what": "close-up top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "5c80ce34fcce1aa2d77219a03563a6eace35e4a5b6a788d41c321841d16d75cc",
+   "what": "close-up top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "e903a2e3034c97b975e0b8bfdb5ce87524ad58b2cd201638a190dce12586231d",
+   "what": "close-up top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "8d430f07635af24c23d9774e58d4c9720ec8b074a02138df9546af3a04a51167",
+   "what": "close-up top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "29edc440e8d7f0da21c0550bf065d6adedbfe6e2f9d2d6eab6102b2b15d6e8c1",
+   "what": "close-up top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "b83cebd9b6a94b2d50e49fec64e7cc9c4ff0f0efed12a1e44287db3be22ff8ab",
+   "what": "close-up top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "b74e6577f295bd039f747ec8e944a5b5685a236ae3dc3856cb779875dde6f955",
+   "what": "close-up top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "ccebe542a85542bd1e1dc77d188919adec811cbe66062a775bc685493505bed9",
+   "what": "close-up top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "adca106af4ec8d43a87b7613d88a4ff940a6e813e92801451fc39a2372e42db3",
+   "what": "close-up top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "a2dfdd3732b2722143ca79578307f1c147fed397a8f99c265c87ddce3fe158cb",
+   "what": "close-up top-down contact sheet seed 09"
+  }
+ ]
+}

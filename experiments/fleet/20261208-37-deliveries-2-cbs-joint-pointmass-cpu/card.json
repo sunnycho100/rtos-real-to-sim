@@ -1,0 +1,91 @@
+{
+ "id": "20261208-37-deliveries-2-cbs-joint-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-36-deliveries-2-cbs-given-pointmass-cpu",
+ "hypothesis": "Searching which robot takes which task together with the conflicts (the idea of Omega-CBSA, Shaoul, Li and Likhachev, arXiv 2607.22020) shortens the run against the scripted order at no collision cost, because the scripted rule hands tasks out by who is free first and the best split of six tasks is a different one. Here the search is a brute-force stand-in: every split of the six tasks between the robots is planned with cbs_plan and the best makespan kept, not the Omega-CBSA algorithm. This is the single-dock point-mass scene; the two-dock dock-aware rule (443.0/h, card 25) and scout's enumerated optimum are Isaac or kinematic numbers on another backend, so that comparison waits for a two-dock point-mass env.",
+ "change": "Against card 36 only the assignment changes: cbs_plan.plan(assign=joint) enumerates the 64 splits of the six tasks (each robot does its tasks in index order), runs CBS on each, and keeps the one with the smallest end time; same execution (train.py export cbs-joint).",
+ "baseline": {
+  "card": "20261208-22-deliveries-2-scripted-pointmass",
+  "collisions": 0,
+  "min_separation_m": 0.799,
+  "throughput_tasks_per_hour": 513.07,
+  "ippo_card": "20261208-31-deliveries-2-ippo-progress1-pointmass-chtc",
+  "ippo_collisions": 7,
+  "ippo_success_rate": 0.3,
+  "ippo_throughput_tasks_per_hour": 439.92
+ },
+ "alternatives": "Head to head on the same seeds and scorer: scripted nearest-first (card 22) and card 36 (same planner, scripted's assignment). Published alternative: Omega-CBSA (arXiv 2607.22020), not reproduced.",
+ "metric": {
+  "name": "collisions",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "on the Mac mini (CPU, one process) python sim/fleet/marl/train.py export experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu cbs-joint --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (delivery_env.py), planner replayed open loop on the sealed start jitter; CPU, Mac mini, commit 75c7e2c2"
+ },
+ "predicted": {
+  "value": 0,
+  "low": 0,
+  "high": 1,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 1
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 570,
+   "low": 520,
+   "high": 620
+  },
+  "min_separation_m": {
+   "value": 0.68,
+   "low": 0.65,
+   "high": 0.9
+  },
+  "basis": "one dev seed (seed 0) ended at 37.6 s against 42.4 s scripted, 11 percent faster; planning takes about 4 minutes per seed",
+  "behaviour": "The two robots split the tasks differently from scripted, with no contact."
+ },
+ "decision_rule": "Beats scripted if throughput is at least 5 percent higher on at least 7 of 10 seeds with 0 collisions; beats card 36 if it is faster on at least 7 of 10 seeds. Fewer conflicts at equal throughput is reported as near_misses and min_separation beside throughput. Bars declared before the run.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 60,
+  "where": "mac mini, one process"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

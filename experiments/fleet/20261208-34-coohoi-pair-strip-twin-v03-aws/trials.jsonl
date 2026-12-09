@@ -1,0 +1,1 @@
+{"seed": 0, "success": false, "predicates": {"box_within_0.2m_of_target": false}, "box_to_target_m": 0.228, "max_box_height_m": 1.0136, "early_termination": true, "video": "$RTOS_ARTIFACTS/evidence/20261208-34-coohoi-pair-strip-twin-v03-aws/seed_00.mp4", "sheet": "experiments/fleet/20261208-34-coohoi-pair-strip-twin-v03-aws/evidence/seed_00_sheet.jpg"}

@@ -1,0 +1,16 @@
+{
+ "seed": 6,
+ "episode": {
+  "success": true,
+  "box_to_target_m": 0.0196,
+  "max_box_height_m": 1.0619,
+  "early_termination": false
+ },
+ "n_frames": 598,
+ "black_frames_held": 0,
+ "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (AWS L40S), CooHOI TwoAgent.pth at 3183d99",
+ "commit": "c8e855ed",
+ "env_sha256": "568797eda3b6a1162ab1e7ab517c18376113b053b146a2dc5c2714d6bbcff4f9",
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-21-coohoi-pair-flat-home4p2-aws/seed_06.mp4",
+ "sheet": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_06_sheet.jpg"
+}

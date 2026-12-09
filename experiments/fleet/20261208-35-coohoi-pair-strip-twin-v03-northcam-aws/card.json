@@ -1,0 +1,80 @@
+{
+ "id": "20261208-35-coohoi-pair-strip-twin-v03-northcam-aws",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-34-coohoi-pair-strip-twin-v03-aws",
+ "hypothesis": "Run on the delivery_area v0.3 twin, the strip-aligned pair carry keeps card 28's success (0.8 on flat ground) on seeds whose humanoids stay inside the strip, because the strip is the longest free-floor run the twin has (recon's floor_report: centreline (-3.63, -3.42) to (5.24, -2.65), 0.6 m half-width) and all 20 seeds' humanoid starts, box starts and targets fall inside the twin's free floor (checked with floor_report's inside test on the raw card 28 points). Seeds whose humanoid went beyond 0.6 m of the centreline on flat ground (0, 5, 10, 11, 12, 18) leave the strip, where the collider has cracks, and are reported separately. Strip-scoped, not a twin acceptance result.",
+ "change": "Scene against card 28 and camera against card 34: the flat ground plane is replaced by the v0.3 twin collider (play.py --scene ~/fleet/twin_v03/delivery_area_v03.usda --origin 0.805 -3.035 0.0, built on AWS from twins/delivery_area/v0.3 with sha256 checked against twin.json), same strip layout, humanoids at -4.1 and +4.1, same checkpoint, effort and seeds. Red target disc in the scene; each humanoid's max distance off the centreline logged. Camera only against card 34: play.py --cam_back -9.0 puts the follow camera 9 m on the +y (north) side of the box instead of the south side, where scout's ray casts through the v0.3 collider find a 2.3 to 2.5 m structure blocking 0.787 of rays to the humanoids and box top (north blocks 0 of 1980). Layout, seeds, checkpoint, effort and the scorer are unchanged. v0.3 is not shipped: check_twin fails floor_max_crack_m (0.39 m) off the strip.",
+ "baseline": {
+  "card": "20261208-28-coohoi-pair-strip-flat-aws",
+  "note": "flat-ground control on identical seeds and layouts (judge 15 of 20 with the south camera)",
+  "success_rate": 0.8,
+  "superseded_card": "20261208-34-coohoi-pair-strip-twin-v03-aws"
+ },
+ "metric": {
+  "name": "success_rate",
+  "script": "sim/fleet/score_coohoi.py",
+  "command": "bash sim/fleet/aws_coohoi.sh start 20261208-35-coohoi-pair-strip-twin-v03-northcam-aws 0-19 --scene /home/ubuntu/fleet/twin_v03/delivery_area_v03.usda --origin 0.805 -3.035 0.0 --home 4.1 --strip 4.96 0.6 4.45 --cam_back -9.0; bash sim/fleet/aws_coohoi.sh fetch 20261208-35-coohoi-pair-strip-twin-v03-northcam-aws",
+  "scene": "delivery_area v0.3 twin collider strip, CooHOI box, strip-aligned layout, humanoids at -4.1 and +4.1 along the axis",
+  "split": "seeds",
+  "n_trials": 20,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (frozen copy of the rnd install on the AWS L40S), CooHOI TwoAgent.pth at commit 3183d99, --effort unlimited, dt 1/120 x 4",
+  "also": [
+   "early_terminations (fell or kicked), reported beside success_rate",
+   "mean_box_to_target_m",
+   "each humanoid's max distance off the strip centreline per seed (raw episode.max_off_centreline_m)"
+  ]
+ },
+ "predicted": {
+  "value": 0.6,
+  "low": 0.3,
+  "high": 0.85,
+  "early_terminations": {
+   "value": 2,
+   "low": 0,
+   "high": 6
+  },
+  "seeds_with_a_humanoid_beyond_0p6_m_of_centreline": {
+   "value": 6,
+   "low": 2,
+   "high": 12
+  },
+  "basis": "card 28's flat 0.8 with 6 off-strip seeds; a collider floor with small cracks and friction differences should cost some seeds, mostly the off-strip ones",
+  "behaviour": "Same as card 28; seeds that stay in the strip carry the box to the red disc, off-strip seeds may catch a crack or fall."
+ },
+ "decision_rule": "report as the strip-scoped twin result if success_rate over in-strip seeds is at least 0.6 and the judge (top-down sheet) agrees on at least 18 of 20; report in-strip and off-strip seeds separately; this is not a twin acceptance result; judge questions are card 28's, unchanged",
+ "budget": {
+  "gpu_minutes": 120,
+  "where": "aws (shared L40S, ~/LOCK per seed)"
+ },
+ "license": {
+  "CooHOI TwoAgent.pth (repository has no license file)": "NC-internal"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_coohoi.py": "98320d573c598f9af091b95613494f3d1ddfa1cde46ddfa0abe51feadeb4aa07"
+ },
+ "alternatives": "Card 28 (flat ground, same seeds and layouts) is the head-to-head; the twin acceptance card reruns on the first version passing check_twin."
+}

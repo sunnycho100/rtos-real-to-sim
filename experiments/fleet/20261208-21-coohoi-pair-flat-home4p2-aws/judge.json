@@ -1,0 +1,182 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "unclear",
+   "q3": "yes"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "unclear",
+   "q3": "no"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 10,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 11,
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 12,
+  "answers": {
+   "q1": "yes",
+   "q2": "unclear",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 13,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 14,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ },
+ {
+  "seed": 15,
+  "answers": {
+   "q1": "yes",
+   "q2": "unclear",
+   "q3": "no"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 16,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 17,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 18,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "unclear"
+  },
+  "success_by_video": false
+ },
+ {
+  "seed": 19,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no"
+  },
+  "success_by_video": true
+ }
+]

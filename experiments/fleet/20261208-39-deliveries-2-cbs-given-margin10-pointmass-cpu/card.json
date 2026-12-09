@@ -1,0 +1,92 @@
+{
+ "id": "20261208-39-deliveries-2-cbs-given-margin10-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-36-deliveries-2-cbs-given-pointmass-cpu",
+ "hypothesis": "Cards 36 and 37 have 0 collisions by the scorer, but their closest approach is only 0.67 m by the 0.02 m planning margin, a gap of about 2 cm that a judge cannot tell from touching even in a close-up (dock-view judge 8 of 10 on both cards, unclear answers). Planning with a 0.10 m margin keeps at least 0.75 m between the robots, a visible gap, at a small cost in time, so the judge agrees on at least 9 of 10 seeds and throughput stays within 3 percent of the card it comes from.",
+ "change": "One setting against 20261208-36-deliveries-2-cbs-given-pointmass-cpu: the clearance margin kept beyond the 0.65 m contact is 0.10 m instead of 0.02 m (train.py export --margin 0.10, commit fdc7674d). Same planner, assignment mode, seeds, scorer and execution. Sheets: the whole-scene view and the close-up centred on the pair at the closest approach (dock_view.py --half 1.2 --follow), built by rule from the logged positions.",
+ "baseline": {
+  "card": "20261208-22-deliveries-2-scripted-pointmass",
+  "collisions": 0,
+  "min_separation_m": 0.799,
+  "throughput_tasks_per_hour": 513.07,
+  "ippo_card": "20261208-31-deliveries-2-ippo-progress1-pointmass-chtc",
+  "ippo_collisions": 7,
+  "ippo_success_rate": 0.3,
+  "ippo_throughput_tasks_per_hour": 439.92,
+  "previous_margin_card": "20261208-36-deliveries-2-cbs-given-pointmass-cpu"
+ },
+ "alternatives": "20261208-36-deliveries-2-cbs-given-pointmass-cpu (margin 0.02 m) is the head to head; scripted nearest-first (card 22) and card 31's IPPO are the other references.",
+ "metric": {
+  "name": "collisions",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "on the Mac mini (CPU, one process) python sim/fleet/marl/train.py export experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu cbs-given --margin 0.10 --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (delivery_env.py), planner replayed open loop on the sealed start jitter; CPU, Mac mini, commit 75c7e2c2"
+ },
+ "predicted": {
+  "value": 0,
+  "low": 0,
+  "high": 1,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 1
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 520,
+   "low": 480,
+   "high": 540
+  },
+  "min_separation_m": {
+   "value": 0.77,
+   "low": 0.75,
+   "high": 0.9
+  },
+  "basis": "the margin only widens avoidance near the dock hand-off; the previous cards lost at most a step to waits",
+  "behaviour": "The same task split as scripted; the h1 or go2 waits or sidesteps near the dock hand-off instead of the scripted give-way."
+ },
+ "decision_rule": "Keep if collisions are 0, throughput is within 3 percent of 20261208-36-deliveries-2-cbs-given-pointmass-cpu and the judge agrees on at least 9 of 10 seeds on the close-up (no touching, gap visible, one disc on the dock) and on the whole-scene sheet. Bars declared before the run.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 10,
+  "where": "mac mini, one process"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

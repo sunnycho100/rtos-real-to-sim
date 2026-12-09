@@ -1,0 +1,76 @@
+{
+ "id": "20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "benchmark",
+ "source_card": "20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu",
+ "hypothesis": "Two robots on two docks never interact (card 43: list order 569/h with 0 near misses, CBS 566/h), so that scene cannot separate methods. Three robots (h1, go2, h1, as sealed in grid_deliveries_2dock.json) on the two docks with six tasks do contend for docks and floor, so the controllers should separate on collisions: dev rollouts of the three scripted rules (seeds 0 to 9, run before this card was locked, so not blind) overlap in at least one trial each, while a planner that searches the conflicts keeps every pair of robots apart. Scripted, dock-aware nearest_free.",
+ "change": "New layout against cards 41 to 43: three robots instead of two, same sealed scenario file, scene and seeds (nrobot_export.py on nsim.py, commit 8f67c43a; nsim matches DeliveryEnv's end times on one and two docks in its parity check). Controller: Scripted, dock-aware nearest_free.",
+ "baseline": {
+  "note": "the other four arms on this card family (44 list order, 45 nearest, 46 nearest_free, 47 cbs-given, 48 cbs-joint); Isaac card 26 (3 robots, nearest_free, another backend, 420.5 tasks per hour)"
+ },
+ "alternatives": "The other four arms of this family are the head to head; Omega-CBSA (arXiv 2607.22020) and VAMP-MR / CBS-MP (arXiv 2607.13478) published, not reproduced.",
+ "metric": {
+  "name": "collisions",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "python sim/fleet/marl/nrobot_export.py experiments/fleet/20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu nearest_free --scenario sim/fleet/scenarios/grid_deliveries_2dock.json --robots 3 --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share"
+  ],
+  "scene": "grid_deliveries_2dock, three robots (h1, go2, h1), six tasks",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "pointmass N-robot (nsim.py), CPU, Mac mini, commit 8f67c43a"
+ },
+ "predicted": {
+  "value": 1,
+  "low": 0,
+  "high": 10,
+  "collisions": {
+   "value": 5,
+   "low": 1,
+   "high": 10
+  },
+  "success_rate": {
+   "value": 0.5,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 625,
+   "low": 450,
+   "high": 800
+  },
+  "basis": "dev rollout of this rule on seeds 0 to 9 before locking: throughput 625 tasks per hour, every seed done, closest pair overlapping (about 0.18 m inside contact at worst); the collision count per trial is not yet scored",
+  "behaviour": "Three robots crossing near the docks with a fixed sidestep rule."
+ },
+ "decision_rule": "Reference arm, no keep rule. The benchmark separates methods if the three scripted arms each have at least 1 collision on at least 3 of 10 seeds while cbs-given has 0 on all 10; if not, the 3-robot scene does not discriminate and is reported that way.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 5,
+  "where": "mac mini, background workers"
+ },
+ "license": {
+  "cbs_plan.py (own code)": "Apache-2.0"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

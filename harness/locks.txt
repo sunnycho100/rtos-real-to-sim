@@ -265,3 +265,24 @@
 20261209-26-ppisp-static-postprocess
 20261209-27-isaac-camera-exposure
 20261209-28-isaac-tonemap
+# verified on mini/div/fleet at d74e0c87 before its squash merge
+20261208-21-coohoi-pair-flat-home4p2-aws
+20261208-28-coohoi-pair-strip-flat-aws
+20261208-31-deliveries-2-ippo-progress1-pointmass-chtc
+20261208-32-ippo-pipeline-sanity-reach-chtc
+20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc
+20261208-34-coohoi-pair-strip-twin-v03-aws
+20261208-35-coohoi-pair-strip-twin-v03-northcam-aws
+20261208-36-deliveries-2-cbs-given-pointmass-cpu
+20261208-37-deliveries-2-cbs-joint-pointmass-cpu
+20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc
+20261208-39-deliveries-2-cbs-given-margin10-pointmass-cpu
+20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu
+20261208-41-deliveries-2dock-nearestfree-pointmass-cpu
+20261208-42-deliveries-2dock-cbs-given-pointmass-cpu
+20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu
+20261208-44-deliveries-3r2dock-scripted-order-pointmass-cpu
+20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu
+20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu
+20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu
+20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu

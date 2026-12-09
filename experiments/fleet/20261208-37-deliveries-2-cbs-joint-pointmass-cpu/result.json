@@ -1,0 +1,89 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 586.0186,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.671,
+  "collisions": 0,
+  "near_misses": 10,
+  "idle_share": 0.1487,
+  "mean_end_s": 36.86
+ },
+ "seeds_faster_than_scripted": 10,
+ "seeds_faster_than_card_36": 10,
+ "seeds_5_percent_faster_than_scripted": 10,
+ "prediction_error": {
+  "throughput_tasks_per_hour": 16.0,
+  "min_separation_m": -0.009
+ },
+ "judge": {
+  "agree": 7,
+  "of": 10,
+  "disagree_seeds": [
+   1,
+   8,
+   9
+  ],
+  "rounds": "sparse sheets 7 of 10 (unclear on contact, seeds 1, 8, 9); close-up at the closest pair 5 of 10; closer close-up 8 of 10 (unclear on seeds 2 and 3)"
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "decision_reason": "Drop. The judge never reached the bar: 7 of 10 on the sparse sheets and 5 and 8 of 10 on the two close-up rounds, with unclear counted as a fail. The pose-log numbers stand as measured (0 collisions, success 1.0, closest approach 0.671 m), but the video does not back them. Card 40 reruns it with a larger margin and passes the judge on every seed.",
+ "notes": "Single-dock point-mass scene; the joint search is brute force over the 64 splits of six tasks (about 4 minutes of CPU per seed), a stand-in for the Omega-CBSA idea, not its algorithm. The planner knows the dynamics and start jitter and replays open loop. Near misses are 10 against card 36's 20 and scripted's 4 (the plan holds 0.67 m, 0.65 plus a 0.02 m margin), at higher throughput. The two-dock comparison with the dock-aware rule and scout's enumerated optimum needs a two-dock point-mass env and is not made here. The judge agrees on 7 of 10 seeds: on seeds 1, 8 and 9 it answered unclear to the contact question (q4) on the sheet, where the scorer's closest approach is 0.755, 0.737 and 0.727 m against the 0.65 m contact. Unclear counts as a failure and the rule is not relaxed, so check.py run fails on judge agreement; the scorer's numbers are unchanged.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "0df4135807bf8aefe4f6d193d073e78d3b9597b4bf6aa97024f586418115563c",
+   "what": "top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "d560dea5981fbb382abbaa8928afc2a1c891795f60370d649c009db490adca31",
+   "what": "top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "9ad376ac3f4755f0afc1504590d9b5d82d8a78173e8529a36a1d5ab54396ef72",
+   "what": "top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "be5c02421b30d7aaa70401f092e14527d3760423ff704d00993bf44bb54f2970",
+   "what": "top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "ee47ed4b334d71a1acf3b34dbb1030cc62a23c637035f61e3de8fadc3242b42e",
+   "what": "top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "58bd3ee42c6c00111f15216919dc49f49fb607e9a7e57a94f2d2d479fd6881d4",
+   "what": "top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "a8b2576080e300f957fbaa24da5894208f296ba2a398821295302dc8b3d3f6fb",
+   "what": "top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "7909f4615261ae629745d474a9de86ee99d992ca5856f8267e6ab5bef1015bcb",
+   "what": "top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "0138dd7dde4d258abd1bbd922d98dfc48534df0c54d12d510829ed8726234283",
+   "what": "top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "0984722beee414b2580e48bc6a9fea2e445ea3b9135e80180e5952c0ae14056c",
+   "what": "top-down contact sheet seed 09"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

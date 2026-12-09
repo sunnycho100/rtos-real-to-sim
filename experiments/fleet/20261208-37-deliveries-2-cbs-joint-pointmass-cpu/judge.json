@@ -1,0 +1,112 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots start at the dock together without touching. Red then goes dock, dropB, dock and ends at dropC. Blue goes dropA, dock, dropA, dock and ends at dropB. Both stay still at their final drops for the last five frames.",
+  "success_by_video": true
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "notes": "Each robot goes dock to drop more than once (blue: dock, dropA, dock, dropA, dock, dropB; red: dock, dropB, dock, dropC, dock, dropC), and in the last frames both sit still on dropB and dropC; at the dock in frame 2 the discs come so close it is hard to tell whether they touch.",
+  "success_by_video": false
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots go to the dock early. Red then goes to dropB, back to the dock, and on to dropC. Blue goes to dropA, back to the dock, and on to dropB. From about frame 7 both sit still at their final drop squares, and the closest pass is near the dock in frame 2, where a small gap remains.",
+  "success_by_video": true
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Blue goes dock to dropA twice and then dock to dropB, and red goes dock to dropB, dock to dropC, dock to dropC; both robots end parked at dropB and dropC in the last five frames, and the discs come close near the dock in frame 2 without overlapping.",
+  "success_by_video": true
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Each robot reaches the dock and then a drop site, more than once: blue goes dock to dropA, back to dock, then dropB, and red goes dock to dropB, back to dock, then dropC. Both sit still at dropB (blue) and dropC (red) from about frame 8 to the end. They come closest near the dock in frame 2, but a small gap still separates the discs.",
+  "success_by_video": true
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots shuttle between the dock and drop squares several times (red to dropB then dropC, blue to dropA twice then dropB), and from about frame 720 on they sit still with blue at dropB and red at dropC; the closest pass is near the dock in frame 2, where the discs come close but a gap stays visible.",
+  "success_by_video": true
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Blue and red each shuttle between the dock and drop squares several times (blue to dropA twice and then dropB, red to dropC). From about frame 7 they sit still at dropB (blue) and dropC (red). In frame 2 they pass close to each other at the dock but do not touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "no"
+  },
+  "notes": "Both robots make repeated dock-to-drop trips (blue to dropA twice and then dropB, red to dropB and dropC), then stay at dropB (blue) and dropC (red) from about frame 8 to the end; they come close near the dock in frame 2 but do not seem to touch.",
+  "success_by_video": true
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "notes": "Both robots shuttle between the dock and drops (blue goes to dropA, then the dock, then dropB; red goes to dropB, then the dock, then dropC) and end parked at dropB and dropC. In frame 2 the two discs are nearly touching at the dock, so q4 is unclear.",
+  "success_by_video": false
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "yes",
+   "q2": "yes",
+   "q3": "no",
+   "q4": "unclear"
+  },
+  "notes": "Both robots reach the dock together around t=5s and then deliver more than once: blue goes to dropA, back to the dock, then dropB; red goes near dropB, back to the dock, then dropC. The last four frames show blue parked at dropB and red parked at dropC, and the discs nearly touch at the dock in frame 2.",
+  "success_by_video": false
+ }
+]

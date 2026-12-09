@@ -29,6 +29,7 @@ ap.add_argument("--origin", type=float, nargs=3, default=(0.0, 0.0, 0.0), metava
                 help="where the task layout sits in the scene (floor height as Z)")
 ap.add_argument("--frames", help="folder for env 0's viewport frames (frame_00000.png ...); not --video, which Isaac Lab 3.0's launcher claims for MoviePy recording")
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--cam_back", type=float, help="follow camera offset behind the box along -y (default 9.0); negative puts it on the +y side")
 ap.add_argument("--out", help="write the episode rows as JSON here (sim/fleet/coohoi_pack.py reads it)")
 ap.add_argument("--home", type=float, help="pair: humanoids start at x = -HOME and +HOME (CooHOI: 5) for floors without 11 m")
 ap.add_argument("--strip", type=float, nargs=3, metavar=("YAW_DEG", "HALF_WIDTH", "HALF_LEN"),
@@ -116,7 +117,7 @@ def main():
             done += len(ended)
             if args.frames and 0 not in ended:  # env 0 was just reset: that frame shows the next episode's start
                 x, y, _ = (env.box.data.root_pos_w.torch[0]).tolist()
-                set_kit_renderer_camera_view((x, y - CAM_BACK, CAM_UP), (x, y, LOOK_Z))  # follows the box
+                set_kit_renderer_camera_view((x, y - (args.cam_back if args.cam_back is not None else CAM_BACK), CAM_UP), (x, y, LOOK_Z))  # follows the box
                 ensure_isaac_rtx_render_update(force=True)
                 img = rgb.get_data()
                 if img is None or not getattr(img, "size", 0):

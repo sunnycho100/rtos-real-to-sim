@@ -1,0 +1,37 @@
+{
+ "seed": 1,
+ "episode": {
+  "success": true,
+  "box_to_target_m": 0.0463,
+  "max_box_height_m": 1.0394,
+  "early_termination": false,
+  "max_off_centreline_m": {
+   "left": 0.224,
+   "right": 0.266
+  },
+  "box_start_xy": [
+   -1.767,
+   -0.186
+  ],
+  "target_xy": [
+   -3.807,
+   -0.363
+  ],
+  "humanoid_start_x_from_origin": [
+   -4.1,
+   4.1
+  ],
+  "origin_xyz": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "n_frames": 598,
+ "black_frames_held": 0,
+ "backend": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (AWS L40S), CooHOI TwoAgent.pth at 3183d99",
+ "commit": "5b630f29",
+ "env_sha256": "568797eda3b6a1162ab1e7ab517c18376113b053b146a2dc5c2714d6bbcff4f9",
+ "video": "$RTOS_ARTIFACTS/evidence/20261208-28-coohoi-pair-strip-flat-aws/seed_01.mp4",
+ "sheet": "experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/seed_01_sheet.jpg"
+}

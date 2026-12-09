@@ -1,0 +1,135 @@
+{
+ "observed": {
+  "success_rate": 0.8,
+  "mean_box_to_target_m": 0.1133,
+  "mean_max_box_height_m": 1.034,
+  "early_terminations": 1
+ },
+ "judge": {
+  "agree": 10,
+  "of": 20,
+  "disagree_seeds": [
+   0,
+   4,
+   7,
+   8,
+   10,
+   12,
+   15,
+   16,
+   17,
+   18
+  ],
+  "unclear_answers": 9
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "decision_reason": "Success 0.8 passes the 0.7 bar, but the judge agrees on 10 of 20 seeds (bar 18 of 20), so the card is not kept as the flat control. Nine of the ten disagreements are unclear answers from the sheet view (the box set-down and a humanoid on the ground are hard to see); seed 8 is the one real disagreement (scorer fail, judge success). One early termination.",
+ "notes": "The view limits the judge, not the policy: per the rules the unclear answers stay failures and the fix is a camera change on a rerun, not a relaxed rule. The videos for this card are on the laptop's rtos-artifacts and are not on the mini, so check.py shows them missing here until the lead copies them.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_00_sheet.jpg",
+   "sha256": "bdba1ec44b8d11f42349c4f86c3cc83a1aaa8b65ce2cffa320c889d34c394804",
+   "what": "contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_01_sheet.jpg",
+   "sha256": "97563fb77b77409aeb4ea8ad62f9bd31ac9c25f87b62343453c50af47837bb6f",
+   "what": "contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_02_sheet.jpg",
+   "sha256": "d04acb58ec834df390e0a5f7d90e561ddef518b8359ffea9d4e8b792c044f80b",
+   "what": "contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_03_sheet.jpg",
+   "sha256": "e503ec00cec9c4193f3395673ba40cc34c0eb74f19923e59feb596ff9ea63d13",
+   "what": "contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_04_sheet.jpg",
+   "sha256": "485bff0a854ba97d261a2c908e4d99f34fc2b13f04ce56ecc94541bdf4e19819",
+   "what": "contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_05_sheet.jpg",
+   "sha256": "353c6851a380b7cf907866b7ebb7f7323ee4b735c67f87c577a1a7c463a96a93",
+   "what": "contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_06_sheet.jpg",
+   "sha256": "055526d9d9caa8b64aba0849e482dcb5d95b63252116c4cb7115f7345862d908",
+   "what": "contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_07_sheet.jpg",
+   "sha256": "b9622dcb2b1d8a0e1b3fddbd96812915236e05ba50e2b86b105b72a4bdcf84a2",
+   "what": "contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_08_sheet.jpg",
+   "sha256": "82766611d959182c7e3f547946c028257c27c0eefc4e0576e1ec7370e76752f4",
+   "what": "contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_09_sheet.jpg",
+   "sha256": "e4ca82f5b5c26d778425751c2671f788066d90b38347a160ba744a5be199aafd",
+   "what": "contact sheet seed 09"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_10_sheet.jpg",
+   "sha256": "2b2309cce24b72e81f87f5e1622c7afafc84c714f7361f5c75a751f785568fa7",
+   "what": "contact sheet seed 10"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_11_sheet.jpg",
+   "sha256": "12aa46a01de2e052616809f66c7318dda66f0c682a54f26c9be0a2c644788d3f",
+   "what": "contact sheet seed 11"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_12_sheet.jpg",
+   "sha256": "51712036575d2a01aaf6ff2e7c3e15bc2643e2674d0d4d2866ae3700a1fc6583",
+   "what": "contact sheet seed 12"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_13_sheet.jpg",
+   "sha256": "9dacba0aece93fa978f260b4eecba03836f5f7c212b01b63bfbb329733adb26c",
+   "what": "contact sheet seed 13"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_14_sheet.jpg",
+   "sha256": "11f9daf138479f955620a18bc22a3ca09a4656223512b04c52053964dc2a750f",
+   "what": "contact sheet seed 14"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_15_sheet.jpg",
+   "sha256": "64327d197bd54a3ea0311b359f70a53fa73e04765e2774482642e53232475cf7",
+   "what": "contact sheet seed 15"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_16_sheet.jpg",
+   "sha256": "6ccf086ed5b39b578f4b1c6e1b49f963ebb8c8011bc6c7ed435b81508517f6e7",
+   "what": "contact sheet seed 16"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_17_sheet.jpg",
+   "sha256": "e56b96464e464ac319df5179a0c18614c4cb390e73f8c15daf033f24ccd7144c",
+   "what": "contact sheet seed 17"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_18_sheet.jpg",
+   "sha256": "4082ad19cea99e5c4d81bc2e127b91b629e47d4b2e4eef53191b75e8ba18e9bd",
+   "what": "contact sheet seed 18"
+  },
+  {
+   "path": "experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/seed_19_sheet.jpg",
+   "sha256": "9a1786e2c26ad1acd60ea78fe9fcae9b08990383cdea803b556b334e7e4e752a",
+   "what": "contact sheet seed 19"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-21-coohoi-pair-flat-home4p2-aws/seed_00.mp4",
+   "what": "video seed 00"
+  }
+ ]
+}

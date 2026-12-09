@@ -1,0 +1,16 @@
+{
+ "run_id": "20261208-34-coohoi-pair-strip-twin-v03-aws",
+ "script": "sim/fleet/score_coohoi.py",
+ "commit": "a960c826",
+ "scene": "Isaac Sim 6.1 + Isaac Lab v3.0.0 (AWS L40S), CooHOI TwoAgent.pth at 3183d99",
+ "split": "seeds",
+ "n_trials": 1,
+ "seeds": [
+  0
+ ],
+ "n_success": 0,
+ "success_rate": 0.0,
+ "mean_box_to_target_m": 0.228,
+ "mean_max_box_height_m": 1.0136,
+ "early_terminations": 1
+}

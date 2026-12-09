@@ -1,0 +1,21 @@
+{
+ "observed": {
+  "n_trials": 1,
+  "n_success": 0,
+  "success_rate": 0.0,
+  "mean_box_to_target_m": 0.228,
+  "early_terminations": 1
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "decision_reason": "Superseded after seed 0 by card 35 (camera only). Scout's ray casts through the v0.3 collider show the chase camera 9 m south of the box is blocked on 0.787 of rays to the humanoids and the box top over card 28's layouts, and cards 21 and 28 were both dropped on the same view limit, so the 18 of 20 judge rule would very likely fail again. Stopped the runner after seed 0 and released the lock; nothing else was changed.",
+ "notes": "Only seed 0 ran (box 0.228 m from the target, a humanoid fell or the box was kicked), so no success rate is claimed. Card 35 reruns the same seeds, prediction and rule with the follow camera on the +y side.",
+ "superseded_by": "20261208-35-coohoi-pair-strip-twin-v03-northcam-aws",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-34-coohoi-pair-strip-twin-v03-aws/evidence/seed_00_sheet.jpg",
+   "sha256": "1f5c63471bf05657f1375f1178c23b815e71145b2fef0d3d111dfa9bbb188bf5",
+   "what": "contact sheet seed 00"
+  }
+ ]
+}

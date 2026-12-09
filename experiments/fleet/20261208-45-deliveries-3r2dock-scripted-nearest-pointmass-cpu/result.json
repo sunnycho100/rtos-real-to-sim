@@ -1,0 +1,139 @@
+{
+ "observed": {
+  "success_rate": 0.3,
+  "throughput_tasks_per_hour": 741.389,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.452,
+  "collisions": 8,
+  "near_misses": 21,
+  "idle_share": 0.1733,
+  "mean_end_s": 29.142
+ },
+ "trials_with_a_collision": 7,
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "view": "close-up top-down window at the closest pair (dock_view.py --follow, half width 0.9 m)",
+  "q1_yes_seeds": [
+   0,
+   1,
+   2,
+   4,
+   5,
+   7,
+   8
+  ],
+  "q1_unclear_seeds": []
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "Reference arm (nearest). At least 1 collision on at least 3 of 10 seeds (7 of 10), so this controller is separated from a planner that keeps every pair apart.",
+ "notes": "The whole-scene judge agrees on only part of the seeds: it answered no touching on seeds where the scorer finds an overlap, because the sheet shows 8 evenly spaced frames plus 4 around the event and a brief overlap between frames is easy to miss; the scorer's collision count is the measure and is not relaxed. Layout: three robots (h1, go2, h1) on two docks, six tasks, point-mass N-robot sim (nsim.py). Rejudged on a closer view of the closest pair: agreement 10 of 10.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "5f2ef68fb8f99f6365efff90c05fe9e4eafb42a4e8154e766e8767788b66ad25",
+   "what": "top-down sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "1bf8b1515fc85806e02686904dbf32b27943b00a40dc0a298603c48378d9adf2",
+   "what": "top-down sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "037f7c4b4599e346cb9706bd05761120151220f1f888a78e8479b2e3e36eaf47",
+   "what": "top-down sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "0fd813b34e5b770872b0e289b7b220e6a663ab4aaa44551fd34c6175e0fc566b",
+   "what": "top-down sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "8aef1b6e80787597138db501c626de6b272157681ea010bfac264c4df4ecf447",
+   "what": "top-down sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "4b97111ca3b5814aac7b5191e5040a044ab321c87dd381b0a21f1223789da958",
+   "what": "top-down sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "a095b28710fd2acc0ada4b83674b29233328031d66d1e6417fd1ac0bed8b8d49",
+   "what": "top-down sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "b7f3e0817aa687da2ff7d52801e6304f2579932e2f9a5f38a45aadcfea6793a2",
+   "what": "top-down sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "ac0dc25f89aaf316fee4697df72afeb65057854996b346fd8de04aecb804346e",
+   "what": "top-down sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "504b24ab7e611863239652c90f273d0bded93599cc93edbfc4ebe2f717636179",
+   "what": "top-down sheet seed_09_sheet"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/seed_00.mp4",
+   "what": "video seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "a464ba1eba888083ff701e07519457e9564b5c5d670ac8f510cca9a2ea8fd44a",
+   "what": "close-up top-down contact sheet seed 00"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "e78334e73b7555981d66f6f8c0c64dac05e4b721e22f26548218291719d0246a",
+   "what": "close-up top-down contact sheet seed 01"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "2af1500058d592652649898ae481e3a6a2de9f951f78e42075850704ebbd8db3",
+   "what": "close-up top-down contact sheet seed 02"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "cc0d66f2a44550623658d3c10901bca84167e55569815dc9ccf193930fbb29b2",
+   "what": "close-up top-down contact sheet seed 03"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "205340194f1f8864d18f359fd117172bad160b8eec751f9b8c61b48ee9abab82",
+   "what": "close-up top-down contact sheet seed 04"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "6ed54635ff95e86c7ba1a90e820b3458df640aef390dccce3683eee4db41d5a0",
+   "what": "close-up top-down contact sheet seed 05"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "cd50658108cb73a0efa700dea29851e468a71379d894993d38cf1fc82fcc013e",
+   "what": "close-up top-down contact sheet seed 06"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "658075af5610a84d94e139d9e997d03155d1b5749b282844b28201b2c8f621dc",
+   "what": "close-up top-down contact sheet seed 07"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "c83056b10ae84fed5c484a535d873c7d304676c77e72f44668b0fcc90abc3f00",
+   "what": "close-up top-down contact sheet seed 08"
+  },
+  {
+   "path": "experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "aa700be475d854aeebadfe58288aceb8eda5fd321d76639ecc4d27dace8b598a",
+   "what": "close-up top-down contact sheet seed 09"
+  }
+ ]
+}

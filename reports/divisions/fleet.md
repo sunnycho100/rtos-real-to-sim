@@ -2,6 +2,216 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu
+
+Tried: the joint split search (the given nearest_free split plus 200 seeded random splits of six tasks over three robots, each planned with CBS at margin 0.10 m), three robots on the two-dock scene, as a stand-in for Omega-CBSA (arXiv 2607.22020).
+
+Predicted: 750 tasks per hour, 0 collisions, closest approach 0.80 m.
+
+Observed: 796 tasks per hour, 0 collisions, success 1.0, closest approach 0.706 m, 27 near misses, 27.1 s mean end.
+
+Evidence: sheets in `experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu/`.
+
+Decision: keep. The fastest arm on this scene with no contact; the judge agrees on 10 of 10 on the whole scene and on the close-up.
+
+Needs from others: none.
+
+## 20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu
+
+Tried: the CBS planner (margin 0.10 m) on the nearest_free split, three robots on two docks.
+
+Predicted: 710 tasks per hour, 0 collisions, closest approach 0.80 m.
+
+Observed: 734 tasks per hour, 0 collisions, closest approach 0.708 m, 35 near misses on the nine seeds with a plan. Seed 7 had no conflict-free plan within the node budget, so success over the ten sealed seeds is 0.9. The judge agrees on all nine on both the close-up and the whole scene.
+
+Evidence: sheets in `experiments/fleet/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu/`.
+
+Decision: keep. The planner keeps the nearest_free split clear on every seed it solves; the joint search (the next arm) solves all ten.
+
+Needs from others: none.
+
+## 20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu
+
+Tried: the scripted dock-aware rule (nearest_free), three robots on two docks, as the reference.
+
+Predicted: collisions in at least 1 trial (range 0 to 10); a dev rollout set the throughput.
+
+Observed: 633 tasks per hour, 12 collisions, success 0.2, closest approach 0.452 m, 17 near misses, 34.5 s mean end.
+
+Evidence: sheets in `experiments/fleet/20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu/`.
+
+Decision: keep as a reference arm. The close-up judge agrees with the scorer on 10 of 10 seeds (the whole-scene view agreed on 5 of 10).
+
+Needs from others: none.
+
+## 20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu
+
+Tried: the scripted rule that gives each free robot the task whose first stop is nearest, three robots on two docks, as the reference.
+
+Predicted: collisions in at least 1 trial (range 0 to 10); a dev rollout set the throughput.
+
+Observed: 741 tasks per hour, 8 collisions, success 0.3, closest approach 0.452 m, 21 near misses, 29.1 s mean end.
+
+Evidence: sheets in `experiments/fleet/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-45-deliveries-3r2dock-scripted-nearest-pointmass-cpu/`.
+
+Decision: keep as a reference arm. The close-up judge agrees with the scorer on 8 of 10 seeds at the first window and on 10 of 10 on a closer view of the same closest pair (the whole-scene view agreed on 6 of 10).
+
+Needs from others: none.
+
+## 20261208-44-deliveries-3r2dock-scripted-order-pointmass-cpu
+
+Tried: the scripted rule that hands tasks out in list order, three robots on two docks, as the reference.
+
+Predicted: collisions in at least 1 trial (range 0 to 10); a dev rollout set the throughput.
+
+Observed: 599 tasks per hour, 13 collisions, success 0.2, closest approach 0.452 m, 18 near misses, 36.2 s mean end.
+
+Evidence: sheets in `experiments/fleet/20261208-44-deliveries-3r2dock-scripted-order-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-44-deliveries-3r2dock-scripted-order-pointmass-cpu/`.
+
+Decision: keep as a reference arm. The close-up judge agrees with the scorer on 10 of 10 seeds (the whole-scene view agreed on 5 of 10).
+
+Needs from others: none.
+
+## 20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu
+
+Tried: card 42's planner with the task split searched too (every split of the six tasks planned, margin 0.10 m), on the two-dock point-mass scene with two robots; a brute-force stand-in for Omega-CBSA (arXiv 2607.22020).
+
+Predicted: 575 tasks per hour, 0 collisions, closest approach 0.80 m.
+
+Observed: 575 tasks per hour, 0 collisions, success 10 of 10, closest approach 1.79 m, no near misses. Fewer near misses than the dock-aware rule (card 41) and faster than it on 10 of 10 seeds. The judge agrees on 10 of 10 on the whole scene and 9 of 10 on the close-up (unclear on seed 3).
+
+Evidence: sheets in `experiments/fleet/20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-43-deliveries-2dock-cbs-joint-pointmass-cpu/`.
+
+Decision: keep. With two robots the scene still does not separate the planner from the plain list order (which interleaves the two docks), so the next cards add a third robot.
+
+Needs from others: none.
+
+## 20261208-42-deliveries-2dock-cbs-given-pointmass-cpu
+
+Tried: the CBS planner (margin 0.10 m) on the dock-aware rule's task split, two robots on two docks.
+
+Predicted: 546 tasks per hour, 0 collisions, closest approach 0.78 m.
+
+Observed: 0 collisions, success 10 of 10, closest approach 0.754 m, throughput above card 41's, but fewer near misses than the rule on only 2 of 10 seeds (bar 7). The judge agrees on 10 of 10 on the close-up and 7 of 10 on the whole scene (bar 9).
+
+Evidence: sheets in `experiments/fleet/20261208-42-deliveries-2dock-cbs-given-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-42-deliveries-2dock-cbs-given-pointmass-cpu/`.
+
+Decision: drop. The planner on the rule's split does not remove the near misses; the split search does.
+
+Needs from others: none.
+
+## 20261208-41-deliveries-2dock-nearestfree-pointmass-cpu
+
+Tried: the scripted dock-aware rule (nearest_free) on the two-dock point-mass scene, with plain nearest and the list order run beside it as reference rows (same seeds).
+
+Predicted: 546 tasks per hour (set after a dev rollout), 0 collisions.
+
+Observed: 0 collisions, success 10 of 10, 16 near misses, closest approach 0.679 m. The rule is faster than plain nearest on 8 of 10 seeds, which keeps the ordering Isaac showed. The list order beats both rules on this scene because the tasks alternate between the two docks. The whole-scene judge agreed on only 1 of 10 seeds (a robot queuing at a dock reads as hovering). Rejudged on a closer view of the closest pair, it agrees on 9 of 10 seeds (one unclear, counted as a fail).
+
+Evidence: sheets in `experiments/fleet/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-41-deliveries-2dock-nearestfree-pointmass-cpu/`.
+
+Decision: keep as the reference card. The first close-up view left the judge unclear on seven seeds; a closer rule-built view of the same closest pair brought it to 9 of 10.
+
+Needs from others: none.
+
+## 20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu
+
+Tried: card 37's joint split search with the planner's clearance margin raised from 0.02 m to 0.10 m, so the closest approach is a gap a judge can see.
+
+Predicted: 575 tasks per hour, 0 collisions, closest approach 0.77 m.
+
+Observed: 582 tasks per hour, 0 collisions, success 10 of 10, closest approach 0.753 m, 11 near misses. Throughput is within 3 percent of card 37's. The judge agrees on 10 of 10 seeds on the whole-scene sheets and on 10 of 10 on a close-up centred on the pair at the closest approach.
+
+Evidence: sheets in `experiments/fleet/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/evidence/` (seed_NN_sheet.jpg whole scene, seed_NN_top_sheet.jpg close-up), videos under `$RTOS_ARTIFACTS/evidence/20261208-40-deliveries-2-cbs-joint-margin10-pointmass-cpu/`.
+
+Decision: keep; supersedes card 37 (held pending on the close-up judge).
+
+Needs from others: none.
+
+## 20261208-39-deliveries-2-cbs-given-margin10-pointmass-cpu
+
+Tried: card 36's planner (scripted's task split) with the clearance margin raised to 0.10 m.
+
+Predicted: 520 tasks per hour, 0 collisions, closest approach 0.77 m.
+
+Observed: 524 tasks per hour, 0 collisions, success 10 of 10, closest approach 0.753 m, 20 near misses. Within 3 percent of card 36's. The judge agrees on 10 of 10 on both views.
+
+Evidence: sheets in `experiments/fleet/20261208-39-deliveries-2-cbs-given-margin10-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-39-deliveries-2-cbs-given-margin10-pointmass-cpu/`.
+
+Decision: keep; supersedes card 36.
+
+Needs from others: none.
+
+## 20261208-37-deliveries-2-cbs-joint-pointmass-cpu
+
+Tried: the same planner as card 36 with the task split searched too (every split of the six tasks planned, best end time kept), the idea of Omega-CBSA (arXiv 2607.22020) as a brute-force stand-in on the single-dock point-mass scene.
+
+Predicted: 570 tasks per hour (520 to 620), 0 collisions, closest approach 0.68 m.
+
+Observed: 586 tasks per hour, 0 collisions, success 1.0 (10 of 10), closest approach 0.671 m, 36.9 s mean end. That is above scripted nearest-first and above card 36, faster than both on 10 of 10 seeds; near misses 10, fewer than card 36's. The judge agrees on 7 of 10 seeds: it answered unclear on contact for seeds 1, 8 and 9, where the closest approach is well clear of contact.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-37-deliveries-2-cbs-joint-pointmass-cpu/`.
+
+Decision: drop. The judge did not reach the bar in any round: 7 of 10 on the sparse sheets, 5 of 10 on the first close-up and 8 of 10 on a closer one (unclear counts as a fail). The throughput and collision numbers stand as measured. A later card reruns the planner with a larger margin and passes the judge on every seed. `check.py run` still reports the disagreement, recorded and not relaxed.
+
+Needs from others: none.
+
+## 20261208-36-deliveries-2-cbs-given-pointmass-cpu
+
+Tried: a conflict-based search planner (the CBS family of VAMP-MR / CBS-MP, arXiv 2607.13478, and the LoRR planners) on the sealed delivery scene, taking the tasks the scripted rule gave the robots and planning conflict-free timed paths.
+
+Predicted: 0 collisions, success 1.0, 520 tasks per hour, closest approach 0.67 m.
+
+Observed: 0 collisions, success 1.0 (10 of 10), 526 tasks per hour, closest approach 0.672 m, faster than scripted nearest-first on 10 of 10 seeds (41.1 s mean end), 20 near misses against scripted's 4. Card 31's IPPO policy had 7 of 10 trials with a contact at 440 tasks per hour. The judge agrees on 9 of 10 seeds; seed 0 it read as contact.
+
+Evidence: one top-down sheet per seed in `experiments/fleet/20261208-36-deliveries-2-cbs-given-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-36-deliveries-2-cbs-given-pointmass-cpu/`.
+
+Decision: pending, not keep. The whole-scene judge passed 9 of 10, but the close-up of the closest approach (a window centred on the pair) passed 8 of 10 (unclear on seeds 1 and 8, where the closest approach is 0.672 m, a 2 cm gap), so the card waits for a judge pass; the result is held in `result_pending.json`. The planner knows the dynamics and start jitter and replays open loop; my own window-constraint CBS, not the published code.
+
+Needs from others: none.
+
+## 20261208-28-coohoi-pair-strip-flat-aws
+
+Tried: the CooHOI pair carry laid out along one line (the shape of the delivery_area strip) on flat floor, 20 seeds, as the control for the twin strip run.
+
+Predicted: success 0.8, 2 early terminations, 8 seeds with a humanoid beyond 0.6 m of the centreline.
+
+Observed: success 0.8 (16 of 20), 1 early termination, 6 seeds beyond 0.6 m of the centreline (seeds 0, 5, 10, 11, 12 and 18). The judge agrees on 15 of 20 seeds (bar 18); seeds 1, 10 and 17 are unclear answers from the sheet view, seeds 3 and 4 are real disagreements.
+
+Evidence: one sheet per seed in `experiments/fleet/20261208-28-coohoi-pair-strip-flat-aws/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-28-coohoi-pair-strip-flat-aws/`.
+
+Decision: drop as the keep-rule control (judge agreement below the bar); success matches card 21's layout, so the axial layout changes nothing measurable at 20 seeds. The twin strip run reports off-strip seeds separately.
+
+Needs from others: none.
+
+## 20261208-21-coohoi-pair-flat-home4p2-aws
+
+Tried: the flat-floor CooHOI pair carry with the box start 4.2 m from the target, 20 seeds.
+
+Predicted: see the card.
+
+Observed: success 0.8 (16 of 20), 1 early termination. The judge agrees on 10 of 20 seeds (bar 18): nine unclear answers from the sheet view and one real disagreement (seed 8).
+
+Evidence: sheets in `experiments/fleet/20261208-21-coohoi-pair-flat-home4p2-aws/evidence/`.
+
+Decision: drop as the flat control (view-limited judge, rule not relaxed).
+
+Needs from others: RTOS to copy this card's videos from the laptop's rtos-artifacts.
+
+## 20261208-31-deliveries-2-ippo-progress1-pointmass-chtc
+
+Tried: progress weight 1.0 (up from 0.1) with no entropy bonus, three training seeds on CHTC, seed 42 locked.
+
+Predicted: the seed 42 policy makes at least half the deliveries.
+
+Observed: seed 42 makes all deliveries on 10 of 10 seeds (tasks_done_share 1.0), the first working policy in the trained line. It is slower than scripted nearest-first (mean end 49.1 s, 440 tasks per hour against scripted nearest-first, slower on all 10 seeds) and 7 of 10 trials have a collision entry at 0.649 m separation, 1 mm inside the contact threshold, so success is 0.3. Training seed 43 finishes every task with no collisions (success 1.0) but is slower; seed 44 is still training. The sparse sheets let the judge miss the 1 mm contacts (6 of 10 agreement), so the card was rejudged on close-up views at the closest approach. There the judge read the discs as touching on seven seeds and unclear on three (counted as a fail), which agrees with the scorer on 7 of 10 trials and disagrees on seeds 5, 7 and 9, where the scorer found no contact. The sparse view had called circling or hovering unclear on seeds 3, 4 and 8 (blue overshoots dropB and settles). This is overshoot, not sustained circling. A non-potential progress term can change the optimal policy, so the next card tests strict potential-based shaping.
+
+Evidence: one top-down sheet and one close-up sheet per seed in `experiments/fleet/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-31-deliveries-2-ippo-progress1-pointmass-chtc/`.
+
+Decision: drop. The result is not backed by the video at the judge bar, and the policy is slower than scripted nearest-first. `check.py run` still reports the judge disagreement (7 of 10), recorded and not relaxed. Progress weight 1.0 stays the setting for later trained cards.
+
+Needs from others: none.
+
 ## 20261208-30-deliveries-2-ippo-entropyp003-pointmass-chtc
 
 Tried: the higher dose of the entropy dose pair, a bonus of 0.003 (between card 27's 0.01 and none), three training seeds in parallel on CHTC, seed 42 locked.

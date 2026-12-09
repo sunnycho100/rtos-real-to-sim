@@ -1,0 +1,80 @@
+{
+ "id": "20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc",
+ "division": "fleet",
+ "date": "2026-12-08",
+ "kind": "method",
+ "source_card": "20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc",
+ "hypothesis": "MAPPO's centralised critic helps when one agent's observation misses what the other agents do (RWARE 4 robots: MAPPO 49.42 and 27.00 against IPPO 31.82 and 19.78, EPyMARL Table 3). In delivery_env.py each agent already observes the other's relative position, its target and dock ownership, and the team shares one reward, so the 32-number state adds almost nothing to either 16-number observation. At two agents the papers find a tie (RWARE Tiny 2p 21.16 against 20.22, inside the interval; SMAC small maps equal, Yu et al. Table 1). Prediction: MAPPO learns the delivery loop on as many training seeds as IPPO on card 33, at about the same throughput.",
+ "change": "One variable against card 33: the learner is skrl MAPPO with a centralised value function on the 32-number state (train.py --algo mappo, commit ad760ca4: agent.class MAPPO, value network input STATES, state_preprocessor RunningStandardScaler, models.separate True, forced because policy and value inputs differ). Hidden layers stay [512, 256, 128] for both nets (Isaac Lab's MAPPO yaml uses [512, 512, 256, 128]; not copied, it would be a second variable). Everything else as card 33: swept contact penalty, progress weight 1.0, entropy 0, 100000 timesteps x 2048 envs, training seeds 42, 43, 44, deterministic evaluation on sealed seeds 0 to 9, scorer unchanged. Draft by scout (docs/research/scout/marl_ippo_vs_mappo.md, div/scout 38625010).",
+ "baseline": {
+  "card": "20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc",
+  "note": "IPPO, same settings; scripted nearest-first (card 22) and the CBS planner (card 36) are the other references"
+ },
+ "alternatives": "IPPO (card 33) is the head to head; published MAPPO and IPPO numbers on RWARE and SMAC in scout's note. Card 36's CBS planner is the planning reference.",
+ "metric": {
+  "name": "throughput_tasks_per_hour",
+  "also": [
+   "success_rate",
+   "tasks_done_share",
+   "min_separation_m",
+   "collisions",
+   "near_misses",
+   "seeds_faster_than_scripted"
+  ],
+  "definition": "throughput_tasks_per_hour, success_rate, min_separation_m, collisions as score_fleet.py; seeds_faster_than_scripted = seeds where this card's trial end_s is below card 22's with all tasks done on both (read from the two trials.jsonl files)",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "bash sim/fleet/marl/submit.sh 20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc_s<S> 100000 2048 '<S>' '--progress 1.0 --swept-contact --algo mappo' for S in 42 43 44; on the Mac mini python sim/fleet/marl/train.py export experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc <seed 42 agent_100000.pt> --algo mappo --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc --scenario sim/fleet/scenarios/grid_deliveries.json",
+  "scene": "grid_deliveries",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "training_seed": 42,
+  "backend": "pointmass (sim/fleet/marl/delivery_env.py: two holonomic discs, H1 radius 0.3 m at up to 0.6 m/s and Go2 radius 0.35 m at up to 0.8 m/s, 5 Hz velocity actions, run_fleet's task rules: dock holds one robot, 3 s load, 1 s drop, tasks handed out in order; torch, Isaac Lab DirectMARLEnv interface, no physics engine). Rows written at 50 Hz along the straight segments the discs move on; top-down video from run_fleet's TopDown; training on a CHTC GPU, evaluation on the Mac mini CPU"
+ },
+ "predicted": {
+  "value": 440,
+  "low": 0,
+  "high": 520,
+  "success_rate": {
+   "value": 0.8,
+   "low": 0.0,
+   "high": 1.0
+  },
+  "collisions": {
+   "value": 1,
+   "low": 0,
+   "high": 7
+  },
+  "seeds_learning_the_loop_of_3": {
+   "value": 2,
+   "low": 1,
+   "high": 3
+  },
+  "basis": "no dev run. Two agents, shared reward and near-full observability are the setting where EPyMARL, MAPPO and HARL find no reliable centralised-critic gain; the wide range is training-seed variance, which split IPPO seeds on cards 29 to 31.",
+  "behaviour": "The same dock hand-off and delivery loop as card 33; no new coordination pattern. Published: EPyMARL (arXiv 2006.07869) and MAPPO (arXiv 2103.01955) find a tie at two agents."
+ },
+ "decision_rule": "Adopt MAPPO for fleet's trained two-robot cards only if more training seeds learn the loop than on card 33 and seed 42's throughput is within 5 percent of card 33's or better; a tie or a loss keeps IPPO (about 12 percent more env steps per second). Trained against scripted stays under card 31's rule. A seed learns the loop if its tasks_done_share on the sealed seeds is at least 0.5.",
+ "budget": {
+  "gpu_minutes": 80,
+  "where": "chtc (three jobs in parallel)"
+ },
+ "license": {
+  "skrl": "MIT",
+  "Isaac Lab MAPPO yaml (read, not copied)": "BSD"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}
