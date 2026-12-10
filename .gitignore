@@ -12,3 +12,5 @@ sim/sunny-scene-recon/data/
 # internal lead notes stay local (Sunghwan, 2026-12-10)
 docs/meetings/
 docs/decisions.md
+# Neon reports are lead working notes and carry local paths
+reports/neon/
