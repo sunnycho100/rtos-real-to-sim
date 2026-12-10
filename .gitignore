@@ -8,3 +8,7 @@ sim/roqsim_factory_upstream/
 sim/last_view.png
 network/keys/
 sim/sunny-scene-recon/data/
+
+# internal lead notes stay local (Sunghwan, 2026-12-10)
+docs/meetings/
+docs/decisions.md

@@ -20,6 +20,7 @@ done
 for r in "$T"/reports/divisions/*.md; do (cd "$T" && python3 harness/check.py report "$r" >/dev/null) || { echo "report fails: $r"; exit 1; }; done
 (cd "$T" && python3 harness/scrub_private.py --check >/dev/null) || { echo "personal paths on $B"; exit 1; }
 git merge --squash -q -X theirs "$B"   # the branch owns its paths; take its side on conflicts
+git rm -r -q --cached --ignore-unmatch docs/meetings docs/decisions.md   # internal lead notes stay local, never on the shared remote
 if [ -n "$ids" ]; then
   echo "# verified on $B at $(git rev-parse --short "$B") before its squash merge" >> harness/locks.txt
   for i in $ids; do echo "$i" >> harness/locks.txt; done
