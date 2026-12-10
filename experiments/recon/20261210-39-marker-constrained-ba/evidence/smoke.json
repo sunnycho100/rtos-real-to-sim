@@ -1,0 +1,110 @@
+{
+ "sigma_tape_1p5mm": {
+  "note": "first smoke, draft code, SIGMA_TAPE_M 1.5 mm (forest B left 4.6 mm on a constraining length)",
+  "params": {
+   "n_points": 12000,
+   "n_draw_ba": 5,
+   "ate_limit": 1.1
+  },
+  "delivery_area": {
+   "n_points": 10408,
+   "n_point_obs": 219013,
+   "ate_uncorrected_m": 0.013175167293976324,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 38,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226215983376976,
+    "tape_resid_max_m": 0.0018166656251459303,
+    "seconds": 106.3
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 40,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226041190370488,
+    "tape_resid_max_m": null,
+    "seconds": 118.5
+   }
+  },
+  "forest": {
+   "n_points": 12000,
+   "n_point_obs": 201187,
+   "ate_uncorrected_m": 0.005022775652451346,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 236,
+    "reproj_rms_px_start": 0.4569939584498095,
+    "reproj_rms_px_end": 0.4471390364484855,
+    "tape_resid_max_m": 0.004587462254775021,
+    "seconds": 591.7
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 99,
+    "reproj_rms_px_start": 0.4569939584498095,
+    "reproj_rms_px_end": 0.44711742461200105,
+    "tape_resid_max_m": null,
+    "seconds": 225.1
+   }
+  }
+ },
+ "sigma_tape_0p5mm": {
+  "note": "locked code, SIGMA_TAPE_M 0.5 mm",
+  "params": {
+   "n_points": 12000,
+   "n_draw_ba": 5,
+   "ate_limit": 1.1
+  },
+  "delivery_area": {
+   "n_points": 10408,
+   "n_point_obs": 219013,
+   "ate_uncorrected_m": 0.013175167293976324,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 53,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226283653514078,
+    "tape_resid_max_m": 0.0002993004822493539,
+    "constraining_err_max": 0.0001081863806384753,
+    "seconds": 144.1
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 39,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.722604073503325,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 133.2
+   }
+  },
+  "forest": {
+   "n_points": 12000,
+   "n_point_obs": 201187,
+   "ate_uncorrected_m": 0.005022775652451346,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 90,
+    "reproj_rms_px_start": 0.4569939584498095,
+    "reproj_rms_px_end": 0.4471865227057294,
+    "tape_resid_max_m": 0.0007945428382156727,
+    "constraining_err_max": 0.00047094455303853255,
+    "seconds": 242.6
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 96,
+    "reproj_rms_px_start": 0.4569939584498095,
+    "reproj_rms_px_end": 0.44711745057210195,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 225.3
+   }
+  }
+ }
+}

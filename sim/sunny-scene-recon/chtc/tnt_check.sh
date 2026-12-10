@@ -1,6 +1,6 @@
 #!/bin/bash
 # Card 20261208-05 follow-up: free checks of the Tanks and Temples registration (tnt_check.py) on the collider in
-# tnt_SCENE.tar, with the same GT files, GOF log and official toolbox as tnt.sh. CPU only. Usage: tnt_check.sh SCENE
+# tnt_SCENE_collider.ply (from staging), with the same GT files, GOF log and official toolbox as tnt.sh. CPU only. Usage: tnt_check.sh SCENE
 set -x
 SCENE=$1
 S=$_CONDOR_SCRATCH_DIR; export HOME=$S UV_PYTHON_INSTALL_DIR=$S/uvpy
@@ -16,8 +16,8 @@ gd "$1" $G/${SCENE}_COLMAP_SfM.log; gd "$2" $G/${SCENE}_trans.txt; gd "$3" $G/${
 curl -fsSL -o $S/TNT_GOF.zip https://huggingface.co/datasets/ZehaoYu/gaussian-opacity-fields/resolve/main/TNT_GOF.zip
 python3 -c "import sys, zipfile; z = zipfile.ZipFile(sys.argv[1]); z.extractall(sys.argv[2], [n for n in z.namelist() if '/' + sys.argv[3] + '/' in n and n.endswith('.log')])" $S/TNT_GOF.zip $S $SCENE && rm $S/TNT_GOF.zip
 TRAJ=$(find $S -name "*_COLMAP_SfM.log" -path "*$SCENE*" -not -path "$G/*" | head -1); echo "TRAJ $TRAJ"
-tar xf tnt_$SCENE.tar -C $S tnt_$SCENE/collider.ply && rm -f tnt_$SCENE.tar
+mkdir -p $S/tnt_$SCENE && mv tnt_${SCENE}_collider.ply $S/tnt_$SCENE/collider.ply
 git clone -q https://github.com/isl-org/TanksAndTemples.git $S/tnt_toolbox
 uv venv -q -p 3.8 $S/ev && uv pip install -q --python $S/ev/bin/python open3d==0.10.0.0 matplotlib numpy
-cd $S/tnt_toolbox/python_toolbox/evaluation && $S/ev/bin/python $S/code/tnt_check.py $G $TRAJ $S/tnt_$SCENE/collider.ply $S/tnt_check_$SCENE.json
+cd $S/tnt_toolbox/python_toolbox/evaluation && PYTHONPATH=. $S/ev/bin/python $S/code/tnt_check.py $G $TRAJ $S/tnt_$SCENE/collider.ply $S/tnt_check_$SCENE.json
 cp $S/tnt_check_$SCENE.json $S/../ 2>/dev/null; ls -la $S/tnt_check_$SCENE.json

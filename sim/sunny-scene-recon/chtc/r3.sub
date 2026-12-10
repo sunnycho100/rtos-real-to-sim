@@ -1,7 +1,7 @@
 # R3: recon.sh with given and solved poses on one sm_89 GPU.
 # Usage (from ~/rtos-recon on CHTC): condor_submit r3.sub exp=20261208-04-one-pose-solve commit=<short sha>
 universe = container
-container_image = rtos_recon.sif
+container_image = osdf:///chtc/staging/s/$ENV(USER)/rtos/rtos_recon.sif
 executable = r3.sh
 arguments = $(exp)
 environment = "RTOS_COMMIT=$(commit)"

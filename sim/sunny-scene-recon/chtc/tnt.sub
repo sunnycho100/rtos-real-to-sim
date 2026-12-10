@@ -1,6 +1,6 @@
 # T&T geometry benchmark. From ~/rtos-recon on CHTC: condor_submit tnt.sub scene=Meetingroom exp=<card id> voxel=0.006
 universe = container
-container_image = rtos_recon.sif
+container_image = osdf:///chtc/staging/s/$ENV(USER)/rtos/rtos_recon.sif
 executable = tnt.sh
 arguments = $(scene) $(exp) $(voxel)
 transfer_input_files = code.tgz

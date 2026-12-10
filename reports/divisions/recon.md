@@ -2,7 +2,7 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
-### State of the Isaac twin (2026-12-10, after cards 29 to 38)
+### State of the Isaac twin (2026-12-10, after cards 29 to 39)
 
 **Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07, seed 42; seed 7 gives 0.2043). In Isaac 6.1.0-rc.26 it scored 0.272 with default settings (card 27) and 0.2144 with the Linear tone map and sRGB encoding (card 28, manip's current setting). Card 31 adds DLAA and an even-width render product to that setting: held-out LPIPS 0.207 over seeds 42 and 7, a paired gap to 3DGRUT of 0.0042, under the 0.01 bar. Manip's Isaac 6.0.1 renders it within 0.0004 of 6.1 (0.2059 on seed 42). Manip switches after its card 20, whose sealed runs keep card 28's setting. The collider is within 5 cm of the laser on 0.8021 of points (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638 in 3DGRUT, card 23) has no working path into Isaac: no fixed post-process replaces its per-view controller (card 26), and neither the exported shaders nor the torch controller on Isaac's HDR beat cap3m (card 30).
 
@@ -21,9 +21,17 @@ Newest first. Each entry starts with `## <card id>` and gives: tried, predicted,
 - Free-floor reference: a hand survey in the frame of printed markers, since the collider and camera-path floors failed (cards 21, 22).
 - Scale and drift: four taped 5 m lengths between markers set the scale and must agree within 0.2 percent. The phone's own scale is never used.
 - Lens: calibrated on a ChArUco board before the walk and fixed in the pose solve, because self-calibration on a walk bent the paths by over 1 m (card 32). With the lens fixed, 2 of 3 walks solve to about 1 cm, and poses.sh now requires the calibration (card 33).
-- Scale check: three taped lengths set the scale, and the fourth is held out against 0.2 percent. Calibrated walks change scale past the rule (card 33). A scale field from the markers after the solve was dropped (card 38). A marker-constrained bundle adjustment is next.
+- Scale check: three taped lengths set the scale, and the fourth is held out against 0.2 percent. Calibrated walks change scale past the rule (card 33). A scale field from the markers after the solve was dropped (card 38), and so was a bundle adjustment with three taped distances as constraints (card 39): neither meets the rule. More or longer lengths are next.
 - Walk: with the ultra-wide lens one pass per lane meets the floor rule on an empty floor in simulation (scout's floor rule check).
 Still missing before a shoot: the 3 m and 30 degree limits and the marker ratio check in `visibility_check.py`, and the lead's call on a site and a person.
+
+## 20261210-39-marker-constrained-ba
+
+Tried: the three taped lengths as constraints inside a bundle adjustment (B) of card 33's calibrated solves, with card 38's folds and stand-in markers. Controls: the same bundle adjustment with no distances, then a uniform scale (B0); the same without marker terms (B0_plain); card 38's scale field (C), uniform scale (U) and oracle (O).
+Predicted: median held-out error 0.0025 for B.
+Observed: noise-free medians 0.003078 for B, 0.004539 for B0, 0.004132 for B0_plain, 0.003272 for C. B beats C on 5 of 8 folds and B0 on 6, and improves the camera path on every fold (ATE 0.634 to 0.985 of the uncorrected). But only 2 of 8 folds are within 0.2 percent. On the median, the gain over C is on the end folds: on interior folds, the protocol's held-out choice, B's median is 0.003073 against 0.002479 for C and 0.001987 for B0 (B beats C on both delivery_area interior folds and loses both on forest). On the same 5 noise draws B's mean of fold medians is 0.003284 against 0.003553 for C.
+Evidence: `experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_summary.json` (every fold and arm).
+Drop from the pipeline (branch 2): ba_markers.py stays card code, poses.sh is unchanged, and the protocol states that three constraining lengths in a bundle adjustment do not meet the rule on walks like these. Next: more or longer lengths.
 
 ## 20261210-38-marker-heldout-scale-50
 

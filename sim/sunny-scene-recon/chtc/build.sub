@@ -11,4 +11,5 @@ log = build.log.condor
 output = build.out
 error = build.err
 transfer_output_files = build.log, rtos_recon.sif
+# After a build: move rtos_recon.sif to /staging/s/<NetID>/rtos/ (the jobs read it there; /home has a 40 GB quota)
 queue

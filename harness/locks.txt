@@ -316,3 +316,5 @@
 # verified on claude/nostalgic-cohen-1ff3d8 at 88c9fae2 before its squash merge
 20261210-37-marker-heldout-scale
 20261210-38-marker-heldout-scale-50
+# verified on claude/nostalgic-cohen-1ff3d8 at 2504cfec before its squash merge
+20261210-39-marker-constrained-ba

@@ -1,0 +1,25 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+selftest ok
+selftest ok {'status': 1, 'nfev': 6, 'reproj_rms_px_start': 7.427583, 'reproj_rms_px_end': 0.0, 'tape_resid_max_m': 0.0, 'constraining_err_max': 0.0}
+delivery_area L1 done
+delivery_area L2 done
+delivery_area L3 done
+delivery_area L4 done

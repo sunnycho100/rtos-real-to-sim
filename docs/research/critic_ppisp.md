@@ -321,3 +321,41 @@ The conclusion stands. Branch 4, falsified and drop all follow from the locked r
 - Two folds miss the rule by about 1e-4.
 - The ATE test can only penalize C; the next card should compare path quality symmetrically.
 - The protocol does not say which length to hold out.
+
+## Card 39 before (Gemini Neon, 2026-12-10)
+
+Verdict: lock after fixes. Confirmed correct: the residuals, the weighting and every entry of the sparse Jacobian pattern; the B0 ratio algebra (held ratio over uniform, minus 1); U's start scale uses only the three constraining lengths; the 5 noisy draws match card 38's first 5.
+
+1. BLOCKING: the held-out markers' exact image tracks enter the BA, and B0 is not a plain BA, so branch (3) could name the wrong cause.
+2. BLOCKING: branch (3) contradicted itself, B against B0 had no fold-count bar, and a working B0 could fall into branch (4) when B fails the ATE test.
+3. BLOCKING: no gate on the constraining-length residuals; delivery_area's smoke already left 1.8 mm at a 1.5 mm sigma.
+4. SHOULD FIX: the noisy BAs and the smoke skipped the solver-status gate.
+5. SHOULD FIX: B0's start scale reads three tapes.
+6. SHOULD FIX: the B0 ATE gate came after a probe that chose the point count; the ATE test was asymmetric between B and B0.
+7. SHOULD FIX: the predicted ranges were too wide to inform.
+8. NOTE: the selftest started from exact rotations; merge dropped params and did not check for missing scenes.
+9. NOTE: compare the noisy B with C and U on the same 5 draws; forest's walk is not nearly straight; poses.sh would need the rest of the points re-triangulated.
+
+Applied before lock:
+- (1) In part. All 8 markers' image observations stay in the BA, because only the tape is held out and a real capture detects every marker; card 38's C and U also triangulate the held-out markers from their views. The limits now say so and that the noise-free tracks are exact. Added B0_plain (no marker terms, markers triangulated afterwards) and reworded branch (3) as a BA with the marker observations, naming a plain BA only if B0_plain also passes.
+- (2) Branches rewritten in order (1) to (4), with B below B0 on at least 5 of 8 folds in (1) and (2), and (3) as "otherwise, if B0 beats C by median and 5 of 8 folds". Added B0_below_C_folds to the summary.
+- (3) Gate: B holds every constraining length within 0.1 percent on the noise-free pass. Forest's first smoke left 4.6 mm on a constraining length at a 1.5 mm sigma, so SIGMA_TAPE_M went to 0.5 mm and both scenes were smoked again.
+- (4) Status asserts on every noisy BA and in the smoke.
+- (5) Not applied. The scale cancels in B0's ratio and ATE, and the same start as B keeps B against B0 controlled.
+- (6) The limits call the B0 ATE gate a regression guard and flag the fixed 12000-point cap; ate_B over ate_B0 is reported.
+- (7) Ranges narrowed (B 0.001 to 0.006, B0 0.002 to 0.0075, folds 3 to 7, 4 to 8, 1 to 5).
+- (8) The selftest perturbs rotations by 0.01 rad and also runs with no markers. It now starts at the walk's mean scale, as c39 starts B at U's scale; at the 0.5 mm sigma a half-scale start stalled at 1000 evaluations. merge asserts both scenes and equal params.
+- (9) C and U are scored on the same 5 draws; the limits fix the walk wording and note the re-triangulation.
+
+## Card 39 after (Gemini Neon, 2026-12-10)
+
+The conclusion stands with fixes: branch 2, falsified, pipeline unchanged. All gates, the code at the lock, every metrics value and the evidence hashes check out; the relaunched run reproduces the 0.5 mm smoke on L2 exactly.
+
+**Should-fix (applied):**
+- Three per-fold numbers in the notes were misquoted (forest L2 and L3); corrected.
+- "B0 has the best interior median of any arm" was false (O and B0_plain are lower); now names B0 and B0_plain against B and C.
+- "The marker tracks add little" held on forest only. On delivery_area they carry B0's ATE gain (0.993 to 0.901) and slightly worsen its held-out error on L2 and L4; now stated per scene.
+- The interior reading is a 2 against 2 scene split; the protocol, report and notes now say so instead of stating it for interior lengths in general.
+- The noisy figure is a mean of fold medians, not a median; reworded in the report.
+
+**Minor (applied):** the protocol's ATE sentence is now past tense and scoped to the two noise-free walks; ate_B over ate_B0 (up to 1.070) is in the notes.

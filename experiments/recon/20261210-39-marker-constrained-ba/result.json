@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "B_exact_median_abs": 0.003078
+ },
+ "prediction_error": {
+  "B_exact_median_abs": 0.000578
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_summary.json",
+   "sha256": "53b08b8863312b979ac86b969db464619939d1db19502456c1651c67c92dcf2b",
+   "what": "both scenes merged: per fold and arm (B, B0, B0_plain, C, U, O) the noise-free held-out error, B's solver info and constraint residuals, ATE, the noisy B and the paired C and U on the same 5 draws; the summary"
+  },
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_delivery_area.json",
+   "sha256": "639c2371d3b4721093f523b3a01d599271aa3d1e587d3e6b6914592081a65c92",
+   "what": "delivery_area run output"
+  },
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_forest.json",
+   "sha256": "ac813dd8630d68fd810153a3f9edc3c1c6aeed6b9633f6a85b80c926a4762e36",
+   "what": "forest run output"
+  },
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_delivery_area.log",
+   "sha256": "1c1aebec08bc146e89304e78bddfd91b898948fc66f8e24fbdd1c291ff4f2a89",
+   "what": "delivery_area run log (selftests, one line per fold)"
+  },
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/c39_forest.log",
+   "sha256": "78b8d1c7c1b5d1efc38f544687f2efe69b0faef1e4e263e2b9b2492893509bfb",
+   "what": "forest run log"
+  },
+  {
+   "path": "experiments/recon/20261210-39-marker-constrained-ba/evidence/smoke.json",
+   "sha256": "949d87d1f1b77e904d4a08df7ccb3f545d155b3e897ee6e84d7c6efb68ff01d8",
+   "what": "both pre-lock smokes: SIGMA_TAPE_M 1.5 mm, then 0.5 mm"
+  }
+ ],
+ "notes": "All gates passed: both selftests, every marker seen at least 10 times, C, U and O reproduce card 38 within 1e-9 on every fold, every bundle adjustment converged (status > 0, noisy draws included), B holds every constraining length within 0.000679 (gate 0.001), and B0 leaves camera ATE at 0.901 (delivery_area) and 0.920 (forest) of the uncorrected (gate 1.1). Branch 2 by the locked rule: B's median held-out error is 0.003078 against C's 0.003272 and B0's 0.004539; B is below C on 5 of 8 folds and below B0 on 6; no fold's ATE passes 1.1 (max 0.985); but the median is over 0.002 and only 2 of 8 folds are within the rule. So ba_markers.py stays card code, poses.sh is unchanged, the protocol keeps scale from three lengths with the held-out check and now states that three constraining lengths in a bundle adjustment do not bring walks like these within 0.2 percent, and the next card tests more or longer lengths. Decision drop means the pipeline is unchanged. The hypothesis is falsified on its within-rule claim; its other claims hold: closer than C (narrowly, 6 percent on the median), the path improves rather than worsens (B's ATE 0.634 to 0.985 of the uncorrected, delivery_area 0.634 to 0.703; ate_B over ate_B0 up to 1.070, on forest L4), and the gain comes from the distances (B below B0 on 6 of 8). On the median, the gain over C is on the end folds. On the interior folds (L2, L3, the protocol's held-out choice) B's median is 0.003073, worse than C's 0.002479 and B0's 0.001987: B wins delivery_area L2 and L3 but loses both forest interior folds (L2 +0.003203 against C's +0.002094; L3 +0.004287 against -0.002861). B0 (0.001987) and B0_plain (0.001669) have lower interior medians than B (0.003073) and C (0.002479), driven by forest L2 and L3, while both stay near 0.006 on delivery_area L3; B0 loses the end folds badly (0.004539 overall), so branch 3 does not fire. B0_plain (no marker terms, 0.004132 overall) matches B0 closely on forest (within 0.00009 on all four folds; ATE 0.924 against 0.920), where the bundle adjustment's effect comes from the scene points, but differs on delivery_area: adding the exact marker tracks improves delivery_area's ATE from 0.993 to 0.901 of the uncorrected while worsening the held-out error on L2 (-0.001722 to -0.002445, crossing the rule) and L4 (+0.002229 to +0.00303), so the exact marker tracks do not inflate B0's held-out ratio. Noisy read, the same 5 draws: B's mean median 0.003284 against C's 0.003553 and U's 0.005394; B within the rule on 0.3 of draws. Prediction: B 0.003078 against 0.0025 (inside 0.001 to 0.006); B0 0.004539 against 0.0045; B below C on 5 folds (predicted 5), below B0 on 6 (predicted 6); within the rule on 2 folds against 3; ATE max 0.985 against 1.0. The card expected B to beat C mainly on forest, where C bent the path; B beat C on forest's end folds and lost its interior ones. Budget: 0 GPU minutes; CPU about 2 hours (delivery_area) and 4 hours (forest) at 2 CPUs, about twice the card's estimate. The first full launch at 03:18 UTC died when the AWS account hit its spend limit at about 03:45; relaunched unchanged at 04:57, finished 08:53.",
+ "handoff": null
+}

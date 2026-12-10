@@ -1,0 +1,79 @@
+{
+ "id": "20261210-39-marker-constrained-ba",
+ "division": "recon",
+ "date": "2026-12-10",
+ "kind": "method",
+ "source_card": "20261210-38-marker-heldout-scale-50",
+ "hypothesis": "A bundle adjustment of card 33's calibrated walked solves with three taped marker distances as constraints (camera poses, scene points and marker centres refined together) brings the fourth, held-out length closer to its tape than card 38's scale field (median 0.003272) and within the 0.2 percent rule, without making the camera path more than 10 percent worse (ATE), and the gain comes from the distances, not from the bundle adjustment alone.",
+ "change": "ba_markers.py (new, scipy least_squares, sparse finite-difference Jacobian): refines camera rotations and centres (first camera fixed), a subsample of the solve's 3D points and the marker centres. Residuals: point reprojection at 1 px, marker reprojection at 0.5 px, and (|Ma - Mb| - taped) at 0.5 mm for each constraining length; intrinsics fixed (ETH3D's exact values, as in K1). Arm B: that bundle adjustment with the three constraining distances, started from the solve at U's uniform scale. Arm B0 (control): the same bundle adjustment with no marker distances (the distance between the first and last camera holds the start scale), then one uniform scale from the three lengths on its own refined markers; it separates the effect of the distances from the effect of re-running bundle adjustment with the marker observations. Arm B0_plain (descriptive): the same bundle adjustment with no marker terms at all (one per scene), markers triangulated from its cameras afterwards, then one uniform scale from the three lengths; it separates the marker tracks from a plain bundle adjustment. Arms C, U and O are recomputed exactly as in card 38 and must reproduce card 38's values. Same stand-in markers, folds (each length held out in turn, 8 folds), noise model and oracle as card 38 (c37.py, imported). Points: 12000 of the solve's 3D points with a track of 3 or more (seed 39): all 10408 such points on delivery_area, a fifth of forest's 59630. The decision uses the noise-free pass. Noisy pass for B only: card 38's first 5 noise draws (descriptive; a bundle adjustment per draw costs 1 to 4 minutes). c39.py runs one scene per container (2 CPUs each) and a merge step writes the summary.",
+ "limits": "Everything in card 38's limits about the stand-ins holds: exact projected observations, no detector, lengths of 1.69 to 4.61 m on one walk per scene (forest's is not straight, card 33's critic), end folds extrapolated, 8 folds sharing 2 solves. The bundle adjustment is a small scipy one, not COLMAP's: no robust loss, no outlier rejection, fixed intrinsics, a point subsample, and the scene points keep the solve's (not re-matched) tracks. The distances are soft constraints at 0.5 mm: the first smoke ran them at 1.5 mm (the tape noise) and forest's B left 4.6 mm on a constraining length, so they were tightened before the lock and a gate holds every constraining length within 0.1 percent on the noise-free pass. All 8 markers' image observations enter the bundle adjustment, the two held-out markers included: only the held-out tape is held out, as in a real capture where every marker is detected; on the noise-free pass these are exact projections, so the marker tracks are cleaner than the scene points (B0_plain reads how much of B0 comes from them). The bundle adjustment refines only the point subsample; wiring it into poses.sh would also need the remaining points re-triangulated, and a fixed 12000-point cap may not carry to larger scenes. Not run through poses.sh. Before the lock, the bundle adjustment alone (B0, no distances) was probed on both scenes to choose the point count, which read B0's camera path (ATE): with 4000 points it worsened forest's path 1.31 times, with 12000 points it improved both (0.902 and 0.919 of the uncorrected). No held-out ratio from B or B0 was read. The B0 ATE gate is therefore a regression guard after a point count chosen on these scenes, not an independent hurdle. Noisy pass: 5 draws only.",
+ "scope": "Held-out ratio over 1.7 to 4.6 m lengths on 8.7 and 11.5 m walks.",
+ "baseline": {
+  "card38_C_exact_median_abs": 0.003272,
+  "card38_U_exact_median_abs": 0.005213,
+  "card38_O_exact_median_abs": 0.000738,
+  "protocol_drift_rule": 0.002
+ },
+ "metric": {
+  "name": "held-out ratio error |taped / reconstructed - 1| after the correction",
+  "script": "sim/sunny-scene-recon/colab/ba_markers.py (--selftest), sim/sunny-scene-recon/chtc/c39.py (imports c37.py and marker_scale.py)",
+  "command": "on the AWS box from ~/recon/run, per scene: docker run --rm --cpus 2 --user $(id -u):$(id -g) -v ~/recon/run:/s -w /s rtos-recon nice -n 19 /opt/3dgrut/.venv/bin/python /s/c39/code/c39.py /s /s/c39/c39_SCENE.json SCENE; then c39.py merge /s/c39/c39_summary.json /s/c39/c39_delivery_area.json /s/c39/c39_forest.json (CPU only, no ~/LOCK)",
+  "scene": "ETH3D low-res rig delivery_area and forest, cam4, card 33's K1 solves",
+  "split": "leave one length out: 4 folds per scene, 8 in all",
+  "n_trials": 8,
+  "seeds": [
+   37,
+   39
+  ],
+  "definition": "per fold, the held-out error r - 1 with r = taped over reconstructed length, for arms B, B0, C, U and O on the noise-free pass. The card's value is the median over the 8 folds of |r - 1| for arm B. ate_B and ate_B0: RMS camera-centre error after one similarity against ground truth, over the uncorrected solve's."
+ },
+ "predicted": {
+  "value": 0.0025,
+  "low": 0.001,
+  "high": 0.006,
+  "note": "median over 8 folds of the noise-free |r_heldout - 1|, arm B",
+  "B0_exact_median_abs": {
+   "value": 0.0045,
+   "low": 0.002,
+   "high": 0.0075
+  },
+  "B_below_C_folds": {
+   "value": 5,
+   "low": 3,
+   "high": 7
+  },
+  "B_below_B0_folds": {
+   "value": 6,
+   "low": 4,
+   "high": 8
+  },
+  "B_exact_folds_within_rule": {
+   "value": 3,
+   "low": 1,
+   "high": 5
+  },
+  "ate_B_over_uncorrected_max": {
+   "value": 1.0,
+   "low": 0.85,
+   "high": 1.2
+  },
+  "note2": "The distances should pull the structure between the markers the way a bundle adjustment propagates scale, smoother than card 38's piecewise-linear field and consistent with the images, so B should beat C mainly on forest, where C bent the path. End folds stay worst: the walk past the last constraining length has nothing to hold its scale."
+ },
+ "decision_rule": "Gates first (assert in c39.py, stop with no result, P60): marker_scale.py's and ba_markers.py's selftests pass; every marker seen in at least 10 frames; C, U and O reproduce card 38's noise-free values within 1e-9 on every fold; every bundle adjustment (noise-free and noisy) ends with a converged solver status (status > 0); on the noise-free pass B holds each constraining length within 0.1 percent; the bundle adjustment alone (B0) leaves each scene's camera ATE at most 1.1 times the uncorrected (a regression guard, see limits). Then, on the noise-free pass, with m_X the median over 8 folds of |r - 1| for arm X: (1) Keep: m_B <= 0.002, m_B < m_C (0.003272), B below C on at least 5 of 8 folds, m_B < m_B0, B below B0 on at least 5 of 8 folds, and no fold's ate_B over 1.1 times the uncorrected: poses.sh gains a MARKERS step running this bundle adjustment after the solve (exit 3 if the held-out interior length is outside 0.2 percent), and the protocol says the markers constrain the solve. (2) Every condition of (1) except m_B > 0.002: ba_markers.py stays card code, the protocol keeps scale from three lengths with the held-out check, and states that three constraining lengths in a bundle adjustment do not bring walks like these within 0.2 percent; the next card tests more or longer lengths. (3) Otherwise, if m_B0 < m_C and B0 below C on at least 5 of 8 folds: the gain comes from re-running bundle adjustment with the marker observations, not from the distances; the next card adds that bundle adjustment before the uniform scale (a plain one without marker terms if B0_plain also meets this test, reported). (4) Otherwise: drop ba_markers.py from the pipeline; the protocol is unchanged, and the next card tests more or longer lengths or a second camera. The branches are tried in order, so they are exclusive and exhaustive. Reported: per fold signed values, interior folds (L2, L3, the protocol's held-out choice) apart from end folds, B0_plain, B's constraint residuals and relative errors, ate_B over ate_B0, and on the same 5 noise draws B's median against C's and U's.",
+ "smoke_gate": "Run before the lock with SMOKE=1: both selftests, the marker views gate, and one B and one B0 bundle adjustment per scene with L2 held out, reporting solver status, reprojection RMS, distance residuals and time only (no held-out ratio, no ATE). evidence/smoke.json. The gates are asserts in c39.py and stop the run. Observed (evidence/smoke.json, L2 held out, all status 2): at SIGMA_TAPE_M 1.5 mm B left 1.8 mm (delivery_area) and 4.6 mm (forest) on a constraining length, so the sigma went to 0.5 mm; then B held the constraining lengths to 0.0108 percent (delivery_area, 0.30 mm, 53 evaluations, 144 s) and 0.047 percent (forest, 0.79 mm, 90 evaluations, 243 s), reprojection RMS 0.740 to 0.723 px and 0.457 to 0.447 px; B0 39 and 96 evaluations, 133 s and 225 s.",
+ "checks": {
+  "selftest": "ba_markers.py --selftest: on a synthetic walk stretched 1 percent per 4 m along the walk at its mean scale (c39 starts B at U's uniform scale), with 1 cm noise on the start centres and 0.01 rad on the start rotations, the bundle adjustment with three distances returns 0 px reprojection RMS, distance residuals under 1e-5 m, the held-out length within 1e-4 of its tape and the walk's end-to-end distance within 1 mm; with no distances, and with no markers at all, it also converges to 0 px.",
+  "smoke": "evidence/smoke.json",
+  "critic": "docs/research/critic_ppisp.md, Card 39 before (Gemini Neon)",
+  "b0_probe": "Before the lock, B0's camera ATE over the uncorrected (no held-out ratio): forest 1.313 at 4000 points (status 2, 186 evaluations), 0.919 at 12000 (98); delivery_area 0.902 at 12000 (39). Chose 12000 points and 1000 evaluations at most."
+ },
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "about 1 hour (delivery_area) and 2 hours (forest) at 2 CPUs, both scenes in parallel: per scene one B0, one B0_plain and 4 B bundle adjustments plus 20 for the noisy pass, 2.5 to 4 minutes each (smoke)",
+  "where": "aws_cpu"
+ },
+ "license": {
+  "scipy": "BSD"
+ },
+ "license_note": "ETH3D data (CC BY-NC-SA 4.0) used internally for evaluation only, as in every earlier ETH3D card"
+}

@@ -1,6 +1,6 @@
 # R2 scoring. From ~/rtos-recon on CHTC: condor_submit r2_score.sub run=<card id>
 universe = container
-container_image = rtos_recon.sif
+container_image = osdf:///chtc/staging/s/$ENV(USER)/rtos/rtos_recon.sif
 executable = r2_score.sh
 arguments = $(run)
 transfer_input_files = code.tgz, isaac_$(run).tar.gz, r2_in/heldout.tar.gz

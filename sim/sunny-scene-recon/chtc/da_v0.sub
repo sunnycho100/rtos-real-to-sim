@@ -1,7 +1,7 @@
 # delivery_area v0 on one sm_89 GPU (L40S or L40, same architecture as the Colab L4).
 # Usage (from ~/rtos-recon on CHTC): condor_submit da_v0.sub exp=20261208-02-delivery-area-v0 commit=<short sha>
 universe = container
-container_image = rtos_recon.sif
+container_image = osdf:///chtc/staging/s/$ENV(USER)/rtos/rtos_recon.sif
 executable = da_v0.sh
 arguments = $(exp)
 environment = "RTOS_COMMIT=$(commit)"
