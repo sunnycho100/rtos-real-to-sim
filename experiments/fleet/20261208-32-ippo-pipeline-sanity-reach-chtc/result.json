@@ -1,0 +1,26 @@
+{
+ "observed": {
+  "reach_rate": 1.0,
+  "mean_time_to_dock_s": 4.306
+ },
+ "prediction_error": {
+  "reach_rate": 0.02,
+  "mean_time_to_dock_s": -0.694
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "Reach rate 1.0 against the 0.9 bar: the training pipeline (observation scaling, action clipping, wrappers, resets) works on a task any PPO setup solves. The strict potential-based shaping card on the delivery task can go ahead.",
+ "notes": "Seed 42, 20000 steps on CHTC (L40), evaluated on the Mac mini from agent_20000.pt on 200 seeded starts. The job finished before the CHTC outage; the output was read after it.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-32-ippo-pipeline-sanity-reach-chtc/evidence/train_tail.txt",
+   "sha256": "7487f8b61c73f51cc9cfa3936762abc1cfdc91e15ea850d7897bc7670a1644eb",
+   "what": "GPU line, pip freeze hash and the end of the CHTC training log"
+  },
+  {
+   "path": "experiments/fleet/20261208-32-ippo-pipeline-sanity-reach-chtc/metrics.json",
+   "sha256": "53794010f913263804a1a8356cb0249b78e5f98c4d8c8b674f7e7b3dd4666d80",
+   "what": "evalreach output on 200 starts"
+  }
+ ]
+}

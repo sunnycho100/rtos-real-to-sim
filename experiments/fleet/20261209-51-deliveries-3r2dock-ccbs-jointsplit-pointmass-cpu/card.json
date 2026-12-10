@@ -1,0 +1,96 @@
+{
+ "id": "20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu",
+ "hypothesis": "Cards 49 and 50 measured LaCAM3's grid bridge, not the solver: scout's ladder puts 13.7 of the 15.4 s gap to card 48 on the 4-way, fixed-step motion model, and conflicts cost under 2.2 s (scout's note docs/research/scout/lacam_bridge.md, on div/scout at 5e66dbd9). CCBS (Continuous-CBS, Andreychuk et al., IJCAI 2019 and AIJ 2022, MIT) is a published solver that plans moves and waits of any duration on a roadmap, so it should remove most of that motion-model cost and end near the continuous floor while keeping every pair apart. On the split card 48's joint search chose (read from its raw records, so this arm inherits that search and is not independent), CCBS should finish faster than LaCAM3 on card 50 and within 1.4 times the CCBS-bridge floor (each robot's queue run alone through the same bridge, at the one speed, bridge_floor.py --planner ccbs; the floor shares the one-speed model, so it says how much conflicts and waiting cost CCBS, not how far it is from continuous motion at each robot's own speed). The go2's 0.8 m/s is lost, so seeds where it sets the pace cannot match card 48. It cannot match card 48 exactly: CCBS gives every agent one speed and one radius, so the go2 runs at the h1's speed and every pair is planned 0.75 m apart (card 48's 0.65 m contact plus its 0.10 m margin; a robot that starts a replan inside a stationary robot's clearance may only move away, so the dev runs closed to 0.707 m between centres, 0.057 m clear of contact), and its plans are replanned from the robots' positions at every change of stop, not planned once.\nBridge, fixed in sim/fleet/marl/ccbs_plan.py before any card runs: a 1 m lattice roadmap over the stations and starts (edges up to 2.3 m, stations joined to each other), a node at every robot's exact position added at each replan, agent size 0.375 m, speed 0.6 m/s (the roadmap is in metres, CCBS moves at one unit per time unit, so a time unit is 1/0.6 s), one CCBS call per change of any robot's stop, a loading robot is a stationary robot whose clearance disc is removed from the roadmap, a stop held by another robot sends the later robot to the nearest clear node, an idle robot within 0.8 m of another's goal moves to a clear node, a failed call (10 s limit or a crash) leaves the robots holding and is retried on the next tick, up to five times per trial, and is counted per seed (failed_plans in the raw record). CCBS options: cardinal conflicts, disjoint splitting, heuristic type 2, focal weight 1 (its README example settings). Built from the repository at b8f45e16 with clang++ on the Mac mini (no CMake: its static link flag does not exist on macOS).\nDev history (before locking, so not blind): the first versions let two robots share one goal node (CCBS then plans a collision), ignored robots that stand still (CCBS gives a start-equals-goal agent a zero-length path and checks nothing against it), let a replan start a robot inside a stationary robot's clearance and head into it, and parked idle robots on drop squares; each was fixed before the card was written. A dev run on all ten seeds then ended with every task done, no contact and closest centres 0.707 m, with mean end about 34 s, which is the dev throughput of about 640 tasks per hour.",
+ "change": "Against card 50 only the path planner changes: CCBS paths (ccbs_plan.py) on a roadmap with any-length moves and waits instead of LaCAM3 on a 1 m grid, on card 48's split (nrobot_export.py rule ccbs-given). Same scenario file, scene, robots and seeds.",
+ "baseline": {
+  "card": "20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu",
+  "collisions": 0,
+  "throughput_tasks_per_hour": 796.41,
+  "min_separation_m": 0.706,
+  "lacam_card": "20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu",
+  "lacam_throughput_tasks_per_hour": 513.48,
+  "note": "cards 44 to 50 are the other arms on the same scene, robots and seeds"
+ },
+ "alternatives": "Head to head on the same seeds and scorer: the joint search (card 48), LaCAM3 on the same split (card 50) and on the nearest_free rule (card 49), and the three scripted rules (cards 44 to 46). Published: PBS (Ma et al., AAAI-19) and Omega-CBSA (arXiv 2607.22020), not run.",
+ "metric": {
+  "name": "collisions",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "python sim/fleet/marl/nrobot_export.py experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu ccbs-given --queues-from experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json --robots 3 --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json; python sim/fleet/marl/bridge_floor.py experiments/fleet/20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/bridge_floor.json --scenario sim/fleet/scenarios/grid_deliveries_2dock.json --robots 3 --seeds 0-9 --planner ccbs",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share",
+   "seeds_faster_than_card_50",
+   "end_s_over_floor"
+  ],
+  "scene": "grid_deliveries_2dock, three robots (h1, go2, h1), six tasks",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "pointmass N-robot (nsim.py) with CCBS (github.com/PathPlanning/Continuous-CBS at b8f45e16, MIT, built with clang++ on the Mac mini) as the path planner through ccbs_plan.py, CPU, Mac mini",
+  "definition": "collisions, success_rate, throughput_tasks_per_hour, min_separation_m, near_misses as score_fleet.py; seeds_faster_than_card_50 = seeds where this card's end_s is below card 50's with all tasks done on both; end_s_over_floor = the trial's end_s over the CCBS-bridge floor for that seed (bridge_floor.json in the card)"
+ },
+ "predicted": {
+  "value": 0,
+  "low": 0,
+  "high": 1,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 0
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 640,
+   "low": 570,
+   "high": 700
+  },
+  "min_separation_m": {
+   "value": 0.71,
+   "low": 0.65,
+   "high": 0.9
+  },
+  "end_s_over_floor": {
+   "value": 1.2,
+   "low": 1.0,
+   "high": 1.4
+  },
+  "basis": "dev rollouts of the ten seeds: all tasks done, ends between 28.2 and 43.4 s (mean about 34 s, about 640 tasks per hour), closest centres 0.707 m; every predicted value is the dev result, not a blind prediction, and the ranges leave little slack. Scout's expected floor for CCBS was about 29.4 s",
+  "behaviour": "Robots wait and sidestep around the docks with short detours; no overlap."
+ },
+ "decision_rule": "Keep as a reference arm if collisions are 0 over the 10 seeds, the judge agrees on at least 9 of 10 (whole scene and a close-up at the closest approach), CCBS's end time is below card 50's on at least 7 of 10 seeds and within 1.4 times the CCBS-bridge floor on at least 8 of 10 seeds. The seeds are not independent: card 48's split is the same up to a swap of robots for seeds (1, 8), (2, 7) and (4, 6), so there are about seven distinct trials. The bars are calibrated on the dev run and have no slack (in dev, seeds 2 and 7 are slower than card 50). A seed that does not finish in 180 s is a failed trial and stays in the numbers. No bar compares with card 48, because the one-speed, 0.75 m model differs from it by design.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 10,
+  "where": "mac mini"
+ },
+ "license": {
+  "ccbs_plan.py (own code)": "Apache-2.0",
+  "CCBS (PathPlanning/Continuous-CBS, run as a separate binary, not vendored)": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

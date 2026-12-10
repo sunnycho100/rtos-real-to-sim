@@ -1,0 +1,88 @@
+{
+ "id": "20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu",
+ "division": "fleet",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu",
+ "hypothesis": "A published MAPF solver (LaCAM3, AAMAS-24) should keep three robots apart on this scene through the grid bridge below, with no contact and no margin parameter, because its plans have no shared cell and no swap. The question is not speed: through a 1 m, 1.8 s grid the solver cannot match the joint search of card 48 (27.1 s mean end, 796 tasks per hour) for reasons unrelated to the algorithm (slower robots, longer 4-connected paths, loading detected only at a step boundary), so the card reports the gap and card 50 measures how much of it the bridge itself explains. On the grid the three robots start in the same cells on nine or ten seeds (the 0.15 m start jitter is lost), so the ten seeds are close to one trial repeated; per-seed counts on this card say that. Dev history (before locking, so not blind): the first bridge used 0.70 m cells and touched in the right-angle corner case, so the cell is 1.00 m; a goal-resolution bug (an idle robot standing on a stop cell that another robot needed) jammed one dev seed and failed two plans, fixed by resolving robots with tasks first. LaCAM3 runs with seed 0, one thread and a 0.3 s limit per plan; on three agents it ends early at a proved optimum, so the result does not depend on machine load.",
+ "change": "Against card 47 and card 48 only the path planner changes: LaCAM3 paths (lacam_plan.py) for the tasks the nearest_free rule hands out online, instead of CBS paths on a split. Same scenario file, scene, robots and seeds (nrobot_export.py rule lacam).",
+ "baseline": {
+  "card": "20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu",
+  "collisions": 0,
+  "throughput_tasks_per_hour": 796.41,
+  "min_separation_m": 0.706,
+  "note": "cards 44 to 48 are the other arms on the same scene, robots and seeds; card 48 is the joint search this card is compared with"
+ },
+ "alternatives": "Head to head on the same seeds and scorer: the joint search (card 48) and its given-split variant (card 47), and the three scripted rules (cards 44 to 46). Published: PBS (Ma et al., AAAI-19) and Omega-CBSA (arXiv 2607.22020), not run.",
+ "metric": {
+  "name": "collisions",
+  "script": "sim/fleet/score_fleet.py",
+  "command": "python sim/fleet/marl/nrobot_export.py experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu lacam --scenario sim/fleet/scenarios/grid_deliveries_2dock.json --robots 3 --seeds 0-9; python sim/fleet/score_fleet.py experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu --scenario sim/fleet/scenarios/grid_deliveries_2dock.json",
+  "also": [
+   "success_rate",
+   "throughput_tasks_per_hour",
+   "min_separation_m",
+   "near_misses",
+   "tasks_done_share",
+   "seeds_faster_than_card_48"
+  ],
+  "scene": "grid_deliveries_2dock, three robots (h1, go2, h1), six tasks",
+  "split": "seeds",
+  "n_trials": 10,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "backend": "pointmass N-robot (nsim.py) with LaCAM3 (github.com/Kei18/lacam3 at 1c3ecf8a, MIT, built with cmake on the Mac mini) as the path planner through lacam_plan.py, CPU, Mac mini",
+  "definition": "collisions, success_rate, throughput_tasks_per_hour, min_separation_m, near_misses as score_fleet.py; seeds_faster_than_card_48 = seeds where this card's end_s is below card 48's with all tasks done on both (read from the two trials.jsonl files)"
+ },
+ "predicted": {
+  "value": 0,
+  "low": 0,
+  "high": 1,
+  "collisions": {
+   "value": 0,
+   "low": 0,
+   "high": 0
+  },
+  "success_rate": {
+   "value": 1.0,
+   "low": 0.9,
+   "high": 1.0
+  },
+  "throughput_tasks_per_hour": {
+   "value": 493,
+   "low": 430,
+   "high": 560
+  },
+  "min_separation_m": {
+   "value": 0.7,
+   "low": 0.65,
+   "high": 0.9
+  },
+  "basis": "dev rollouts of the ten seeds ended at 43.8 s with six tasks done; the number is the dev run, not a blind prediction",
+  "behaviour": "Robots wait and step aside on grid cells; no overlap."
+ },
+ "decision_rule": "Keep as a reference arm if collisions are 0 over the 10 seeds, min_separation_m is at least 0.05 m and the judge agrees on at least 9 of 10 (whole scene and a close-up at the closest approach). Throughput against cards 44 to 48 is reported, with no speed bar, because the bridge limits it. Bars declared before the run.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu_minutes": 5,
+  "where": "mac mini"
+ },
+ "license": {
+  "lacam_plan.py (own code)": "Apache-2.0",
+  "LaCAM3 (Kei18, github.com/Kei18/lacam3, run as a separate binary, not vendored)": "MIT"
+ },
+ "sealed_sha256": {
+  "sim/fleet/score_fleet.py": "77c29e4c6c6db7a5155172949881d83af72f30214c87a006f9950281d8169279",
+  "sim/fleet/scenarios/grid_deliveries.json": "edf499169e0b9b835bc59dd52ece799ff97e2c1596dc072750b69b4c26cef4a1"
+ }
+}

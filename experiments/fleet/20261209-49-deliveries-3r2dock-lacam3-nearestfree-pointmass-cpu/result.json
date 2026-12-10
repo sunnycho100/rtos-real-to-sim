@@ -1,0 +1,129 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 499.5375,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 1.0,
+  "collisions": 0,
+  "near_misses": 0,
+  "idle_share": 0.2707,
+  "mean_end_s": 43.24
+ },
+ "prediction_error": {
+  "throughput_tasks_per_hour": 6.5,
+  "min_separation_m": 0.3
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "views": "close-up of the closest approach (judge.json) 10 of 10, whole scene (judge_whole.json) 10 of 10"
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "Keep as a reference arm. 0 collisions over 10 seeds with success 1.0, judge 10 of 10 on the close-up and 10 of 10 on the whole scene. Throughput 499.5375 tasks per hour against card 48's 796.41: the joint search is faster on every seed. The speed gap is not a statement about LaCAM3's search, because the 1 m, 1.8 s grid bridge costs time on its own (card 50 measures it). Reading: this arm compares motion models, not solvers (see notes).",
+ "notes": "LaCAM3 (Kei18, AAMAS-24, at 1c3ecf8a) through lacam_plan.py with the nearest_free rule. The three robots start in the same cells on nine or ten seeds (the 0.15 m start jitter is lost on the grid), so the ten seeds are close to one trial repeated: end times are 43.8 s on every seed. Closest centre distance 1.0 m, so there was almost no interaction to judge. Reading (scout, 2026-12-09, docs/research/scout/lacam_bridge.md, replayed on card 50's bridge floor on 10 of 10 seeds): of the 15.4 s gap to card 48, 13.7 s is the motion model (4-way detour 5.4 s, dwells rounded to step boundaries and cell snapping 4.4 s, the 1.8 s step slower than the h1's speed 2.2 s, one speed for all robots 1.7 s) and conflicts cost under 2.2 s. This card therefore measures the grid bridge, not the solver, and makes no claim that the joint search beats LaCAM3 as a solver; it stays a reference arm.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "5c0a8057e957e4b317848900ca811441340fe730a4a18019bedbd6030c3c1a0a",
+   "what": "contact sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "327b85c51ffa32710bbb5509f987988ca1ba0b536b7da581c3ed443eb409bfa3",
+   "what": "contact sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "366d3536d2f5b03c46e7a0973cbcd15617f775a4276df8507040a7a2125ad37b",
+   "what": "contact sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "0b0ed760143513022f0dfe50ff848c6058f0146b78ef748be95814b23b3cb9ba",
+   "what": "contact sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "a8c8b1fe5250246b3820ee22e68f406c463be58bfbc5d0ee289d66844d764ef1",
+   "what": "contact sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "e8e62771578b16c2980ece3bc855f2ae734f6c6b9c7a55cf8b64a985d11d3759",
+   "what": "contact sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "2bebacf63f0b110e00e05e09625bf585db6c01d6f37b0613125717af18e368e2",
+   "what": "contact sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "fb6c7d78ddf09829b6a3db3a75fc3a0b41ae2b10500f25bd50552b74597d67d9",
+   "what": "contact sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "ee099532ec484e2e1efc4db61b8d690cb974a56ebe93e2d283e50572055e3429",
+   "what": "contact sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "f2438079803675030aa73f6dd777c08e58991c025ded63420ad1c5de4a1f1d73",
+   "what": "contact sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "c7741ac476134694269ec93e311b3fa2b7368e5f1a3b7414dc16b7d882b398cb",
+   "what": "contact sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "f4de8e0f95aa7c72ab44f0f0d939ddfbd8e8cb06d8d873844c02a47c2e78f79e",
+   "what": "contact sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "27f2587af3b653cec7c0ac9797629c6fcbb440d4d68586cfe3d58c3c28716c2f",
+   "what": "contact sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "231e7949cc4e2600469cb37731fd221dd573260d459a4b91947be2d0ee3a7990",
+   "what": "contact sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "d6578f01ba66c06ef96e5f07eae6617a43840192328ba53d8b6991e0cee2e099",
+   "what": "contact sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "fc201ad6868898d5a99d1d5fe5ba5ecdda1f278b531ea2d5efc44f9b46acbddb",
+   "what": "contact sheet seed_07_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "66a3f1420f7383e238145c482d61e7fbc0847707292c19f20fb070cc9881bfbd",
+   "what": "contact sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "e2d09b05a8067d4a29fd780e1b944000a21818f8b20e2fbde7a82734f441bfb8",
+   "what": "contact sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "090077813ea27f5181851ce23f200079c87a7505010c82ee02c6fc02a4d6f8fd",
+   "what": "contact sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "22021aa3f79bf03fb7e76c38999d2600dd107933b56a7330de3e4356d40eb850",
+   "what": "contact sheet seed_09_top_sheet"
+  }
+ ],
+ "seeds_faster_than_card_48": 0
+}

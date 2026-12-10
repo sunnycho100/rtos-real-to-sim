@@ -1,0 +1,82 @@
+{
+ "observed": {
+  "success_rate": 0.0,
+  "throughput_tasks_per_hour": 0.0,
+  "tasks_done_share": 0.0,
+  "collisions": 0,
+  "mean_end_s": 179.98
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "tasks_done_share": 0.0,
+   "success_rate": 0.0,
+   "throughput_tasks_per_hour": 0.0,
+   "collisions": 0,
+   "mean_end_s": 179.98
+  },
+  "44": {
+   "tasks_done_share": 0.0,
+   "success_rate": 0.0,
+   "throughput_tasks_per_hour": 0.0,
+   "collisions": 0,
+   "mean_end_s": 179.98
+  }
+ },
+ "seeds_learning_the_loop": 0,
+ "verdict": "falsified",
+ "decision": "drop",
+ "decision_reason": "Keep IPPO for fleet's trained two-robot cards: 0 of 3 MAPPO training seeds learn the loop (tasks_done_share 0.0 on seeds 42, 43 and 44, bar 0.5), against 2 of 3 on card 33. The rule needs more seeds learning than card 33 and throughput within 5 percent of card 33's 448.5068; MAPPO has 0 tasks done, so both fail.",
+ "notes": "Same setup as card 33 with MAPPO. Every MAPPO checkpoint has NaN weights, so the policy outputs no motion and no task is delivered within the 180 s cap. Why the training diverges is not diagnosed: the first NaN checkpoint was not located. Nothing was judged, since no robot moves.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "142ca7324aaf14744c32ee1fb3eb68a00ef5808fa439611a76c5db772dad3824",
+   "what": "contact sheet seed_09_sheet"
+  }
+ ]
+}

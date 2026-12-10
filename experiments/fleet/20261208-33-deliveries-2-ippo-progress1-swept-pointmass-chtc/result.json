@@ -1,0 +1,146 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 448.5068,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.656,
+  "collisions": 0,
+  "near_misses": 20,
+  "idle_share": 0.127,
+  "mean_end_s": 48.16
+ },
+ "seeds_faster_than_scripted": 0,
+ "prediction_error": {
+  "throughput_tasks_per_hour": 8.5
+ },
+ "alternative_training_seeds": {
+  "43": {
+   "tasks_done_share": 1.0,
+   "success_rate": 1.0,
+   "throughput_tasks_per_hour": 371.26,
+   "collisions": 0,
+   "mean_end_s": 58.18,
+   "min_separation_m": 0.655
+  },
+  "44": {
+   "tasks_done_share": 0.3333,
+   "success_rate": 0.0,
+   "throughput_tasks_per_hour": 40.0044,
+   "collisions": 0,
+   "mean_end_s": 179.98,
+   "min_separation_m": 4.627
+  }
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "views": "close-up of the closest approach, the contact view the card names (judge.json) 10 of 10; whole scene (judge_whole.json) answers unclear on the contact question on all 10 seeds, because a 6 mm gap is not visible there, so it agrees on 0 of 10"
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "decision_reason": "Keep the swept contact penalty for trained fleet cards: seed 42 delivers every task (tasks_done_share 1.0, bar 0.5) with 0 collisions (bar at most 2) and success 1.0, against card 31's 0.3 without it. The trained policy still does not beat scripted nearest-first: faster on 0 of 10 seeds (bar 7), so scripted stays the baseline. The close-up judge agrees on 10 of 10 even at a 0.656 m closest approach, 6 mm clear of contact.",
+ "notes": "Same setup as card 31 plus the swept (closest approach inside a step) contact penalty; training seed 42, 100000 steps on CHTC, exported and scored on the Mac mini. The card names the close-up closest-approach sheet as the view for the contact question; the whole-scene sheet cannot show a 6 mm gap and is unclear on all 10 seeds (unclear counts as a fail), disclosed here and not used for the decision. Training seed 43 also delivers every task with 0 collisions but is slower (exported and scored on the same seeds, not judged); seed 44 does not learn the loop (tasks_done_share 0.3333, bar 0.5), so 2 of 3 training seeds learn it.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_00_sheet.jpg",
+   "sha256": "d481753b99f6d9c12a56b21039b2872a1e6a5ebbe898822a44bcc9115a771017",
+   "what": "contact sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_00_top_sheet.jpg",
+   "sha256": "ad88c1cefc0423933741fe53c2b4660917b9da4081245b20ecfb755597e5fd5c",
+   "what": "contact sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_01_sheet.jpg",
+   "sha256": "411ee6cedf842cb9b815da2f95cafb14814fb316ba432b3fdc016c0f4503ceb0",
+   "what": "contact sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_01_top_sheet.jpg",
+   "sha256": "f76120c44f81c6cda9ee30a0b9bca3bcb1856c30a054928bf43f01762f3cde9b",
+   "what": "contact sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_02_sheet.jpg",
+   "sha256": "22b425f4985025c56e0904c88d1875818490a7e15f50c645cdb150eaab51077e",
+   "what": "contact sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_02_top_sheet.jpg",
+   "sha256": "fbcc4625d8b8511e7f5a8f05ad78e0d659044a1967f96d2629e65efc55ec7936",
+   "what": "contact sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_03_sheet.jpg",
+   "sha256": "9a6f4c895c672dc155aa51c69e3986cb75085fcc260960ab7ae31ad635e10dbf",
+   "what": "contact sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_03_top_sheet.jpg",
+   "sha256": "6dbd90adc9c720d7a887a2cc4e62d09f967dfdf9845658ea483274868fcf7426",
+   "what": "contact sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_04_sheet.jpg",
+   "sha256": "7f4d666442530964a495c5b20bcdc1c6bc18e63d2c04bcbf7c542c30c906aaa8",
+   "what": "contact sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_04_top_sheet.jpg",
+   "sha256": "84b5b100f68c1961db784b815b87c98e5a6a3c7c29b403f0a14ec1ac6ad90e44",
+   "what": "contact sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_05_sheet.jpg",
+   "sha256": "d5d4aad0e2badde5a1ada0b66f6e1b942f4b206351b68d233f58312f2ba994c9",
+   "what": "contact sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_05_top_sheet.jpg",
+   "sha256": "3db9a00f3a521b845def2ad36531649a011d749c9cf7964f0c3d9e5e97e42cc2",
+   "what": "contact sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_06_sheet.jpg",
+   "sha256": "b5c936bffd13b4a608744fdf5bbe034a23148e4bd59f8b7c99d288c0b9da565e",
+   "what": "contact sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_06_top_sheet.jpg",
+   "sha256": "b6d4221ecd877690cfc1e67a5b39652b5038b80d00a700ddf87f810365be946e",
+   "what": "contact sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_07_sheet.jpg",
+   "sha256": "b20020d4d5195f311f9ec9e6d88dd5a58fdd8faf77b3bdad9ed450e744fc7db5",
+   "what": "contact sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_07_top_sheet.jpg",
+   "sha256": "7c02dd5f3d6f362b4c67a8baea03b797a7933d8f9e70f381188e40df2230e1cc",
+   "what": "contact sheet seed_07_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_08_sheet.jpg",
+   "sha256": "529f66a3a3bf0972f85f3ff1840e0f0243d12634d1759c6d4ec5220609a80ac6",
+   "what": "contact sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_08_top_sheet.jpg",
+   "sha256": "5e24b1c77a3e361ba4c162aa82770a6d23b8d7c804cd03dca511c036ccecedb0",
+   "what": "contact sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_09_sheet.jpg",
+   "sha256": "68eeb021b956b1d29541a8a5bdd3f0d0239ca8b4ac2829c14a0f7ec4f8440530",
+   "what": "contact sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/seed_09_top_sheet.jpg",
+   "sha256": "3700b57e26d908dd8f5bad24ffe1cbc88b8b760bce3051daeeb1776e3ac3ff0c",
+   "what": "contact sheet seed_09_top_sheet"
+  }
+ ]
+}

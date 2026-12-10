@@ -286,3 +286,10 @@
 20261208-46-deliveries-3r2dock-scripted-nearestfree-pointmass-cpu
 20261208-47-deliveries-3r2dock-cbs-given-pointmass-cpu
 20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu
+# verified on refs/remotes/mini/div/fleet at a397fec6 before its squash merge
+20261208-32-ippo-pipeline-sanity-reach-chtc
+20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc
+20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc
+20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu
+20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu
+20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu

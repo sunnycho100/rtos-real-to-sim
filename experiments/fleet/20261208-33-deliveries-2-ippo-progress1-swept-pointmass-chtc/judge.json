@@ -1,0 +1,92 @@
+[
+ {
+  "seed": 0,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the closest approach frames (680 to 698), the blue disc sits directly above the red disc with a thin but visible strip of background between their edges, only a few pixels wide and narrowest around frame 694. None of the other frames show the two discs close together.",
+  "success_by_video": true
+ },
+ {
+  "seed": 1,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the closest-approach frames (682 to 694) the blue disc sits directly above the red disc with a thin but visible strip of background, a few pixels wide, between their edges. Frame 690 is the tightest, but the discs still do not appear to touch, and the other frames show at most one robot in view.",
+  "success_by_video": true
+ },
+ {
+  "seed": 2,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "The blue and red discs pass very close at the closest approach (frames near 670 to 674), but a thin strip of background still shows between their edges, only about 2 to 5 pixels wide. They are clearly apart by frame 678, and in the other frames they are well separated or only one disc is in view.",
+  "success_by_video": true
+ },
+ {
+  "seed": 3,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "The blue disc sits directly above the red disc near the dock in the closest-approach frames (681 to 693), with a thin gap of a few pixels between their edges. The gap is tightest around frame 687 but still appears open, and the other frames show the discs well apart.",
+  "success_by_video": true
+ },
+ {
+  "seed": 4,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the four frames around closest approach, the blue disc sits directly above the red disc with a very thin strip of background showing between them (roughly 2 to 5 pixels). No frame shows the edges merging, and in the other frames the discs are far apart or only one is in view.",
+  "success_by_video": true
+ },
+ {
+  "seed": 5,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "Around the closest approach, the blue disc sits directly above the red disc near the dock. A thin strip of background, only a few pixels wide, separates their edges in every frame, and the discs never overlap.",
+  "success_by_video": true
+ },
+ {
+  "seed": 6,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the closest-approach frames the blue disc sits directly above the red disc with a thin strip of background between them. That strip is only a few pixels wide in the tightest frame (about t 27.8 s), but it still looks visible. In every other frame the discs are well apart or only one robot is in view.",
+  "success_by_video": true
+ },
+ {
+  "seed": 7,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "Around the closest approach the blue disc sits directly above the red disc. A thin but clear background gap, about 2 to 4 pixels, stays between their edges in every frame, and no frame shows the discs touching.",
+  "success_by_video": true
+ },
+ {
+  "seed": 8,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the four closest-approach frames (682 to 694), the blue disc sits directly above the red disc with a thin strip of background showing between them, only a few pixels wide and tightest around frame 690. The other frames show the discs well apart or only one disc in view.",
+  "success_by_video": true
+ },
+ {
+  "seed": 9,
+  "answers": {
+   "q1": "no",
+   "q2": "yes"
+  },
+  "notes": "In the four closest approach frames the blue disc sits directly above the red disc near the dock, with a very thin but visible strip of background between their edges (only a few pixels wide). In none of the other frames do the two discs come close to each other.",
+  "success_by_video": true
+ }
+]

@@ -2,6 +2,92 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/fleet.md`).
 
+## 20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu
+
+Tried: LaCAM3 (Kei18, AAMAS-24), a published MAPF solver, as the path planner for the three robots on two docks, with the nearest_free rule handing out tasks, through a fixed grid bridge (1 m cells, 1.8 s steps, in `sim/fleet/marl/lacam_plan.py`). An independent critic read the draft before the lock; its fixes went in first.
+
+Predicted: 0 collisions, 493 tasks per hour (430 to 560, set from a dev run, not blind).
+
+Observed: 0 collisions, success 1.0 (10 of 10), 499.5375 tasks per hour, mean end 43.24 s, closest approach 1.0 m. Card 48's joint search is faster on 10 of 10 seeds (796.41 tasks per hour). The ten seeds are close to one trial repeated: the 0.15 m start jitter is lost on the grid, so every seed ends at the same time. The judge agrees on 10 of 10 on both views, but the robots hardly came near each other.
+
+
+Reading (scout's breakdown, `docs/research/scout/lacam_bridge.md`, replayed on this card's bridge floor on 10 of 10 seeds): the gap to card 48 is the 4-way, fixed-step motion model, with conflicts costing little. This card measures the grid bridge, not the solver, and does not claim the joint search beats LaCAM3 as a solver.
+Evidence: sheets (whole scene and close-up at the closest pair) in `experiments/fleet/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu/`.
+
+Decision: keep as a reference arm. No speed claim: the grid bridge costs time on its own, which card 50 measures.
+
+Needs from others: none.
+
+## 20261208-32-ippo-pipeline-sanity-reach-chtc
+
+Tried: the IPPO training pipeline on a task any PPO setup solves (a point mass reaching a dock, dense progress reward), seed 42, 20000 steps on CHTC.
+
+Predicted: reach rate 0.98 (0.9 to 1.0), mean time to dock 5.0 s (4.268 to 7.0).
+
+Observed: reach rate 1.0 on 200 seeded starts, mean time to dock 4.306 s. The prediction held. The job finished before the CHTC outage and was read after it.
+
+Evidence: `experiments/fleet/20261208-32-ippo-pipeline-sanity-reach-chtc/evidence/train_tail.txt` and `metrics.json`.
+
+Decision: keep. The pipeline works, so the strict potential-based shaping card on the delivery task can go ahead.
+
+Needs from others: none.
+
+## 20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc
+
+Tried: card 31's setup (progress weight 1.0, no entropy bonus, IPPO, seed 42, 100000 steps on CHTC) with a swept contact penalty: the closest approach inside each step is charged, not only the end-of-step distance, so the policy cannot slide through the 0.65 m contact threshold between steps.
+
+Predicted: 440 tasks per hour (250 to 520), success 0.8 (0.0 to 1.0), at most 1 collision (0 to 7).
+
+Observed: seed 42 delivers every task on 10 of 10 seeds (tasks_done_share 1.0), 0 collisions, success 1.0, 448.5068 tasks per hour, mean end 48.16 s, closest approach 0.656 m (6 mm clear of contact), 20 near misses. Card 31 without the swept penalty had success 0.3 on the same scene. The trained policy is still slower than scripted nearest-first (faster on 0 of 10 seeds). The close-up judge on the closest-approach sheet, the view the card names for the contact question, agrees on 10 of 10. The whole-scene sheets answer unclear on the contact question on all 10 seeds, because a 6 mm gap is not visible there; that counts as a fail and is not used for the decision. Training seed 43 also delivers every task with 0 collisions and is slower (numbers in `result.json`); seed 44 does not learn the loop (tasks_done_share a third, bar 0.5), so 2 of 3 training seeds do.
+
+Evidence: whole-scene and close-up sheets in `experiments/fleet/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261208-33-deliveries-2-ippo-progress1-swept-pointmass-chtc/`.
+
+Decision: keep the swept penalty for trained fleet cards; scripted nearest-first stays the baseline.
+
+Needs from others: none.
+
+## 20261208-38-deliveries-2-mappo-progress1-swept-pointmass-chtc
+
+Tried: card 33's setup (progress weight 1.0, swept contact penalty, 100000 steps on CHTC) with MAPPO instead of IPPO, training seeds 42, 43 and 44.
+
+Predicted: 440 tasks per hour (0 to 520), success 0.8, 2 of 3 seeds learning the loop (1 to 3).
+
+Observed: 0 of 3 seeds learn the loop. Every seed has tasks_done_share 0.0, 0.0 tasks per hour and 0 collisions over the 180 s cap on all 10 sealed seeds. The checkpoints have NaN weights, so no robot moves. Card 33's IPPO had 2 of 3 seeds learning it. The cause of the NaN is not diagnosed and the first NaN checkpoint was not located.
+
+Decision: drop; IPPO stays for trained fleet cards. Nothing was judged because no robot moves.
+
+Needs from others: none.
+
+## 20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu
+
+Tried: CCBS (Continuous-CBS, Andreychuk et al., IJCAI 2019 and AIJ 2022, MIT), a published solver that plans moves and waits of any duration, on the three robots and two docks, on the task split card 48's joint search chose (so this arm inherits that search), through a roadmap bridge (`sim/fleet/marl/ccbs_plan.py`: one speed, planned separation 0.75 m, a replan at every change of stop). An independent critic read the draft before the lock and its fixes went in first.
+
+Predicted: 0 collisions, 640 tasks per hour (570 to 700) and an end time 1.2 times the CCBS-bridge floor (1.0 to 1.4), set from a dev run, not blind.
+
+Observed: 0 collisions, success 1.0 (10 of 10), 653.7854 tasks per hour, mean end 33.706 s, closest approach 0.704 m, 40 near misses. Card 50's LaCAM3 on the same split (513.48 tasks per hour) is slower on 8 of 10 seeds, so the roadmap bridge removes most of the grid bridge's motion-model cost, and card 48's joint search (796.41) is still faster on every seed: CCBS keeps one speed for all robots and a larger separation. Within 1.4 times the CCBS-bridge floor on 8 of 10 seeds (the floor shares the one-speed model, so the ratio measures conflicts and waiting). The close-up judge agrees on 10 of 10; the whole-scene judge on 8 of 10, unclear on the dock-then-drop question for seeds 2 and 7, which share a split.
+
+Evidence: sheets (whole scene and close-up at the closest pair) in `experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/`.
+
+Decision: drop by the declared rule (judge agreement of at least 9 of 10 on both views); the other bars hold and the pose-log numbers stand as measured. A denser whole-scene view would need the shared contact-sheet rule changed.
+
+Needs from others: RTOS to say whether the whole-scene dock-visit question should be asked of a denser sheet on dock-queue scenes.
+
+## 20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu
+
+Tried: The same LaCAM3 planner on the task split card 48's joint search chose (read from its raw records, so this arm is not independent), compared with a bridge floor: each robot's queue run alone through the same grid.
+
+Predicted: 0 collisions, 520 tasks per hour (450 to 580) and an end time 1.1 times the floor (1.0 to 1.25), set from a dev run, not blind.
+
+Observed: 0 collisions, success 1.0 (10 of 10), 513.479 tasks per hour, mean end 42.526 s, closest approach 0.707 m, 8 near misses. The bridge floor (per seed in `bridge_floor.json`) sits just below LaCAM3's mean end, and LaCAM3's end time is within 1.25 times the floor on 10 of 10 seeds. Card 48 is faster on 10 of 10 seeds, and most of that gap is the grid bridge, not the conflicts. The judge agrees on 10 of 10 on the close-up and 9 of 10 on the whole scene (seed 9 unclear on the visit question).
+
+
+Reading (scout's breakdown, `docs/research/scout/lacam_bridge.md`, replayed on this card's bridge floor on 10 of 10 seeds): the gap to card 48 is the 4-way, fixed-step motion model, with conflicts costing little. This card measures the grid bridge, not the solver, and does not claim the joint search beats LaCAM3 as a solver.
+Evidence: sheets (whole scene and close-up at the closest pair) in `experiments/fleet/20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu/evidence/`, videos under `$RTOS_ARTIFACTS/evidence/20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu/`.
+
+Decision: keep as a reference arm. On this scene a published solver through a coarse grid keeps every pair apart and sits near its own floor, so the joint search's lead comes from the finer motion model and the margin-based CBS, not from better conflict handling.
+
+Needs from others: none.
+
 ## 20261208-48-deliveries-3r2dock-cbs-joint-pointmass-cpu
 
 Tried: the joint split search (the given nearest_free split plus 200 seeded random splits of six tasks over three robots, each planned with CBS at margin 0.10 m), three robots on the two-dock scene, as a stand-in for Omega-CBSA (arXiv 2607.22020).

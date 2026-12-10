@@ -1,0 +1,132 @@
+{
+ "observed": {
+  "success_rate": 1.0,
+  "throughput_tasks_per_hour": 653.7854,
+  "tasks_done_share": 1.0,
+  "min_separation_m": 0.704,
+  "collisions": 0,
+  "near_misses": 40,
+  "idle_share": 0.2409,
+  "mean_end_s": 33.706
+ },
+ "seeds_faster_than_card_50": 8,
+ "seeds_faster_than_card_48": 0,
+ "seeds_within_1_4_of_floor": 8,
+ "end_s_over_floor_mean": 1.215,
+ "prediction_error": {
+  "throughput_tasks_per_hour": 13.8,
+  "min_separation_m": -0.006
+ },
+ "judge": {
+  "agree": 10,
+  "of": 10,
+  "disagree_seeds": [],
+  "views": "close-up of the closest approach (judge.json) 10 of 10, whole scene (judge_whole.json) 8 of 10, unclear on the dock-then-drop question for seeds 2 and 7, which share one split"
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "decision_reason": "Drop by the declared rule: the judge must agree on at least 9 of 10 on both views, and the whole-scene view agrees on 8 of 10 (unclear counts as a fail; seeds 2 and 7 share a split, so it is one miss counted twice). The other bars hold: 0 collisions, the close-up judge 10 of 10, faster than card 50 on 8 of 10 seeds and within 1.4 times the CCBS-bridge floor on 8 of 10. The pose-log numbers stand as measured.",
+ "notes": "CCBS (Continuous-CBS at b8f45e16, MIT) through ccbs_plan.py on card 48's split, so it inherits that search. The roadmap bridge removes most of the grid bridge's motion-model cost (card 50 ends later on 8 of 10 seeds) but keeps one speed (the go2 runs at 0.6 m/s) and a 0.75 m planned separation; closest centres in the run were 0.704 m, 0.054 m above the 0.65 m contact. The floor shares the one-speed model, so the ratio to it measures conflicts and waiting, not the distance to continuous motion at each robot's own speed. Dev rollouts before the lock gave the same numbers, so the bars were not a blind test. The whole-scene sheets could not show seeds 2 and 7's dock visits; a denser whole-scene view would need the shared contact-sheet rule changed, which this card does not do.",
+ "evidence": [
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_00_sheet.jpg",
+   "sha256": "a9320e5ef2140fae0965d607cd34e4168ef436cb5e5430655453386ac79d4c59",
+   "what": "contact sheet seed_00_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_00_top_sheet.jpg",
+   "sha256": "55485ec55d9d18c814eb9f790f409bb8106c96818d181b1809fd80bfa01672f2",
+   "what": "contact sheet seed_00_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_01_sheet.jpg",
+   "sha256": "b0a2128c35cfce9c3d5ca1062e1eeb5ed182344bd03c6ad2ff2dabafa51fe078",
+   "what": "contact sheet seed_01_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_01_top_sheet.jpg",
+   "sha256": "3c52007b6ff0dc5a476fce44a6730c70f13550a90c2a705d3a1fb6c7c79ae4c5",
+   "what": "contact sheet seed_01_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_02_sheet.jpg",
+   "sha256": "50767986183e9b6cad65706a2b5e7e540b7ef7099b66cb311345f9478b81e45a",
+   "what": "contact sheet seed_02_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_02_top_sheet.jpg",
+   "sha256": "d6ac69b2160b062addb06923a50b4fc88dd0f03c9d964ecda6b54087b89574bd",
+   "what": "contact sheet seed_02_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_03_sheet.jpg",
+   "sha256": "fb0cd0d85ad25dd97f57ede51022074bd1367688953ea4997d9caa0b918b0cdd",
+   "what": "contact sheet seed_03_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_03_top_sheet.jpg",
+   "sha256": "70ba6c30409bb8050e8c8a9cabc88418a8462015a7562efaca13c35cc4aab0e0",
+   "what": "contact sheet seed_03_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_04_sheet.jpg",
+   "sha256": "e83057290c1358215060ad61c41b56d8c2a9adcce0982ba07c2e87880ae4d817",
+   "what": "contact sheet seed_04_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_04_top_sheet.jpg",
+   "sha256": "f35f6461566ff4f45baad2bdf4a68c5894c881865b35298650e0c768717f2480",
+   "what": "contact sheet seed_04_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_05_sheet.jpg",
+   "sha256": "06f8edee43c3f6b4cc30c5aa106e089bde2e722cbbe4555f42c33604391aef47",
+   "what": "contact sheet seed_05_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_05_top_sheet.jpg",
+   "sha256": "82da2b8c1c9aa429619695a6eb91ca9103d8ccb8398ba4fd967e67a666b4237b",
+   "what": "contact sheet seed_05_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_06_sheet.jpg",
+   "sha256": "e61eb4845f3d8fe8e866d69870b810703f80571499b38b6b439247b647eed57c",
+   "what": "contact sheet seed_06_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_06_top_sheet.jpg",
+   "sha256": "12dd557911d23a1a3fbdcf2217f063db09a765e30058c91cb61a61afeed64cbb",
+   "what": "contact sheet seed_06_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_07_sheet.jpg",
+   "sha256": "e2b306e1b934842e69a7219dbf68ad5cc781f9616d492bd1cabe4452341e32d2",
+   "what": "contact sheet seed_07_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_07_top_sheet.jpg",
+   "sha256": "cf73f14e77a45783234ae27bbb3ebb52387c41ed4dd755143774f3e16c1bc806",
+   "what": "contact sheet seed_07_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_08_sheet.jpg",
+   "sha256": "3d5386ac6ab49939f58f419e924e97730a6785ffebdf5ba8d176d4703e512c82",
+   "what": "contact sheet seed_08_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_08_top_sheet.jpg",
+   "sha256": "0210ef233d145523bd7e84e38fe7941b5c6364750e5c260c934b4ecb82e7afc0",
+   "what": "contact sheet seed_08_top_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_09_sheet.jpg",
+   "sha256": "a5977259d949d0a603108ee5a4ac2a05cbedb89941d2c0101e08943d112e6393",
+   "what": "contact sheet seed_09_sheet"
+  },
+  {
+   "path": "experiments/fleet/20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu/evidence/seed_09_top_sheet.jpg",
+   "sha256": "d31e8719f2f6f04fdf61943a70fa17f59109d7bc547777a66553a612e25d134d",
+   "what": "contact sheet seed_09_top_sheet"
+  }
+ ]
+}

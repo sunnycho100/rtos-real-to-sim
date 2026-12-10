@@ -1,0 +1,6 @@
+{
+ "script": "sim/fleet/marl/train.py evalreach",
+ "n_starts": 200,
+ "reach_rate": 1.0,
+ "mean_time_to_dock_s": 4.306
+}
