@@ -1,0 +1,75 @@
+{
+ "scene": "Meetingroom",
+ "tau_m": 0.01,
+ "cameras_ours": 371,
+ "cameras_gt_log": 371,
+ "trajectory_alignment": {
+  "scale": 1.43041,
+  "translation_m": [
+   12.1918,
+   3.5563,
+   -5.2906
+  ],
+  "camera_residual_index_median_m": 0.008,
+  "camera_residual_nearest_median_m": 0.008
+ },
+ "icp_80tau": {
+  "scale": 1.5015,
+  "translation_m": [
+   11.5279,
+   4.0436,
+   -5.3179
+  ],
+  "fitness": 0.9815,
+  "inlier_rmse_m": 0.2329
+ },
+ "icp_20tau": {
+  "scale": 1.47864,
+  "translation_m": [
+   11.3498,
+   4.1022,
+   -5.2928
+  ],
+  "fitness": 0.7421,
+  "inlier_rmse_m": 0.0875
+ },
+ "icp_unif": {
+  "scale": 1.47603,
+  "translation_m": [
+   11.3486,
+   4.1009,
+   -5.2721
+  ],
+  "fitness": 0.1577,
+  "inlier_rmse_m": 0.0124
+ },
+ "final_minus_trajectory_alignment_translation_m": 1.004,
+ "curve": {
+  "0.01": {
+   "precision": 0.1042,
+   "recall": 0.1922
+  },
+  "0.02": {
+   "precision": 0.1794,
+   "recall": 0.3325
+  },
+  "0.05": {
+   "precision": 0.3331,
+   "recall": 0.567
+  },
+  "0.10": {
+   "precision": 0.5128,
+   "recall": 0.7503
+  },
+  "0.20": {
+   "precision": 0.726,
+   "recall": 0.8996
+  }
+ },
+ "signed_distance_m": {
+  "median": 0.002,
+  "p25": -0.0624,
+  "p75": 0.1118,
+  "points": 50000
+ }
+}

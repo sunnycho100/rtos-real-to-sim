@@ -1,0 +1,51 @@
+{
+ "observed": {
+  "B_exact_median_abs": 0.001595
+ },
+ "prediction_error": {
+  "B_exact_median_abs": -0.000205
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/c40_summary.json",
+   "sha256": "e063323e14d50085e5a01141c40a8bce306f05f0390c2d3fea420db5fb361f37",
+   "what": "both scenes merged: per fold and arm (B, B0, B0_plain, C, U, O) the noise-free held-out error, B's solver info, C's constraint error and ATE, the noise floor, the noisy B, C and U on the same 5 draws; the summary"
+  },
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/c40_delivery_area.json",
+   "sha256": "19785487855a6734c38a3446682240219d95d88ae3a1e96020a85d139dc90bc3",
+   "what": "delivery_area run output"
+  },
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/c40_forest.json",
+   "sha256": "0f442ff6536401dac36319d32f999c561a296c26a6ed0bf213406d2d85156ffc",
+   "what": "forest run output"
+  },
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/c40_delivery_area.log",
+   "sha256": "fc6a56bd33ccbe845d0707028b14ee97a103ac9e28bc9e536b89fc3f02565afc",
+   "what": "delivery_area run log"
+  },
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/c40_forest.log",
+   "sha256": "f59cb98ab8defe80f3051f7c1a1b837780d7cfa8272aeb9305e5d8f63bc2d85b",
+   "what": "forest run log"
+  },
+  {
+   "path": "experiments/recon/20261210-40-marker-chain-ba/evidence/smoke.json",
+   "sha256": "1656b08cf148f919365059c3f6cbe6b26e3aac67209975b62cf7266c849a118b",
+   "what": "the three pre-lock smokes"
+  }
+ ],
+ "notes": "All gates passed: both selftests (ba_markers.py at 0.25 mm), every marker seen at least 10 times, every marker triangulates from ground truth within 1e-6 m, every bundle adjustment converged (noisy draws included), B held every constraining length within 0.000362 (gate 0.001), B0 left camera ATE at 0.932 (delivery_area) and 0.922 (forest) of the uncorrected (gate 1.1). Branch 1 by the locked rule: B's median held-out error over the 8 interior folds is 0.001595, under 0.002 and below C (0.004346), U (0.006242) and B0 (0.004769); B is below C on 7 of 8 folds and below B0 on 6; no fold's ATE passes 1.1 (max 0.886). So the protocol tapes a chain of lengths marker to marker along the whole walk, and the next card wires this bundle adjustment into poses.sh as a MARKERS step, revisiting the 0.25 mm tape sigma under real tape noise. The hypothesis is supported on the median. Limits of the keep: 5 of 8 folds are within the rule, not all; the misses are delivery_area S3 (-0.004364), forest S3 (+0.002876) and forest S5 (+0.002551). The oracle's median is 0.000996, just under the 0.001 line, so short segments use about half the rule on their own. On the same 5 noisy draws (0.5 px, 1.5 mm) B meets the rule on 0.5 of draws, with a mean of fold medians of 0.002018 against 0.003385 for C; the noise floor on ground-truth cameras has a median p95 of 0.001606, so on these 1.1 to 3.5 m segments a single capture's reading of the rule is close to the noise. Scope: stand-in markers from ground truth (no detector) on two ETH3D walks, with 1.1 to 3.5 m segments, shorter than the protocol's former 5 m tapes; the 0.25 mm tape sigma is 6 times tighter than the 1.5 mm tape noise, so the noisy B absorbs tape noise into the poses. The chain did not help the controls the way it helped B: C, B0 and U all have medians over 0.004 and 1 or 2 folds within the rule; C holds its five lengths to 1.5e-09 and improves the path (ATE at most 0.971), but its held-out error stays high. B0_plain is close to B0 (0.004904 against 0.004769). Prediction: B 0.001595 against 0.0018 (inside 0.0008 to 0.0035); O 0.000996 against 0.0008; ATE max 0.886 against 0.9; 5 folds within the rule (predicted 5); B below C on 7 (predicted 5, range 3 to 7) and below B0 on 6 (predicted 5). C (0.004346) and B0 (0.004769) came in above their predicted ranges (high 0.004 each): the card expected the chain to help them too, and it did not. Budget: 0 GPU minutes; 22 minutes of laptop CPU for both scenes in parallel (09:40 to 10:02 UTC).",
+ "handoff": null
+}

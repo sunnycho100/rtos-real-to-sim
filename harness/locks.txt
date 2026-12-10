@@ -318,3 +318,7 @@
 20261210-38-marker-heldout-scale-50
 # verified on claude/nostalgic-cohen-1ff3d8 at 2504cfec before its squash merge
 20261210-39-marker-constrained-ba
+# verified on claude/nostalgic-cohen-1ff3d8 at cd43257d before its squash merge
+20261208-05-tnt-meetingroom
+20261210-39-marker-constrained-ba
+20261210-40-marker-chain-ba

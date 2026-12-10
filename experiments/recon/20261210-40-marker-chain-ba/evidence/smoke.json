@@ -1,0 +1,449 @@
+{
+ "sigma_tape_0p5mm": {
+  "note": "first smoke, SIGMA_TAPE_M 0.5 mm (card 39's): forest left 0.000982 on its 1.11 m segment",
+  "delivery_area": {
+   "k": 6,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 2.8123181919211966
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 3.5088310424956872
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 2.9656691534389363
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 1.9225157811225724
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.8673570063714682
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 1.8637723331241487
+    }
+   ],
+   "marker_views": {
+    "M0": 24,
+    "M1": 40,
+    "M2": 28,
+    "M3": 39,
+    "M4": 57,
+    "M5": 48,
+    "M6": 32
+   },
+   "n_points": 10408,
+   "ate_uncorrected_m": 0.013175167293976352,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 39,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226512379412401,
+    "tape_resid_max_m": 0.00037630952616241053,
+    "constraining_err_max": 0.0001957763896549558,
+    "seconds": 25.9
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 72,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7225921325882053,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 45.3
+   }
+  },
+  "forest": {
+   "k": 6,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 1.110550262271662
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 1.2799361047141649
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 1.4090307047030797
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 2.40534931487949
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.885158421053931
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 2.9477230854225094
+    }
+   ],
+   "marker_views": {
+    "M0": 58,
+    "M1": 75,
+    "M2": 43,
+    "M3": 27,
+    "M4": 35,
+    "M5": 27,
+    "M6": 21
+   },
+   "n_points": 12000,
+   "ate_uncorrected_m": 0.0050227756524513605,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 90,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.44715702556971626,
+    "tape_resid_max_m": 0.0010914273602820046,
+    "constraining_err_max": 0.0009818157869226907,
+    "seconds": 51.0
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 85,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.4471192215796051,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 46.5
+   }
+  }
+ },
+ "sigma_tape_0p25mm": {
+  "note": "SIGMA_TAPE_M 0.25 mm",
+  "delivery_area": {
+   "k": 6,
+   "sigma_tape_m": 0.00025,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 2.8123181919211966
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 3.5088310424956872
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 2.9656691534389363
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 1.9225157811225724
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.8673570063714682
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 1.8637723331241487
+    }
+   ],
+   "marker_views": {
+    "M0": 24,
+    "M1": 40,
+    "M2": 28,
+    "M3": 39,
+    "M4": 57,
+    "M5": 48,
+    "M6": 32
+   },
+   "n_points": 10408,
+   "ate_uncorrected_m": 0.013175167293976352,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 39,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226544953964235,
+    "tape_resid_max_m": 9.911439220289253e-05,
+    "constraining_err_max": 5.1557185243966686e-05,
+    "seconds": 26.3
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 74,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7225921314643975,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 47.1
+   }
+  },
+  "forest": {
+   "k": 6,
+   "sigma_tape_m": 0.00025,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 1.110550262271662
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 1.2799361047141649
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 1.4090307047030797
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 2.40534931487949
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.885158421053931
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 2.9477230854225094
+    }
+   ],
+   "marker_views": {
+    "M0": 58,
+    "M1": 75,
+    "M2": 43,
+    "M3": 27,
+    "M4": 35,
+    "M5": 27,
+    "M6": 21
+   },
+   "n_points": 12000,
+   "ate_uncorrected_m": 0.0050227756524513605,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 71,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.4471713858920648,
+    "tape_resid_max_m": 0.0003183417575356451,
+    "constraining_err_max": 0.0002865701275389654,
+    "seconds": 40.7
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 86,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.44711921676746846,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 49.6
+   }
+  }
+ },
+ "sigma_tape_0p25mm_locked": {
+  "note": "locked code: selftest at 0.25 mm, ground-truth triangulation gate, C's constraint error on S2",
+  "delivery_area": {
+   "k": 6,
+   "sigma_tape_m": 0.00025,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 2.8123181919211966
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 3.5088310424956872
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 2.9656691534389363
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 1.9225157811225724
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.8673570063714682
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 1.8637723331241487
+    }
+   ],
+   "marker_views": {
+    "M0": 24,
+    "M1": 40,
+    "M2": 28,
+    "M3": 39,
+    "M4": 57,
+    "M5": 48,
+    "M6": 32
+   },
+   "n_points": 10408,
+   "ate_uncorrected_m": 0.013175167293976352,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 39,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7226544953964235,
+    "tape_resid_max_m": 9.911439220289253e-05,
+    "constraining_err_max": 5.1557185243966686e-05,
+    "seconds": 26.0
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 74,
+    "reproj_rms_px_start": 0.7399915035715022,
+    "reproj_rms_px_end": 0.7225921314643975,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 46.6
+   },
+   "smoke_C": {
+    "heldout": "S2",
+    "constraining_err_max": 6.276112962666502e-11
+   }
+  },
+  "forest": {
+   "k": 6,
+   "sigma_tape_m": 0.00025,
+   "lengths": [
+    {
+     "id": "S1",
+     "a": "M0",
+     "b": "M1",
+     "taped_m": 1.110550262271662
+    },
+    {
+     "id": "S2",
+     "a": "M1",
+     "b": "M2",
+     "taped_m": 1.2799361047141649
+    },
+    {
+     "id": "S3",
+     "a": "M2",
+     "b": "M3",
+     "taped_m": 1.4090307047030797
+    },
+    {
+     "id": "S4",
+     "a": "M3",
+     "b": "M4",
+     "taped_m": 2.40534931487949
+    },
+    {
+     "id": "S5",
+     "a": "M4",
+     "b": "M5",
+     "taped_m": 1.885158421053931
+    },
+    {
+     "id": "S6",
+     "a": "M5",
+     "b": "M6",
+     "taped_m": 2.9477230854225094
+    }
+   ],
+   "marker_views": {
+    "M0": 58,
+    "M1": 75,
+    "M2": 43,
+    "M3": 27,
+    "M4": 35,
+    "M5": 27,
+    "M6": 21
+   },
+   "n_points": 12000,
+   "ate_uncorrected_m": 0.0050227756524513605,
+   "folds": {},
+   "smoke_B": {
+    "status": 2,
+    "nfev": 71,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.4471713858920648,
+    "tape_resid_max_m": 0.0003183417575356451,
+    "constraining_err_max": 0.0002865701275389654,
+    "seconds": 40.0
+   },
+   "smoke_B0": {
+    "status": 2,
+    "nfev": 86,
+    "reproj_rms_px_start": 0.4569939584498096,
+    "reproj_rms_px_end": 0.44711921676746846,
+    "tape_resid_max_m": null,
+    "constraining_err_max": null,
+    "seconds": 49.0
+   },
+   "smoke_C": {
+    "heldout": "S2",
+    "constraining_err_max": 6.44307940333988e-11
+   }
+  }
+ }
+}

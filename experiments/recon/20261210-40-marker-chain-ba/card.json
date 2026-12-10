@@ -1,0 +1,88 @@
+{
+ "id": "20261210-40-marker-chain-ba",
+ "division": "recon",
+ "date": "2026-12-10",
+ "kind": "method",
+ "source_card": "20261210-39-marker-constrained-ba",
+ "hypothesis": "Taped lengths that chain marker to marker along the whole walk (K = 6 segments sharing markers, end to end), used as constraints in card 39's bundle adjustment (tape sigma 0.25 mm), bring the held-out interior segment within the 0.2 percent rule (median over folds), where card 39's four disjoint lengths with gaps between them and past the ends did not (interior median 0.003073).",
+ "change": "c40.py (new): stand-in markers M0 to M6 at arc fractions 0, 1/6, ..., 1 of the ground-truth walk (card 37's placement: 2 m ahead of and 0.6 m below a ground-truth camera, moved along the walk, backward for M6, until seen in 10 frames), segment Sk from M(k-1) to Mk, so the six tapes share markers and cover the walk end to end. Each interior segment (S2 to S5) is held out in turn; the other five constrain B, card 39's bundle adjustment (ba_markers.py, 12000 points, started at U's uniform scale) with the tape sigma at 0.25 mm instead of 0.5 mm: at 0.5 mm the smoke left forest's 1.11 m segment at 0.098 percent, at the 0.1 percent constraint gate. Controls on the same markers: B0 (card 39's bundle adjustment with no distances, then a uniform scale from the five tapes), B0_plain (the same without marker terms), C (card 38's scale field, with its constraint error and camera ATE reported), U (uniform scale) and O (oracle). The noise floor per fold is the held-out ratio on ground-truth cameras over 200 noisy draws (p95), as card 37. Noise-free pass for the decision; card 38's noise model (0.5 px, 1.5 mm) on 5 draws for B, C and U, descriptive.",
+ "limits": "Stand-in markers from ground truth with exact projected observations, as in cards 37 to 39; no detector. Segments are uneven and short (1.86 to 3.51 m on delivery_area's 8.7 m walk and 1.11 to 2.95 m on forest's 11.5 m, since equal arc fractions of a winding walk do not give equal marker distances), shorter than the protocol's 5 m tapes, so a capture's 1.5 mm tape noise weighs more per segment than in card 39; the noisy pass reads this. Only K = 6 is tested; the end segments are never held out (the protocol holds out an interior length). The held-out segment shares both its markers with constraining neighbours, which is what a chain gives a capture. 8 folds over two walks; ETH3D low-res cam4 only. The bundle adjustment is card 39's (no robust loss, fixed intrinsics, point subsample). Runs on the laptop CPU (a bundle adjustment takes 26 to 51 s there against 144 to 243 s on the AWS box), not through poses.sh. The tape sigma differs from card 39's, so card 39's values are context, not a paired baseline. The 0.25 mm tape sigma is 6 times tighter than the 1.5 mm tape noise of the noisy pass and of a capture, so the noisy B absorbs tape noise into the poses; a pipeline step under branch 1 must revisit the sigma under real tape noise. O keeps the solved rotations and puts the centres at ground truth: it bounds C and U, not B and B0, which refine rotations; a small m_O does not by itself prove a miss on a short segment is walk drift.",
+ "scope": "Held-out ratio over interior 1.3 to 3.5 m segments of 8.7 and 11.5 m walks.",
+ "baseline": {
+  "card39_B_exact_median_abs_interior": 0.003073,
+  "card39_C_exact_median_abs_interior": 0.002479,
+  "card39_B0_exact_median_abs_interior": 0.001987,
+  "protocol_drift_rule": 0.002
+ },
+ "metric": {
+  "name": "held-out ratio error |taped / reconstructed - 1| after the correction",
+  "script": "sim/sunny-scene-recon/chtc/c40.py (imports c39.py, c37.py, ba_markers.py, marker_scale.py)",
+  "command": "on the laptop from the repo: python3 sim/sunny-scene-recon/chtc/c40.py RUN_DIR c40_SCENE.json SCENE per scene (RUN_DIR holds card 33's K1 solves and the rig ground truth, copied from the AWS box), then c40.py merge c40_summary.json c40_delivery_area.json c40_forest.json",
+  "scene": "ETH3D low-res rig delivery_area and forest, cam4, card 33's K1 solves",
+  "split": "leave one interior segment out: 4 folds per scene, 8 in all",
+  "n_trials": 8,
+  "seeds": [
+   39,
+   40
+  ],
+  "definition": "per fold, the held-out error r - 1 with r = taped over reconstructed length, for arms B, B0, C, U and O on the noise-free pass. The card's value is the median over the 8 folds of |r - 1| for arm B."
+ },
+ "predicted": {
+  "value": 0.0018,
+  "low": 0.0008,
+  "high": 0.0035,
+  "note": "median over 8 folds of the noise-free |r_heldout - 1|, arm B",
+  "C_exact_median_abs": {
+   "value": 0.0022,
+   "low": 0.001,
+   "high": 0.004
+  },
+  "B0_exact_median_abs": {
+   "value": 0.002,
+   "low": 0.001,
+   "high": 0.004
+  },
+  "O_exact_median_abs": {
+   "value": 0.0008,
+   "low": 0.0003,
+   "high": 0.002
+  },
+  "ate_B_over_uncorrected_max": {
+   "value": 0.9,
+   "low": 0.7,
+   "high": 1.05
+  },
+  "B_exact_folds_within_rule": {
+   "value": 5,
+   "low": 3,
+   "high": 7
+  },
+  "B_below_C_folds": {
+   "value": 5,
+   "low": 3,
+   "high": 7
+  },
+  "B_below_B0_folds": {
+   "value": 5,
+   "low": 3,
+   "high": 7
+  },
+  "note2": "The chain constrains the walk everywhere, including the stretches card 39 left free between and past its lengths, and each held-out segment is pinned at both ends by its neighbours' tapes, so B should come in under the rule, though above the oracle, since short segments put the held-out ratio closer to the marker triangulation error. C and B0 should also improve on card 39 (more anchors), so branch 2 is the main risk to keeping B."
+ },
+ "decision_rule": "Gates first (assert in c40.py, stop with no result): marker_scale.py's selftest and ba_markers.py's selftest at this card's 0.25 mm pass; every marker seen in at least 10 frames; every marker triangulates from ground-truth cameras within 1e-6 m; every bundle adjustment (noise-free and noisy) converges (status > 0); on the noise-free pass B holds each constraining length within 0.1 percent; B0 leaves each scene's camera ATE at most 1.1 times the uncorrected. Then, noise-free, with m_X the median over 8 folds of |r - 1| for arm X, tried in order: (1) Keep B: m_B <= 0.002, m_B below m_C, m_U and m_B0, B below C on at least 5 of 8 folds, B below B0 on at least 5 of 8 folds, and no fold's ate_B over 1.1 times the uncorrected: the protocol tapes a chain marker to marker along the whole walk and the next card wires this bundle adjustment into poses.sh as a MARKERS step (exit 3 if the held-out interior segment is outside 0.2 percent), revisiting the tape sigma under real tape noise. (2a) Otherwise, if m_U <= 0.002, or m_C <= 0.002 with C's constraint error under 1e-4 on every fold and no fold's ate_C over 1.1 times the uncorrected: the chain meets the rule without a bundle adjustment; the protocol tapes the chain and the next card wires the lower of U and that C into poses.sh. (2b) Otherwise, if m_B0 <= 0.002: a bundle adjustment without the distances, then a uniform scale from the chain, meets the rule, and the distance constraints add nothing; the protocol tapes the chain and the next card wires that bundle adjustment (the plain one if m_B0_plain is also at most 0.002) into poses.sh. (2c) Otherwise, if m_B <= 0.002: B meets the rule on the median but fails a condition of (1) (fold counts or ATE); no pipeline change; the report names the failed condition and the next card tests it. (3) Otherwise (every arm's median over 0.002): if m_O > 0.001, rotation and triangulation error on these 1.1 to 3.5 m segments already takes half the rule, so the card cannot separate walk drift from short-segment error; the next card tests a chain of fewer, longer segments. If m_O <= 0.001, six chained lengths do not hold walk drift with any correction tested; the protocol states it and the next card tests a second camera. Reported: per fold signed values, B's constraint residuals, C's constraint error and ATE, the noise floor, the noisy medians and within-rule shares of B, C and U on the same 5 draws.",
+ "smoke_gate": "Run before the lock with SMOKE=1 on the laptop: both selftests, the marker views gate, and one B and one B0 bundle adjustment per scene with S2 held out, reporting the segment lengths, marker views, solver status, reprojection RMS, constraint residuals and time only (no held-out ratio, no ATE). evidence/smoke.json. Observed (evidence/smoke.json, S2 held out, all status 2): segments 2.812, 3.509, 2.966, 1.923, 1.867, 1.864 m (delivery_area) and 1.111, 1.28, 1.409, 2.405, 1.885, 2.948 m (forest); every marker seen in 21 to 75 frames. At 0.5 mm B held the constraining lengths to 0.000196 and 0.000982; at 0.25 mm to 0.000052 (delivery_area, 39 evaluations, 26 s) and 0.000287 (forest, 71 evaluations, 41 s); B0 74 and 86 evaluations, 47 s and 50 s. Locked code (sigma_tape_0p25mm_locked): the selftest passes at 0.25 mm, every marker triangulates from ground truth, B and B0 repeat the 0.25 mm smoke, and C holds its five constraining lengths exactly (0.0) on both scenes.",
+ "checks": {
+  "selftest": "ba_markers.py --selftest at 0.25 mm (run by c40.py after setting the sigma) and marker_scale.py's selftest",
+  "smoke": "evidence/smoke.json",
+  "critic": "docs/research/critic_ppisp.md, Card 40 before (Gemini Neon)"
+ },
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "per scene one B0 and 4 B bundle adjustments plus 20 noisy ones at 26 to 51 s each on the laptop, about 20 to 30 minutes per scene, both scenes in parallel",
+  "where": "laptop_cpu"
+ },
+ "license": {
+  "scipy": "BSD"
+ },
+ "license_note": "ETH3D data (CC BY-NC-SA 4.0) used internally for evaluation only, as in every earlier ETH3D card"
+}

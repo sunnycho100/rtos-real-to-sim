@@ -359,3 +359,35 @@ The conclusion stands with fixes: branch 2, falsified, pipeline unchanged. All g
 - The noisy figure is a mean of fold medians, not a median; reworded in the report.
 
 **Minor (applied):** the protocol's ATE sentence is now past tense and scoped to the two noise-free walks; ate_B over ate_B0 (up to 1.070) is in the notes.
+
+## Card 40 before (Gemini Neon, 2026-12-10)
+
+Verdict: lock after fixes. Confirmed: no held-out tape reaches B, B0, C or U (B's start scale included); ba() reads the tape sigma at call time; the 0.5 to 0.25 mm change is not a confound inside card 40.
+
+1. BLOCKING: branch (2) called a B0 win "not the bundle adjustment" and B0 "lighter", though B0 is the same bundle adjustment; B0_plain was dropped.
+2. BLOCKING: branches (1) to (3) sent valid outcomes (B at or under the rule but failing a fold count, ATE or a tie; U under the rule) into branch (3)'s false claim; branch (1) lost card 39's B-below-B0 fold bar.
+3. BLOCKING: C had no constraint check, no ATE and no smoke on the coupled chain, though branch (2) could pick it.
+4. BLOCKING: on short segments the held-out ratio mixes walk drift with triangulation error, and O was neither in the rule nor enough alone.
+5. SHOULD FIX: the selftest ran at 0.5 mm; 0.25 mm overweights 1.5 mm tape noise.
+6. SHOULD FIX: predicted ranges too wide; no predictions for C, B0, O or ATE.
+7. NOTE: within-rule shares for C and U, more summary fields, merge guards, the marker-placement wording.
+
+Applied before lock:
+- (1, 2) Branches rewritten in order: (1) keep B, now also below U and below B0 on 5 of 8 folds; (2a) U or a qualifying C under the rule; (2b) B0 under the rule, naming the plain one if B0_plain is too; (2c) B under the rule but failing a condition of (1); (3) every arm over the rule, split by m_O. B0_plain is back.
+- (3) C's constraint error and ATE are reported per fold, and C qualifies in (2a) only with its constraint error under 1e-4 and its ATE within 1.1. Not a gate: a C problem should not stop the B result. The smoke shows C holds its five lengths exactly on both scenes.
+- (4) Branch (3) reads m_O: over 0.001 it blames the short segments, not the chain. The ground-truth triangulation gate (1e-6 m) and a per-fold noise floor (p95 of 200 draws on ground-truth cameras) are added. The limits say O bounds C and U, not B and B0.
+- (5) The selftest now runs at 0.25 mm and passes; the hypothesis names the sigma; the limits say the sigma must be revisited under real tape noise.
+- (6) Ranges narrowed (fold counts 3 to 7) and predictions added for C, B0, O and ATE; note2 now matches the value.
+- (7) All applied.
+
+## Card 40 after (Gemini Neon, 2026-12-10)
+
+The conclusion stands with fixes: branch 1, supported, keep. Code at the lock, every gate, the evidence hashes and both checks hold; the laptop run reproduces the locked smoke exactly and card 39's box inputs to 8 or more digits.
+
+**Should-fix (applied):**
+- The protocol and the report still spoke of four lengths and three ratios in the acceptance step, the noise note and the state bullets; all now describe the six-length chain, and the noise note is scoped to 5 m lengths with card 40's floor for short ones.
+- The taping step lacked guidance for a real site; it now asks for a clear tape path, lengths as long as the site allows, and the marker IDs with each reading. The drift check no longer blames uniform scale once the MARKERS step exists.
+- The protocol's card 40 summary now names its scope (stand-in markers, 1.1 to 3.5 m lengths, two ETH3D walks), the noisy pass and the tape weight still to set, and names the failed controls correctly (C used the distances).
+- The report entry now gives B0_plain, the worst miss, the paired noisy numbers and the limits; the result notes add the scope and the sigma against the tape noise.
+
+**Minor (applied):** C's constraint error in metrics.json kept as 1.5e-09 instead of rounding to 0.

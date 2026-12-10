@@ -2,7 +2,7 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
-### State of the Isaac twin (2026-12-10, after cards 29 to 39)
+### State of the Isaac twin (2026-12-10, after cards 29 to 40)
 
 **Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07, seed 42; seed 7 gives 0.2043). In Isaac 6.1.0-rc.26 it scored 0.272 with default settings (card 27) and 0.2144 with the Linear tone map and sRGB encoding (card 28, manip's current setting). Card 31 adds DLAA and an even-width render product to that setting: held-out LPIPS 0.207 over seeds 42 and 7, a paired gap to 3DGRUT of 0.0042, under the 0.01 bar. Manip's Isaac 6.0.1 renders it within 0.0004 of 6.1 (0.2059 on seed 42). Manip switches after its card 20, whose sealed runs keep card 28's setting. The collider is within 5 cm of the laser on 0.8021 of points (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638 in 3DGRUT, card 23) has no working path into Isaac: no fixed post-process replaces its per-view controller (card 26), and neither the exported shaders nor the torch controller on Isaac's HDR beat cap3m (card 30).
 
@@ -19,11 +19,19 @@ Newest first. Each entry starts with `## <card id>` and gives: tried, predicted,
 
 **What a new capture of the floor needs.** ETH3D can't be recaptured, so the fix is our own site, shot to `docs/capture_protocol.md` with the plan in `docs/research/floor_recapture_plan.md`. Decided since the last state:
 - Free-floor reference: a hand survey in the frame of printed markers, since the collider and camera-path floors failed (cards 21, 22).
-- Scale and drift: four taped 5 m lengths between markers set the scale and must agree within 0.2 percent. The phone's own scale is never used.
+- Scale and drift: a chain of six taped lengths marker to marker along the walk; five set the scale and one interior length is held out against 0.2 percent. The phone's own scale is never used.
 - Lens: calibrated on a ChArUco board before the walk and fixed in the pose solve, because self-calibration on a walk bent the paths by over 1 m (card 32). With the lens fixed, 2 of 3 walks solve to about 1 cm, and poses.sh now requires the calibration (card 33).
-- Scale check: three taped lengths set the scale, and the fourth is held out against 0.2 percent. Calibrated walks change scale past the rule (card 33). A scale field from the markers after the solve was dropped (card 38), and so was a bundle adjustment with three taped distances as constraints (card 39): neither meets the rule. More or longer lengths are next.
+- Scale check: the protocol first held out one of four taped lengths. Calibrated walks change scale past the rule (card 33). A scale field from the markers after the solve was dropped (card 38), and so was a bundle adjustment with three taped distances as constraints (card 39). A chain of six lengths marker to marker along the walk, as constraints in that bundle adjustment, meets the rule on the median (card 40), so the protocol now tapes the chain; wiring it into poses.sh is next.
 - Walk: with the ultra-wide lens one pass per lane meets the floor rule on an empty floor in simulation (scout's floor rule check).
 Still missing before a shoot: the 3 m and 30 degree limits and the marker ratio check in `visibility_check.py`, and the lead's call on a site and a person.
+
+## 20261210-40-marker-chain-ba
+
+Tried: six taped segments chained marker to marker over the whole walk, as constraints in card 39's bundle adjustment (B, tape sigma 0.25 mm), each interior segment held out in turn, on card 33's solves. Controls on the same markers: the bundle adjustment with no distances then a uniform scale (B0), the same without marker terms (B0_plain), the scale field (C), uniform scale (U) and the oracle (O).
+Predicted: median held-out error 0.0018 for B.
+Observed: noise-free medians 0.001595 for B, 0.004346 for C, 0.004769 for B0, 0.006242 for U and 0.000996 for O. B beats C on 7 of 8 folds and B0 on 6, is within 0.2 percent on 5 of 8 (worst miss -0.004364), and improves the camera path on every fold (ATE at most 0.886 of the uncorrected). B0_plain is 0.004904. On 5 paired noise draws (0.5 px, 1.5 mm) B meets the rule on 0.5 of draws, with a mean of fold medians of 0.002018 against 0.003385 for C; the noise floor on ground-truth cameras has a median p95 of 0.001606. Limits: stand-in markers on two ETH3D walks with 1.1 to 3.5 m segments, shorter than the former 5 m tapes; the oracle at 0.000996 already takes about half the rule; the 0.25 mm tape sigma is 6 times tighter than the 1.5 mm tape noise.
+Evidence: `experiments/recon/20261210-40-marker-chain-ba/evidence/c40_summary.json` (every fold and arm).
+Keep (branch 1): the protocol tapes a chain of lengths along the whole walk. Next: a MARKERS step in poses.sh with this bundle adjustment, with the tape sigma revisited under real tape noise.
 
 ## 20261210-39-marker-constrained-ba
 

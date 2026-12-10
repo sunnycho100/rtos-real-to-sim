@@ -1,0 +1,7 @@
+selftest ok
+selftest ok {'status': 1, 'nfev': 6, 'reproj_rms_px_start': 7.427583, 'reproj_rms_px_end': 0.0, 'tape_resid_max_m': 0.0, 'constraining_err_max': 0.0}
+forest S2 done
+forest S3 done
+forest S4 done
+forest S5 done
+rc=0
