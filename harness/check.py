@@ -139,6 +139,9 @@ def card_problems(d, root=ROOT, main_ref="main"):
 
 def run_problems(d, root=ROOT):
     rel = os.path.relpath(d, root)
+    m_path = os.path.join(d, "metrics.json")
+    if os.path.exists(m_path) and not os.path.exists(os.path.join(d, "trials.jsonl")) and "n_success" not in _load(m_path):
+        return []  # ponytail: a measurement card (no rollouts, so no n_success) has no trials; the run check does not apply
     for need in ("metrics.json", "trials.jsonl"):  # report, don't crash (probe cards have no trials.jsonl: run check does not apply)
         if not os.path.exists(os.path.join(d, need)):
             return [f"{rel}: no {need}"]
@@ -316,6 +319,11 @@ def _selfcheck():
         f.write("\n".join(json.dumps(x) for x in lines))
     json.dump({"n_trials": 20, "n_success": 18, "success_rate": 0.9}, open(os.path.join(r, "metrics.json"), "w"))
     assert any("judge disagrees on seeds [0, 1, 2]" in p for p in run_problems(r, root))
+
+    os.remove(os.path.join(r, "trials.jsonl"))
+    assert run_problems(r, root) == [f"{os.path.relpath(r, root)}: no trials.jsonl"]  # a rollout card still needs its trials
+    json.dump({"n_trials": 8, "median_abs": 0.003}, open(os.path.join(r, "metrics.json"), "w"))
+    assert run_problems(r, root) == []  # a measurement card passes
 
     # report check
     rep = os.path.join(root, "r.md")
