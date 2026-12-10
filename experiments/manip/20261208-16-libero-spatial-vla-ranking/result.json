@@ -1,0 +1,67 @@
+{
+ "observed": {
+  "success_rate_common_cap": 1.0,
+  "pi05_success_rate_common_cap": 1.0,
+  "xvla_success_rate_common_cap": 0.96,
+  "smolvla_success_rate_common_cap": 0.82,
+  "pi05_judge_agree": 90,
+  "xvla_judge_agree": 97,
+  "smolvla_judge_agree": 96
+ },
+ "prediction_error": 0.03,
+ "verdict": "supported",
+ "decision": "keep",
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 590.48.01",
+  "job": "clusters 9393317 (pi0.5), 9395912 (SmolVLA), 9405406 (X-VLA); X-VLA dev checks dev-xvla-01 to 03 (9396405)"
+ },
+ "judge": {
+  "file": "experiments/manip/20261208-16-libero-spatial-vla-ranking/judge.json",
+  "agree": {
+   "pi05": 90,
+   "smolvla": 96,
+   "xvla": 97
+  },
+  "blind": "300 sheets shuffled under neutral names in two batches (pi0.5 with SmolVLA, then X-VLA), mini judge, per-task questions",
+  "note": "pi0.5 sits exactly at the 90 of 100 bar: 9 of its 10 misses are LIBERO successes the judge called unclear on completion or on something knocked over, and 1 (task 5) it judged not placed. No sheet was judged to pass through the table or an object."
+ },
+ "notes": "All three loops match their published numbers within 10 points (pi0.5 1.0 against 0.988, SmolVLA 0.83 against 0.9, X-VLA 0.96 against the 0.981 four-suite average), so every row is ranked. On success within the common 220-step cap pi0.5 scores 1.0 (Wilson 0.963 to 1.0), X-VLA 0.96 (0.9016 to 0.9843) and SmolVLA 0.82 (0.7333 to 0.883): pi0.5 and X-VLA are tied and both beat SmolVLA, as predicted. X-VLA's 4 failures all ran to its 800-step horizon (tasks 4, 7 and 8) and none of its successes came after step 220. SmolVLA loses most on task 5 (bowl on the ramekin, 0.1): on the inspected sheet it pushes the bowl off the ramekin and closes on the ramekin instead. Forward pass per action chunk: pi0.5 75.4 ms mean, X-VLA 135.0 ms mean, SmolVLA 152.0 ms median (above its predicted 20 to 150 ms); the pi0.5 and X-VLA loops log the mean and p95, not the median. Peak GPU memory: pi0.5 9302 MiB, X-VLA 4806 MiB, SmolVLA 2076 MiB. Decision keep: X-VLA (Apache-2.0 code and weights) is the default permissive VLA for M6 and the twin; pi0.5 stays the reference only (NC-internal weights). The blind judge agreed on 90, 96 and 97 of 100.",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/metrics.json",
+   "sha256": "202c8ff1357eecff139fa51681eeb836d65802427232a9bb311b464df4cd3221",
+   "what": "merged metrics with Wilson intervals (sim/manip/libero_merge.py)"
+  },
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/judge.json",
+   "sha256": "923f22ea4afdbe5cc22b02c820cfafdafa2583b59d829682f41c482f2c958596",
+   "what": "blind judge answers, 300 sheets, with LIBERO's success beside"
+  },
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/evidence/pi05_t0_ep00_sheet.jpg",
+   "sha256": "12f706bbf26584cebd839383df1c58a48e15fa7cc394c4df48d613de9a687f4d",
+   "what": "pi0.5 task 0 init state 0, success"
+  },
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/evidence/xvla_t0_ep00_sheet.jpg",
+   "sha256": "63b6343219bafc7880c7acc4340cbd1136f82ef9cb5b39794a063da82db62586",
+   "what": "X-VLA task 0 init state 0, success"
+  },
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/evidence/xvla_t4_ep01_sheet.jpg",
+   "sha256": "8f6d593500c289a8525c3f516d4c1084da45cec9b4dfd1594790fec77e7076ac",
+   "what": "X-VLA task 4 init state 1, timeout at 800 steps"
+  },
+  {
+   "path": "experiments/manip/20261208-16-libero-spatial-vla-ranking/evidence/smolvla_t5_ep01_sheet.jpg",
+   "sha256": "55cfa1e0f4810f772d3e1a3a8f6205b2d13738dcf4cbdc98c79fbbbce384a750",
+   "what": "SmolVLA task 5 init state 1, fails"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261208-16-libero-spatial-vla-ranking-xvla/videos/t0_ep00.mp4",
+   "sha256": "c76122de6f4ba6ac2a6b61845cb701531b02a35fa0206145dfb2de2eb965c060",
+   "what": "X-VLA task 0 init state 0 video"
+  }
+ ]
+}

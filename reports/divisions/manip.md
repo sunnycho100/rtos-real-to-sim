@@ -2,6 +2,34 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261209-20-predictivity-collider-axis
+
+Tried: the same 8 policy-task pairs (stock and yaw grasp, on table near, table far, measured floor and floor holes) in four Isaac twins that differ only in the collider file: R and its noise ceiling R2 (card 11 collider), C1 (v0 collider, floor sunk under the holes region) and C2 (v0.3 collider). 40 trials per pair, 1280 in all, on the AWS L40S. Ranked each twin's pairs against R2 with Spearman and MMRV (sim-to-sim).
+
+Predicted: C1 changes the ranking (rho 0.43, MMRV 0.18) and C2 stays within the ceiling (rho 0.86, MMRV 0.05): "collider bar supported".
+
+Observed: collider bar supported. Ceiling R rho 0.905, MMRV 0.016. C1 rho 0.619, MMRV 0.119, so it changes the ranking, and the flag survives with its table pairs set to R's. C2 matches the ceiling exactly (paired against R: rho 1.0, MMRV 0.0). Every C1, C2 and ceiling statistic falls inside its predicted range. On C1's floor holes the arm still grasps (stock 0.75, yaw 0.975) and carries the cube, then the cube sinks into the floor after the open, so both pairs score 0.0 success; on the measured floor C1 behaves like R. R's yaw grasp on the far table came in at 1.0, above its predicted range; the other R pairs landed in range. The blind judge agreed on 1188 of 1280 sheets, with misses spread across all four twins.
+
+Evidence: `experiments/manip/20261209-20-predictivity-collider-axis/` (metrics from `sim/manip/predictivity_stats.py` and `sim/manip/predictivity_merge.py`, judge.json, example sheets for seed 3 on R, C1 and C2), all videos and sheets under `$RTOS_ARTIFACTS/evidence/20261209-20-predictivity-collider-axis-<twin>-<policy>-<variant>/`.
+
+Decision: keep. The collider floor-holes bar matters for state-policy rankings at this accuracy (sim-to-sim), and R and C2 are interchangeable for state policies in later twin cards.
+
+Needs from others: none; the C3 (2DGS mesh) follow-up waits on rnd's file.
+
+## 20261208-16-libero-spatial-vla-ranking
+
+Tried: three VLAs on the same 100 LIBERO-Spatial episodes (10 tasks by init states 0 to 9), each through its authors' own loop on a CHTC L40S: pi0.5 (openpi pi05_libero), SmolVLA (lerobot/smolvla_libero through lerobot-eval 0.7.0) and X-VLA (2toINF/X-VLA-Libero through its repo's libero_client). Ranked on success within a common 220-step cap, with Wilson 95% intervals.
+
+Predicted: pi0.5 and X-VLA tied at the top (0.97 and 0.94 within the cap), both beating SmolVLA (0.88); every loop within 10 points of its published number.
+
+Observed: pi0.5 100 of 100 (Wilson 0.963 to 1.0), X-VLA 96 of 100 (0.9016 to 0.9843), SmolVLA 83 of 100 in its own horizon and 0.82 within the cap (0.7333 to 0.883). pi0.5 and X-VLA are tied and both beat SmolVLA, as predicted. All three loops are within 10 points of their published numbers (pi0.5 0.988, SmolVLA 0.9, X-VLA 0.981 four-suite average). X-VLA's 4 failures all ran to its 800-step horizon and none of its successes came after step 220. SmolVLA loses most on the bowl-on-the-ramekin task (0.1): it pushes the bowl off and closes on the ramekin. Per forward pass: pi0.5 75.4 ms mean, X-VLA 135.0 ms mean, SmolVLA 152.0 ms median, above its predicted range. Peak GPU memory 9302, 4806 and 2076 MiB. The blind judge agreed on 90, 96 and 97 of 100; pi0.5 sits exactly at the bar, its misses being successes the judge called unclear.
+
+Evidence: `experiments/manip/20261208-16-libero-spatial-vla-ranking/` (metrics with intervals from `sim/manip/libero_merge.py`, judge.json, example sheets), all videos and sheets under `$RTOS_ARTIFACTS/evidence/20261208-16-libero-spatial-vla-ranking-<policy>/`.
+
+Decision: keep. X-VLA (Apache-2.0 code and weights) is the default permissive VLA for M6 and the twin; pi0.5 stays the reference only.
+
+Needs from others: none.
+
 ## 20261208-17-isaac-open-on-arrival-cube-motion
 
 Tried: card 10's yaw grasp in Isaac Sim on seeds 0 to 19 with one change: the stock carry phase ends when the hand is within 3 mm of its target (`--open-on-arrival-mm 3`, at most 3 s extra) instead of after a fixed 80 updates. Each seed logged the cube's offset in the fingers at the open, its move after the open and its move while the hand rises.

@@ -1,0 +1,132 @@
+{
+ "card": "20261208-16-libero-spatial-vla-ranking",
+ "n_trials": 300,
+ "n_success": 279,
+ "success_rate": 0.93,
+ "per_policy": {
+  "pi05": {
+   "n_trials": 100,
+   "n_success": 100,
+   "success_rate": 1.0,
+   "success_rate_wilson95": [
+    0.963,
+    1.0
+   ],
+   "n_success_within_common_cap": 100,
+   "success_rate_common_cap": 1.0,
+   "success_rate_common_cap_wilson95": [
+    0.963,
+    1.0
+   ],
+   "mean_steps_success": 114.2,
+   "per_task_success": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0
+   },
+   "peak_vram_total_mib": 9302,
+   "peak_vram_policy_mib": 8682,
+   "infer_ms_mean": 75.4,
+   "infer_ms_p95": 77.1,
+   "infer_ms_first": 9465.3,
+   "policy_calls": 2141,
+   "gpu": "NVIDIA L40S, 46068 MiB, 590.48.01",
+   "judge_agree": 90,
+   "judge_n": 100
+  },
+  "smolvla": {
+   "n_trials": 100,
+   "n_success": 83,
+   "success_rate": 0.83,
+   "success_rate_wilson95": [
+    0.7445,
+    0.8911
+   ],
+   "n_success_within_common_cap": 82,
+   "success_rate_common_cap": 0.82,
+   "success_rate_common_cap_wilson95": [
+    0.7333,
+    0.883
+   ],
+   "mean_steps_success": 104.1,
+   "per_task_success": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.7,
+    "5": 0.1,
+    "6": 0.9,
+    "7": 0.9,
+    "8": 0.8,
+    "9": 0.9
+   },
+   "peak_vram_mib": 2076,
+   "infer_ms_mean": 153.3,
+   "infer_ms_median": 152.0,
+   "infer_ms_p95": 157.7,
+   "infer_ms_first": 541.7,
+   "policy_calls": 1377,
+   "horizon_steps": 280,
+   "judge_agree": 96,
+   "judge_n": 100
+  },
+  "xvla": {
+   "n_trials": 100,
+   "n_success": 96,
+   "success_rate": 0.96,
+   "success_rate_wilson95": [
+    0.9016,
+    0.9843
+   ],
+   "n_success_within_common_cap": 96,
+   "success_rate_common_cap": 0.96,
+   "success_rate_common_cap_wilson95": [
+    0.9016,
+    0.9843
+   ],
+   "mean_steps_success": 103.1,
+   "per_task_success": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 1.0,
+    "3": 1.0,
+    "4": 0.8,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 0.9,
+    "8": 0.9,
+    "9": 1.0
+   },
+   "peak_vram_total_mib": 4806,
+   "peak_vram_policy_mib": 4190,
+   "infer_ms_mean": 135.0,
+   "infer_ms_p95": 137.0,
+   "infer_ms_first": 591.7,
+   "policy_calls": 484,
+   "gpu": "NVIDIA L40S, 46068 MiB, 590.48.01",
+   "horizon_steps": 800,
+   "judge_agree": 97,
+   "judge_n": 100
+  }
+ },
+ "ranking_common_cap": {
+  "pi05_vs_smolvla": "pi05 beats smolvla",
+  "pi05_vs_xvla": "tied",
+  "smolvla_vs_xvla": "xvla beats smolvla"
+ },
+ "success_rate_common_cap": 1.0,
+ "pi05_success_rate_common_cap": 1.0,
+ "xvla_success_rate_common_cap": 0.96,
+ "smolvla_success_rate_common_cap": 0.82,
+ "pi05_judge_agree": 90,
+ "xvla_judge_agree": 97,
+ "smolvla_judge_agree": 96
+}

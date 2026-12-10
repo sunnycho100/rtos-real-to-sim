@@ -1,0 +1,61 @@
+{
+ "observed": {
+  "judge_agree": 1188,
+  "judge_n": 1280,
+  "n_trials": 1280,
+  "success_rate": 0.73984375
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "compute": {
+  "where": "aws",
+  "gpu": "NVIDIA L40S (AWS box, under ~/LOCK)",
+  "job": "32 runs through sim/manip/predictivity_run.sh, 294.5 min of trial wall time plus Isaac starts, within the 420 min budget"
+ },
+ "judge": {
+  "file": "experiments/manip/20261209-20-predictivity-collider-axis/judge.json",
+  "agree": 1188,
+  "n": 1280,
+  "blind": "1280 sheets shuffled under neutral names in 8 batches of 160, mini judge, 4 questions per sheet (in the disc, let go, pass-through, anything else moved)",
+  "note": "1188 of 1280 agree (0.928). The 92 misses spread across all four twins (R 22, R2 19, C1 28, C2 23), split both ways: on C1 floor-holes trials the cube sinks into the floor after a correct carry, which can read as on the disc from the exterior camera. Batches b1, b4 to b7 were re-queued on 2026-12-10 after a queue filename collision (P70); answers are from a single pass per sheet."
+ },
+ "notes": "Verdict 'collider bar supported', as predicted. Against the reference R2: ceiling R rho 0.905, MMRV 0.016; C1 rho 0.619, MMRV 0.119, so C1 changes the ranking (rho under 0.705 and MMRV over 0.066) and the flag survives with its table pairs set to R's; C2 rho 0.905, MMRV 0.016, identical to the ceiling (paired against R: rho 1.0, MMRV 0.0). All C1, C2 and ceiling statistics fall inside their predicted ranges. Mechanism as predicted: on C1 floor holes the arm still grasps (stock 0.75, yaw 0.975) and carries the cube, then after the open it drops into the sunk floor (median rest z -0.0898 stock, -0.0882 yaw, against 0.025 on R) and fails resting, so both v4 pairs score 0.0 success; on the measured floor (v3) C1 rests at 0.0225 like R. Per-seed flips against R: C1 v4 25 (stock) and 37 (yaw), C1 v3 3 and 6; C2 3 to 4 on every floor pair. R pair success met its predicted ranges on 7 of 8 pairs; yaw v2 (table far) came in at 1.0 against 0.8 plus or minus 0.15. Restarts: R stock v3 and R yaw v3 each resumed once after the argparse exit (deviation), so their later seeds start a fresh Isaac process. Decision keep: the floor-holes bar (holes <= 0.05) matters for state-policy rankings at this accuracy (sim-to-sim), and R and C2 are interchangeable for state policies in later twin cards.",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/metrics.json",
+   "sha256": "f29c174ab2f56fb689b0ca988367cc9f53aa532b5869e3c987aedf5ccc419b31",
+   "what": "merged metrics: verdict, per pair scores, Spearman, MMRV and Pearson against R2 (sim/manip/predictivity_stats.py, totals by sim/manip/predictivity_merge.py)"
+  },
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/judge.json",
+   "sha256": "d4531cd595d30ad5be0aaeb125956353d547d04db44a0509454fff59e619d716",
+   "what": "blind judge answers for all 1280 sheets, de-blinded, with the sim success beside"
+  },
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/evidence/R_yaw_v4_seed_03_sheet.jpg",
+   "sha256": "9f5a218210cf139d92a3b1fe50397e8ddcfc0a031345e25ec5c6acb794748f51",
+   "what": "twin R, yaw grasp, floor holes, seed 3: success, cube rests at z 0.0247"
+  },
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/evidence/C1_yaw_v4_seed_03_sheet.jpg",
+   "sha256": "638949b76da6287637665c4d09eb5ea36e2492bdda5f1a2826f6d361ad8d6561",
+   "what": "twin C1, same seed: grasped and carried, the cube sinks to z -0.0895 after the open and fails resting"
+  },
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/evidence/C2_yaw_v4_seed_03_sheet.jpg",
+   "sha256": "024ae67cc979b3dba1e813b23127eff3e4483794812f8e7dc04971d7fa4276a4",
+   "what": "twin C2, same seed: success"
+  },
+  {
+   "path": "experiments/manip/20261209-20-predictivity-collider-axis/evidence/R2_yaw_v4_seed_43_sheet.jpg",
+   "sha256": "0f6569809c1409f1f4e2977e1a531bb898fe84c596e884226b2bf96a9061eb68",
+   "what": "reference twin R2, yaw grasp, floor holes, seed 43"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261209-20-predictivity-collider-axis-C1-yaw-v4/videos/seed_03.mp4",
+   "sha256": "724dbcde32061e6439a695284812d15e79b7f2d03e25dca2d932527b9a62d65e",
+   "what": "video of the C1 floor-holes trial above"
+  }
+ ]
+}

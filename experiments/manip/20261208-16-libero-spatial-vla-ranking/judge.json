@@ -1,0 +1,3902 @@
+[
+ {
+  "policy": "pi05",
+  "seed": 0,
+  "task_id": 0,
+  "sheet_blind": "sheet_196.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 1,
+  "task_id": 0,
+  "sheet_blind": "sheet_120.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 2,
+  "task_id": 0,
+  "sheet_blind": "sheet_014.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 3,
+  "task_id": 0,
+  "sheet_blind": "sheet_005.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 4,
+  "task_id": 0,
+  "sheet_blind": "sheet_177.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 5,
+  "task_id": 0,
+  "sheet_blind": "sheet_174.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 6,
+  "task_id": 0,
+  "sheet_blind": "sheet_040.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 7,
+  "task_id": 0,
+  "sheet_blind": "sheet_057.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 8,
+  "task_id": 0,
+  "sheet_blind": "sheet_045.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 9,
+  "task_id": 0,
+  "sheet_blind": "sheet_022.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 100,
+  "task_id": 1,
+  "sheet_blind": "sheet_132.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 101,
+  "task_id": 1,
+  "sheet_blind": "sheet_144.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 102,
+  "task_id": 1,
+  "sheet_blind": "sheet_199.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 103,
+  "task_id": 1,
+  "sheet_blind": "sheet_133.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 104,
+  "task_id": 1,
+  "sheet_blind": "sheet_086.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 105,
+  "task_id": 1,
+  "sheet_blind": "sheet_116.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 106,
+  "task_id": 1,
+  "sheet_blind": "sheet_164.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 107,
+  "task_id": 1,
+  "sheet_blind": "sheet_136.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 108,
+  "task_id": 1,
+  "sheet_blind": "sheet_172.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 109,
+  "task_id": 1,
+  "sheet_blind": "sheet_124.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 200,
+  "task_id": 2,
+  "sheet_blind": "sheet_155.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 201,
+  "task_id": 2,
+  "sheet_blind": "sheet_074.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 202,
+  "task_id": 2,
+  "sheet_blind": "sheet_184.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 203,
+  "task_id": 2,
+  "sheet_blind": "sheet_130.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 204,
+  "task_id": 2,
+  "sheet_blind": "sheet_148.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 205,
+  "task_id": 2,
+  "sheet_blind": "sheet_012.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 206,
+  "task_id": 2,
+  "sheet_blind": "sheet_061.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 207,
+  "task_id": 2,
+  "sheet_blind": "sheet_055.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 208,
+  "task_id": 2,
+  "sheet_blind": "sheet_034.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 209,
+  "task_id": 2,
+  "sheet_blind": "sheet_193.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 300,
+  "task_id": 3,
+  "sheet_blind": "sheet_048.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 301,
+  "task_id": 3,
+  "sheet_blind": "sheet_001.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 302,
+  "task_id": 3,
+  "sheet_blind": "sheet_127.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 303,
+  "task_id": 3,
+  "sheet_blind": "sheet_176.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 304,
+  "task_id": 3,
+  "sheet_blind": "sheet_103.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "yes"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 305,
+  "task_id": 3,
+  "sheet_blind": "sheet_121.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 306,
+  "task_id": 3,
+  "sheet_blind": "sheet_010.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 307,
+  "task_id": 3,
+  "sheet_blind": "sheet_195.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 308,
+  "task_id": 3,
+  "sheet_blind": "sheet_092.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 309,
+  "task_id": 3,
+  "sheet_blind": "sheet_181.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 400,
+  "task_id": 4,
+  "sheet_blind": "sheet_046.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 401,
+  "task_id": 4,
+  "sheet_blind": "sheet_159.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 402,
+  "task_id": 4,
+  "sheet_blind": "sheet_119.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 403,
+  "task_id": 4,
+  "sheet_blind": "sheet_179.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 404,
+  "task_id": 4,
+  "sheet_blind": "sheet_106.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 405,
+  "task_id": 4,
+  "sheet_blind": "sheet_008.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 406,
+  "task_id": 4,
+  "sheet_blind": "sheet_090.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 407,
+  "task_id": 4,
+  "sheet_blind": "sheet_000.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 408,
+  "task_id": 4,
+  "sheet_blind": "sheet_117.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 409,
+  "task_id": 4,
+  "sheet_blind": "sheet_043.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 500,
+  "task_id": 5,
+  "sheet_blind": "sheet_002.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 501,
+  "task_id": 5,
+  "sheet_blind": "sheet_018.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 502,
+  "task_id": 5,
+  "sheet_blind": "sheet_009.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 503,
+  "task_id": 5,
+  "sheet_blind": "sheet_135.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 504,
+  "task_id": 5,
+  "sheet_blind": "sheet_165.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 505,
+  "task_id": 5,
+  "sheet_blind": "sheet_098.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 506,
+  "task_id": 5,
+  "sheet_blind": "sheet_183.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 507,
+  "task_id": 5,
+  "sheet_blind": "sheet_169.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 508,
+  "task_id": 5,
+  "sheet_blind": "sheet_019.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 509,
+  "task_id": 5,
+  "sheet_blind": "sheet_197.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 600,
+  "task_id": 6,
+  "sheet_blind": "sheet_076.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 601,
+  "task_id": 6,
+  "sheet_blind": "sheet_178.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 602,
+  "task_id": 6,
+  "sheet_blind": "sheet_110.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 603,
+  "task_id": 6,
+  "sheet_blind": "sheet_162.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 604,
+  "task_id": 6,
+  "sheet_blind": "sheet_078.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 605,
+  "task_id": 6,
+  "sheet_blind": "sheet_027.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 606,
+  "task_id": 6,
+  "sheet_blind": "sheet_085.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 607,
+  "task_id": 6,
+  "sheet_blind": "sheet_137.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "yes"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 608,
+  "task_id": 6,
+  "sheet_blind": "sheet_089.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 609,
+  "task_id": 6,
+  "sheet_blind": "sheet_182.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 700,
+  "task_id": 7,
+  "sheet_blind": "sheet_160.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 701,
+  "task_id": 7,
+  "sheet_blind": "sheet_131.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 702,
+  "task_id": 7,
+  "sheet_blind": "sheet_111.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 703,
+  "task_id": 7,
+  "sheet_blind": "sheet_024.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 704,
+  "task_id": 7,
+  "sheet_blind": "sheet_126.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 705,
+  "task_id": 7,
+  "sheet_blind": "sheet_188.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 706,
+  "task_id": 7,
+  "sheet_blind": "sheet_060.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 707,
+  "task_id": 7,
+  "sheet_blind": "sheet_037.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 708,
+  "task_id": 7,
+  "sheet_blind": "sheet_187.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 709,
+  "task_id": 7,
+  "sheet_blind": "sheet_025.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 800,
+  "task_id": 8,
+  "sheet_blind": "sheet_134.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 801,
+  "task_id": 8,
+  "sheet_blind": "sheet_023.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 802,
+  "task_id": 8,
+  "sheet_blind": "sheet_100.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 803,
+  "task_id": 8,
+  "sheet_blind": "sheet_186.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 804,
+  "task_id": 8,
+  "sheet_blind": "sheet_013.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 805,
+  "task_id": 8,
+  "sheet_blind": "sheet_087.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 806,
+  "task_id": 8,
+  "sheet_blind": "sheet_007.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 807,
+  "task_id": 8,
+  "sheet_blind": "sheet_194.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 808,
+  "task_id": 8,
+  "sheet_blind": "sheet_082.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 809,
+  "task_id": 8,
+  "sheet_blind": "sheet_109.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 900,
+  "task_id": 9,
+  "sheet_blind": "sheet_051.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 901,
+  "task_id": 9,
+  "sheet_blind": "sheet_125.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 902,
+  "task_id": 9,
+  "sheet_blind": "sheet_062.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 903,
+  "task_id": 9,
+  "sheet_blind": "sheet_180.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 904,
+  "task_id": 9,
+  "sheet_blind": "sheet_066.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 905,
+  "task_id": 9,
+  "sheet_blind": "sheet_101.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 906,
+  "task_id": 9,
+  "sheet_blind": "sheet_093.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 907,
+  "task_id": 9,
+  "sheet_blind": "sheet_112.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 908,
+  "task_id": 9,
+  "sheet_blind": "sheet_059.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "pi05",
+  "seed": 909,
+  "task_id": 9,
+  "sheet_blind": "sheet_173.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 0,
+  "task_id": 0,
+  "sheet_blind": "sheet_166.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 1,
+  "task_id": 0,
+  "sheet_blind": "sheet_128.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 2,
+  "task_id": 0,
+  "sheet_blind": "sheet_143.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 3,
+  "task_id": 0,
+  "sheet_blind": "sheet_030.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 4,
+  "task_id": 0,
+  "sheet_blind": "sheet_161.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 5,
+  "task_id": 0,
+  "sheet_blind": "sheet_139.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 6,
+  "task_id": 0,
+  "sheet_blind": "sheet_015.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 7,
+  "task_id": 0,
+  "sheet_blind": "sheet_067.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 8,
+  "task_id": 0,
+  "sheet_blind": "sheet_017.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 9,
+  "task_id": 0,
+  "sheet_blind": "sheet_113.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 100,
+  "task_id": 1,
+  "sheet_blind": "sheet_191.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 101,
+  "task_id": 1,
+  "sheet_blind": "sheet_058.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 102,
+  "task_id": 1,
+  "sheet_blind": "sheet_053.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 103,
+  "task_id": 1,
+  "sheet_blind": "sheet_141.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 104,
+  "task_id": 1,
+  "sheet_blind": "sheet_035.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 105,
+  "task_id": 1,
+  "sheet_blind": "sheet_192.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 106,
+  "task_id": 1,
+  "sheet_blind": "sheet_094.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 107,
+  "task_id": 1,
+  "sheet_blind": "sheet_149.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 108,
+  "task_id": 1,
+  "sheet_blind": "sheet_151.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 109,
+  "task_id": 1,
+  "sheet_blind": "sheet_156.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 200,
+  "task_id": 2,
+  "sheet_blind": "sheet_072.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 201,
+  "task_id": 2,
+  "sheet_blind": "sheet_004.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "yes"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 202,
+  "task_id": 2,
+  "sheet_blind": "sheet_118.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 203,
+  "task_id": 2,
+  "sheet_blind": "sheet_154.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 204,
+  "task_id": 2,
+  "sheet_blind": "sheet_052.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 205,
+  "task_id": 2,
+  "sheet_blind": "sheet_171.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 206,
+  "task_id": 2,
+  "sheet_blind": "sheet_167.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 207,
+  "task_id": 2,
+  "sheet_blind": "sheet_071.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 208,
+  "task_id": 2,
+  "sheet_blind": "sheet_102.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 209,
+  "task_id": 2,
+  "sheet_blind": "sheet_198.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 300,
+  "task_id": 3,
+  "sheet_blind": "sheet_047.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 301,
+  "task_id": 3,
+  "sheet_blind": "sheet_114.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 302,
+  "task_id": 3,
+  "sheet_blind": "sheet_104.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 303,
+  "task_id": 3,
+  "sheet_blind": "sheet_068.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 304,
+  "task_id": 3,
+  "sheet_blind": "sheet_041.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 305,
+  "task_id": 3,
+  "sheet_blind": "sheet_138.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 306,
+  "task_id": 3,
+  "sheet_blind": "sheet_026.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 307,
+  "task_id": 3,
+  "sheet_blind": "sheet_088.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 308,
+  "task_id": 3,
+  "sheet_blind": "sheet_190.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 309,
+  "task_id": 3,
+  "sheet_blind": "sheet_153.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 400,
+  "task_id": 4,
+  "sheet_blind": "sheet_032.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 401,
+  "task_id": 4,
+  "sheet_blind": "sheet_099.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 402,
+  "task_id": 4,
+  "sheet_blind": "sheet_107.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 403,
+  "task_id": 4,
+  "sheet_blind": "sheet_016.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 404,
+  "task_id": 4,
+  "sheet_blind": "sheet_105.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 405,
+  "task_id": 4,
+  "sheet_blind": "sheet_077.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 406,
+  "task_id": 4,
+  "sheet_blind": "sheet_069.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 407,
+  "task_id": 4,
+  "sheet_blind": "sheet_064.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 408,
+  "task_id": 4,
+  "sheet_blind": "sheet_070.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 409,
+  "task_id": 4,
+  "sheet_blind": "sheet_150.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 500,
+  "task_id": 5,
+  "sheet_blind": "sheet_170.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 501,
+  "task_id": 5,
+  "sheet_blind": "sheet_031.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 502,
+  "task_id": 5,
+  "sheet_blind": "sheet_129.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 503,
+  "task_id": 5,
+  "sheet_blind": "sheet_152.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 504,
+  "task_id": 5,
+  "sheet_blind": "sheet_108.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 505,
+  "task_id": 5,
+  "sheet_blind": "sheet_091.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 506,
+  "task_id": 5,
+  "sheet_blind": "sheet_122.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 507,
+  "task_id": 5,
+  "sheet_blind": "sheet_115.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 508,
+  "task_id": 5,
+  "sheet_blind": "sheet_050.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 509,
+  "task_id": 5,
+  "sheet_blind": "sheet_042.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 600,
+  "task_id": 6,
+  "sheet_blind": "sheet_175.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 601,
+  "task_id": 6,
+  "sheet_blind": "sheet_145.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 602,
+  "task_id": 6,
+  "sheet_blind": "sheet_073.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 603,
+  "task_id": 6,
+  "sheet_blind": "sheet_011.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 604,
+  "task_id": 6,
+  "sheet_blind": "sheet_081.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 605,
+  "task_id": 6,
+  "sheet_blind": "sheet_038.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 606,
+  "task_id": 6,
+  "sheet_blind": "sheet_065.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 607,
+  "task_id": 6,
+  "sheet_blind": "sheet_029.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 608,
+  "task_id": 6,
+  "sheet_blind": "sheet_020.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 609,
+  "task_id": 6,
+  "sheet_blind": "sheet_039.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 700,
+  "task_id": 7,
+  "sheet_blind": "sheet_147.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 701,
+  "task_id": 7,
+  "sheet_blind": "sheet_079.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 702,
+  "task_id": 7,
+  "sheet_blind": "sheet_049.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 703,
+  "task_id": 7,
+  "sheet_blind": "sheet_033.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 704,
+  "task_id": 7,
+  "sheet_blind": "sheet_028.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 705,
+  "task_id": 7,
+  "sheet_blind": "sheet_036.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 706,
+  "task_id": 7,
+  "sheet_blind": "sheet_189.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 707,
+  "task_id": 7,
+  "sheet_blind": "sheet_163.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 708,
+  "task_id": 7,
+  "sheet_blind": "sheet_056.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 709,
+  "task_id": 7,
+  "sheet_blind": "sheet_123.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 800,
+  "task_id": 8,
+  "sheet_blind": "sheet_095.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 801,
+  "task_id": 8,
+  "sheet_blind": "sheet_168.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 802,
+  "task_id": 8,
+  "sheet_blind": "sheet_006.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 803,
+  "task_id": 8,
+  "sheet_blind": "sheet_140.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 804,
+  "task_id": 8,
+  "sheet_blind": "sheet_142.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 805,
+  "task_id": 8,
+  "sheet_blind": "sheet_083.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 806,
+  "task_id": 8,
+  "sheet_blind": "sheet_097.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 807,
+  "task_id": 8,
+  "sheet_blind": "sheet_044.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 808,
+  "task_id": 8,
+  "sheet_blind": "sheet_096.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 809,
+  "task_id": 8,
+  "sheet_blind": "sheet_146.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 900,
+  "task_id": 9,
+  "sheet_blind": "sheet_185.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 901,
+  "task_id": 9,
+  "sheet_blind": "sheet_054.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 902,
+  "task_id": 9,
+  "sheet_blind": "sheet_080.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 903,
+  "task_id": 9,
+  "sheet_blind": "sheet_157.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "smolvla",
+  "seed": 904,
+  "task_id": 9,
+  "sheet_blind": "sheet_158.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 905,
+  "task_id": 9,
+  "sheet_blind": "sheet_003.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 906,
+  "task_id": 9,
+  "sheet_blind": "sheet_084.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 907,
+  "task_id": 9,
+  "sheet_blind": "sheet_021.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 908,
+  "task_id": 9,
+  "sheet_blind": "sheet_075.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "smolvla",
+  "seed": 909,
+  "task_id": 9,
+  "sheet_blind": "sheet_063.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 0,
+  "task_id": 0,
+  "sheet_blind": "sheet_008.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 1,
+  "task_id": 0,
+  "sheet_blind": "sheet_027.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 2,
+  "task_id": 0,
+  "sheet_blind": "sheet_019.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 3,
+  "task_id": 0,
+  "sheet_blind": "sheet_060.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 4,
+  "task_id": 0,
+  "sheet_blind": "sheet_067.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 5,
+  "task_id": 0,
+  "sheet_blind": "sheet_077.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 6,
+  "task_id": 0,
+  "sheet_blind": "sheet_056.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 7,
+  "task_id": 0,
+  "sheet_blind": "sheet_064.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 8,
+  "task_id": 0,
+  "sheet_blind": "sheet_074.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 9,
+  "task_id": 0,
+  "sheet_blind": "sheet_006.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 100,
+  "task_id": 1,
+  "sheet_blind": "sheet_050.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 101,
+  "task_id": 1,
+  "sheet_blind": "sheet_020.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 102,
+  "task_id": 1,
+  "sheet_blind": "sheet_089.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 103,
+  "task_id": 1,
+  "sheet_blind": "sheet_061.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 104,
+  "task_id": 1,
+  "sheet_blind": "sheet_024.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 105,
+  "task_id": 1,
+  "sheet_blind": "sheet_062.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 106,
+  "task_id": 1,
+  "sheet_blind": "sheet_059.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 107,
+  "task_id": 1,
+  "sheet_blind": "sheet_030.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 108,
+  "task_id": 1,
+  "sheet_blind": "sheet_070.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 109,
+  "task_id": 1,
+  "sheet_blind": "sheet_098.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 200,
+  "task_id": 2,
+  "sheet_blind": "sheet_097.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 201,
+  "task_id": 2,
+  "sheet_blind": "sheet_043.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 202,
+  "task_id": 2,
+  "sheet_blind": "sheet_004.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 203,
+  "task_id": 2,
+  "sheet_blind": "sheet_007.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 204,
+  "task_id": 2,
+  "sheet_blind": "sheet_032.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 205,
+  "task_id": 2,
+  "sheet_blind": "sheet_090.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 206,
+  "task_id": 2,
+  "sheet_blind": "sheet_084.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 207,
+  "task_id": 2,
+  "sheet_blind": "sheet_081.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 208,
+  "task_id": 2,
+  "sheet_blind": "sheet_069.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 209,
+  "task_id": 2,
+  "sheet_blind": "sheet_016.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 300,
+  "task_id": 3,
+  "sheet_blind": "sheet_035.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 301,
+  "task_id": 3,
+  "sheet_blind": "sheet_034.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 302,
+  "task_id": 3,
+  "sheet_blind": "sheet_033.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 303,
+  "task_id": 3,
+  "sheet_blind": "sheet_046.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 304,
+  "task_id": 3,
+  "sheet_blind": "sheet_013.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 305,
+  "task_id": 3,
+  "sheet_blind": "sheet_054.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 306,
+  "task_id": 3,
+  "sheet_blind": "sheet_041.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 307,
+  "task_id": 3,
+  "sheet_blind": "sheet_088.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 308,
+  "task_id": 3,
+  "sheet_blind": "sheet_048.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 309,
+  "task_id": 3,
+  "sheet_blind": "sheet_021.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 400,
+  "task_id": 4,
+  "sheet_blind": "sheet_029.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 401,
+  "task_id": 4,
+  "sheet_blind": "sheet_079.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "xvla",
+  "seed": 402,
+  "task_id": 4,
+  "sheet_blind": "sheet_051.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 403,
+  "task_id": 4,
+  "sheet_blind": "sheet_057.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 404,
+  "task_id": 4,
+  "sheet_blind": "sheet_091.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 405,
+  "task_id": 4,
+  "sheet_blind": "sheet_031.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 406,
+  "task_id": 4,
+  "sheet_blind": "sheet_093.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 407,
+  "task_id": 4,
+  "sheet_blind": "sheet_037.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 408,
+  "task_id": 4,
+  "sheet_blind": "sheet_044.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "unclear"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "xvla",
+  "seed": 409,
+  "task_id": 4,
+  "sheet_blind": "sheet_073.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 500,
+  "task_id": 5,
+  "sheet_blind": "sheet_063.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 501,
+  "task_id": 5,
+  "sheet_blind": "sheet_023.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 502,
+  "task_id": 5,
+  "sheet_blind": "sheet_039.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 503,
+  "task_id": 5,
+  "sheet_blind": "sheet_078.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 504,
+  "task_id": 5,
+  "sheet_blind": "sheet_015.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 505,
+  "task_id": 5,
+  "sheet_blind": "sheet_042.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 506,
+  "task_id": 5,
+  "sheet_blind": "sheet_005.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 507,
+  "task_id": 5,
+  "sheet_blind": "sheet_085.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 508,
+  "task_id": 5,
+  "sheet_blind": "sheet_068.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 509,
+  "task_id": 5,
+  "sheet_blind": "sheet_040.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 600,
+  "task_id": 6,
+  "sheet_blind": "sheet_086.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 601,
+  "task_id": 6,
+  "sheet_blind": "sheet_080.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 602,
+  "task_id": 6,
+  "sheet_blind": "sheet_022.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 603,
+  "task_id": 6,
+  "sheet_blind": "sheet_000.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 604,
+  "task_id": 6,
+  "sheet_blind": "sheet_025.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 605,
+  "task_id": 6,
+  "sheet_blind": "sheet_001.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 606,
+  "task_id": 6,
+  "sheet_blind": "sheet_026.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 607,
+  "task_id": 6,
+  "sheet_blind": "sheet_028.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 608,
+  "task_id": 6,
+  "sheet_blind": "sheet_082.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 609,
+  "task_id": 6,
+  "sheet_blind": "sheet_003.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 700,
+  "task_id": 7,
+  "sheet_blind": "sheet_038.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 701,
+  "task_id": 7,
+  "sheet_blind": "sheet_092.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 702,
+  "task_id": 7,
+  "sheet_blind": "sheet_010.jpg",
+  "answers": {
+   "q1": "no",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "xvla",
+  "seed": 703,
+  "task_id": 7,
+  "sheet_blind": "sheet_055.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 704,
+  "task_id": 7,
+  "sheet_blind": "sheet_018.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 705,
+  "task_id": 7,
+  "sheet_blind": "sheet_052.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 706,
+  "task_id": 7,
+  "sheet_blind": "sheet_072.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 707,
+  "task_id": 7,
+  "sheet_blind": "sheet_012.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 708,
+  "task_id": 7,
+  "sheet_blind": "sheet_045.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 709,
+  "task_id": 7,
+  "sheet_blind": "sheet_058.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 800,
+  "task_id": 8,
+  "sheet_blind": "sheet_099.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 801,
+  "task_id": 8,
+  "sheet_blind": "sheet_083.jpg",
+  "answers": {
+   "q1": "unclear",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": false,
+  "libero_success": false
+ },
+ {
+  "policy": "xvla",
+  "seed": 802,
+  "task_id": 8,
+  "sheet_blind": "sheet_065.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 803,
+  "task_id": 8,
+  "sheet_blind": "sheet_011.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 804,
+  "task_id": 8,
+  "sheet_blind": "sheet_075.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 805,
+  "task_id": 8,
+  "sheet_blind": "sheet_002.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 806,
+  "task_id": 8,
+  "sheet_blind": "sheet_066.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 807,
+  "task_id": 8,
+  "sheet_blind": "sheet_014.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 808,
+  "task_id": 8,
+  "sheet_blind": "sheet_095.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 809,
+  "task_id": 8,
+  "sheet_blind": "sheet_096.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 900,
+  "task_id": 9,
+  "sheet_blind": "sheet_036.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 901,
+  "task_id": 9,
+  "sheet_blind": "sheet_047.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 902,
+  "task_id": 9,
+  "sheet_blind": "sheet_071.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 903,
+  "task_id": 9,
+  "sheet_blind": "sheet_017.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 904,
+  "task_id": 9,
+  "sheet_blind": "sheet_076.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 905,
+  "task_id": 9,
+  "sheet_blind": "sheet_049.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 906,
+  "task_id": 9,
+  "sheet_blind": "sheet_094.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 907,
+  "task_id": 9,
+  "sheet_blind": "sheet_009.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 908,
+  "task_id": 9,
+  "sheet_blind": "sheet_053.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ },
+ {
+  "policy": "xvla",
+  "seed": 909,
+  "task_id": 9,
+  "sheet_blind": "sheet_087.jpg",
+  "answers": {
+   "q1": "yes",
+   "q2": "no",
+   "q3": "no"
+  },
+  "success_by_video": true,
+  "libero_success": true
+ }
+]
