@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Smart factory 3D replay: hbw unload, vgr to oven</title>
+<style>
+body { margin: 0; font: 13px system-ui, sans-serif; background: #f4f4f2; color: #222; }
+#view { position: absolute; inset: 0 340px 64px 0; }
+#side { position: absolute; top: 0; right: 0; width: 340px; bottom: 64px; overflow: auto; padding: 10px 12px; box-sizing: border-box; background: #fff; border-left: 1px solid #ddd; }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; gap: 10px; align-items: center; padding: 0 12px; background: #fff; border-top: 1px solid #ddd; }
+#bar input[type=range] { flex: 1; }
+h3 { margin: 10px 0 4px; font-size: 13px; }
+.k { color: #777; } .logged { color: #1a7f37; } .interp { color: #9a6700; } .assumed { color: #8250df; }
+table { border-collapse: collapse; width: 100%; } td { padding: 1px 4px; vertical-align: top; }
+#clock { font: 600 15px ui-monospace, monospace; min-width: 120px; }
+</style></head>
+<body>
+<div id="view"></div>
+<div id="side">
+  <div><b id="caseid"></b>, <span id="floor"></span></div>
+  <h3>Now</h3><div id="now"></div>
+  <h3>Activities (MainProcess.xes)</h3><table id="acts"></table>
+  <h3>What drives each part</h3>
+  <div class="logged">Green: logged. vgr turntable X, reach Y and lift Z, and the vacuum valve, from the vgr sub-log (about 5 samples/s); hbw crane X and Y, fork and belt motor on and off, belt-end light barrier, from the hbw sub-log.</div>
+  <div class="interp">Amber: interpolated. Linear between log samples; fork reach integrated from the logged motor on-times at an assumed constant speed; the bucket's ride along the belt between the logged belt start and the light-barrier trip.</div>
+  <div class="assumed">Purple: assumed. Station footprints, pick and drop points from <span id="src"></span>, heights invented; only the warehouse, the gripper robot and the oven are modelled; axis units read as mm and the turntable X as degrees; slot 1 taken as the top row next to the belt; part sizes schematic.</div>
+  <h3>Fit</h3><div id="fit"></div>
+</div>
+<div id="bar"><button id="play">Pause</button>
+  <select id="speed"><option>0.5</option><option selected>1</option><option>2</option><option>5</option></select>x
+  <input id="t" type="range" step="0.05"><span id="clock"></span></div>
+
+<script id="logic">
+const DATA = /*DATA*/{"case":"WF_111_0","t0":"2022-02-26T14:40:05.098000","acts":[{"id":"a_39817","name":"/hbw/unload","resource":"hbw_1","url":"http://136.199.130.208:5000/hbw/unload?use_nfc=true&resource=hbw_1&slot=hbw_1_automatic_pos&business_key=WF_111","state":"success","sub":"991f5805-4550-40e0-8f48-841cadf38616","task":"unloading a empty bucket from slot 0","scheduled":-4.791,"start":0.0,"complete":48.334,"iso":{"scheduled":"2022-02-26T14:40:00.306643","start":"2022-02-26T14:40:05.098000","complete":"2022-02-26T14:40:53.432000"}},{"id":"a_39825","name":"/vgr/pick_up_and_transport","resource":"vgr_1","url":"http://136.199.130.208:5000/vgr/pick_up_and_transport?resource=vgr_1&start=hbw_1_pos&end=ov_1_pos&business_key=WF_111","state":"success","sub":"fcce6507-6c8f-426f-b97b-24d1ae0a6b10","task":"picking up and transporting the workpiece from the high_bay_warehouse to the oven","scheduled":51.365,"start":52.874,"complete":87.646,"iso":{"scheduled":"2022-02-26T14:40:56.462870","start":"2022-02-26T14:40:57.972000","complete":"2022-02-26T14:41:32.744000"}}],"sub":{"hbw":[{"name":"moving towards the slot 0","start":0.0,"end":10.969},{"name":"picking up the bucket from the slot","start":11.187,"end":21.062},{"name":"transporting the bucket to the conveyor belt","start":21.281,"end":35.906},{"name":"dropping off the bucket at the conveyor belt","start":36.125,"end":46.219},{"name":"transporting the bucket to the vacuum gripper robot crane jib","start":46.421,"end":47.468}],"vgr":[{"name":"calibrating motor 3","start":52.874,"end":60.015},{"name":"picking up the workpiece from the high bay warehouse","start":60.218,"end":61.047},{"name":"calibrating motor 2","start":61.25,"end":62.265},{"name":"calibrating motor 3","start":62.546,"end":63.656},{"name":"transporting the workpiece to the oven","start":63.875,"end":75.156},{"name":"dropping off the workpiece at the oven","start":75.359,"end":75.781},{"name":"calibrating motor 2","start":76.108,"end":78.577},{"name":"calibrating motor 3","start":78.796,"end":84.202}]},"floor":"1","layout":{"source":"the demo video frame (Figshare 13240784) at 0.882 mm per px (from the floor 2 fit)","stations":{"hbw":{"x0":0.0441,"x1":0.4587,"z0":0.4763,"z1":0.6175,"h":0.3},"vgr":{"x0":0.2823,"x1":0.5469,"z0":0.0441,"z1":0.2823,"h":0.02},"ov":{"x0":0.1147,"x1":0.2293,"z0":0.0882,"z1":0.2558,"h":0.12}},"pick":{"x":0.4922,"z":0.3767},"drop":{"x":0.1817,"z":0.1808},"rack_z":0.5954,"rail_z":0.5566,"hbw_dir":-1,"video_origin_px":[140,200],"mm_per_video_px":0.8821},"hbw":{"t":[0.0,0.234,0.453,0.656,0.859,1.078,1.296,1.5,1.718,1.937,2.156,2.375,2.593,2.797,3.015,3.218,3.437,3.656,3.875,4.093,4.297,4.5,4.703,4.922,5.125,5.328,5.531,5.734,5.953,6.156,6.359,6.562,6.765,6.984,7.203,7.406,7.609,7.812,8.03,8.234,8.437,8.656,8.875,9.093,9.296,9.515,9.719,9.921,10.14,10.344,10.547,10.75,10.969,11.187,11.391,11.594,11.797,12.0,12.218,12.422,12.64,12.844,13.062,13.265,13.469,13.687,13.906,14.125,14.328,14.531,14.734,14.938,15.14,15.343,15.547,15.75,15.968,16.187,16.406,16.625,16.828,17.046,17.25,17.453,17.672,17.875,18.078,18.296,18.5,18.719,18.937,19.156,19.374,19.578,19.781,19.984,20.187,20.406,20.625,20.844,21.062,21.281,21.5,21.703,21.906,22.125,22.343,22.547,22.75,22.969,23.187,23.406,23.625,23.828,24.031,24.234,24.452,24.656,24.859,25.078,25.296,25.5,25.703,25.906,26.125,26.343,26.547,26.75,26.969,27.187,27.406,27.625,27.828,28.031,28.234,28.438,28.64,28.844,29.047,29.25,29.469,29.671,29.875,30.078,30.281,30.5,30.719,30.937,31.141,31.344,31.562,31.765,31.969,32.172,32.375,32.577,32.781,32.984,33.188,33.39,33.609,33.828,34.031,34.234,34.437,34.656,34.875,35.077,35.281,35.484,35.703,35.906,36.125,36.328,36.546,36.765,36.969,37.187,37.406,37.625,37.828,38.031,38.25,38.468,38.687,38.906,39.125,39.343,39.562,39.781,40.0,40.203,40.405,40.625,40.844,41.047,41.25,41.453,41.656,41.859,42.062,42.281,42.484,42.688,42.891,43.094,43.297,43.5,43.718,43.938,44.156,44.359,44.562,44.781,44.984,45.203,45.406,45.609,45.812,46.015,46.219,46.421,46.624,46.828,47.031,47.25,47.468],"X":[19.06,25.81,31.82,36.47,42.47,48.33,54.78,59.88,65.88,71.89,77.74,83.74,89.6,95.6,100.7,106.56,112.56,118.86,124.87,130.87,136.27,141.37,147.38,152.48,158.48,164.34,169.44,175.44,181.45,186.4,192.4,197.95,203.51,209.36,215.36,220.47,225.87,231.42,237.42,243.28,248.38,254.23,260.54,266.09,271.94,277.95,282.9,288.9,293.85,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,295.36,294.76,289.05,283.5,278.1,272.24,266.24,260.39,254.98,249.13,244.03,237.73,231.72,226.77,220.77,214.76,209.66,203.81,198.25,192.4,186.1,181.0,174.99,169.59,164.49,158.03,152.03,146.93,140.62,135.52,129.07,123.21,118.11,112.26,106.26,101.3,95.3,90.2,84.34,79.24,73.24,67.39,62.28,56.28,51.18,45.32,39.32,33.47,27.61,22.51,16.51,10.66,5.55,0.0,0.0,3.9,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2,4.2],"Y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,5.55,11.11,16.51,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,17.11,12.91,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,9.76,10.06,15.46,20.56,26.41,31.67,38.42,43.67,49.68,54.78,60.93,66.48,72.49,78.04,84.04,90.2,95.3,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,95.9,97.4,102.5,108.36,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76,110.76],"m1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0],"m2":[-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,0.0,-512.0,-512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"m3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,0.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,0.0,0.0,0.0,0.0,0.0,0.0],"m4":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,512.0,512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,-512.0,-512.0,-512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lb1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0],"lb2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lb3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"lb4":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0]},"vgr":{"t":[52.874,53.094,53.312,53.515,53.719,53.937,54.14,54.344,54.562,54.781,54.984,55.187,55.39,55.594,55.797,56.0,56.219,56.437,56.656,56.875,57.094,57.297,57.5,57.718,57.937,58.14,58.344,58.564,58.781,59.0,59.203,59.406,59.609,59.812,60.015,60.218,60.422,60.625,60.828,61.047,61.25,61.5,61.827,62.046,62.265,62.546,62.796,63.062,63.406,63.656,63.875,64.093,64.312,64.515,64.718,64.921,65.14,65.343,65.546,65.749,65.952,66.155,66.374,66.577,66.781,66.984,67.187,67.39,67.593,67.797,68.0,68.203,68.422,68.64,68.875,69.094,69.297,69.515,69.719,69.921,70.124,70.344,70.562,70.765,70.984,71.187,71.39,71.609,71.828,72.047,72.265,72.468,72.687,72.89,73.094,73.297,73.5,73.703,73.921,74.125,74.328,74.531,74.734,74.952,75.156,75.359,75.578,75.781,76.108,76.343,76.655,77.046,77.343,77.577,77.828,78.062,78.358,78.577,78.796,79.062,79.374,79.733,79.984,80.249,80.546,80.827,81.062,81.296,81.577,81.812,82.108,82.39,82.671,82.905,83.202,83.468,83.702,83.952,84.202],"X":[127.91,136.96,146.48,154.83,162.49,171.31,180.37,188.03,197.78,205.44,214.95,222.62,231.67,239.33,248.15,255.81,264.63,273.68,282.51,291.33,300.15,308.97,317.33,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,325.22,323.13,314.31,305.49,296.67,288.31,280.18,271.6,263.93,255.11,247.69,239.1,231.44,222.62,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12,216.12],"Y":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.95,7.35,12.91,17.86,23.71,24.61,24.61,24.61,24.61,24.61,23.71,19.51,11.11,6.45,1.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45,5.4,10.36,16.21,21.46,26.56,32.12,36.77,42.32,46.97,52.08,58.08,62.73,62.73,62.73,62.73,59.28,54.03,47.12,39.92,31.82,26.41,20.11,15.46,7.8,3.45,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"Z":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.85,7.8,12.01,16.96,21.91,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,26.86,24.01,20.26,13.06,5.85,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,3.45,7.95,12.16,16.96,21.16,25.96,30.17,34.37,40.07,44.87,49.08,54.78,59.28,64.23,69.19,73.84,78.19,83.59,88.7,93.35,98.45,102.95,108.06,113.31,118.41,123.67,128.17,133.57,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,136.12,-0.45,130.42,124.12,113.91,107.31,100.85,94.25,86.75,81.19,75.94,69.94,63.78,57.48,49.83,43.37,38.42,32.27,25.81,20.41,15.01,9.45],"valve":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"comp":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,512.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"hbw_roles":{"fork":"m3","belt":"m1","belt_end_barrier":"lb1"}}/*END*/;
+
+// Layout, meters, written by replay3d.py (LAYOUTS). x = right in the top-down photo, z = down in the photo, y = up.
+// Only the three machines of the hand-over: high-bay warehouse, vacuum gripper robot, oven.
+const L = DATA.layout, F = DATA.floor;
+const STATIONS = {
+  hbw: { ...L.stations.hbw, label: "High-bay warehouse " + F, color: 0x257de0 },
+  vgr: { ...L.stations.vgr, label: "Vacuum gripper robot " + F, color: 0xf47230 },
+  ov: { ...L.stations.ov, label: "Oven " + F, color: 0xd73a49 },
+};
+const MM = 0.001;                       // one axis unit read as 1 mm (assumed)
+const WP = { r: 0.015, h: 0.025 };      // workpiece, ~3 cm disc (schematic)
+const BUCKET = { w: 0.05, h: 0.03, floor: 0.005 };
+const PICK = L.pick, DROP = L.drop;    // belt end facing the vgr; oven tray point facing the vgr
+const OVEN_TRAY_H = 0.045;              // assumed
+const RACK_Z = L.rack_z, RAIL_Z = L.rail_z, HBW_DIR = L.hbw_dir;   // rack face, crane rail, side of the belt the slots lie on
+
+const at = (s, k, t) => {               // linear interpolation of series s[k] at time t
+  const T = s.t; if (t <= T[0]) return s[k][0]; if (t >= T[T.length - 1]) return s[k][T.length - 1];
+  let i = 1; while (T[i] < t) i++;
+  const u = (t - T[i - 1]) / (T[i] - T[i - 1]); return s[k][i - 1] + u * (s[k][i] - s[k][i - 1]);
+};
+const hold = (s, k, t) => { let v = s[k][0]; for (let i = 0; i < s.t.length && s.t[i] <= t; i++) v = s[k][i]; return v; };
+const first = (s, pred, after = -1e9) => { for (let i = 0; i < s.t.length; i++) if (s.t[i] > after && pred(i)) return s.t[i]; return null; };
+
+const H = DATA.hbw, V = DATA.vgr, R = DATA.hbw_roles;
+// hbw fork reach in [0, 1]: each logged run of the fork motor is one full stroke (negative speed
+// extends, positive retracts), covered at constant speed between the run's first and last sample.
+(function fork() {
+  const m = H[R.fork], n = H.t.length; H.f = new Array(n).fill(0);
+  let f = 0, i = 0;
+  while (i < n) {
+    if (m[i] === 0) { H.f[i++] = f; continue; }
+    let j = i; while (j < n && m[j] === m[i]) j++;
+    const end = Math.min(j, n - 1), f0 = f, f1 = m[i] < 0 ? 1 : 0;
+    for (let k = i; k <= end; k++) H.f[k] = f0 + (f1 - f0) * (H.t[k] - H.t[i]) / (H.t[end] - H.t[i]);
+    f = f1; i = end + 1;
+  }
+})();
+
+// Key moments, all read from the sub-logs.
+const forkOut = first(H, i => H[R.fork][i] !== 0);
+const EV = {
+  lift: H.t[H.t.indexOf(first(H, i => H.Y[i] < H.Y[H.t.indexOf(forkOut)] - 2, forkOut)) - 1],   // last sample before the crane rises with the bucket
+  place: first(H, i => H.Y[i] >= Math.max(...H.Y) - 0.5),  // crane lowest: bucket set on the belt
+  beltOn: first(H, i => H[R.belt][i] !== 0),
+  grip: first(V, i => V.valve[i] === 1),
+};
+EV.beltEnd = first(H, i => H[R.belt_end_barrier][i] === 1, EV.beltOn);
+EV.release = first(V, i => V.valve[i] === 0, EV.grip);
+const iGrip = V.t.indexOf(EV.grip), iRel = V.t.indexOf(EV.release) - 1;   // last sample with the valve open
+
+// hbw geometry. The crane stands at the belt when X is at its minimum; slot 1 lies (X_slot - X_belt) mm along the rack.
+const X_BELT = Math.min(...H.X), Y_BELT = Math.max(...H.Y);
+const TIP_H_PICK = OVEN_TRAY_H + WP.h + (V.Z[iRel] - V.Z[iGrip]) * MM;    // gripper tip touches the workpiece top
+const BELT_H = TIP_H_PICK - WP.h - BUCKET.floor;
+const hbwX = X => PICK.x + HBW_DIR * (X - X_BELT) * MM;
+const hbwH = Y => BELT_H + (Y_BELT - Y) * MM;                             // fork height; Y grows downward
+const SLOT1 = { x: hbwX(H.X[H.t.indexOf(forkOut)]), z: RACK_Z, h: hbwH(H.Y[H.t.indexOf(forkOut)]) };
+
+// vgr geometry: pivot where the pick and drop points are (X_pick - X_drop) degrees apart, nearest the
+// vgr footprint centre; reach scale from the two logged Y values.
+const FIT = (function () {
+  const want = Math.abs(V.X[iGrip] - V.X[iRel]) * Math.PI / 180, S = STATIONS.vgr;
+  const cx = (S.x0 + S.x1) / 2, cz = (S.z0 + S.z1) / 2; let best = null;
+  for (let x = S.x0; x <= S.x1; x += 0.0005) for (let z = S.z0; z <= S.z1; z += 0.0005) {
+    const ax = PICK.x - x, az = PICK.z - z, bx = DROP.x - x, bz = DROP.z - z;
+    const ang = Math.acos((ax * bx + az * bz) / Math.hypot(ax, az) / Math.hypot(bx, bz));
+    if (Math.abs(ang - want) < 0.002) { const d = Math.hypot(x - cx, z - cz); if (!best || d < best.d) best = { d, x, z }; }
+  }
+  const rp = Math.hypot(PICK.x - best.x, PICK.z - best.z), rd = Math.hypot(DROP.x - best.x, DROP.z - best.z);
+  const thp = Math.atan2(PICK.z - best.z, PICK.x - best.x), thd = Math.atan2(DROP.z - best.z, DROP.x - best.x);
+  let dth = thd - thp; while (dth > Math.PI) dth -= 2 * Math.PI; while (dth < -Math.PI) dth += 2 * Math.PI;
+  return { px: best.x, pz: best.z, thp, sgn: Math.sign(dth) * Math.sign(V.X[iRel] - V.X[iGrip]) || 1,
+           rp, mmPerY: (rd - rp) / (V.Y[iRel] - V.Y[iGrip]) / MM, X0: V.X[iGrip], Y0: V.Y[iGrip], Z0: V.Z[iGrip] };
+})();
+
+function vgrTip(t) {
+  const X = at(V, "X", t), Y = at(V, "Y", t), Z = at(V, "Z", t);
+  const th = FIT.thp + FIT.sgn * (X - FIT.X0) * Math.PI / 180, r = FIT.rp + (Y - FIT.Y0) * FIT.mmPerY * MM;
+  return { x: FIT.px + r * Math.cos(th), z: FIT.pz + r * Math.sin(th), h: TIP_H_PICK - (Z - FIT.Z0) * MM, th, r, X, Y, Z,
+           valve: hold(V, "valve", t) };
+}
+function hbwCrane(t) {
+  const X = at(H, "X", t), Y = at(H, "Y", t), f = at(H, "f", t);
+  return { x: hbwX(X), h: hbwH(Y), forkZ: RAIL_Z - f * (RAIL_Z - RACK_Z), f, X, Y };
+}
+const lerp = (a, b, u) => a + (b - a) * u;
+// Bucket bottom position and where the workpiece is.
+function bucket(t) {
+  if (t < EV.lift) return { x: SLOT1.x, z: SLOT1.z, h: SLOT1.h, where: "in rack slot 1" };
+  if (t < EV.place) { const c = hbwCrane(t); return { x: c.x, z: c.forkZ, h: c.h, where: "on the hbw fork" }; }
+  const z0 = RACK_Z, xb = hbwX(X_BELT);
+  if (t < EV.beltOn) return { x: xb, z: z0, h: BELT_H, where: "on the belt, inner end" };
+  const u = Math.min(1, (t - EV.beltOn) / (EV.beltEnd - EV.beltOn));
+  return { x: lerp(xb, PICK.x, u), z: lerp(z0, PICK.z, u), h: BELT_H, where: u < 1 ? "riding the belt (interpolated)" : "at the belt end" };
+}
+function workpiece(t) {
+  if (t < EV.grip) { const b = bucket(t); return { x: b.x, z: b.z, h: b.h + BUCKET.floor, where: b.where }; }
+  const g = vgrTip(Math.min(t, V.t[iRel]));   // between the last open and first closed valve sample the piece stays put
+  if (t < EV.release) return { x: g.x, z: g.z, h: g.h - WP.h, where: "held by the vgr suction cup" };
+  return { x: g.x, z: g.z, h: g.h - WP.h, where: "on the oven tray" };
+}
+function activity(t) {
+  const A = DATA.acts.find(a => t >= a.start && t <= a.complete);
+  const subs = A ? DATA.sub[A.resource.slice(0, 3)] : [];
+  const s = subs.filter(e => t >= e.start && t <= e.end + 0.25).pop();   // latest-starting sub-event (vgr_1 logs overlapping calibrations)
+  if (A) return { act: A.name + " on " + A.resource, sub: s ? s.name : "" };
+  const nxt = DATA.acts.find(a => a.start > t);
+  return { act: nxt ? "between activities, next " + nxt.name : "after the two activities", sub: "" };
+}
+const T_MIN = -1, T_MAX = DATA.acts[1].complete + 2;
+if (typeof window !== "undefined") window.REPLAY = { DATA, STATIONS, HBW_DIR, FIT, EV, SLOT1, PICK, DROP, WP, BUCKET, BELT_H, RAIL_Z, RACK_Z, OVEN_TRAY_H, vgrTip, hbwCrane, bucket, workpiece, activity, T_MIN, T_MAX, hbwX, X_BELT };
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const P = window.REPLAY, D = P.DATA, el = id => document.getElementById(id);
+const view = el("view");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio); view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf4f4f2);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 20); cam.position.set(1.25, 0.95, 1.6);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0.3, 0.05, 0.55); ctl.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(1, 2, 1.5); scene.add(sun);
+const mat = (c, o = 1) => new THREE.MeshStandardMaterial({ color: c, transparent: o < 1, opacity: o });
+const box = (w, h, d, c, o) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c, o));
+const add = (m, x, y, z) => (m.position.set(x, y, z), scene.add(m), m);
+
+{ const S = Object.values(P.STATIONS), x0 = Math.min(...S.map(s => s.x0)) - 0.05, x1 = Math.max(...S.map(s => s.x1)) + 0.05,
+  z0 = Math.min(...S.map(s => s.z0)) - 0.05, z1 = Math.max(...S.map(s => s.z1)) + 0.05;
+  add(box(x1 - x0, 0.01, z1 - z0, 0xe2e2dc), (x0 + x1) / 2, -0.005, (z0 + z1) / 2); ctl.target.set((x0 + x1) / 2, 0.05, (z0 + z1) / 2); ctl.update(); }
+function label(text, x, y, z) {
+  const c = document.createElement("canvas"); c.width = 512; c.height = 64;
+  const g = c.getContext("2d"); g.font = "bold 34px system-ui"; g.fillStyle = "#222"; g.fillText(text, 4, 44);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  s.scale.set(0.24, 0.03, 1); return add(s, x, y, z);
+}
+for (const [id, s] of Object.entries(P.STATIONS)) {
+  add(box(s.x1 - s.x0, s.h, s.z1 - s.z0, s.color, id === "hbw" ? 0.12 : 0.35), (s.x0 + s.x1) / 2, s.h / 2, (s.z0 + s.z1) / 2);
+  label(s.label, (s.x0 + s.x1) / 2, s.h + 0.04, (s.z0 + s.z1) / 2);
+}
+// hbw rack: 3 x 3 shelves from slot 1 (assumed top row, next to the belt), 0.1 m pitch
+for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++)
+  add(box(0.07, 0.004, 0.07, 0x257de0, 0.6), P.SLOT1.x + P.HBW_DIR * 0.1 * c, P.SLOT1.h - 0.08 * r - 0.002, P.RACK_Z);
+{ const h = P.STATIONS.hbw; add(box(h.x1 - h.x0, 0.01, 0.01, 0x555555), (h.x0 + h.x1) / 2, 0.005, P.RAIL_Z); }   // crane rail
+const beltLen = P.PICK.z - P.RACK_Z, xb = P.hbwX(P.X_BELT);
+add(box(0.055, 0.008, beltLen, 0x333333), (xb + P.PICK.x) / 2, P.BELT_H - 0.004, (P.RACK_Z + P.PICK.z) / 2);
+add(box(0.06, 0.05, 0.03, 0xbbbbbb), P.DROP.x + 0.02, P.OVEN_TRAY_H - 0.025, P.DROP.z);       // oven tray
+const mast = add(box(0.02, 0.32, 0.02, 0x1f5fb0), 0, 0.16, P.RAIL_Z + 0.02);
+const carriage = add(box(0.06, 0.015, 0.03, 0x1f5fb0), 0, 0, P.RAIL_Z);
+const fork = add(box(0.03, 0.006, 1, 0x1f5fb0), 0, 0, 0);
+const bucket = add(box(P.BUCKET.w, P.BUCKET.h, P.BUCKET.w, 0xd0d0d0, 0.55), 0, 0, 0);
+const wp = add(new THREE.Mesh(new THREE.CylinderGeometry(P.WP.r, P.WP.r, P.WP.h, 24), mat(0xffffff)), 0, 0, 0);
+wp.add(new THREE.LineSegments(new THREE.EdgesGeometry(wp.geometry), new THREE.LineBasicMaterial({ color: 0x333333 })));
+const col = add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 1, 16), mat(0xf47230)), P.FIT.px, 0, P.FIT.pz);
+const boom = add(box(1, 0.015, 0.02, 0xf47230), 0, 0, 0);
+const rod = add(box(0.008, 0.04, 0.008, 0x444444), 0, 0, 0);
+const cup = add(new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.006, 12), mat(0x222222)), 0, 0, 0);
+
+function draw(t) {
+  const c = P.hbwCrane(t), g = P.vgrTip(t), b = P.bucket(t), w = P.workpiece(t), a = P.activity(t);
+  mast.position.x = c.x - P.HBW_DIR * 0.045; carriage.position.set(c.x, c.h - 0.01, P.RAIL_Z);
+  const fl = Math.max(0.002, P.RAIL_Z - c.forkZ); fork.scale.z = fl; fork.position.set(c.x, c.h - 0.003, P.RAIL_Z - fl / 2);
+  bucket.position.set(b.x, b.h + P.BUCKET.h / 2, b.z);
+  wp.position.set(w.x, w.h + P.WP.h / 2, w.z);
+  const top = g.h + 0.03; col.scale.y = top; col.position.y = top / 2;
+  boom.scale.x = g.r; boom.position.set(P.FIT.px + g.r / 2 * Math.cos(g.th), top, P.FIT.pz + g.r / 2 * Math.sin(g.th)); boom.rotation.y = -g.th;
+  rod.position.set(g.x, g.h + 0.02, g.z); cup.position.set(g.x, g.h + 0.003, g.z);
+  cup.material.color.set(g.valve ? 0x1a7f37 : 0x222222);
+  const iso = new Date(Date.parse(D.t0 + "Z") + t * 1000).toISOString().slice(11, 22);
+  el("clock").textContent = iso + (t >= 0 ? "  +" : "  ") + t.toFixed(1) + " s";
+  el("now").innerHTML = `<div><b>${a.act}</b></div><div class="k">${a.sub || "&nbsp;"}</div>
+    <div>workpiece: ${w.where}</div>
+    <div class="logged">vgr_${D.floor} X ${g.X.toFixed(1)}, Y ${g.Y.toFixed(1)}, Z ${g.Z.toFixed(1)}, valve ${g.valve ? "open" : "closed"}</div>
+    <div class="logged">hbw_${D.floor} X ${c.X.toFixed(1)}, Y ${c.Y.toFixed(1)}</div><div class="interp">hbw_2 fork reach ${(c.f * 100).toFixed(0)} %</div>`;
+}
+el("caseid").textContent = "Case " + D.case; el("floor").textContent = "shop floor " + D.floor + ", " + D.t0.slice(0, 10);
+el("src").textContent = D.layout.source;
+el("acts").innerHTML = D.acts.map(a => `<tr><td colspan=2><b>${a.name}</b> ${a.resource}, ${a.state}</td></tr>
+  <tr><td class="k">scheduled</td><td>${a.iso.scheduled.slice(11, 23)}</td></tr><tr><td class="k">start</td><td>${a.iso.start.slice(11, 23)}</td></tr>
+  <tr><td class="k">complete</td><td>${a.iso.complete.slice(11, 23)} (${(a.complete - a.start).toFixed(1)} s)</td></tr>`).join("");
+el("fit").innerHTML = `vgr pivot at (${P.FIT.px.toFixed(3)}, ${P.FIT.pz.toFixed(3)}) m, reach ${P.FIT.mmPerY.toFixed(2)} mm per Y unit
+  (fitted from the pick and drop points; 1.00 would match the mm reading). Grip at +${P.EV.grip.toFixed(1)} s, release at +${P.EV.release.toFixed(1)} s.`;
+
+const slider = el("t"); slider.min = P.T_MIN; slider.max = P.T_MAX;
+let t = +(new URLSearchParams(location.search).get("t") ?? P.T_MIN), playing = true, last = performance.now();
+el("play").onclick = () => { playing = !playing; el("play").textContent = playing ? "Pause" : "Play"; };
+slider.oninput = () => { t = +slider.value; };
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+(function loop(now) {
+  if (playing) { t += (now - last) / 1000 * +el("speed").value; if (t > P.T_MAX) t = P.T_MIN; }
+  last = now; slider.value = t; draw(t); renderer.render(scene, cam); requestAnimationFrame(loop);
+})(performance.now());
+</script>
+</body></html>

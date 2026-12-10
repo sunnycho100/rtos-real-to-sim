@@ -1,0 +1,107 @@
+{
+ "id": "20261210-41-smartfactory-isaac",
+ "division": "recon",
+ "date": "2026-12-10",
+ "kind": "benchmark",
+ "source_card": "20261209-31-isaac-dlaa-even-width",
+ "requested_by": "the lead, for Sunghwan: test reconstruction to Isaac Sim with real machine-log motion",
+ "hypothesis": "A log-driven task runs inside our reconstructed splat scene in Isaac Sim at true log time: minilab's Smart Factory replay of case WF_111_0 (2022-02-26, shop floor 1: /hbw/unload 48.334 s, then /vgr/pick_up_and_transport 34.772 s), with the high-bay warehouse, vacuum gripper robot and oven at true tabletop scale on the delivery_area floor, renders with the splat composited, the workpiece rests on the authored oven tray after the logged release and a spare rests on the reconstructed floor collider without falling through, and the motion in the RTX video keeps the log's timing within 0.1 s.",
+ "change": "No training. Background: card 31's adopted splat cap3m.usdz (sha256 d68e65d5...5871, Isaac held-out LPIPS 0.207) with twin delivery_area v0.3's collider (collider.ply, sha256 bb84a41d...3dda; the pairing manip's card 20 used), in twin v0.3's frame, floor at z 0. Where the factory and the spare stand, the collider is the TSDF floor from PatchMatch depth: v0 and v0.3 have the same 2259 vertices in the 0.9 m square (std 1.6 mm), so neither fill (v0's crack fill, v0.3's plane fill) touched it. Surface: the floor, not a table: the factory centre at twin (0.8, -3.03) on the README's clean strip, turned 206.8 degrees so the camera looks into the delivery area, at the median collider height over a 0.9 m square there (-2.3 mm; p5 -5.7, p95 -0.4 mm). Motion: c41_dump.js runs the logic of minilab's replay3d.html (wt-minilab 31701e32) at 60 Hz and adds the heights the page computes (its 0.1 s states file holds plan positions only); the 60 Hz rows reproduce replay3d_states.json's 907 rows within 5e-5 m (its 4-decimal rounding). Geometry (isaac_c41.py, as the page draws it): station footprints from the page's layout (0.882 mm per video px), drawn as box outlines (12 bars) so the crane and tray stay visible, the vgr base plate, 3 by 3 rack shelves, rail, belt, mast, carriage, fork (drawn to the logged fork reach; the page's fork is always 2 mm because rack_z > rail_z), open bucket, vgr column, boom, rod and cup, a workpiece 30 mm across and 25 mm tall, and an oven tray 60 mm wide, 30 mm deep and 50 mm tall with its top at 45 mm (the page's box; the workpiece overhangs its edge by 5 mm, its centre 10 mm inside). Kinematic parts are set from the row of each 60 Hz update before it renders; the workpiece is a 10 g PhysX rigid body (translate and orient ops), kinematic up to the first row at or after the logged release (75.583 s), dynamic from the next update (75.600 s) on the tray collider; a white spare workpiece starts 3 cm above the floor collider and falls when the timeline plays. PhysX at 120 Hz, gravity 9.81. Render: one fixed RTX camera, 1280 by 720, fx 900, 1.2 m from the factory centre and 0.6 m up, card 28 and 31's setting (Linear tone map, sRGB on, DLAA), dome 1000 and distant light 3000 for the authored parts; fixed time stepping, the stage and timeline at 60 time codes per second with looping off and the end far past the run, one update per 1/60 s of log time, the replay starting on the second update after play; video at 30 fps (every other update) with log time and activity drawn in; still images: the splat alone, the factory at t = -1 s, the hand-over at t = 61 s, and a wide view from 2.8 m back. The marker parts are painted pure primaries, blue (carriage), green (rod) and red (workpiece), and found in each 60 Hz frame before the text is drawn by channel dominance (the colour channel more than 40 levels above the others and above 60) inside a box around the marker's projected log path plus 40 px.",
+ "limits": "One case, one camera, one placement. The stations are the replay's authored boxes, not reconstructed objects; heights, the tray, the bucket and the gripper are the page's assumptions; the log's own timing assumptions (linear interpolation at about 5 samples per second, the belt ride between belt start and light barrier, the vgr pivot fit) are inherited, not tested. The tray holds the workpiece by construction (the page puts the release height at the tray top), so the tray rest check tests that PhysX holds a resting body on an authored collider without sinking or sliding, not a drop; the spare's 3 cm drop is the test on the reconstructed collider. The timing check compares the render with the replay's own log positions through the same camera, so it tests that Isaac shows the log at log time; whether the replay matches the real machine is minilab's question (README: the video runs about 1.46x faster than the 2022 log). Visible motion ends before each activity completes (the log's idle tails: about 1.1 s after the belt ride and 3.4 s after the vgr parks), so activity durations are read from the video's timebase and motion windows from its pixels. The real factory stands on a table; the floor is used because delivery_area has no reconstructed table. ETH3D is CC BY-NC-SA: internal tests only.",
+ "scope": "Isaac Sim 6.0.1 RTX on a CHTC L40S, delivery_area twin v0.3 frame, case WF_111_0.",
+ "baseline": {
+  "log_unload_s": 48.334,
+  "log_transport_s": 34.772,
+  "log_release_s": 75.578,
+  "log_unload_motion_window_s": [
+   0.0,
+   47.25
+  ],
+  "log_transport_motion_window_s": [
+   52.867,
+   84.217
+  ],
+  "dump_vs_states_file_max_m": 5e-05,
+  "card31_heldout_lpips": 0.207,
+  "floor_z_m": -0.0023,
+  "floor_p5_m": -0.0057,
+  "floor_p95_m": -0.0004
+ },
+ "metric": {
+  "name": "largest timing error of the render against the log over both states",
+  "script": "sim/sunny-scene-recon/chtc/isaac_c41.py, c41_dump.js, c41.sh, c41.sub; sim/manip/load_twin.py",
+  "command": "node c41_dump.js DIR > c41_states.json on the laptop; on CHTC from ~/rtos-recon: condor_submit c41.sub (c41_in.tar on staging holds cap3m.usdz, collider_v03.ply and twins/delivery_area/v0.3/twin.json)",
+  "scene": "delivery_area (cap3m.usdz with the v0.3 collider), Smart Factory case WF_111_0",
+  "split": "none (one log-driven run)",
+  "n_trials": 1,
+  "seeds": [
+   0
+  ],
+  "definition": "per state, the motion window from the rendered pixels against the same window from the log positions projected through the same camera, both on the 60 Hz frames (before the text overlay) and on the same samples (log samples where the render did not see the marker are left out): start at the first of 3 consecutive samples more than 1.5 px from the marker's rest position at the start of the state's range, end at the last of 3 consecutive samples more than 1.5 px from its rest position at the end; markers carriage and workpiece for /hbw/unload over log time -1 to 50 s, rod for /vgr/pick_up_and_transport from 50 s to the end; the state's window runs from its markers' earliest start to their latest end. The error is the largest absolute difference in start, end or duration. Also per state the activity duration in the encoded video's timebase (frames between the first frame at or after start and the last at or before complete, over the frame rate ffprobe reads from the file)."
+ },
+ "predicted": {
+  "value": 0.04,
+  "low": 0.0,
+  "high": 0.1,
+  "note": "largest |start, end or duration| difference over both states, seconds",
+  "activity_duration_err_s": {
+   "value": 0.02,
+   "low": 0.0,
+   "high": 0.034
+  },
+  "update_lag": {
+   "value": 2,
+   "low": 0,
+   "high": 6
+  },
+  "workpiece_tray_final_err_mm": {
+   "value": 0.5,
+   "low": -2.0,
+   "high": 2.0
+  },
+  "spare_floor_final_err_mm": {
+   "value": 1.0,
+   "low": -3.0,
+   "high": 3.0
+  },
+  "composite_inside_changed": {
+   "value": 0.25,
+   "low": 0.1,
+   "high": 0.6
+  },
+  "composite_outside_changed": {
+   "value": 0.001,
+   "low": 0.0,
+   "high": 0.01
+  }
+ },
+ "decision_rule": "Smoke first (stop, no result): the job exits 7 and is retried elsewhere if Vulkan fails or the camera gives no frame; it exits 4 (smoke failure) if the lag probe is never seen, a video frame is black, the spare's read-back never moves, or the encoded file's frame count differs from the frames written; exit 3 if c41_isaac.json is missing. Checks, each pass or fail, all in c41_isaac.json: (1) splat renders with the stations composited: the splat-only frame is not black, at least 0.10 of the pixels inside the factory's projected box change by more than 25 levels when the factory is shown, and at most 0.01 outside that box grown by 40 px; (2) sim time is log time: every update advances the timeline by 1/60 s within 1e-6 s; (3) the encoded video's timebase: ffprobe reads as many frames as were written at 30 fps, and both activity durations in that timebase are within 0.1 s of the log (this checks the file's frame count and rate; that each frame shows its row is check 4); (4) both states' motion windows from pixels within 0.1 s of the log's in start, end and duration; (5) the workpiece after release ends within 3 mm of the tray top, never more than 3 mm below it, never more than 5 mm from its release position in plan, and never tilts more than 10 degrees; (6) the spare falls more than 20 mm, ends within 3 mm of the collider surface where it stops (a plane fitted to collider vertices within 5 cm), and after 0.5 s is never more than 3 mm below that surface, never moves more than 5 mm in plan and never tilts more than 10 degrees; (7) no black frames. All seven pass: supported, keep (the splat-plus-collider twin carries a log-driven task at log time; next is a log case with contact the log decides). Any of 1, 4, 5 or 6 fails: falsified for that part, with the failing numbers reported and no rerun under a changed rule. A failure of 2 or 3 alone (timebase) is reported and fixed in the job, not the rule, then rerun once.",
+ "smoke_gate": "c41.sh exits 7 on the Vulkan pre-flight or when the camera never produces a frame (retried on another node, at most 3; the tarball is written first so the job is not held); isaac_c41.py exits 4 on a smoke failure (lag probe never seen, black frame, spare read-back never moves, encoded frame count differs); c41.sh exits 3 when c41_isaac.json is missing (Kit can exit 0 after a traceback).",
+ "checks": {
+  "dump_matches_states_file": "c41_dump.js at 60 Hz against minilab's replay3d_states.json: 907 of 907 rows matched, largest plan difference 5e-5 m, the same 'where' label on every row (checked before lock)",
+  "timing_analysis_selftest": "python3 isaac_c41.py with no arguments: synthetic squares in lit primaries (210 against 120) at 18 px per second on the log's schedules, the workpiece unseen for its first 2 s and one jittered frame in an idle tail; windows from the frames match the exact tracks within 0.1 s, frames lagged 0.2 s fail, and a warm grey is not taken for red (checked before lock)",
+  "framing_preview": "python3 isaac_c41.py --preview: every part's wireframe over the collider points through both cameras, factory centred, building in the top of the main view (checked before lock)",
+  "update_lag": "measured before play with a white card in front of the camera (3 show and 3 hide trials); frame u is credited to row u minus the largest lag",
+  "critic": "docs/research/critic_ppisp.md, Card 41 before: 13 findings (Neon), 12 applied, 1 answered",
+  "release_bookkeeping": "off-GPU: the last kinematic row is 75.583 s with the workpiece bottom at the tray top (0.045 m), dynamic from update 4596 (75.600 s); the main camera's target projects to the image centre (640, 360) (checked before lock)"
+ },
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "chtc_l40s",
+  "breakdown": "Isaac start and the 354 MB splat 6; lag and stills 2; 5440 updates with RTX and ffmpeg 12; retries 5"
+ },
+ "license": {
+  "ETH3D delivery_area (cap3m.usdz, collider)": "NC-internal",
+  "3DGRUT": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0",
+  "minilab replay (wt-minilab)": "none"
+ },
+ "license_note": "The Smart Factory event log (Malburg et al., Figshare 20130794) is CC BY 4.0, attribution in the report; ETH3D is CC BY-NC-SA 4.0, internal only. Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render.",
+ "inputs_sha256": {
+  "replay3d.html": "fd9f131f256126417a1e9f333ef9dcec061151903c2a8e3cb93f76e0803b52ab",
+  "replay3d_states.json": "e58a9c7dd9ed494bdfc97819033833a25d0bdbe9f52a2ccf24879ead61107e02",
+  "c41_states.json": "970ee13d9e8d60f06b2eea2aecfc236a8e7085fa28b5f1680c6ed8a54c5f62c4",
+  "cap3m.usdz": "d68e65d594881f45dba48223b60bf441c104a6a2057432c34574a19b9e2c5871",
+  "collider_v03.ply": "bb84a41dd207d1e20817a1e6cb1834a90f611b3dda384cd7d8ed884915f89203"
+ }
+}

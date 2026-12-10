@@ -391,3 +391,38 @@ The conclusion stands with fixes: branch 1, supported, keep. Code at the lock, e
 - The report entry now gives B0_plain, the worst miss, the paired noisy numbers and the limits; the result notes add the scope and the sigma against the tape noise.
 
 **Minor (applied):** C's constraint error in metrics.json kept as 1.5e-09 instead of rounding to 0.
+
+## Card 41 before (Gemini Neon, 2026-12-10)
+
+Verdict: three blockers, then lock. Card 41 is an integration benchmark (Smart Factory log replay in the delivery_area splat in Isaac Sim), reviewed as a method card.
+
+1. BLOCKING: the timeline was never configured; a new stage loops at end time code 100 and 24 codes per second, so a 90 s replay would wrap, and the first update after play can advance 0 s.
+2. BLOCKING: marker colours (0.1, 1.0, 0.1) and similar lose their dominance after the sRGB curve (green share 0.59 under a 0.6 rule), so tracking would see nothing; the selftest painted ideal sRGB colours and could not catch it.
+3. BLOCKING: c41.sh exited 7 before writing c41_out.tar.gz, so HTCondor would hold the job instead of retrying; c41.sh lacked +x; c41.sub lacked +is_resumable.
+4. HIGH: check 3 (activity durations in the video) passed by construction, since frame times were copied from the input rows; ffmpeg's exit code was not read.
+5. HIGH: rigid bodies used a rotateZ op, so a USD read-back could not show a tilt.
+6. HIGH: the workpiece was placed and switched to dynamic in the same update.
+7. HIGH: an unseen workpiece at the start dropped it from the unload window (ending it at the carriage's 46.4 s, not 47.25 s, against a log window that never loses it); one jittered frame could move a window end.
+8. HIGH: a lag probe that was never seen returned a lag of 29 silently.
+9. MEDIUM: card says a 60 by 50 by 30 mm tray, code builds 60 by 30 by 50.
+10. MEDIUM: the card's smoke rule (black frame, spare never moves) was not in the code.
+11. MEDIUM: card said 30 fps tracking, code tracks 60 Hz; tar contents misnamed.
+12. MEDIUM: slide and tilt gates read only the last frame; spare slide ungated; the spare's surface taken at its start, not where it stops; the composite's inside box padded by 40 px.
+13. MEDIUM: "reconstructed floor collider" without saying v0.3 fills parts of the floor with a plane.
+
+Applied before lock:
+- (1) Stage and timeline at 60 codes per second, start 0, end far past the run, looping off; one update after play before row 0; check 2 still gates every update at 1/60 s within 1e-6 s.
+- (2) Pure primaries; tracking by channel dominance (colour channel more than 40 above the others and above 60); the selftest now paints lit primaries (210 against 120) and checks a warm grey is not red.
+- (3) The tarball is written before exit 7; +x; +is_resumable.
+- (4) ffprobe reads the encoded file's frame count and rate; check 3 needs them to match the frames written at 30 fps and computes durations in that timebase. The card now says check 3 tests the file's timebase and check 4 tests that each frame shows its row.
+- (5) Cylinders carry translate and orient ops; every pose records its source (PhysX or USD).
+- (6) The workpiece keeps its last kinematic pose at the release row (75.583 s) and turns dynamic on the next update (75.600 s).
+- (7) Each window end is found on its own (an unseen rest position drops only that end); 3 consecutive samples are needed; log samples where the render missed the marker are left out on both sides. The selftest covers an unseen start and a jittered frame.
+- (8) A probe never seen exits 4 (smoke); the lag spread is recorded.
+- (10) Exit 4 on smoke failures: probe never seen, black frame, spare never moves, encoded frame count off.
+- (11) Card text: 60 Hz frames before the overlay; tar holds twins/delivery_area/v0.3/twin.json.
+- (12) Largest plan displacement and largest tilt after release (workpiece) or after 0.5 s (spare); spare slide gated at 5 mm; surface fitted where the spare stops; inside fraction over the unpadded box, outside over the box grown by 40 px.
+- (13) Checked: v0 and v0.3 colliders have the same 2259 vertices in the factory's 0.9 m square and the same 25 near the spare (std 1.6 and 0.4 mm), so neither fill touched this floor; the card says so.
+
+Answered, not changed:
+- (9) The code matches the page (three.js BoxGeometry(0.06, 0.05, 0.03) is 60 wide, 50 tall, 30 deep, top at 45 mm); the card text now spells out width, depth and height.
