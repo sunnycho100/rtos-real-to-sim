@@ -29,6 +29,8 @@ python -c "import cv2" 2>/dev/null || python -m pip install -q --target pydeps -
 if [ -f isaac_t2.py ]; then
   S="isaac_t2.py --task lift_box.json"
   python -c "import mujoco" 2>/dev/null || python -m pip install -q --target pydeps --no-deps mujoco==3.14.0 absl-py etils glfw pyopengl || exit 31
+elif [ -f isaac_factory.py ]; then  # factory.sub: the Smart Factory plan executor
+  S="isaac_factory.py"
 else
   S="isaac_t1.py --task pick_place_cube.json --cameras delivery_area.json"
 fi

@@ -1,0 +1,97 @@
+{
+ "id": "20261210-21-isaac-smartfactory-neon-planner",
+ "division": "manip",
+ "date": "2026-12-10",
+ "kind": "benchmark",
+ "reason": "Sunghwan asked (through the lead, 2026-12-10): a real arm in Isaac Sim does the Smart Factory pick and place from minilab's log replay, with Gemini Neon as the high-level planner.",
+ "method_source": "Log: Malburg et al., IoT-enriched event log for process mining in smart factories (Figshare 20130794, CC BY 4.0), case WF_111_0 as replayed by minilab (sim/logsim/smartfactory on div/minilab, out/replay3d_states.json, shop floor 1). Planner-executor split as in SayCan and Code as Policies: a language model outputs a sequence of named skills with arguments, a scripted controller executes them; the language model never runs the control loop.",
+ "hypothesis": "Given the two logged steps and the scene's object poses, Gemini Neon writes a valid skill plan (move_to, grasp, place) that a scripted Franka executes as well as a fixed scripted template filled from the same poses: success rates tied within Wilson 95% intervals.",
+ "change": "One variable, the planner. Arm A (scripted): factory_scene.scripted_plan, a fixed template (hover, grasp, hover, place per log step, targets at the object's resting centre) filled from the trial's pose list. Arm B (neon): Gemini Neon (gemini-4-neon through ~/.local/bin/gem on the laptop) reads factory_scene.neon_prompt (the two log steps as logged, object poses and sizes, reach, skill definitions) and returns plan JSON; the plan file is the only planner output sent to CHTC. Both arms run in isaac_factory.py with the same executor, scene, seeds and noise. Scene: the warehouse slot, belt end and oven tray of WF_111_0 (floor 1) as static boxes, moved so their circumcentre is the Franka base and scaled 2.247x so each sits 0.5 m from the base (belt end on +x, slot and tray about 111 degrees either side, as the logged vacuum gripper swings 110 degrees). Box sizes and heights assumed: slot 0.12 x 0.12 x 0.20 m, belt end 0.12 x 0.12 x 0.08 m, oven tray 0.14 x 0.14 x 0.12 m. Workpiece: the T1 cube (0.05 m, red), on the slot. Noise per seed: every box centre and the workpiece within its slot uniform +-0.02 m, workpiece yaw +-0.3 rad. Executor: move_to swings about the base (radius, angle and height interpolated together, never across the back of the base) at 0.25 m/s; grasp and place go straight to the target at 0.10 m/s, settle 0.3 s, close or open for 0.6 s, and return; FrankaPickPlace's robot calls (set_end_effector_pose, close_gripper, open_gripper), as isaac_t1.py's policy path. One overhead RTX camera (1280 x 720).",
+ "baseline": {
+  "card": "none; arm A in this card is the baseline",
+  "note": "No earlier card runs a two-step task or a language-model planner in Isaac."
+ },
+ "metric": {
+  "name": "success_rate",
+  "definition": "per trial, over the final 1.0 s hold after the plan ends, at every tick: in_zone (the whole workpiece over the oven tray top: centre within half the tray width minus half the cube, 0.045 m), resting (z within 0.01 m of tray top plus 0.025 m, speed <= 0.02 m/s), released (finger width >= 0.06 m, fingertip >= 0.05 m from the workpiece centre); plus step1_on_belt (at some point the workpiece rested released on the belt end, centre within 0.035 m, for at least 0.3 s), within_time (the plan's commanded path fits the 80 s limit) and plan_valid. Thresholds from pick_place_cube.json; zones so the whole cube sits on the box. Plan validity (factory_scene.check_plan, given the trial's scene): two steps named as the log steps in order, each a list of at most 12 skills from move_to, grasp, place, every target 3 numbers (not booleans) within 0.25 to 0.80 m of the base horizontally and 0.0 to 0.6 m high and not inside a box, exactly one grasp then one place per step. An invalid plan is not executed and its trial fails. Arms compared on the same seeds: Wilson 95% intervals per arm (A beats B only if A's interval lies wholly above B's), and paired over seeds by an exact two-sided McNemar test on the discordant seeds, reported beside. Cycle time per log step: the executor's commanded time from the step's first skill to the end of its last (the hold is excluded), over successful trials, as a ratio to the logged 48.334 s and 34.772 s; step 1 includes the swing from the arm's start pose to the slot; the scale and the chosen speeds make it indicative only.",
+  "script": "sim/manip/isaac_factory.py (executor), sim/manip/factory_scene.py (scene, noise, plans, check; self-check: --self-check)",
+  "command": "laptop: python sim/manip/factory_scene.py plans plans 0-19 (writes plans/scripted and plans/neon); CHTC from ~/rtos-manip: bash submit_isaac.sh factory.sub run=20261210-21-isaac-smartfactory-neon-planner-<arm> seeds=0-19 extra=\"--plans plans/<arm>\"",
+  "scene": "smartfactory_wf111_floor1_boxes_franka",
+  "split": "report seeds 0 to 19 per arm (dev 100 to 101)",
+  "n_trials": 40,
+  "seeds": [
+   0,
+   19
+  ],
+  "also_reported": "per arm: plan parse rate, validity rate with the reasons, Neon latency per plan, step 1 success, per-step cycle ratios, final workpiece positions; one RTX video of a success; blind judge on every sheet; whether recon's log-task splat scene, if delivered, could host the arm. Per trial the workpiece's start height against the slot top (a check that the moved static boxes were updated in PhysX)."
+ },
+ "predicted": {
+  "value": "tie",
+  "note": "value is the comparison: scripted and neon success tied within Wilson 95% intervals",
+  "scripted_success_rate": {
+   "value": 0.9,
+   "low": 0.75,
+   "high": 1.0
+  },
+  "neon_success_rate": {
+   "value": 0.85,
+   "low": 0.65,
+   "high": 1.0
+  },
+  "neon_plan_valid_rate": {
+   "value": 0.95,
+   "low": 0.85,
+   "high": 1.0
+  },
+  "neon_plan_parsed_rate": {
+   "value": 1.0,
+   "low": 0.95,
+   "high": 1.0
+  },
+  "cycle_ratio_to_log": {
+   "step1": {
+    "value": 0.39,
+    "low": 0.3,
+    "high": 0.5
+   },
+   "step2": {
+    "value": 0.5,
+    "low": 0.4,
+    "high": 0.6
+   },
+   "note": "from the scripted template's commanded path (18.8 and 17.2 s at the chosen speeds); Neon's hover heights may change it a little"
+  },
+  "behaviour": "Both arms lift the workpiece off the slot, swing about 111 degrees, set it on the belt end, pick it again and set it on the oven tray. Expected failures: a grasp off-centre on a yawed workpiece that drops it during the swing, or a place that tips it off the 0.12 m belt end."
+ },
+ "decision_rule": "Executor floor: if the scripted arm succeeds on fewer than 14 of 20 (0.7), the executor or scene is the problem: no planner conclusion, fix and rerun in a new card. Above the floor: keep the Neon planner as the factory demo's high-level planner if its success is at least the scripted arm's minus 0.10 and its plan validity at least 0.85; then the next factory card adds the log's failure cases. Otherwise report Neon's failing plans by reason and do not use the planner until a card fixes the prompt or the check; if validity is under 0.85 the prompt is the problem, whatever the success rates. n = 20 per arm can only rule out large gaps (about 30 points at 95%): a tie by intervals is not evidence of equivalence, and the report says so.",
+ "budget": {
+  "gpu_minutes": 120,
+  "where": "chtc",
+  "note": "two jobs of 20 seeds, about 40 s of sim time and about 60 s of wall time per trial with one RTX camera, plus Isaac start; dev 2 seeds per arm first. Neon: 22 plans on the laptop, about 100 s each."
+ },
+ "license": {
+  "isaac_sim_6.0.1": "NC-internal",
+  "smartfactory_event_log": "NC-internal"
+ },
+ "license_note": "Isaac Sim is a tool we run, so the card is NC-internal. The event log itself is CC BY 4.0 (Malburg et al., Figshare 20130794), attributed in method_source; no log files are committed, only the two step names and durations. No twin binaries.",
+ "sealed_sha256": {
+  "sim/manip/factory_scene.py": "08b249d97630471b37a71cd34a4896100afbadb94726b27d8bdcabe5754103c4",
+  "sim/manip/isaac_factory.py": "e66190334567e562fced97c7440c128f48c2075161c9166db552bc7a2ff662f5",
+  "sim/manip/chtc/isaac_job.sh": "111eb8a22868a68ee1a8ab1be5d939451ad4afe54a99656d6529178e817973b0",
+  "sim/manip/chtc/factory.sub": "c26987af6bbbd5c355bb668024f5dab13b16e97b342ac6b1c2a91ca30813e7d1"
+ },
+ "deviations": [],
+ "critic": {
+  "before": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/critic_before.md",
+  "note": "Gemini Neon review 2026-12-10 (harness/neon_review.sh): adopted the step-1 hand-off check, the scene-aware plan check, equal place semantics, the stated belt hand-off, fingertip from the hand orientation, no swing across the back, the time-limit predicate, cycle time over successes, tighter zones, and the paired test with an executor floor; kept 2 dev seeds per arm and the single overhead camera."
+ },
+ "sealed_note": "The plan files are made on the laptop after this lock from the sealed factory_scene.py; isaac_factory.py re-checks every plan against the trial's scene and refuses a plan file made for another scene.",
+ "source_card": "dev runs on CHTC L40S, 2026-12-10 (not cards), seeds 100 to 101 per arm, with the final code: scripted 2 of 2 (commanded cycle 19.0 and 19.3 s for step 1, 17.3 and 17.4 s for step 2), neon 2 of 2 (18.2 and 17.3 s, 16.2 and 13.6 s; Neon chose lower hovers); the workpiece started at 0.225 m on the moved slot box in all 4 (expected 0.225), physics dt 1/60 s. An earlier dev pair with the pre-critic code (9461358, 9461359) was removed before it started. A dev pair before the park move gave the same outcomes; the park move and a re-aimed camera were added so the final state is visible.",
+ "judge_questions": [
+  "At the end, is the red cube resting on top of the orange box?",
+  "Did the gripper let go of the cube and move away from it by the end?",
+  "Did the arm, gripper or cube pass through any box or the floor at any frame?",
+  "Did any of the three boxes (blue, grey, orange) move?"
+ ],
+ "judge_note": "The overhead view hides the belt-end hand-off under the hand, so the judge rates the final state only; step 1 is checked by the step1_on_belt predicate."
+}
