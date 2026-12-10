@@ -1,0 +1,75 @@
+{
+ "id": "20261210-37-marker-heldout-scale",
+ "division": "recon",
+ "date": "2026-12-10",
+ "kind": "method",
+ "source_card": "20261209-33-walked-focal-prior",
+ "hypothesis": "Card 33's calibrated walked solves change scale along the walk by 0.74 and 1.11 percent between thirds. Rescaling the solve along the walk from three taped lengths (a scale field over arc length, with the markers re-triangulated from the moved cameras) brings the fourth, held-out length closer to its tape than one uniform scale from the same three lengths, and within the 0.2 percent rule, without making the camera path more than 10 percent worse (ATE).",
+ "change": "marker_scale.py (new): triangulates each marker centre from its observations in the solved cameras and takes the ratio taped over solved for every length but the held-out one. Arm C interpolates those ratios piecewise-linearly over the solve's arc length (anchored at the mean arc position of the frames that observe the length's markers, constant past the end anchors, walk order = sorted image names), re-integrates the camera centres with that scale (rotations kept), re-triangulates the markers from the moved cameras and refines the anchor ratios 5 times so the constraining lengths match their tapes. Arm U is one uniform scale, the mean of the same three ratios (the protocol's old rule). Arm O, the oracle, puts the camera centres at ground truth and keeps the solved rotations (with wrong rotations these are not necessarily the best centres, but they show what remains once the centres are right). poses.sh gains MARKERS=markers.json, which runs C after the solve, keeps the unconstrained model, re-triangulates points from their tracks and exits 3 if the held-out length is outside 0.2 percent (other failures pass through). Test: card 33's K1 solves of delivery_area and forest. ETH3D has no taped markers, so stand-ins come from ground truth (c37.py): the walk is cut into quarters by ground-truth arc length; length k runs between two floor points 2 m ahead of and 0.6 m below the ground-truth camera at the start and at the end of quarter k (moved inward a frame at a time until seen in 10 frames); each marker is observed in every ground-truth frame that sees it in front, within 2.5 m and inside the image. Each length is held out in turn (8 folds). Noise-free pass: exact observations and tapes (the method's bias). Noisy pass: 200 draws of 0.5 px on every observation and 1.5 mm on every tape (what a capture would read). Floor: the noisy draws measured on the ground-truth cameras.",
+ "limits": "Stand-in markers: real ones need a detector (ArUco or ChArUco corners), not built here; observations are exact projections plus normal noise, with no detector bias, outliers or occlusion (forest has vegetation). The four lengths are 1.69 to 4.61 m along one nearly straight walk, not 5 m lengths crossing a site, and the end quarters (L1, L4) are extrapolated. K1 uses ETH3D's exact intrinsics, so there is no calibration error, and K1 and K2 were near-identical, so one solve per scene: the 8 folds share 2 solves and are not independent. Two scenes describe these walks only. The correction moves camera centres and re-triangulates; it does not refine rotations or re-run bundle adjustment. This card does not run the poses.sh hook end to end; it calls marker_scale.py's functions. Measurement noise alone puts the held-out ratio's 95th percentile at 0.00076 to 0.00222 (smoke, ground-truth cameras), so the noisy read of a 0.2 percent rule on lengths this short sits at the noise; the decision uses the noise-free pass. read_model keys cameras by file name and asserts the names are unique.",
+ "scope": "Held-out ratio over 1.7 to 4.6 m lengths on 8.7 and 11.5 m walks.",
+ "baseline": {
+  "card33_K_local_scale_spread": {
+   "delivery_area": 0.011146,
+   "forest": 0.007402
+  },
+  "protocol_drift_rule": 0.002,
+  "arm_U": "uniform scale = mean of the three constraining ratios, same draws"
+ },
+ "metric": {
+  "name": "held-out ratio error |taped / reconstructed - 1| after the correction",
+  "script": "sim/sunny-scene-recon/colab/marker_scale.py (--selftest), sim/sunny-scene-recon/chtc/c37.py",
+  "command": "on the AWS box from ~/recon/run: docker run --rm --cpus 2 --user $(id -u):$(id -g) -v ~/recon/run:/s -w /s rtos-recon nice -n 19 /opt/3dgrut/.venv/bin/python /s/c37/code/c37.py /s /s/c37/c37_summary.json (CPU only, no ~/LOCK)",
+  "scene": "ETH3D low-res rig delivery_area and forest, cam4, card 33's K1 solves",
+  "split": "leave one length out: 4 folds per scene, 8 in all",
+  "n_trials": 8,
+  "seeds": [
+   37
+  ],
+  "definition": "per fold, the held-out error r - 1 with r = taped over reconstructed length, for arms C, U and O, noise-free (one value) and noisy (median of |r - 1| over 200 draws, share within 0.002, paired median of |C| - |U|). The card's value is the median over the 8 folds of the noise-free |r - 1| for arm C. ate_C: RMS camera-centre error after one similarity against ground truth, compared with the uncorrected solve's."
+ },
+ "predicted": {
+  "value": 0.003,
+  "low": 0.0005,
+  "high": 0.01,
+  "note": "median over 8 folds of the noise-free |r_heldout - 1|, arm C",
+  "U_exact_median_abs": {
+   "value": 0.004,
+   "low": 0.001,
+   "high": 0.01
+  },
+  "O_exact_median_abs": {
+   "value": 0.0005,
+   "low": 0.0,
+   "high": 0.002
+  },
+  "C_below_U_exact_folds": {
+   "value": 4,
+   "low": 2,
+   "high": 7
+  },
+  "C_exact_folds_within_rule": {
+   "value": 3,
+   "low": 1,
+   "high": 6
+  },
+  "note2": "C is expected to lose to U on folds that straddle card 33's early scale step (delivery_area L1 and L2), where interpolation smooths a jump, and to win after it."
+ },
+ "decision_rule": "Gates first (assert in c37.py, stop with no result, P60): every marker seen in at least 10 frames; triangulation from the ground-truth cameras within 1e-6 m of the stand-in point; marker_scale.py's selftest passes (run at the start of c37.py); arm C's constraining lengths match their tapes within 1e-4 on every fold. Then, on the noise-free pass: (1) if O's median exceeds 0.001, centres at ground truth with the solved rotations still miss the held-out length by more than half the rule, so a centre-only correction cannot be trusted to read 0.2 percent: drop the scale field and the MARKERS path, and the next card is a marker-constrained bundle adjustment. (2) Otherwise keep the marker path as the protocol default if C's median is at most 0.002, below U's median, C is below U on at least 5 of 8 folds, and no fold's ate_C exceeds 1.1 times the uncorrected ATE; the protocol is reworded from 'constraints in the solve' to 'a correction after the solve with one length held out'. (3) If C beats U by both tests (median, and at least 5 of 8 folds) and the ATE condition holds, but C's median is over 0.002: keep MARKERS in poses.sh, and the protocol states that three constraining lengths on walks like these do not bring the held-out length within 0.2 percent; the next card tests more lengths or a constrained bundle adjustment. (4) Otherwise drop the scale field and the MARKERS path; the protocol uses one uniform scale from the markers with the held-out check, and the next card is a constrained bundle adjustment. Reported: per fold signed values, interior folds (L2, L3) apart from end folds, the noisy within-rule shares for C, U and O against the floor.",
+ "smoke_gate": "Run before the lock with SMOKE=1 (ground truth only, no solve, no held-out ratio from a solve): obs per marker delivery_area 24 to 51, forest 21 to 58; ground-truth triangulation error under 2e-14 m; lengths 1.6863 to 4.6095 m; noise floor p95 0.00076 to 0.00222 (evidence/smoke.json). The gates are asserts in c37.py and stop the run.",
+ "checks": {
+  "selftest": "marker_scale.py --selftest: exact triangulation; a similarity solve gives held-out ratio 1 and exact constraining lengths in both arms; a solve drifting 1 percent linearly gives C under 0.5 times U's error on interior held-out lengths with constraining lengths within 1e-4; write_model moves cameras, re-triangulates points from tracks and keeps extra files",
+  "smoke": "evidence/smoke.json",
+  "critic": "docs/research/critic_ppisp.md, Card 37 before (two rounds)",
+  "fixture_note": "Before the lock, on the selftest geometry (noise-free): a linear 1 percent drift gives C below U on all 4 folds; a 1 percent step at 3 m gives C below U on L3 and L4 only and loses on L1 and L2, which straddle the step."
+ },
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "a few minutes at 2 CPUs (8 folds x 200 draws x 4 solves of linear algebra)",
+  "where": "aws_cpu"
+ },
+ "license": {
+  "COLMAP": "BSD"
+ },
+ "license_note": "ETH3D data (CC BY-NC-SA 4.0) used internally for evaluation only, as in every earlier ETH3D card"
+}

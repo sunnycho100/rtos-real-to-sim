@@ -261,3 +261,63 @@ The conclusion stands: CALIB kept, no valid self-calibrated solve, the scale ove
   - The repeat measured nothing (1e-13 m on delivery_area), and K_runs_identical uses exact equality. Stated.
 - **Open:** if the markers that constrain the solve are the ones measured, the four ratios agree by construction. Raised with the lead; poses.sh has no marker-constraint path yet.
 - **Minor:** the poses.sh exit also stops recon.sh, r3.sh and still-photo captures where V worked; the decision's scope is spelled out; the CPU overrun is disclosed.
+
+## Card 37 before (independent critic, two rounds, 2026-12-10)
+
+Round 1, verdict rework:
+1. BLOCKING: the noise-floor gate fails by arithmetic. 1.5 mm of tape noise on a 1.7 m length alone is about 0.17 percent at p95.
+2. BLOCKING: moving markers with their nearest camera is unsound. Markers sit 0.5 to 4 m from the cameras that see them, and even the true scale field left 0.08 to 0.30 percent.
+3. BLOCKING: the gates were recorded but never asserted.
+4. NON-BLOCKING: the anchors did not reproduce their own constraining lengths.
+5. NON-BLOCKING: "C below U" needed a margin.
+6. NON-BLOCKING: the prediction was optimistic.
+7. NON-BLOCKING: the visibility settings were optimistic.
+8. NON-BLOCKING: the ATE wording did not match the rule.
+9. NON-BLOCKING: the poses.sh hook had rerun, file-copy and exit-code problems.
+10. NON-BLOCKING: the non-keep branches did not name constrained BA.
+
+Round 2, verdict lock after fixes. All ten fixes were confirmed in the code, and the oracle frame change was confirmed correct.
+- BLOCKING: the selftest and the constraint check had to be real gates.
+- BLOCKING: branch (3) named three tests, but only two applied.
+- NON-BLOCKING: anchor each length at the frames that observe its markers.
+- NON-BLOCKING: poses.sh should pass non-3 failures through.
+- NON-BLOCKING: make read_model assert unique file names.
+- NON-BLOCKING: describe O as "centres at ground truth".
+
+Applied before lock:
+- Round 1:
+  - Floor computed in the smoke and reported, not gated. The decision is on a noise-free pass.
+  - Markers and points re-triangulated from the moved cameras.
+  - Oracle arm O added with its own branch.
+  - Asserts added.
+  - 5 refinement passes added.
+  - At least 5 of 8 folds now required.
+  - Prediction revised.
+  - SEEN_M 2.5, markers 2 m ahead and 0.6 m below.
+  - Limits extended.
+  - poses.sh fixed.
+  - Constrained BA named in every non-keep branch.
+- Round 2:
+  - selftest() and the constraint assert run in c37.py.
+  - Branch wording fixed.
+  - Anchor moved to the mean arc of the observing frames.
+  - poses.sh passes non-3 failures through.
+  - read_model asserts unique names.
+  - O reworded.
+  - The new anchor made the selftest's linear-drift L3 margin 0.35 of U's error, so the selftest bar went from 0.3 to 0.5.
+
+## Card 38 after (independent critic, 2026-12-10)
+
+The conclusion stands. Branch 4, falsified and drop all follow from the locked rule. Every number, both hashes and the poses.sh revert check out, and the run is valid: the arms use paired draws, the shared solves are declared, and the oracle frame is correct.
+
+**Should-fix (applied):**
+- The protocol said walked captures should be expected to fail, which branch 4 does not license. It is now a factual note, and it says what to do after a second failed reshoot (hold the capture and report it).
+- The noise sentence borrowed card 38's floor, which is a different measurement. That clause is removed; the 0.075 percent and 1 in 130 figures stay.
+- The oracle's forest L4 error is now called unexplained.
+- The ATE wording now names all four forest folds getting worse and delivery_area getting better.
+
+**Minor (in the notes):**
+- The drop turns on one fold, which is also C's only loss.
+- Two folds miss the rule by about 1e-4.
+- The ATE test can only penalize C; the next card should compare path quality symmetrically.
+- The protocol does not say which length to hold out.

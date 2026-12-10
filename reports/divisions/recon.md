@@ -2,7 +2,7 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
-### State of the Isaac twin (2026-12-09, after cards 29 to 33)
+### State of the Isaac twin (2026-12-10, after cards 29 to 38)
 
 **Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07, seed 42; seed 7 gives 0.2043). In Isaac 6.1.0-rc.26 it scored 0.272 with default settings (card 27) and 0.2144 with the Linear tone map and sRGB encoding (card 28, manip's current setting). Card 31 adds DLAA and an even-width render product to that setting: held-out LPIPS 0.207 over seeds 42 and 7, a paired gap to 3DGRUT of 0.0042, under the 0.01 bar. Manip's Isaac 6.0.1 renders it within 0.0004 of 6.1 (0.2059 on seed 42). Manip switches after its card 20, whose sealed runs keep card 28's setting. The collider is within 5 cm of the laser on 0.8021 of points (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638 in 3DGRUT, card 23) has no working path into Isaac: no fixed post-process replaces its per-view controller (card 26), and neither the exported shaders nor the torch controller on Isaac's HDR beat cap3m (card 30).
 
@@ -21,9 +21,24 @@ Newest first. Each entry starts with `## <card id>` and gives: tried, predicted,
 - Free-floor reference: a hand survey in the frame of printed markers, since the collider and camera-path floors failed (cards 21, 22).
 - Scale and drift: four taped 5 m lengths between markers set the scale and must agree within 0.2 percent. The phone's own scale is never used.
 - Lens: calibrated on a ChArUco board before the walk and fixed in the pose solve, because self-calibration on a walk bent the paths by over 1 m (card 32). With the lens fixed, 2 of 3 walks solve to about 1 cm, and poses.sh now requires the calibration (card 33).
-- Pose solve: the marker centres constrain it by default, because even calibrated walks change scale past the 0.2 percent rule (card 33). The solver has no marker-constraint path yet.
+- Scale check: three taped lengths set the scale, and the fourth is held out against 0.2 percent. Calibrated walks change scale past the rule (card 33). A scale field from the markers after the solve was dropped (card 38). A marker-constrained bundle adjustment is next.
 - Walk: with the ultra-wide lens one pass per lane meets the floor rule on an empty floor in simulation (scout's floor rule check).
 Still missing before a shoot: the 3 m and 30 degree limits and the marker ratio check in `visibility_check.py`, and the lead's call on a site and a person.
+
+## 20261210-38-marker-heldout-scale-50
+
+Tried: lead's ruling on the drift check. Three taped lengths set the scale, and a fourth is held out against the 0.2 percent rule. On card 33's calibrated solves of delivery_area and forest, with stand-in markers from ground truth, each length was held out in turn. A scale field along the walk from three lengths (C) was compared with one uniform scale (U) and an oracle with ground-truth camera centres (O).
+Predicted: median held-out error 0.003 for C against 0.004 for U.
+Observed: noise-free medians 0.003272 for C, 0.005213 for U and 0.000738 for O. C beats U on 7 of 8 folds but is within 0.2 percent on only 1. In noisy draws C meets the rule on 0.284375 of draws, U on 0.126875. The correction improves delivery_area's camera path on every fold but worsens forest's, up to 1.18544 times on one fold, past the 1.1 limit.
+Evidence: `experiments/recon/20261210-38-marker-heldout-scale-50/evidence/c38_summary.json` (every fold and arm).
+Drop the scale field. poses.sh has no MARKERS path. The protocol scales by three lengths, holds out the fourth, and reshoots on a failed check. Next: a bundle adjustment with the markers as constraints.
+
+## 20261210-37-marker-heldout-scale
+
+Tried: the same card with five refinement passes.
+Observed: stopped at its own gate, before any held-out result, when the constraining lengths on forest had not converged to their tapes.
+Evidence: `experiments/recon/20261210-37-marker-heldout-scale/evidence/c37_gate_stop.log`.
+Replaced by the next card, with fifty passes.
 
 ## 20261209-33-walked-focal-prior
 

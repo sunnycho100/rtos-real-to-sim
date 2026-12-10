@@ -1,0 +1,16 @@
+{
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "superseded_by": "20261210-38-marker-heldout-scale-50",
+ "notes": "Stopped at its own gate before any held-out result was written (P60): with 5 refinement passes, arm C's constraining lengths on forest with L1 held out were 0.000524888 off their tapes against the 1e-4 gate (evidence/c37_gate_stop.log, the full run log). No c37_summary.json was written and no held-out ratio was read. A convergence check that reads only the constraint error (5, 10, 20, 50 passes on all 8 folds) shows geometric convergence; 50 passes reach under 3e-10 on every fold. Card 38 repeats this card with 50 passes and nothing else changed.",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-37-marker-heldout-scale/evidence/c37_gate_stop.log",
+   "what": "run log up to the gate assert"
+  }
+ ],
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": null
+ }
+}

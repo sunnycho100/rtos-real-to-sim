@@ -1,0 +1,36 @@
+{
+ "observed": {
+  "C_exact_median_abs": 0.003272
+ },
+ "prediction_error": {
+  "C_exact_median_abs": 0.000272
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-38-marker-heldout-scale-50/evidence/c38_summary.json",
+   "sha256": "788573e137751ab1623feef0bd133b65954ee65c7b518d3e37aec7eb1b166f76",
+   "what": "per fold and arm (C, U, O) the noise-free held-out error, the noisy medians and within-rule shares, the paired C minus U, ate_C, the noise floor; the summary"
+  },
+  {
+   "path": "experiments/recon/20261210-38-marker-heldout-scale-50/evidence/c38.log",
+   "sha256": "10cc8b32b5b95d7d79457085da9cc554e4e77c10f54684ecd6b4cfc9ee1b3d16",
+   "what": "run log: selftest, summary line, stand-in geometry, end line with rc 0 and 728 s"
+  },
+  {
+   "path": "experiments/recon/20261210-38-marker-heldout-scale-50/evidence/smoke.json",
+   "sha256": "0add40268ac0013fb7012dfb94c2e18d66d022c2d6eac079aa3a8a6c080bc758",
+   "what": "the pre-lock smoke: stand-in geometry and noise floor from ground truth only"
+  }
+ ],
+ "notes": "All gates passed: selftest, every marker seen 21 to 58 times, ground-truth triangulation under 2e-14 m, constraining lengths within 2.2e-10 after 50 passes. Branch 1 does not fire: the oracle (centres at ground truth, solved rotations) leaves a median held-out error of 0.000738, so the test can read the rule, though forest L4 alone is 0.00465 with the oracle, unexplained (rotation error near the walk's end is one untested candidate). Noise-free, the scale field C beats the uniform scale U on 7 of 8 folds, median 0.003272 against 0.005213 (interior folds 0.002479 against 0.003102), but only 1 of 8 folds is within 0.002, so branch 2 does not hold. Branch 3 needs no fold's camera ATE over 1.1 times the uncorrected; forest L3 reaches 1.1854 (delivery_area improves on every fold, 0.6446 to 0.7571; forest 1.0084 to 1.1854). The drop turns on that one fold: without forest L3, branch 3 would have kept MARKERS. Its ATE moves 0.93 mm on a 5 mm baseline, and it is also C's only loss to U. So by the locked rule this is branch 4: the scale field and the MARKERS path are dropped (poses.sh is back to its card 33 state; marker_scale.py stays as card code), the protocol scales by three lengths with the fourth held out, reshoots on a failed check, and says walked captures should be expected to fail it for now; the next card is a bundle adjustment with the markers as constraints. The hypothesis is falsified on its within-rule and ATE claims; its first claim (closer than U) holds. Noisy read (200 draws, 0.5 px and 1.5 mm): C within 0.2 percent on 0.284 of draws on average against 0.127 for U; the floor with ground-truth cameras is 0.000756 to 0.002218 at p95, so on these short lengths a capture's single reading of the rule is close to the noise. Prediction: C 0.003272 against 0.003 (inside 0.0005 to 0.01); U 0.005213 against 0.004; O 0.000738 against 0.0005; C below U on 7 folds against 4 (the declared high); C within the rule on 1 fold against 3. The card expected C to lose on delivery_area's L1 and L2, which straddle card 33's early step; it won both (L1 0.00073 against 0.00665), so that part of the prediction was wrong. Card 37 is this card with 5 refinement passes; it stopped at its constraint gate before any held-out result. Budget: 0 GPU minutes, 728 s of CPU on the box. Also (critic): forest L3, an interior fold, is C's only loss, not the predicted delivery_area L1 and L2. Two C folds miss the rule by about 1e-4 (0.002094 and 0.002096), which does not change the branch. The ATE test can only penalize C, since a uniform scale vanishes under the similarity alignment; the next card should compare path quality symmetrically. End folds were the worst for both arms, and the protocol does not yet say which length to hold out. The noise floor here is the raw held-out ratio on ground-truth cameras with 0.5 px per observation, not the protocol's 2 mm per centre against the mean of three, so it is not the protocol's noise figure.",
+ "handoff": null
+}

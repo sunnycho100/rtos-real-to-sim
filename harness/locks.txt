@@ -313,3 +313,6 @@
 20261209-33-walked-focal-prior
 20261209-34-isaac-ppisp-spg-native
 20261209-35-isaac-linear-ppisp
+# verified on claude/nostalgic-cohen-1ff3d8 at 88c9fae2 before its squash merge
+20261210-37-marker-heldout-scale
+20261210-38-marker-heldout-scale-50

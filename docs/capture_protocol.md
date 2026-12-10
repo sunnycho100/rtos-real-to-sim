@@ -40,12 +40,12 @@ Every walkable floor point is seen by **3 or more photos**, each taken **within 
 - Before the walk, tape out **four lengths of about 5 m, one in each quarter of the site**, together crossing its long axis. Each length runs between the centres of two printed markers (A4 ArUco or ChArUco) taped flat to the floor.
 - Use a steel tape pulled flat on the floor. Read each length to the millimetre, measure it twice, and write both readings down. Take a photo of the notes.
 - Walk so that every marker is seen within about 2 m in at least 10 frames. Each marker centre is then found to about 2 mm or better.
-- **Scale** is the mean of the four ratios (taped length over reconstructed length). It goes in `twin.json` with all four ratios and `scale_source: "taped_markers"`. The phone's own scale (an ARKit or LiDAR app) is never the scale source.
-- **Marker-constrained solve by default.** Even with the lens calibrated, the scale of walked single-camera solves varies past the rule: along 9 to 12 m walks on ETH3D it changed 0.74 and 1.11 percent between thirds of the walk (card 33). So the pose solve uses the marker centres as constraints from the start, not only after a failed check.
-- **Drift check:** after that solve, the four ratios must agree within 0.2 percent (max minus min over mean). If they don't, one uniform scale is the wrong model. Re-measure the taped lengths first, then reshoot. The floor metrics cannot replace this check: a scale error slides the floor in its own plane and holes and cracks barely change.
+- **Scale** is the mean of three of the ratios (taped length over reconstructed length); the fourth length is held out as the check. It goes in `twin.json` with all four ratios, which one was held out, and `scale_source: "taped_markers"`. The phone's own scale (an ARKit or LiDAR app) is never the scale source.
+- **Drift check:** after scaling by the other three, the held-out length must match its tape within 0.2 percent. If it doesn't, one uniform scale is the wrong model. Re-measure the taped lengths first, then reshoot.
+- **Walked solves and this check.** Even with the lens calibrated, the scale of walked single-camera solves changed 0.74 and 1.11 percent between thirds of 9 to 12 m ETH3D walks (card 33). Rescaling the solve along the walk from three lengths after the solve cut the held-out error from 0.52 to 0.33 percent (median, stand-in lengths of 1.7 to 4.6 m), but it worsened forest's camera path on all four folds (1 to 19 percent) while improving delivery_area's (24 to 36 percent), so it is not used (card 38). If a reshoot fails the check again, hold the capture and report it; a bundle adjustment with the markers as constraints is the next test.
 - **Placement:** anchor the twin by its centre, not by a corner.
 - Why 0.2 percent: scaling delivery_area's laser shows the share of points within 5 cm holds to 0.1 percent and falls off past 0.3 percent, so a twin placed at its centre carries at most 0.2 percent (scout, `docs/research/scout/scale_tolerance.md` on its branch).
-- 0.2 percent is close to what the measurement itself allows. With marker centres at 2 mm and tape readings at 1 to 2 mm, each ratio carries about 0.065 percent of noise. Four such ratios then disagree by more than 0.2 percent about 1 time in 8 with no drift at all (own Monte Carlo, normal errors). That is why the lengths are re-measured before any rejection.
+- 0.2 percent is close to what the measurement itself allows. With marker centres at 2 mm and tape readings at 1 to 2 mm, each ratio carries about 0.065 percent of noise. The held-out ratio against the mean of the other three then carries about 0.075 percent and misses 0.2 percent about 1 time in 130 with no drift at all (normal errors). That is why the lengths are re-measured before any rejection.
 
 ## Both
 
@@ -57,9 +57,9 @@ Every walkable floor point is seen by **3 or more photos**, each taken **within 
 
 Run this the same day, before leaving the site if possible, so missed areas can be reshot:
 
-1. Solve poses (COLMAP or GLOMAP) with the board-calibrated intrinsics fixed and the marker centres as constraints, and build the collider with the recipe up to TSDF (`recon.sh` with `STOP_AFTER=tsdf`).
+1. Solve poses (COLMAP or GLOMAP) with the board-calibrated intrinsics fixed, and build the collider with the recipe up to TSDF (`recon.sh` with `STOP_AFTER=tsdf`).
 2. Level it and get the free floor: `twin_pack.py floor COLLIDER CALIB SCAN_DIR OUT.json`. This takes the free floor from a laser scan (ETH3D's). A phone capture has none, so there the free floor is the hand survey: the walkable boundary and obstacle footprints, tape-measured in the marker frame and shrunk by 10 cm (`docs/research/floor_recapture_plan.md`). Floors built from the reconstruction's own points failed as references (cards 21 and 22).
-3. Scale and drift: detect the markers, triangulate their centres, and compute the four ratios. Pass needs them to agree within 0.2 percent.
+3. Scale and drift: detect the markers, triangulate their centres, and compute the four ratios. Scale from three; pass needs the held-out one within 0.2 percent.
 4. Count views over every free-floor cell: `visibility_check.py COLLIDER images.txt OUT.json VIS.json all`.
 
 **Pass:** `seen_by_3_share` at least 0.95 (the holes bar is 0.05), and no under-3 patch larger than 0.5 m² (the largest gap `floor_fill.py` fills as a crack). On a fail, reshoot the under-3 patches with the lane pattern and run the test again.
