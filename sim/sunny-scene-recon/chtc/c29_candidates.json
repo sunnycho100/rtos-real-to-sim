@@ -1,0 +1,5 @@
+{
+ "base": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true},
+ "aa_off": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/aa/op": 0},
+ "dlaa": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/aa/op": 4}
+}

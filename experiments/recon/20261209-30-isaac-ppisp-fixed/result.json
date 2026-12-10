@@ -1,0 +1,66 @@
+{
+ "observed": {
+  "lpips_alex_isaac_best_ppisp_arm": 0.21
+ },
+ "prediction_error": {
+  "lpips_alex_isaac_best_ppisp_arm": 0.03
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/gate.json",
+   "sha256": "b6290a2d60724d9714be680ae55b5cb124f15baa071d51bed5568e7a83d13939",
+   "what": "training-view gates: B's two calibration forms against 3DGRUT's PPISP output, A's alignment, difference and LPIPS checks"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/calib.json",
+   "sha256": "8796269441de3ac503a1221eb853a3ce335d3f72240a46b1bbd40e961f1b7755",
+   "what": "B's calibration candidates and the chosen form"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/c30_summary.json",
+   "sha256": "ec45b14a2497436f0e660bbf5124913c9bbd13b948e9a8a9c06f83fd61ebc21f",
+   "what": "held-out result of arm B against card 28's per-view scores, the counting decision"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/heldout_B.json",
+   "sha256": "df7e1daced99c1aa62f1944b7f05867b0a86d4609b24bd1e624afadabc0456a0",
+   "what": "arm B's held-out scores per view (sealed scorer)"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/isaac_train.json",
+   "sha256": "3bdf9102b6594efef0d1be9f5bc41f4ef899f3d9282a203a4a2496c02caf65b3",
+   "what": "Isaac build, tone settings, the exported training render product and its PPISP children"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/isaac_held.json",
+   "sha256": "41f7b674322ca92cf19205e0667d9eadb491fe32448eb3b271afdbee05fcde19",
+   "what": "the held-out Isaac session"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/c30.log",
+   "sha256": "f05c1cf5c3e4d34c6d97c768302e151508f4b786c779a3178eeb4af0db81556a",
+   "what": "step log and smoke checks"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/isaac_train_log_grep.txt",
+   "sha256": "0805fcdc86487cc1fdac88d80a84a6e3b46c9a4876ee9e1c7b0ae67caf1f23e2",
+   "what": "Kit log of the training session filtered for PPISP, shader, error and fail lines: no PPISP or shader warning, no per-view error"
+  },
+  {
+   "path": "experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/isaac_held_log_grep.txt",
+   "sha256": "9ec73d98d4a7ea0a6c024cb687a58858c0174355daf592f6d094e996460fccb3",
+   "what": "the same for the held-out session"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "No PPISP arm counts, so cap3m.usdz with card 28's setting stays and nothing goes to manip. Arm B, the torch PPISP controller on Isaac's HDR, scores held-out LPIPS 0.2100 against cap3m's 0.2144 and fails all three conditions: above 0.20, a margin of 0.0045 under the 0.006 needed, and three views more than 1 dB below cap3m (4.694, 4.16 and 1.59 dB down on views 0, 1 and 3, the views where cap3m scores its highest PSNR). Its LPIPS gain comes mostly from views 4 and 5, where cap3m is weakest. The hypothesis is falsified. The range prediction (0.165 to 0.21) holds, at its top; the point prediction (0.18) missed by 0.030. Arm A dropped at its training gate and was not tested on its merits. The exported training render product stayed valid with all its PPISP children, but the image read through the HydraTexture and rgb annotator matched plain LdrColor at 47 to 56 dB after a tone fit and differed by at most 0.214 of 255 (the gate needs 0.5), with no LPIPS advantage, and the Kit logs show no PPISP or shader warning. So no PPISP effect reached the image through this read path. That fits the annotator reading the stock LdrColor rather than the rewired one, the shaders not running, or the chain running close to identity; the prim checks prove the prims exist, not that they ran, and there was no positive control. It does not show that the exported shaders cannot run in Isaac. Arm B tests this fitted HDR transform (scale 0.76, power 0.393, clip 1.397, picked over a plain scale at 26.38 dB against 14.13) plus the torch controller on Isaac HDR. It does not test whether PPISP's auto-exposure works on the Isaac camera: the gate fed the controller the training frames' own exposure, the 26.38 dB is in-sample on the same 6 views, and the log-linear fit is flattened by the truncation to radiance under 1, by pixel misalignment (card 29's sub-pixel x offset) and by the clip, so controller behaviour and calibration error cannot be separated. Deviation: the exit-code check never ran ($? read after $(date)); in its place both sessions wrote isaac_c30.json, no log has a Traceback, and no view reported an error. Card 29 did not change the best Isaac setting, so the comparison is 0.2144 either way. Next: PPISP in Isaac is parked behind card 31's offset and DLAA fix, which affects every Isaac render. If manip needs in-Isaac exposure, a positive control for A and a per-view comparison of calibrated Isaac HDR with 3DGRUT radiance come first, as diagnosis only.",
+ "handoff": null
+}

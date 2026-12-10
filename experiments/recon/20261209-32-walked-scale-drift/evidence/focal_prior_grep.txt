@@ -1,0 +1,3 @@
+I20261209 13:01:20.684698    41 feature_extraction.cc:289]   Focal Length:    1089.60px
+I20261209 13:20:43.359005    41 feature_extraction.cc:289]   Focal Length:    1086.00px
+W20261209 13:18:08.416682     1 global_pipeline.cc:62] Less than 50% of cameras have prior focal lengths. The global mapper depends on reasonably good focal length priors to perform well. Consider running 'colmap view_graph_calibrator' before 'colmap global_mapper' or providing camera calibrations manually.

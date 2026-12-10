@@ -1,0 +1,64 @@
+{
+ "observed": {
+  "paired_gap_lpips_final": 0.013,
+  "paired_gap_lpips_base": 0.013,
+  "repeat_render_spread_lpips": 0.0
+ },
+ "prediction_error": {
+  "paired_gap_lpips_final": 0.007,
+  "paired_gap_lpips_base": 0.0
+ },
+ "verdict": "inconclusive",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/evidence/c29_summary.json",
+   "sha256": "bf27cea2440c9ac8c0c501b5d622ede687113d211bf3b67b42a352b26c2d23fc",
+   "what": "held-out paired gaps for both seeds, base and final, repeat-render spread, seed-7 PSNR, the rule line"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/evidence/selection.json",
+   "sha256": "771006e58facd9f44674c8f3cc156db063b3b88b1f39874e8e39c49ed67fbc4d",
+   "what": "training-view LPIPS against 3DGRUT for base, AA off and DLAA, the AA-effect guard value, the gain"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/evidence/isaac_train.json",
+   "sha256": "0865bf43ccf082ec4eab4d0f4b267abcdac656624de844530e2bc1a5ea91a5ef",
+   "what": "Isaac build, defaults read (aa op 3, DLSS mode 0), per-candidate settings read back"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/evidence/c29.log",
+   "sha256": "2831fc61966579996e262f93806634fca03d789e3de647371ceb94a212daac46",
+   "what": "step log and smoke checks"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/scout_diagnose/diagnose_c28_linear_srgb.txt",
+   "sha256": "ff02f4ad88bcb34e98cb85d2657b3bf515d10e074c774e037bb91ade99af07be",
+   "what": "scout's diagnose.py on card 28's training pairs: shift, high-frequency ratio, gain, LPIPS after undoing the shift"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/scout_diagnose/diagnose_c29_dlaa.txt",
+   "sha256": "3a1079755a6128fbca2ef155e60e72607252e31d2d85ba354bf863df0bf1693a",
+   "what": "the same on card 29's DLAA training renders"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/scout_diagnose/diagnose_c29_aa_off.txt",
+   "sha256": "ff77fabf5b55252aef26c64f1a498237123ce7163ee30824937991426162c91b",
+   "what": "the same on card 29's AA-off training renders"
+  },
+  {
+   "path": "experiments/recon/20261209-29-isaac-gap-causes/scout_diagnose/shift_map_c28.txt",
+   "sha256": "0542bb41063888150ea77fc374bb39c7a0107610a6297f3a30d569d151c0320d",
+   "what": "tile shift fits: Isaac against 3DGRUT, Isaac against photo, 3DGRUT against photo, 6 views"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Card 28's setting misses the 0.01 bar: its held-out paired gap against 3DGRUT is 0.013, SE 0.0025 over 6 views (the two seeds' per-view gaps correlate at 0.987, so the 12 gaps are 6 views twice; SE 0.0017 treating them as independent), positive on every view. Seed 7 repeats it (0.013 against seed 42's 0.0131), with PSNR 0.106 dB under its 3DGRUT score, so the gap is systematic per view, not a seed artifact. The 0.01 bar sits about 1.2 SE under the reading, so this is a point reading, not a confident exceedance. The base prediction (0.013) held. The card's hypothesis is not tested: the locked guard used AA off as the stand-in for all AA, AA off as set did not change the renders (mean 0.00037, and the same high-frequency content as base), so the guard kept base and DLAA never reached the held-out views, although it lowered training LPIPS against 3DGRUT from 0.0285 to 0.0205. That is a design error in the card. The read-back shows the setting's value, not that it reached the renderer. 'Final' is not a separate measurement: the gain (1.0004) was kept on a float change of about 0.000006 LPIPS and changes no 8-bit pixel, so final equals base and its prediction error (0.007) is base against the DLAA prediction. Deviation: the launcher logged exit codes after $(date -u), which resets $?, so the exit-code check never ran. In its place, every Isaac session wrote its end-of-run isaac_c28.json, no session log has a Traceback, and all 18 training and 12 held-out renders passed the black check. The repeat render matched card 28 exactly (spread 0.0): the renderer is deterministic, so view-to-view variation is the only uncertainty. Manip's 6.0.1 build reproduces card 28's 0.2184 (paired gap 0.0171, seed 42 only). Post-hoc, training views only, Isaac against 3DGRUT, shim-scored (not the locked metric): Isaac sits about 0.5 px right at the principal point with about 0.5 px per 1000 px horizontal stretch and nothing in y, matching a 2070 px render cropped to 2069 (0.5 and 0.483), while 3DGRUT sits on the photos within 0.02 px; undoing the shift lowers training LPIPS by about 0.004 for both base and DLAA (the Fourier shift itself may move LPIPS, and the DLAA and shift gains should not be added). These motivate card 31; they do not show that DLAA or the offset closes the held-out gap.",
+ "handoff": null
+}

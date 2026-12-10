@@ -1,0 +1,142 @@
+{
+ "id": "20261209-35-isaac-linear-ppisp",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-34-isaac-ppisp-spg-native",
+ "proposed_by": "recon after card 34's close; the lead asked for it with two conditions: exposure set the way a sim robot camera can set it and scored on views the model never trained on, and little or no Isaac time",
+ "hypothesis": "Card 34 found, after its smoke stop, that the exported validation product's output is 3DGRUT's raw radiance of the same Gaussians decoded as if it were sRGB: the exact sRGB encode of Isaac's value gives the radiance back at 35.09 to 39.06 dB on unclipped pixels with no fitted parameter and a flat radial residual (card 30's HDR power of 0.393 points the same way). Claim: PPISP applied by 3DGRUT's own code to the sRGB encode of that Isaac output, with exposure and colour from PPISP's controller and no exposure prior, lowers held-out LPIPS on delivery_area below card 31's 0.2055 (the twin's current look, seed 42) and moves at least 5 of 6 views toward 3DGRUT's own PPISP render. Exposure for an unseen view: the controller predicts exposure and colour from the rendered image alone. Card 23 trained and scored with dataset.load_exif=false (r5.sh COMMON), so 3DGRUT passes exposure_prior=None and its 0.1648 on the 6 held-out views, never trained on, already uses no exposure information beyond the render. The controller's predicted exposure and colour are logged per view. isaaclab_ppisp, Isaac Lab's post-render PPISP for sim cameras, defaults to controller_prior_exposure 0.0; that None and 0.0 act the same, and that its controller matches 3DGRUT's weights, are unchecked and are the port card's first gate. A fixed exposure is not rerun: card 26 scored it (no static post-process within 1 dB; the dark views stay 6 to 13 dB short).",
+ "change": "No Isaac session and no training. One r5.sh step (arm c35) under ~/LOCK, which gives up on the lock at 23:00 UTC: grut_heldout.py on card 23's seed-42 PPISP checkpoint as recorded (G, the gate), saving 3DGRUT's float radiance per view (SAVE_RAD); then two 8-bit inputs per view: i8, the sRGB encode of card 34's Isaac product PNG (authored_<i>.png), which is 3DGRUT's radiance as Isaac renders it; g8, 3DGRUT's own radiance clipped to 1, decoded as sRGB, quantised to 8 bits and encoded back, the same path without Isaac. Then grut_heldout.py with HDR_FROM=g8 and HDR_FROM=i8, so 3DGRUT's PPISP (controller, no exposure prior, the checkpoint's vignetting and response curve) runs on each input and is scored against the photos with card 23's alpha masks; and raw, card 34's product scored as it is (PNG_FROM, no PPISP), the same Gaussians in Isaac without the ISP. LOG_CTRL=1 (new in grut_heldout.py) keeps each view's controller output and the input's mean on pixels with alpha 0.5 or less. g8 separates the cost of the 8-bit clipped input from the difference between Isaac's and 3DGRUT's radiance; raw minus i8 is PPISP's share in Isaac.",
+ "alternative": "Card 31's dlaa_pad on cap3m.usdz, the twin's current look, seed 42: held-out LPIPS 0.2055, PSNR 23.408.",
+ "baseline": {
+  "cards": [
+   "20261209-34-isaac-ppisp-spg-native",
+   "20261209-31-isaac-dlaa-even-width",
+   "20261208-23-grut-ppisp-cap3m",
+   "20261209-26-ppisp-static-postprocess",
+   "20261209-30-isaac-ppisp-fixed"
+  ],
+  "card31_dlaa_pad_s42": {
+   "lpips_alex": 0.2055,
+   "psnr": 23.408,
+   "per_view_psnr": [
+    25.135,
+    25.223,
+    24.455,
+    24.554,
+    19.791,
+    21.289
+   ]
+  },
+  "grut_ppisp_s42": {
+   "lpips_alex": 0.1648,
+   "psnr": 25.805
+  },
+  "grut_ppisp_s42_isp_off": {
+   "lpips_alex": 0.1838,
+   "psnr": 20.354
+  },
+  "card34_isaac_vs_isp_off_power": [
+   2.24,
+   2.2,
+   2.22,
+   2.22,
+   2.22,
+   2.22
+  ],
+  "card34_isaac_clipped_fraction": [
+   0.093,
+   0.0,
+   0.006,
+   0.007,
+   0.072,
+   0.004
+  ],
+  "card30_arm_b_lpips": 0.21,
+  "card30_hdr_power": 0.393,
+  "card34_isaac_srgb_encode_vs_radiance_psnr_unclipped": [
+   35.09,
+   39.06,
+   36.05,
+   37.26,
+   37.05,
+   38.04
+  ]
+ },
+ "metric": {
+  "name": "lpips_alex_isaac_linear_ppisp",
+  "script": "sim/sunny-scene-recon/chtc/c35.sh, chtc/r5.sh arm c35, colab/grut_heldout.py (HDR_FROM, SAVE_RAD, PNG_FROM, LOG_CTRL)",
+  "command": "on the AWS box from ~/recon/run: bash c35.sh (uploads r5.sh.up35, grut_heldout.py.up35; one step, gives up on the lock at 23:00 UTC; the lead's fallback is a CHTC job)",
+  "scene": "delivery_area",
+  "split": "card 23's 6 held-out views (every 8th DSLR image) at 2069 by 1378, never trained on",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ],
+  "definition": "grut_heldout.py with HDR_FROM=c35/i8 on card 23's seed-42 PPISP checkpoint: the sRGB encode of Isaac's output in place of 3DGRUT's radiance, then 3DGRUT's post-processing in novel-view mode (controller, exposure prior None), the sealed compare_eval.scores against the photos with 3DGRUT's alpha masks, mean over the 6 views. Attribution per view: PSNR of the i8 result against G's own render minus PSNR of raw against G's render (whole frame); g8 against G is the floor from the 8-bit path."
+ },
+ "predicted": {
+  "value": 0.18,
+  "low": 0.168,
+  "high": 0.2,
+  "note": "G reproduces card 25's 0.1648. The 8-bit sRGB-decoded input loses shadow levels (view 1's Isaac mean is 24.93 of 255) and clips views 0 and 4 at 9.3 and 7.2 percent, both shared by g8; before PPISP i8 matches g8 at 35 to 39 dB. raw is far darker than the photos (8 to 17 dB in card 34's check).",
+  "g8_lpips": {
+   "value": 0.172,
+   "low": 0.165,
+   "high": 0.185
+  },
+  "i8_minus_g8_lpips": {
+   "value": 0.006,
+   "low": -0.002,
+   "high": 0.02
+  },
+  "psnr": {
+   "value": 24.5,
+   "low": 22.0,
+   "high": 25.8
+  },
+  "counts": {
+   "value": 0.65,
+   "low": 0.4,
+   "high": 0.85
+  },
+  "raw_lpips": {
+   "value": 0.3,
+   "low": 0.24,
+   "high": 0.4
+  },
+  "views_toward_G": {
+   "value": 6,
+   "low": 4,
+   "high": 6
+  }
+ },
+ "decision_rule": "Counts if i8's mean held-out LPIPS is at least 0.006 below card 31's seed-42 dlaa_pad 0.2055 (card 27's bar), no view's PSNR is more than 1 dB below card 31's on that view, and on at least 5 of 6 views the i8 result is closer (PSNR, whole frame) to G's render than raw is. The gain is credited to PPISP only if i8 is also at least 0.006 below raw; if it counts without that, the gain is the PPISP Gaussians. If it counts and is credited, the twin's look target becomes PPISP on the sRGB encode of Isaac's output, and the next card ports it to a live Isaac camera through isaaclab_ppisp (float HDR re-encoded, the checkpoint's controller, vignetting and response curve, its first gate the controller's parity with 3DGRUT's on these 6 views) and scores the same 6 views; manip gets a note only after that port scores. i8 minus g8 is reported as the gap from Isaac's radiance, g8 minus G as the cost of the 8-bit clipped input, and i8's gap to 3DGRUT's 0.1648 against card 31's 0.01 bar. Otherwise cap3m.usdz with card 31's dlaa_pad stays.",
+ "smoke_gate": "Before the step: every input present (card 34's 6 product PNGs, card 25's 3DGRUT PPISP scores, card 31's scores, card 23's checkpoint, the two uploads) and no output of an earlier attempt left. Inside the step, after G and before any other scoring (P60), stop if: G's per-view LPIPS differs from card 25's rerun of card 23 (r5_ppisp_off/cap3m_ppisp/on) by more than 0.0005 on any view or the views differ in name or order; on any view i8 and g8 before PPISP are below 33 dB apart on pixels Isaac did not clip (card 34 measured 35 to 39; catches a wrong transform or a view misaligned with 3DGRUT's order); the share of pixels at radiance 1 in 3DGRUT and at 254 or more in Isaac differ by more than 1 point; or any g8 or i8 array is not 1378 by 2069 by 3 or has a mean below 5 of 255. Each scoring run that leaves no mean line stops with its arm's name. Each failure is logged with its own reason. The summary refuses to run if any score's view order differs from card 31's.",
+ "out_of_scope": "A new Isaac render (float HDR) or the isaaclab_ppisp port; training or export; courtyard; seed 7; changing card 31's setting for cap3m.",
+ "limits": "One seed; the 0.006 bar sits inside a per-view LPIPS spread of about 0.05. The 1 dB per-view rule compares i8 and card 31 over different alpha masks (cap3m_ppisp's against cap3m's). The controller sees the whole frame, background included; the input's mean on alpha 0.5 or less is logged for i8 and g8 so a background difference shows. Isaac's input is card 34's 8-bit PNG of sRGB-decoded radiance, clipped at 1 (9.3 and 7.2 percent of pixels on views 0 and 4) and quantised in the shadows; g8 measures that cost on 3DGRUT's own radiance. That input came through the exported camera, which neutralises Kit's exposure; a robot camera must render with the same neutralisation, which the port card has to check. The vignetting and response curve are the DSLR's (camera 0 in the checkpoint); a robot camera's lens differs. The held-out views are capture views, not robot trajectories. The G gate compares with card 25's rerun of card 23 (0.1648, the same as recorded).",
+ "isaac_build": "none (no Isaac session); the Isaac input is card 34's saved renders from 6.1.0-rc.26",
+ "gpu_lock": "~/LOCK at 20 s polling, per r5.sh step (c35_g, c35_s)",
+ "no_install": "PYTHONNOUSERSITE=1, nothing installed (P49); the summary runs on IsaacSim's python for numpy and PIL only",
+ "budget": {
+  "gpu_minutes": 10,
+  "where": "aws_l40s (card 23's checkpoint, the dataset and card 34's renders are there; CHTC would need all three moved)",
+  "breakdown": "four grut_heldout.py runs of 6 views (G, g8, i8, raw), about 2 min each with the model load, under one lock; the CPU conversion and summary under a minute"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "PPISP": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0"
+ },
+ "license_note": "Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only for card 34's saved renders",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "checks": {
+  "srgb_transform": "card 34's diag3: the sRGB encode of Isaac's product against 3DGRUT's raw radiance 35.09 to 39.06 dB on unclipped pixels, better than a 1/2.2 power on every view (34.47 to 37.04); enc(dec(x)) = x to 1e-12",
+  "exposure_prior": "r5.sh COMMON passes dataset.load_exif=false; threedgrut/utils/render.py passes exposure_prior=gpu_batch.exposure and frame_idx -1 when not training, so ppisp's novel-view path runs the per-camera controller",
+  "smoke_dry_run": "the step's smoke code on the box CPU with card 25's ISP-off PNGs as the radiance: i8 vs g8 34.94 to 38.88 dB, clipped shares within 0.0016 on every view, SMOKE OK; a perturbed G and a black i8 give SMOKE FAIL with both reasons (first version)",
+  "rule_dry_run": "the summary on stand-ins runs and applies both conditions",
+  "critic": "docs/research/critic_ppisp.md, Card 35 before: 10 findings, applied"
+ }
+}

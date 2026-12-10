@@ -1,0 +1,13 @@
+2026-12-09T13:01:19Z delivery_area start, frames 237
+2026-12-09T13:02:17Z delivery_area extracted
+2026-12-09T13:18:04Z delivery_area matched
+2026-12-09T13:20:40Z delivery_area mapped: models 2, largest 0 registered 237
+{"n_matched": 237, "path_m": 11.549, "global_scale": 0.7657, "ate_m": 1.2364, "local_scale_spread": 0.17199, "sigma_m": 0.22932, "end_ratio_spread": 0.63291, "null_p50": 0.03326, "null_p95": 0.07141, "n_gt": 237}
+2026-12-09T13:20:42Z electro start, frames 300
+2026-12-09T13:21:57Z electro extracted
+2026-12-09T13:51:12Z electro matched
+2026-12-09T13:54:40Z electro mapped: models 2, largest 0 registered 300
+{"n_matched": 300, "path_m": 11.814, "global_scale": 0.3788, "ate_m": 1.30714, "local_scale_spread": 0.84594, "sigma_m": 0.28941, "end_ratio_spread": 1.2209, "null_p50": 0.1233, "null_p95": 0.17307, "n_gt": 300}
+2026-12-09T13:54:42Z forest start, frames 257
+2026-12-09T13:56:37Z forest extracted
+2026-12-09T14:21:22Z C32_STOPPED manip run slow: /home/ubuntu/manip/20261209-20-predictivity-collider-axis-R-yaw-v2/attempts.log 799

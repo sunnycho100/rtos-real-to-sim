@@ -1,0 +1,71 @@
+{
+ "id": "20261209-29-isaac-gap-causes",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-28-isaac-tonemap",
+ "hypothesis": "Most of the 0.0131 LPIPS between cap3m.usdz in Isaac (0.2144) and in 3DGRUT (0.2013) is RTX anti-aliasing and upscaling: Isaac's base kit sets DLSS to Performance mode, and with anti-aliasing off or DLAA the paired held-out gap over seeds 42 and 7 falls to 0.01 or less.",
+ "change": "No training. Card 28's setting (Linear tone map, sRGB on) as the base, plus three fixed tests: (noise) cap3m seed 7 (card 12's checkpoint, exported like cap3m.usdz with --no-transform --no-cameras) rendered in Isaac with the base setting and scored against its own 3DGRUT number, plus a repeat render of seed 42 for render-to-render spread; (AA) on 6 training views, base against anti-aliasing off (/rtx/post/aa/op 0) and DLAA (op 4), each Isaac render compared with 3DGRUT's render, choosing the lowest mean LPIPS; (gain) one global scalar gain on the chosen render's pixel values, fitted on the training views against 3DGRUT's render, kept only if it lowers training LPIPS; the AA choice and the gain are fixed on seed 42's training views and reused for seed 7. Only the final chosen setting is rendered on the held-out views, for both seeds.",
+ "baseline": {
+  "card": "20261209-28-isaac-tonemap",
+  "isaac_lpips_seed42": 0.2144,
+  "grut_lpips_seed42": 0.2013,
+  "isaac_6_0_1_lpips_seed42": 0.2184,
+  "grut_lpips_seed7": 0.2043,
+  "grut_psnr_seed7": 22.905,
+  "seed7_card": "20261208-12-r5-cap3m-seed2"
+ },
+ "metric": {
+  "name": "paired_gap_lpips_final",
+  "script": "sim/sunny-scene-recon/chtc/c29.sh, c29_candidates.json, colab/isaac_c28.py, r5.sh arms c29_export, c29_select, c29_score; grut_heldout.py PNG_FROM with sealed compare_eval.scores",
+  "command": "on the AWS box from ~/recon/run: bash c29.sh (per-step ~/LOCK at 20 s, between manip's trials)",
+  "scene": "delivery_area",
+  "split": "choices on 6 training views (card 28's); scores on the 6 held-out views",
+  "n_trials": 2,
+  "seeds": [
+   42,
+   7
+  ],
+  "definition": "the mean of the 12 paired per-view gaps (Isaac LPIPS minus 3DGRUT LPIPS on the same held-out view, 6 views by seeds 42 and 7), reported with its standard error, the count of positive gaps, and the seed-42 repeat-render spread as the floor"
+ },
+ "predicted": {
+  "value": 0.006,
+  "low": 0.0,
+  "high": 0.013,
+  "repeat_render_spread_lpips": {
+   "value": 0.001,
+   "low": 0.0,
+   "high": 0.003
+  },
+  "chosen_aa": "aa off or DLAA (default is DLSS Performance per isaacsim.exp.base.kit, to confirm at run time)",
+  "paired_gap_lpips_base": {
+   "value": 0.013,
+   "low": 0.006,
+   "high": 0.02
+  }
+ },
+ "decision_rule": "Card 28's setting meets the 0.01 bar if its paired gap (base) is at most 0.01. The chosen setting replaces card 28's (manip told) if its paired gap is lower than the base's by more than 0.003 and at most 0.01; lower by more than 0.003 but above 0.01: kept as best known, and the renderer-difference and export-precision tests come next; lower by 0.003 or less, or higher: card 28's setting stays. The paired gap's standard error and sign count are reported with every reading; a base reading at or under 0.01 is reported as meeting the bar, not as matching 3DGRUT.",
+ "smoke_gate": "Stops (P60) if the seed-7 export fails, if any of the 18 training renders or of the 12 held-out base renders is missing or black, if any ~/IsaacSim session exits non-zero, if any tone or AA setting has no readable default (it could not be restored between candidates), or if a held-out score is missing. If aa off changes the training renders by under 0.5 of 255 in mean, AA has no effect: base is used and only noise and gain are reported.",
+ "out_of_scope": "Renderer difference (RTX ray-traced particles against 3DGUT rasterization) and NuRec export precision: next tests if this card leaves the gap above 0.01.",
+ "isaac_build": "~/IsaacSim 6.1.0-rc.26 for the choice and scores; the final setting also rendered once with manip's 6.0.1 venv, read only",
+ "gpu_lock": "~/LOCK at 20 s polling, per step",
+ "no_install": "PYTHONNOUSERSITE=1, nothing installed (P49)",
+ "budget": {
+  "gpu_minutes": 20,
+  "where": "aws_l40s",
+  "breakdown": "seed-2 export 2; Isaac train session 4; selection 2; Isaac held-out sessions 6; scoring 6"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0"
+ },
+ "license_note": "Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "checks": {
+  "seed7_sanity": "seed 7's Isaac held-out PSNR is reported against its 3DGRUT 22.905 (expected within about 1 dB)",
+  "settings_read_back": "every candidate's settings are read back after setting them (isaac_c28.json)",
+  "export_flags": "cap3m.usdz holds no cameras or RenderProducts, consistent with --no-transform --no-cameras; seed 7 uses the same flags in the same rtos-recon image"
+ }
+}

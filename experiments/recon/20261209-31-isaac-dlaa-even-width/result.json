@@ -1,0 +1,186 @@
+{
+ "observed": {
+  "adoption_minus_base_lpips": -0.0088
+ },
+ "prediction_error": {
+  "adoption_minus_base_lpips": -0.0028
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/adopt.json",
+   "sha256": "c672abca9007c36a87a1e956d3d3fad679bf668bfc9fed452cc808836eea098c",
+   "what": "the adopted setting as passed to Isaac"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/c31.log",
+   "sha256": "ca200c89001c8152576c327df5021f09a40ae68ab48f46c3ca3d4a3b1624f057",
+   "what": "step log, exit codes, smoke checks"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/c31_summary.json",
+   "sha256": "82e450650d8ec796b546232ff4acd8af02772f738763ab37a094e4e0a3b58db3",
+   "what": "held-out result per arm against the in-session base and 3DGRUT, the 6.0.1 render, the rule line"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/candidates.json",
+   "sha256": "7587f961d8ee12b4f9764e0f7c99d1f870d92b51cd3210a8b38b25b6c8e398d3",
+   "what": "the four training-view settings"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/held_candidates.json",
+   "sha256": "d2090dd2c97fdd27fa31d5c023efcf7ac9569b19f5e5f27e93e4f73de6155c57",
+   "what": "the held-out settings after the gates"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/inputs/c29/score_s42_base/heldout.json",
+   "sha256": "959be147a5965f874d319d433f23402f5a6f1678ebd8eadb1079ab99f23609f6",
+   "what": "card 29's held-out base per view, seed 42 (drift check)"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/inputs/c29/score_s7_base/heldout.json",
+   "sha256": "dc2819a1a86336f9dd706366e8f1f34f9cc3a91fbb65918955da9c33f93c5dd2",
+   "what": "card 29's held-out base per view, seed 7 (drift check)"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/inputs/r5_cap3m/heldout/heldout.json",
+   "sha256": "7e6559526125b54fb0566fe8f44fb3a77322cc7affccb726e2977dc513f60270",
+   "what": "3DGRUT held-out scores per view, seed 42 (gap reference)"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/inputs/r5_cap3m_s2/heldout/heldout.json",
+   "sha256": "470e0637f8c33b7e8ddf6964e98d467a5e82f2d63bc0ba03185a31404701e69c",
+   "what": "3DGRUT held-out scores per view, seed 7 (gap reference)"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/inputs/run_r5_c31_select.log",
+   "sha256": "45383524ee33319bf040c8f8f244ec317289e4bd1246f7441dbf6d196549c131",
+   "what": "training-view selection log: per-setting LPIPS and shift fits"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/isaac_held42/isaac_c28.json",
+   "sha256": "eaf9a408b35cdfb41f1479afe3dfe4a4fd07ee6b08c2d056362388c58425a1b7",
+   "what": "held-out session seed 42, same read-back"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/isaac_held7/isaac_c28.json",
+   "sha256": "eaa5770d255867dffe34138d5f792766f88d5217932a41a5eaff46f7f6e65a49",
+   "what": "held-out session seed 7, same read-back"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/isaac_train/isaac_c28.json",
+   "sha256": "1f0eca2e1f63e333ff40c2febcacf33618e23d404f92696fa005cc486b833671",
+   "what": "training session: build, logged RTX settings, per-view read-back and render width"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_601_dlaa_pad/heldout.json",
+   "sha256": "145ee30bdff65480cbfacf29ca833b23b50e3477feaf96e8c55b533acba8503b",
+   "what": "sealed-scorer held-out scores per view, s42_601_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_601_dlaa_pad/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s42_601_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_base/heldout.json",
+   "sha256": "959be147a5965f874d319d433f23402f5a6f1678ebd8eadb1079ab99f23609f6",
+   "what": "sealed-scorer held-out scores per view, s42_base"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_base/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s42_base"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_dlaa/heldout.json",
+   "sha256": "f6aafc4937cceacd788429538a0ccbdf3f201a37298544035ff8073d12530e38",
+   "what": "sealed-scorer held-out scores per view, s42_dlaa"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_dlaa/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s42_dlaa"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_dlaa_pad/heldout.json",
+   "sha256": "e798849c0ba6affc26ee31624c42046f4b76cac358261cbf317ff65492fed1e6",
+   "what": "sealed-scorer held-out scores per view, s42_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_dlaa_pad/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s42_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_pad/heldout.json",
+   "sha256": "813870349bca9833c9393ca57477fd31c7c765d3b9313e99b35ef18a0cab2a59",
+   "what": "sealed-scorer held-out scores per view, s42_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s42_pad/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s42_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_base/heldout.json",
+   "sha256": "dc2819a1a86336f9dd706366e8f1f34f9cc3a91fbb65918955da9c33f93c5dd2",
+   "what": "sealed-scorer held-out scores per view, s7_base"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_base/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s7_base"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_dlaa/heldout.json",
+   "sha256": "498610338113da22731d270e8f7f2ebaca60e5561d752e214a569b16e1707376",
+   "what": "sealed-scorer held-out scores per view, s7_dlaa"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_dlaa/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s7_dlaa"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_dlaa_pad/heldout.json",
+   "sha256": "44dcd8ce0277bf20a2a121d1593bc329ffd51f92898024fb4da737b885a0d7c5",
+   "what": "sealed-scorer held-out scores per view, s7_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_dlaa_pad/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s7_dlaa_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_pad/heldout.json",
+   "sha256": "77585de7d08d31eb815773658524e0496c3247b069a00fe81c22364fd63dca57",
+   "what": "sealed-scorer held-out scores per view, s7_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/score_s7_pad/views.json",
+   "sha256": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+   "what": "sealed-scorer held-out scores per view, s7_pad"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/selection.json",
+   "sha256": "c247bff105dba9041608bee103901d8b0f9ac738a4845294f271df73846c15c0",
+   "what": "training-view LPIPS against 3DGRUT and shift_map fits per setting, both gates and the adoption candidate"
+  },
+  {
+   "path": "experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/v601/isaac_c28.json",
+   "sha256": "13f3e8c5f80afdd9bc6247a065f0ce48994c074e7f7be6e9c40955da4b84b2ac",
+   "what": "dlaa_pad rendered with manip's Isaac 6.0.1 on seed 42's held-out views"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "DLAA with the even-width render (dlaa_pad) replaces card 28's setting and meets the 0.01 bar. Over 12 held-out views (seeds 42 and 7) it lowers LPIPS against the in-session base by 0.0088 (se 0.00028 treating the 12 views as independent, though they are 6 views in 2 seeds; per seed -0.0089 and -0.0087; every view lower) and gains PSNR on every view (at least 0.040 dB); its paired gap to 3DGRUT falls from 0.013 to 0.0042 (se 0.0015, 8 of 12 views still above 3DGRUT). Mean held-out LPIPS 0.207 against 3DGRUT's 0.2028. Both gates passed on the training views: the 2070 px render product removes the 0.52 px offset and the 0.52 per 1000 px horizontal stretch (pad 0.009 and 0.008, dlaa_pad 0.003 and 0.007), and changes nothing else beyond 0.05; DLAA lowers training LPIPS from 0.0285 to 0.0209. Together the fixes remove 0.487 of the training residual to 3DGRUT (0.0285 to 0.0146), above the hypothesis's 'about 40 percent' and within its '0.019 or less'. The two arms add up nearly: -0.0066 and -0.0018 sum to -0.0084 against -0.0088 together held out, and 0.0132 against 0.0139 on training. Under the base AA mode the pad also changes the image DLSS works on, so the pad arm's -0.0018 is not the offset alone. Prediction: -0.006 in the range -0.011 to -0.002; observed -0.0088, inside the range and 0.0028 better than the point. The in-session base matched card 29's base exactly (max_abs 0.0), so session drift is zero. Settings read back per view in all four sessions (aa op 4 on the DLAA arms, DLSS execMode 0, width 2070 on the pad arms). Manip's Isaac 6.0.1 renders dlaa_pad within 0.0004 LPIPS of 6.1 on seed 42's held-out views (0.2059 against 0.2055); against card 29's unpaired 6.0.1 base (0.2184, another session) that is 0.0125 lower. No 6.0.1 base was rendered in this card, the 6.0.1 renders skipped the size and black check, and 6.0.1 reads maxGaussiansToAccumulate back as None. What it does not show: how RTX handles the odd width internally (only that a 2070 product removes the offset), and the remaining vertical term dy per 1000 px in v of about -0.1 in every setting, above the 0.045 noise floor, which is untouched by both fixes and is the next candidate with compositing order and the NuRec float16 export. Open: DLAA's training LPIPS is 0.0209 here against 0.0205 in card 29 while base repeats exactly; possibly DLAA's temporal history after base in the same render product; it changes no gate (margin 0.0076 against 0.003). Per-view shift fits were not saved, only their 6-view means, on which the gate is written. 3DGRUT's and card 29's per-view held-out scores are copied into evidence/inputs. Lock time about 18 GPU min against the 27 budgeted. The launcher's wait for card 30 (pgrep -f on a string its own launcher shell contained) held c31 for 4 h before the lead killed that shell (P67); it changed no result, and later launchers wait on a pid or a done file.",
+ "handoff": "manip: switch Isaac renders of cap3m.usdz to DLAA (/rtx/post/aa/op 4) and an even-width render product: 2070 px wide with the same fx, fy, cx, cy, keeping the first 2069 columns (isaac_c28.py _pad_even)."
+}

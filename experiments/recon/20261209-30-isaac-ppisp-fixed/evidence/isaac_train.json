@@ -1,0 +1,50 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "tone": {
+  "/rtx/post/tonemap/op": 1,
+  "/rtx/post/tonemap/enableSrgbToGamma": true
+ },
+ "aa_op": 3,
+ "exported_rp_valid": true,
+ "exported_rp_children": [
+  "HdrColor",
+  "PPISPControllerPool_0",
+  "ControllerFeatures",
+  "PPISPController_0",
+  "ControllerParams",
+  "PPISPAuto",
+  "LdrColor"
+ ],
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0676.JPG",
+   "errors": {}
+  },
+  {
+   "index": 1,
+   "name": "DSC_0682.JPG",
+   "errors": {}
+  },
+  {
+   "index": 2,
+   "name": "DSC_0689.JPG",
+   "errors": {}
+  },
+  {
+   "index": 3,
+   "name": "DSC_0697.JPG",
+   "errors": {}
+  },
+  {
+   "index": 4,
+   "name": "DSC_0704.JPG",
+   "errors": {}
+  },
+  {
+   "index": 5,
+   "name": "DSC_0711.JPG",
+   "errors": {}
+  }
+ ]
+}

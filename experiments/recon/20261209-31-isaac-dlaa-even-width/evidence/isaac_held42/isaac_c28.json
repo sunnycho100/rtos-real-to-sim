@@ -1,0 +1,259 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "cap3m.usdz",
+ "defaults": {
+  "/rtx/post/aa/op": 3,
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/tonemap/op": 6
+ },
+ "auto_exposure": false,
+ "logged": {
+  "/rtx/rendermode": "RealTimePathTracing",
+  "/rtx/post/aa/op": 3,
+  "/rtx/post/dlss/execMode": 0,
+  "/rtx/rtpt/gaussian/maxGaussiansToAccumulate": 48
+ },
+ "aa_op": 3,
+ "dlss_exec_mode": 0,
+ "dlss_supported": true,
+ "candidates": {
+  "base": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true
+  },
+  "dlaa": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "/rtx/post/aa/op": 4
+  },
+  "pad": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "_pad_even": true
+  },
+  "dlaa_pad": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "/rtx/post/aa/op": 4,
+   "_pad_even": true
+  }
+ },
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0675.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 100.17,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 100.12,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 100.15,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 100.09
+  },
+  {
+   "index": 1,
+   "name": "DSC_0683.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 123.66,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 123.62,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 123.7,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 123.65
+  },
+  {
+   "index": 2,
+   "name": "DSC_0691.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 102.92,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 102.88,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 102.92,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 102.88
+  },
+  {
+   "index": 3,
+   "name": "DSC_0699.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 102.34,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 102.33,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 102.34,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 102.33
+  },
+  {
+   "index": 4,
+   "name": "DSC_0707.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 124.19,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 124.23,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 124.19,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 124.23
+  },
+  {
+   "index": 5,
+   "name": "DSC_0715.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "base_render_width": 2069,
+   "base": 100.74,
+   "dlaa_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_render_width": 2069,
+   "dlaa": 100.68,
+   "pad_settings_read_back": {
+    "/rtx/post/aa/op": 3,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "pad_render_width": 2070,
+   "pad": 100.74,
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 100.68
+  }
+ ]
+}

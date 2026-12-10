@@ -1,0 +1,204 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.8.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
++ ARM=c31_select
++ EXP=20261209-31-isaac-dlaa-even-width
++ S=/scratch
++ export HOME=/scratch UV_PYTHON_INSTALL_DIR=/opt/uv-python TORCH_CUDA_ARCH_LIST=8.9
++ HOME=/scratch
++ UV_PYTHON_INSTALL_DIR=/opt/uv-python
++ TORCH_CUDA_ARCH_LIST=8.9
++ CODE=/scratch/code
++ D=/scratch/eth3d/delivery_area
++ W=/scratch/work/pm_da
++ G=/scratch/grut_da
++ O=/scratch/r5_c31_select
++ mkdir -p /scratch/code /scratch/r5_c31_select
++ tar xzf code.tgz -C /scratch/code
++ HELD=0
++ trap unlock EXIT
++ '[' -d /scratch/grut_da/images_3 ']'
++ '[' -f /scratch/work/pm_da/fill/collider.ply ']'
++ '[' -d /scratch/3dgrut ']'
++ cd /scratch/3dgrut
++ . /opt/3dgrut/.venv/bin/activate
+++ '[' -n x ']'
+++ '[' /opt/3dgrut/.venv/bin/activate = /scratch/r5.sh ']'
+++ '[' false = true ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/opt/3dgrut/.venv
+++ '[' linux-gnu = cygwin ']'
+++ '[' linux-gnu = msys ']'
+++ export VIRTUAL_ENV
+++ '[' false = true ']'
+++ _OLD_VIRTUAL_PATH=/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/3dgrut/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export PATH
+++ '[' x3dgrut '!=' x ']'
+++ VIRTUAL_ENV_PROMPT=3dgrut
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(3dgrut) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
+++ record_var CC /usr/bin/gcc
+++ local _var=CC _val=/usr/bin/gcc
+++ printf -v _3DGRUT_OLD_CC %s ''
+++ export CC=/usr/bin/gcc
+++ CC=/usr/bin/gcc
+++ record_var CXX /usr/bin/g++
+++ local _var=CXX _val=/usr/bin/g++
+++ printf -v _3DGRUT_OLD_CXX %s ''
+++ export CXX=/usr/bin/g++
+++ CXX=/usr/bin/g++
+++ record_var CUDA_HOME /usr/local/cuda
+++ local _var=CUDA_HOME _val=/usr/local/cuda
+++ printf -v _3DGRUT_OLD_CUDA_HOME %s ''
+++ export CUDA_HOME=/usr/local/cuda
+++ CUDA_HOME=/usr/local/cuda
+++ record_var CUDA_VERSION 12.8
+++ local _var=CUDA_VERSION _val=12.8
+++ printf -v _3DGRUT_OLD_CUDA_VERSION %s 12.8.1
+++ export CUDA_VERSION=12.8
+++ CUDA_VERSION=12.8
+++ record_var CUDA_FULL_VERSION 12.8.1
+++ local _var=CUDA_FULL_VERSION _val=12.8.1
+++ printf -v _3DGRUT_OLD_CUDA_FULL_VERSION %s ''
+++ export CUDA_FULL_VERSION=12.8.1
+++ CUDA_FULL_VERSION=12.8.1
+++ record_var CUDA_MAJOR_TARGET 12
+++ local _var=CUDA_MAJOR_TARGET _val=12
+++ printf -v _3DGRUT_OLD_CUDA_MAJOR_TARGET %s ''
+++ export CUDA_MAJOR_TARGET=12
+++ CUDA_MAJOR_TARGET=12
+++ record_var CUDA_MINOR_TARGET 8
+++ local _var=CUDA_MINOR_TARGET _val=8
+++ printf -v _3DGRUT_OLD_CUDA_MINOR_TARGET %s ''
+++ export CUDA_MINOR_TARGET=8
+++ CUDA_MINOR_TARGET=8
+++ record_var TORCH_CUDA_ARCH_LIST 8.9
+++ local _var=TORCH_CUDA_ARCH_LIST _val=8.9
+++ printf -v _3DGRUT_OLD_TORCH_CUDA_ARCH_LIST %s 8.9
+++ export TORCH_CUDA_ARCH_LIST=8.9
+++ TORCH_CUDA_ARCH_LIST=8.9
+++ record_var UV_PYTHON /opt/3dgrut/.venv/bin/python
+++ local _var=UV_PYTHON _val=/opt/3dgrut/.venv/bin/python
+++ printf -v _3DGRUT_OLD_UV_PYTHON %s ''
+++ export UV_PYTHON=/opt/3dgrut/.venv/bin/python
+++ UV_PYTHON=/opt/3dgrut/.venv/bin/python
+++ record_var UV_PROJECT_ENVIRONMENT /opt/3dgrut/.venv
+++ local _var=UV_PROJECT_ENVIRONMENT _val=/opt/3dgrut/.venv
+++ printf -v _3DGRUT_OLD_UV_PROJECT_ENVIRONMENT %s ''
+++ export UV_PROJECT_ENVIRONMENT=/opt/3dgrut/.venv
+++ UV_PROJECT_ENVIRONMENT=/opt/3dgrut/.venv
+++ record_var TORCH_INDEX_URL https://download.pytorch.org/whl/cu128
+++ local _var=TORCH_INDEX_URL _val=https://download.pytorch.org/whl/cu128
+++ printf -v _3DGRUT_OLD_TORCH_INDEX_URL %s ''
+++ export TORCH_INDEX_URL=https://download.pytorch.org/whl/cu128
+++ TORCH_INDEX_URL=https://download.pytorch.org/whl/cu128
+++ record_var TORCH_VERSION ==2.8.0
+++ local _var=TORCH_VERSION _val===2.8.0
+++ printf -v _3DGRUT_OLD_TORCH_VERSION %s ''
+++ export TORCH_VERSION===2.8.0
+++ TORCH_VERSION===2.8.0
+++ unset -f record_var
+++ export _3DGRUT_OLD_PATH=/opt/3dgrut/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ _3DGRUT_OLD_PATH=/opt/3dgrut/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export _3DGRUT_OLD_LD_LIBRARY_PATH=/usr/local/cuda/lib64
+++ _3DGRUT_OLD_LD_LIBRARY_PATH=/usr/local/cuda/lib64
+++ '[' -n /usr/local/cuda ']'
+++ export PATH=/usr/local/cuda/bin:/opt/3dgrut/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/usr/local/cuda/bin:/opt/3dgrut/.venv/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/cuda/lib64
+++ LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/local/cuda/lib64
+++ declare -f _threedgrut_orig_deactivate
++++ echo '_threedgrut_orig_deactivate()'
++++ declare -f deactivate
++++ tail -n +2
+++ eval '_threedgrut_orig_deactivate()
+{ 
+    unset -f pydoc > /dev/null 2>&1 || true;
+    if ! [ -z "${_OLD_VIRTUAL_PATH:+_}" ]; then
+        PATH="$_OLD_VIRTUAL_PATH";
+        export PATH;
+        unset _OLD_VIRTUAL_PATH;
+    fi;
+    if ! [ -z "${_OLD_VIRTUAL_PYTHONHOME+_}" ]; then
+        PYTHONHOME="$_OLD_VIRTUAL_PYTHONHOME";
+        export PYTHONHOME;
+        unset _OLD_VIRTUAL_PYTHONHOME;
+    fi;
+    hash -r 2> /dev/null;
+    if ! [ -z "${_OLD_VIRTUAL_PS1+_}" ]; then
+        PS1="$_OLD_VIRTUAL_PS1";
+        export PS1;
+        unset _OLD_VIRTUAL_PS1;
+    fi;
+    unset VIRTUAL_ENV;
+    unset VIRTUAL_ENV_PROMPT;
+    if [ ! "${1-}" = "nondestructive" ]; then
+        unset -f deactivate;
+    fi
+}'
++ X=/scratch/pyextra_r5
++ PIP='uv pip install -q --target /scratch/pyextra_r5 --python /opt/3dgrut/.venv/bin/python'
++ '[' -d /scratch/pyextra_r5/moge ']'
++ export PYTHONPATH=/scratch/3dgrut:/scratch/pyextra_r5
++ PYTHONPATH=/scratch/3dgrut:/scratch/pyextra_r5
++ COMMON='--config-name apps/colmap_3dgut_mcmc.yaml path=/scratch/grut_da out_dir=/scratch/r5_c31_select/runs experiment_name=c31_select dataset.downsample_factor=3 dataset.load_exif=false n_iterations=30000 num_workers=8 checkpoint.iterations=[30000] export_usd.enabled=false'
++ '[' c31_select = heldout_check ']'
++ '[' c31_select = ppisp_off ']'
++ '[' c31_select = ppisp_static ']'
++ '[' c31_select = c27_export ']'
++ '[' c31_select = c27_score ']'
++ '[' c31_select = c28_train ']'
++ '[' c31_select = c28_select ']'
++ '[' c31_select = c28_score ']'
++ '[' c31_select = c29_export ']'
++ '[' c31_select = c29_select ']'
++ '[' c31_select = c29_score ']'
++ '[' c31_select = c31_select ']'
++ lock select
++ '[' -n /hosthome/LOCK ']'
++ mkdir /hosthome/LOCK
++ HELD=1
++ echo 'recon 20261209-31-isaac-dlaa-even-width select'
++ python - /scratch/c31 /scratch/c28/grut_train /scratch/code
+base 0.0285 {"dx_const": 0.519, "dx_per_1000px_u": 0.522, "dx_per_1000px_v": -0.021, "dy_const": 0.01, "dy_per_1000px_u": -0.012, "dy_per_1000px_v": -0.086}
+dlaa 0.0209 {"dx_const": 0.504, "dx_per_1000px_u": 0.528, "dx_per_1000px_v": -0.001, "dy_const": 0.002, "dy_per_1000px_u": -0.004, "dy_per_1000px_v": -0.104}
+pad 0.0229 {"dx_const": 0.009, "dx_per_1000px_u": 0.008, "dx_per_1000px_v": -0.009, "dy_const": 0.017, "dy_per_1000px_u": -0.002, "dy_per_1000px_v": -0.11}
+dlaa_pad 0.0146 {"dx_const": 0.003, "dx_per_1000px_u": 0.007, "dx_per_1000px_v": -0.018, "dy_const": 0.004, "dy_per_1000px_u": -0.004, "dy_per_1000px_v": -0.107}
+GATES pad PASS dlaa PASS arms {"a": "dlaa", "b": "pad", "c": "dlaa_pad"} adopt dlaa_pad
++ unlock
++ '[' 1 = 1 ']'
++ rm -f /hosthome/LOCK/owner
++ rmdir /hosthome/LOCK
++ HELD=0
++ exit 0
++ unlock
++ '[' 0 = 1 ']'
++ return 0

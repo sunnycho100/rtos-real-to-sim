@@ -2,22 +2,84 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/recon.md`).
 
-### State of the Isaac twin (2026-12-09)
+### State of the Isaac twin (2026-12-09, after cards 29 to 33)
 
-**Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07). In Isaac 6.1.0-rc.26 it scores 0.272 and 16.174 with default settings (card 27), and 0.2144 and 23.297 with the Linear tone map and sRGB encoding (card 28, now manip's setting). Manip's Isaac 6.0.1 gives 0.2184 and 23.400 with the same setting, 0.004 worse (dev note `docs/research/isaac_v601_check.md`). The Isaac render is pixel-aligned with 3DGRUT's. The collider is within 5 cm of the laser on 0.8021 of points with frame error 1.1e-05 m (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 over two seeds in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638, card 23) is not usable in Isaac yet: no fixed post-process replaces its per-view controller (card 26), and the native shader export was never exercised (card 27).
+**Measured.** delivery_area cap3m.usdz: LPIPS 0.2013 and PSNR 23.412 in 3DGRUT (card 07, seed 42; seed 7 gives 0.2043). In Isaac 6.1.0-rc.26 it scored 0.272 with default settings (card 27) and 0.2144 with the Linear tone map and sRGB encoding (card 28, manip's current setting). Card 31 adds DLAA and an even-width render product to that setting: held-out LPIPS 0.207 over seeds 42 and 7, a paired gap to 3DGRUT of 0.0042, under the 0.01 bar. Manip's Isaac 6.0.1 renders it within 0.0004 of 6.1 (0.2059 on seed 42). Manip switches after its card 20, whose sealed runs keep card 28's setting. The collider is within 5 cm of the laser on 0.8021 of points (card 02). The floor still fails check_twin: holes 0.0321 after the raster fill, but max crack 0.39 m against the 0.03 m bar (card 11). Courtyard reaches LPIPS 0.1982 in 3DGRUT (cards 20, 24), but its floor leaves holes 0.4702 and a 0.75 m crack. Neither twin ships. PPISP (0.1638 in 3DGRUT, card 23) has no working path into Isaac: no fixed post-process replaces its per-view controller (card 26), and neither the exported shaders nor the torch controller on Isaac's HDR beat cap3m (card 30).
 
-**The 0.0131 LPIPS still between Isaac and 3DGRUT** (0.2144 against 0.2013). Candidate causes, cheapest test first, all on training views against 3DGRUT's render:
-1. Noise. It's one trial with a per-view spread of about 0.05, so the miss may be partly noise. Test: render the seed-2 cap3m checkpoint in Isaac with the same setting.
-2. RTX anti-aliasing and upscaling defaults (TAA or DLSS). These soften fine detail, and LPIPS punishes blur. Test: render with anti-aliasing and DLSS off, or DLAA, against the default.
-3. Residual tone. The Linear operator still applies the exposure settings (film ISO, shutter, f-number), so a few percent of gain may remain. Training views agree at 34.71 dB, so this is small. Test: one global gain fitted on training views.
-4. Renderer difference. RTX traces the NuRec particles, while 3DGUT rasterizes them with the unscented transform, so kernels and sorting differ. Test: a per-pixel LPIPS map of Isaac against 3DGRUT, to see whether the residual sits on edges or on flat areas.
-5. Export precision. Half-precision or truncated spherical harmonics in the NuRec export would show as colour detail loss. Test: re-export at full precision and compare.
+**What closed the Isaac gap** (0.013 to 0.0042, cards 29 and 31):
+1. Noise: ruled out. Seed 7 repeats seed 42's gap (0.013, every view positive), and a repeat render matches exactly.
+2. Tone: ruled out. The best global gain on training views is 1.0004.
+3. DLSS softening: fixed with DLAA, most of the held-out gain.
+4. Odd-width offset: fixed. A 2069 px render product puts Isaac 0.52 px right with a 0.52 per 1000 px horizontal stretch; a 2070 px product cropped back removes it (the two fixes add up nearly).
 
-**What a new capture of the floor holes needs.** ETH3D's delivery_area and courtyard can't be recaptured, so the fix is our own site, shot to `docs/capture_protocol.md`: every floor point in 3 or more photos taken within 3 m and looking down at least 30 degrees, in lanes 1.5 m apart and crossed. A 15 by 20 m space takes about 300 photos and 25 minutes. Three things are missing before such a capture can be scored like these scenes:
-- The acceptance check (`visibility_check.py`) does not yet apply the 3 m and 30 degree limits.
-- A phone capture has no laser, so holes and crack need another free-floor reference. The collider-derived and camera-path floors (cards 21, 22) both failed as stand-ins.
-- The frame and scale check needs a known length in the scene.
-A phone or tablet with a depth sensor, or a few tape-measured control distances, would cover the last two. The capture itself needs a person on site, so it is the lead's call.
+**What is left** (0.0042, 8 of 12 views still above 3DGRUT), cheapest test first:
+1. A vertical stretch of about 0.1 px per 1000 px in every Isaac setting, above the 0.045 noise floor and untouched by both fixes.
+2. Compositing order (scout's 3DGRT card) and RTX tracing against 3DGUT's rasterizing.
+3. The NuRec float16 export.
+
+**What a new capture of the floor needs.** ETH3D can't be recaptured, so the fix is our own site, shot to `docs/capture_protocol.md` with the plan in `docs/research/floor_recapture_plan.md`. Decided since the last state:
+- Free-floor reference: a hand survey in the frame of printed markers, since the collider and camera-path floors failed (cards 21, 22).
+- Scale and drift: four taped 5 m lengths between markers set the scale and must agree within 0.2 percent. The phone's own scale is never used.
+- Lens: calibrated on a ChArUco board before the walk and fixed in the pose solve, because self-calibration on a walk bent the paths by over 1 m (card 32). With the lens fixed, 2 of 3 walks solve to about 1 cm, and poses.sh now requires the calibration (card 33).
+- Pose solve: the marker centres constrain it by default, because even calibrated walks change scale past the 0.2 percent rule (card 33). The solver has no marker-constraint path yet.
+- Walk: with the ultra-wide lens one pass per lane meets the floor rule on an empty floor in simulation (scout's floor rule check).
+Still missing before a shoot: the 3 m and 30 degree limits and the marker ratio check in `visibility_check.py`, and the lead's call on a site and a person.
+
+## 20261209-33-walked-focal-prior
+
+Tried: card 32's walked solves again from its matched databases, with ETH3D's lens intrinsics fixed (K, the stand-in for a board-calibrated phone) and with view_graph_calibrator and no prior (V), two runs each on delivery_area, electro and forest, plus card 04's DSLR check.
+Predicted: K valid on all 3 scenes, and a median local scale spread of 0.003 along the walk on them, inside the 0.002 rule on most.
+Observed: K valid in both runs on delivery_area and forest (ATE 0.01318 m and 0.00502 m), not on electro (0.79063 m). V valid on none. On both readable scenes the scale changes past the rule: spread 0.011146 and 0.007402 against 0.002, median 0.009274. The change looks step-like early in the walk more than slow drift. The two K runs are near-identical, so the repeat measured nothing. Card 04: with no prior the 44 DSLR photos solve to a median error of 1.99092 m; V gives 0.0239 m, close to the 11-26 figure, and K 0.00379 m.
+Evidence: `experiments/recon/20261209-33-walked-focal-prior/evidence/c33_summary.json` (validity and spread per arm, the branch).
+Keep CALIB. poses.sh now exits without a lens calibration, and the capture protocol makes the marker-constrained solve the default with the four-length check after it. Open for the lead: the check is not independent if the same markers constrain the solve.
+
+## 20261209-35-isaac-linear-ppisp
+
+Tried: 3DGRUT's PPISP, run offline on the sRGB encode of card 34's saved Isaac renders, with exposure set by its controller from the render alone, the way a sim camera would set it.
+Predicted: held-out LPIPS near 0.18 against card 31's 0.2055.
+Observed: 0.1707 LPIPS and 25.325 dB PSNR, lower than card 31 on every view, so it counts. On Isaac's input the controller picks the same exposure per view as on 3DGRUT's own 8-bit radiance (within 0.001 EV). Most of the gain is card 23's PPISP checkpoint carried into Isaac; PPISP's own share is small: i8 minus the ISP-off render is -0.0131 LPIPS; its per-view exposure lifts PSNR from 20.354. The gap to 3DGRUT is 0.0059, but 0.0119 against the same 8-bit path on 3DGRUT's radiance.
+Evidence: `experiments/recon/20261209-35-isaac-linear-ppisp/evidence/c35_summary.json` (rule, controller exposure per view).
+Keep as the look target; card 31's dlaa_pad stays shipped until a live Isaac camera reproduces it through isaaclab_ppisp. Nothing here ran live.
+
+## 20261209-34-isaac-ppisp-spg-native
+
+Tried: card 27's exported PPISP graph rendered through its own validation product in Isaac, with the camera left as exported, the USDZ opened as the root layer, the viewport bound to the product, and a positive control.
+Predicted: the smoke passes with probability 0.35; if it does, held-out LPIPS near 0.185 against card 31's 0.2055.
+Observed: stopped at the smoke gate. Doubling the CRF gammas changed view 0 by 0.176 of 255 against a 2.0 gate, below the 0.209 noise floor between the two tone candidates. Poses, intrinsics and timeline were exact. After the stop, a CPU check showed the product is 3DGRUT's raw radiance decoded as if it were sRGB: the sRGB encode of the product gives the radiance back at 35.09 to 39.06 dB on unclipped pixels, with no fitted parameter and a flat radial residual. No exposure, CRF or vignetting, as if the graph were absent or passed its input through. The plain control rendered black on all 6 views, and the gate checked it for errors only.
+Evidence: `experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag2.json` (noise floor, pixel fits against both 3DGRUT renders).
+Drop; cap3m.usdz with card 31's dlaa_pad stays. The sRGB encode of Isaac's output recovers 3DGRUT's radiance with no fitted term, so applying PPISP ourselves on it is the cheaper next card.
+
+## 20261209-31-isaac-dlaa-even-width
+
+Tried: card 28's Isaac setting with DLAA, with an even-width render product (2070 px, same intrinsics, cropped to 2069), and with both, against an in-session base on the held-out views over seeds 42 and 7.
+Predicted: both fixes together lower held-out LPIPS by 0.006 against the base.
+Observed: both together give LPIPS minus base of -0.0088 (SE 0.00028), lower on every one of the 12 views, and gain PSNR on every view. The paired gap to 3DGRUT falls from 0.013 to 0.0042, under the 0.01 bar. On training views the even width removes Isaac's 0.519 px offset and 0.522 per 1000 px stretch (dlaa_pad 0.003 and 0.007) and changes nothing else beyond 0.05. DLAA alone gives -0.0066 and the even width alone -0.0018, so the two arms add up nearly. Manip's Isaac 6.0.1 renders the same setting within 0.0004 of 6.1 on seed 42 (0.2059); no 6.0.1 base was rendered in this card.
+Evidence: `experiments/recon/20261209-31-isaac-dlaa-even-width/evidence/c31_summary.json` (per-arm held-out result against base and 3DGRUT).
+Keep: DLAA with the even-width render replaces card 28's setting, handed to manip for after its card 20. A vertical stretch of about 0.1 px per 1000 px remains in every setting and is the next candidate.
+
+## 20261209-32-walked-scale-drift
+
+Tried: whether a single-camera solve of a walked capture keeps one scale to the capture protocol's drift rule, on ETH3D's walked rig sequences (cam4 only) with poses.sh's recipe on the box CPU, scored against ground-truth poses.
+Predicted: a local scale spread of 0.005 along the walk, ATE about 0.02 m.
+Observed: no result. The run stopped under the lead's 13 min condition when a manip run took 799 s, probably slowed by this card's CPU load, with forest still matching. The two finished solves registered every frame but failed: ATE 1.236 m and 1.307 m on walks of 11.549 m and 11.814 m, bent paths rather than a drifting scale. With no EXIF, COLMAP started at a focal length of 1089.6 px, about twice the truth, and global_mapper warned it needs a focal prior; it ended 0.2614 and 0.0654 high (fractions).
+Evidence: `experiments/recon/20261209-32-walked-scale-drift/evidence/focal_prior_grep.txt` (the starting focal and the missing-prior warning).
+Inconclusive. The capture protocol now calibrates the lens on a ChArUco board before the walk and fixes it in the solve. poses.sh has the same gap for frames cut from phone video. Next: the same scenes with ETH3D's intrinsics fixed, as the stand-in for a calibrated phone, after manip's card finishes.
+
+## 20261209-30-isaac-ppisp-fixed
+
+Tried: PPISP's per-view exposure on the Isaac camera with card 27's two pipeline faults fixed: the exported PPISP shaders read from the training render product (A), and the torch controller on Isaac's HDR after a calibration fitted on training views (B).
+Predicted: the best PPISP arm near 0.18 LPIPS, beating cap3m's 0.2144 in Isaac.
+Observed: no arm counts. B scores 0.2100, short of the margin, and loses up to 4.694 dB on 3 views where cap3m does best. A dropped at its training gate: the render product kept its PPISP children, but its image matched plain LdrColor (at most 0.214 of 255 apart) with no shader warning, so no PPISP effect reached the image through this read path. A is untested, not disproven, and B does not separate the controller from the calibration fit.
+Evidence: `experiments/recon/20261209-30-isaac-ppisp-fixed/evidence/gate.json` (A's difference from LdrColor, B's two calibration forms).
+Drop the PPISP arms; cap3m.usdz with card 28's setting stays. PPISP in Isaac waits behind the DLAA and even-width fix, which touches every Isaac render. The exit-code check never ran ($? read after $(date)); both sessions finished their output file with no traceback.
+
+## 20261209-29-isaac-gap-causes
+
+Tried: what is left of the gap between cap3m.usdz in Isaac (card 28's setting) and in 3DGRUT on the held-out views, over seeds 42 and 7, with a repeat render, an AA choice on training views and a gain.
+Predicted: card 28's setting leaves a paired gap of 0.013; AA off or DLAA brings it to 0.006.
+Observed: card 28's setting misses the 0.01 bar at 0.013 (SE 0.0025 over 6 views, positive on every view), and seed 7 repeats it. The repeat render matched card 28 exactly, so the renderer is deterministic. The AA hypothesis went untested: the locked guard used AA off as the stand-in for all AA, AA off as set did not change the renders, so DLAA never reached the held-out views, although it lowered training LPIPS against 3DGRUT from 0.0285 to 0.0205. The exit-code check in the launcher never ran ($? read after $(date)); every session finished its output file with no traceback.
+Evidence: `experiments/recon/20261209-29-isaac-gap-causes/scout_diagnose/shift_map_c28.txt` (Isaac sits about 0.5 px right with a horizontal stretch, 3DGRUT sits on the photos).
+Inconclusive. Card 28's setting stays. Post-hoc on training views, Isaac's offset matches rendering the odd image width one pixel wider and cropping it (0.5 px at the principal point predicted). Next: DLAA and the even-width render on held-out views, one variable each.
 
 ## 20261209-28-isaac-tonemap
 

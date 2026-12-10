@@ -1,0 +1,135 @@
+{
+ "run_id": "20261209-34-isaac-ppisp-spg-native",
+ "script": "sim/sunny-scene-recon/chtc/c34.sh",
+ "commit": "bf0d3524",
+ "scene": "delivery_area",
+ "split": "card 23's 6 held-out views at 2069 by 1378 (time samples 0 to 5 of the exported validation product)",
+ "n_trials": 1,
+ "seeds": [
+  42
+ ],
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "smoke_passed": false,
+ "smoke_failure": "positive control below 2.0 of 255",
+ "posctl_mean_abs_diff": 0.176,
+ "posctl_p99_abs_diff": 2.0,
+ "posctl_frac_pixels_gt2": 0.0084,
+ "tone_candidates_identical": true,
+ "candidate_mean_abs_diff_vs_plain": 54.571,
+ "view0_psnr_vs_grut_ppisp": 17.62,
+ "view0_psnr_vs_grut_isp_off": 13.07,
+ "plain_mean_pixel_max_of_255": 0.96,
+ "product_mean_pixel": [
+  90.48,
+  24.93,
+  57.76,
+  44.57,
+  74.88,
+  37.91
+ ],
+ "grut_ppisp_mean_pixel": [
+  99.14,
+  116.46,
+  100.17,
+  95.8,
+  112.37,
+  102.98
+ ],
+ "product_psnr_vs_grut_ppisp": [
+  17.62,
+  8.56,
+  15.18,
+  13.64,
+  14.69,
+  11.54
+ ],
+ "product_psnr_vs_grut_isp_off": [
+  13.07,
+  12.9,
+  11.88,
+  12.07,
+  12.54,
+  12.47
+ ],
+ "product_psnr_vs_photo": [
+  17.05,
+  8.0,
+  15.29,
+  12.63,
+  13.44,
+  14.82
+ ],
+ "post_hoc_power_fit_vs_grut_ppisp": [
+  0.75,
+  0.5,
+  0.6,
+  0.5,
+  0.55,
+  0.5
+ ],
+ "post_hoc_psnr_after_power_fit": [
+  19.12,
+  15.01,
+  28.17,
+  30.36,
+  24.53,
+  23.99
+ ],
+ "pose_max_err_m": 0.0,
+ "pose_max_err_deg": 0.0,
+ "intrinsics_max_err_px": 0.00013,
+ "lpips_alex_isaac_ppisp_spg": null,
+ "gpu_minutes": 4.7,
+ "posctl_noise_floor_view0": 0.209,
+ "posctl_noise_floor_frac_gt2": 0.0114,
+ "pixel_fit_power_vs_grut_isp_off": [
+  2.24,
+  2.2,
+  2.22,
+  2.22,
+  2.22,
+  2.22
+ ],
+ "pixel_fit_psnr_unclipped_vs_grut_isp_off": [
+  34.98,
+  40.58,
+  36.04,
+  38.39,
+  38.14,
+  38.87
+ ],
+ "pixel_fit_max_abs_radial_residual_vs_isp_off": 0.83,
+ "pixel_fit_power_vs_grut_ppisp": [
+  1.22,
+  4.0,
+  1.68,
+  1.92,
+  1.74,
+  2.48
+ ],
+ "pixel_fit_psnr_unclipped_vs_grut_ppisp": [
+  20.31,
+  25.74,
+  28.37,
+  31.23,
+  24.43,
+  30.37
+ ],
+ "pixel_fit_max_abs_radial_residual_vs_ppisp": 27.14,
+ "isaac_srgb_encode_vs_grut_radiance_psnr_unclipped": [
+  35.09,
+  39.06,
+  36.05,
+  37.26,
+  37.05,
+  38.04
+ ],
+ "isaac_power_inv2.2_vs_grut_radiance_psnr_unclipped": [
+  34.47,
+  37.04,
+  35.38,
+  36.25,
+  36.36,
+  36.56
+ ]
+}

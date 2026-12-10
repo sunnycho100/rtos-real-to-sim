@@ -1,0 +1,7 @@
+/scratch/c28/isaac_train/linear_srgb_0.png {"shift_px": [0.47, 0.02], "hf_ratio": [0.808, 0.528, 0.268], "gain": [1.0, 1.0006, 1.0002], "raw": [37.19, 0.017], "shift_undone": [40.54, 0.0155], "shift_gain_undone": [40.54, 0.0155]}
+/scratch/c28/isaac_train/linear_srgb_1.png {"shift_px": [0.39, -0.02], "hf_ratio": [0.804, 0.516, 0.3], "gain": [1.0008, 1.0014, 1.0012], "raw": [33.4, 0.0287], "shift_undone": [36.19, 0.0252], "shift_gain_undone": [36.2, 0.0251]}
+/scratch/c28/isaac_train/linear_srgb_2.png {"shift_px": [0.52, 0.03], "hf_ratio": [0.816, 0.544, 0.319], "gain": [1.0014, 1.0023, 1.0021], "raw": [35.0, 0.032], "shift_undone": [38.12, 0.028], "shift_gain_undone": [38.14, 0.028]}
+/scratch/c28/isaac_train/linear_srgb_3.png {"shift_px": [0.56, 0.01], "hf_ratio": [0.804, 0.509, 0.295], "gain": [1.0003, 1.001, 1.0009], "raw": [35.25, 0.0297], "shift_undone": [38.43, 0.0255], "shift_gain_undone": [38.44, 0.0254]}
+/scratch/c28/isaac_train/linear_srgb_4.png {"shift_px": [0.7, 0.01], "hf_ratio": [0.839, 0.516, 0.219], "gain": [0.9995, 0.9999, 0.9993], "raw": [31.82, 0.0323], "shift_undone": [36.28, 0.0286], "shift_gain_undone": [36.28, 0.0286]}
+/scratch/c28/isaac_train/linear_srgb_5.png {"shift_px": [0.67, 0.05], "hf_ratio": [0.834, 0.564, 0.343], "gain": [1.0018, 1.0025, 1.0024], "raw": [35.28, 0.0305], "shift_undone": [40.66, 0.0234], "shift_gain_undone": [40.68, 0.0233]}
+mean {"raw": [34.6567, 0.0284], "shift_undone": [38.37, 0.0244], "shift_gain_undone": [38.38, 0.0243]}

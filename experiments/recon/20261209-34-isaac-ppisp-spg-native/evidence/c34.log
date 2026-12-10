@@ -1,0 +1,7 @@
+C34_WAITING Wed Dec  9 18:29:29 UTC 2026
+C34_START Wed Dec  9 20:17:00 UTC 2026
+Wed Dec  9 20:21:39 UTC 2026 isaac rc 0
+posctl_mean_abs_diff 0.176 authored tone op read back {'/rtx/post/aa/op': 4, '/rtx/post/tonemap/enableSrgbToGamma': True, '/rtx/post/tonemap/op': 2}
+SMOKE FAIL positive control 0.176: the graph does not reach the image {"authored": {"mean_abs_diff_vs_plain": 54.571, "view0_psnr_vs_grut_ppisp": 17.62, "view0_psnr_vs_grut_isp_off": 13.07}, "card31": {"mean_abs_diff_vs_plain": 54.571, "view0_psnr_vs_grut_ppisp": 17.62, "view0_psnr_vs_grut_isp_off": 13.07}} {}
+There was an error running python
+C34_SMOKE_FAIL smoke (see the SMOKE line) Wed Dec  9 20:21:41 UTC 2026

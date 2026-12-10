@@ -1,0 +1,197 @@
+{
+ "per_arm": {
+  "delivery_area_S": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "ate_m": 1.23679,
+   "median_err_m": 1.14102,
+   "local_scale_spread": 0.16911,
+   "sigma_m": 0.22971,
+   "null_p95": 0.07148,
+   "n_gt": 237,
+   "valid": false
+  },
+  "delivery_area_K1": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "ate_m": 0.01318,
+   "median_err_m": 0.01152,
+   "local_scale_spread": 0.01115,
+   "sigma_m": 0.00331,
+   "null_p95": 0.00109,
+   "n_gt": 237,
+   "valid": true
+  },
+  "delivery_area_K2": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "ate_m": 0.01318,
+   "median_err_m": 0.01152,
+   "local_scale_spread": 0.01115,
+   "sigma_m": 0.00331,
+   "null_p95": 0.00109,
+   "n_gt": 237,
+   "valid": true
+  },
+  "delivery_area_V1": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "ate_m": 1.06199,
+   "median_err_m": 1.03186,
+   "local_scale_spread": 1.04038,
+   "sigma_m": 0.35416,
+   "null_p95": 0.10236,
+   "n_gt": 237,
+   "valid": false
+  },
+  "delivery_area_V2": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "ate_m": 2.96427,
+   "median_err_m": 2.83454,
+   "local_scale_spread": 2.99899,
+   "sigma_m": 0.63638,
+   "null_p95": 0.1665,
+   "n_gt": 237,
+   "valid": false
+  },
+  "electro_S": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "ate_m": 1.28318,
+   "median_err_m": 0.88014,
+   "local_scale_spread": 1.06548,
+   "sigma_m": 0.29358,
+   "null_p95": 0.17581,
+   "n_gt": 300,
+   "valid": false
+  },
+  "electro_K1": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "ate_m": 0.83866,
+   "median_err_m": 0.5238,
+   "local_scale_spread": 0.50848,
+   "sigma_m": 0.23482,
+   "null_p95": 0.132,
+   "n_gt": 300,
+   "valid": false
+  },
+  "electro_K2": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "ate_m": 0.74259,
+   "median_err_m": 0.44306,
+   "local_scale_spread": 0.47587,
+   "sigma_m": 0.21497,
+   "null_p95": 0.11754,
+   "n_gt": 300,
+   "valid": false
+  },
+  "electro_V1": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "ate_m": 0.25471,
+   "median_err_m": 0.21848,
+   "local_scale_spread": 0.30075,
+   "sigma_m": 0.05799,
+   "null_p95": 0.0207,
+   "n_gt": 300,
+   "valid": false
+  },
+  "electro_V2": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "ate_m": 0.25376,
+   "median_err_m": 0.21737,
+   "local_scale_spread": 0.28771,
+   "sigma_m": 0.05743,
+   "null_p95": 0.02045,
+   "n_gt": 300,
+   "valid": false
+  },
+  "forest_S": {
+   "n_matched": 257,
+   "path_m": 8.743,
+   "ate_m": 0.56726,
+   "median_err_m": 0.40728,
+   "local_scale_spread": 0.8746,
+   "sigma_m": 0.13147,
+   "null_p95": 0.15006,
+   "n_gt": 257,
+   "valid": false
+  },
+  "forest_K1": {
+   "n_matched": 257,
+   "path_m": 8.743,
+   "ate_m": 0.00502,
+   "median_err_m": 0.00344,
+   "local_scale_spread": 0.00741,
+   "sigma_m": 0.00158,
+   "null_p95": 0.00085,
+   "n_gt": 257,
+   "valid": true
+  },
+  "forest_K2": {
+   "n_matched": 257,
+   "path_m": 8.743,
+   "ate_m": 0.00502,
+   "median_err_m": 0.00344,
+   "local_scale_spread": 0.0074,
+   "sigma_m": 0.00158,
+   "null_p95": 0.00085,
+   "n_gt": 257,
+   "valid": true
+  },
+  "forest_V1": {
+   "n_matched": 257,
+   "path_m": 8.743,
+   "ate_m": 0.41311,
+   "median_err_m": 0.43698,
+   "local_scale_spread": 0.43344,
+   "sigma_m": 0.08578,
+   "null_p95": 0.08276,
+   "n_gt": 257,
+   "valid": false
+  },
+  "forest_V2": {
+   "n_matched": 257,
+   "path_m": 8.743,
+   "ate_m": 0.52583,
+   "median_err_m": 0.53426,
+   "local_scale_spread": 0.60577,
+   "sigma_m": 0.09833,
+   "null_p95": 0.09984,
+   "n_gt": 257,
+   "valid": false
+  }
+ },
+ "median_K_local_scale_spread": 0.009274,
+ "K_local_scale_spread_mean_of_runs": {
+  "delivery_area": 0.011146,
+  "forest": 0.007402
+ },
+ "K_valid_scenes": 2,
+ "V_valid_scenes": 0,
+ "K_readable_scenes": 2,
+ "K_over_scenes": 2,
+ "K_ate_m": {
+  "delivery_area": 0.01318,
+  "electro": 0.79063,
+  "forest": 0.00502
+ },
+ "K1_minus_K2_ate_m": {
+  "delivery_area": 1.27e-13,
+  "electro": 0.0961,
+  "forest": 1.19e-06
+ },
+ "dslr_N_median_err_m": 1.99092,
+ "dslr_V_median_err_m": 0.0239,
+ "dslr_K_median_err_m": 0.00379,
+ "control_reproduces_c32": true,
+ "drift_rule": "drift_over_rule",
+ "adopt_K": true,
+ "adopt_V": false,
+ "gpu_minutes": 0,
+ "cpu_minutes": 323
+}

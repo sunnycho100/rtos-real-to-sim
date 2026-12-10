@@ -1,0 +1,58 @@
+{
+ "id": "20261209-32-walked-scale-drift",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261208-22-camera-path-floor",
+ "hypothesis": "A single-camera SfM solve of a walked capture keeps one scale along the walk to within the capture protocol's 0.2 percent drift rule: on ETH3D's walked rig sequences, the scales fitted to each third of the walk agree within 0.2 percent against ground-truth poses.",
+ "change": "No training and no GPU. For each scene, the cam4 frames of ETH3D's rig sequence alone (one camera, so the stereo baseline cannot fix scale), solved with poses.sh's recipe on CPU: SIFT, exhaustive matching, global_mapper, one self-calibrated PINHOLE camera (no ground-truth intrinsics). Scored against the ground-truth cam4 poses by image name (scale_drift.py).",
+ "limits": "ETH3D's rig walks are short and nearly straight (paths 8.7 to 11.8 m on the three scenes used, extents up to 8.8 by 3.1 m, no crossings), global-shutter 752 x 480 grayscale, not a phone's rolling-shutter video over a 15 by 20 m crossed-lane site. So the card is one-sided: drift over 0.2 percent here would show the rule fails even at 10 m; no drift here does not show it holds at 20 m. Playground and terrains are left out (extents 2.2 and 4.7 m, paths 4.7 and 4.8 m, too short for thirds of useful length). Thirds of 3 to 4 m under-read a linear drift slightly against the protocol's 5 m quarters (2D/3 against 3D/4 for a ramp D), which favours no drift. The ground-truth pose error is not published here and enters the noise null through the fit residuals. global_mapper is not repeated, so run-to-run spread is unknown. The incremental mapper with ground-truth intrinsics was dropped to save CPU; it would bias toward no drift.",
+ "baseline": {
+  "protocol_drift_rule": 0.002,
+  "source": "docs/capture_protocol.md, scale and drift; scout scale_tolerance.md (div/scout)"
+ },
+ "metric": {
+  "name": "local_scale_spread",
+  "script": "sim/sunny-scene-recon/chtc/c32.sh, colab/scale_drift.py (with --selftest)",
+  "command": "on the AWS box from ~/recon/run: bash c32.sh (CPU only: docker --cpus 2, nice 19, 2 threads; no ~/LOCK)",
+  "scene": "ETH3D low-res rig sequences delivery_area, electro, forest",
+  "split": "every cam4 frame; no held-out set (pose accuracy, not rendering)",
+  "n_trials": 3,
+  "seeds": [],
+  "definition": "per scene: camera centres of the largest model aligned to ground truth by one similarity (global scale, ATE); the walk cut into thirds by ground-truth arc length, a similarity fitted per third, local scales divided by the global one; spread = (max minus min) over mean. Noise null: sigma per axis from the RMS residual of the per-third fits; the spread of ground truth plus normal noise of that sigma, 1000 draws; null_p95 is its 95th percentile. Reported only: per third, the distance between the mean centres of its first and last 10 frames, ground truth over solved after the global scale, and its spread"
+ },
+ "predicted": {
+  "value": 0.005,
+  "low": 0.001,
+  "high": 0.03,
+  "note": "median local_scale_spread over usable scenes; forward walking at 752 px with a short baseline is poorly conditioned for scale, so drift above 0.2 percent is more likely than not",
+  "scenes_over_rule": {
+   "value": 2,
+   "low": 1,
+   "high": 3
+  },
+  "ate_m": {
+   "value": 0.02,
+   "low": 0.005,
+   "high": 0.1
+  }
+ },
+ "decision_rule": "A scene is usable if its largest model registers at least 90 percent of the scene's ground-truth cam4 frames. A scene is over if its local scale spread exceeds both 0.2 percent and its null_p95. If 2 or more usable scenes are over: walked single-camera SfM drifts beyond the rule even over about 10 m, so the capture protocol makes the marker-constrained solve (markers as bundle adjustment constraints) the default and keeps the four-length check after it. If no usable scene is over: no evidence against the rule at 10 m; the protocol stays as written and site-scale drift stays untested until the first own capture. One scene over: mixed, the protocol stays and the result is reported. Extrapolated: if the measured branch is no evidence or mixed but 2 or more usable scenes have spread_20m over 0.2 percent, the verdict reads 'holds to 12 m, not shown at 20 m' and the protocol keeps the four-length check as the only guard at site scale, with the first own capture as the test.",
+ "smoke_gate": "Stops (P60) if COLMAP fails on any scene (extract, match, map or convert), produces no model, or fewer than 2 scenes are usable; C32_SCORE_FAIL if a scene's drift.json or the summary is missing. Stops without a result if a manip run takes over 13 min, finished or still running (lead's condition); that is a stop, not a smoke failure.",
+ "checks": {
+  "selftest": "scale_drift.py --selftest passes: one exact similarity gives zero spread and the inverse scale; a 1 percent scale ramp along the walk gives a spread between 0.4 and 1 percent and above its null_p95; 5 mm of centre noise with no drift recovers sigma within 1 mm",
+  "gt_frames": "cam4 frames per scene from the ground truth: delivery_area 237, electro 300, forest 257",
+  "critic": "docs/research/critic_ppisp.md, Card 32 before",
+  "watcher": "manip_slow tested on the box: current manip logs ok; synthetic runs of 20 min running and 19 min finished flagged, 5 min running not"
+ },
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "about 60 to 120 min at 2 threads on the AWS box, stage times logged",
+  "where": "aws_cpu"
+ },
+ "license": {
+  "COLMAP": "BSD"
+ },
+ "license_note": "ETH3D data (CC BY-NC-SA 4.0) used internally for evaluation only, as in every earlier ETH3D card",
+ "scope": "The result bounds drift only over the walked path lengths, 8.7 to 11.8 m. Extrapolation to the site's 20 m is declared now: linear per metre of path, spread_20m = local_scale_spread x 20 / path_m. Linear is the conservative choice (systematic drift grows linearly, a random walk only as the square root), and it is a model, not a measurement: the card reports it next to the measured spread and never calls it evidence of drift."
+}

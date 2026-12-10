@@ -71,6 +71,10 @@ def main():
     renderer = Renderer.from_checkpoint(ckpt, os.path.join(out, "render_tmp"), computes_extra_metrics=False)
     if os.environ.get("PP_STATIC"):  # card 26: a fixed post-process in place of PPISP's per-view controller
         renderer.post_processing = StaticPP(renderer.post_processing, os.environ["PP_STATIC"])
+    ctrl = []  # card 35: LOG_CTRL=1 keeps each view's controller output (exposure in EV, the 8 colour parameters)
+    if os.environ.get("LOG_CTRL") and hasattr(renderer.post_processing, "controllers"):
+        for c in renderer.post_processing.controllers:
+            c.register_forward_hook(lambda m, i, o: ctrl.append({"exposure": float(o[0].reshape(-1)[0]), "color": [round(float(x), 5) for x in o[1].reshape(-1)]}))
     train, val = datasets.make(name=renderer.conf.dataset.type, config=renderer.conf, ray_jitter=None)
     names = [os.path.basename(p) for p in getattr(val, "image_paths", [])] or [None] * len(val)
     items = val
@@ -90,6 +94,11 @@ def main():
             o = apply_background(renderer.model.background, o, b, training=False)
             if hdr_from:  # card 27: Isaac's HdrColor in place of 3DGRUT's radiance; the alpha mask stays 3DGRUT's
                 o["pred_features"] = torch.from_numpy(np.load(f"{hdr_from}/hdr_{i}.npy").astype(np.float32))[None].cuda()
+                if os.environ.get("HDR_SCALE"):  # card 30: Isaac's HDR brought to 3DGRUT's radiance scale (fixed on training views)
+                    o["pred_features"] = (float(os.environ["HDR_SCALE"]) * o["pred_features"].clamp(min=0) ** float(os.environ.get("HDR_GAMMA", "1"))).clamp(0, float(os.environ["HDR_CLIP"]))
+            if os.environ.get("SAVE_RAD"):  # card 30: 3DGRUT's unclipped float radiance, the calibration target
+                np.save(os.path.join(out, f"rad_{i}.npy"), o["pred_features"][0, ..., :3].float().cpu().numpy().astype(np.float16))
+            rad = o["pred_features"][0, ..., :3].float().cpu().numpy()  # what post-processing sees (LOG_CTRL's background mean)
             if renderer.post_processing is not None and not os.environ.get("NO_POST") and not png_from:  # NO_POST=1: the Gaussians alone (card 25)
                 o = apply_post_processing(renderer.post_processing, o, b, training=False)
             pred = (o["pred_rgb"] if "pred_rgb" in o else o["pred_features"])[0, ..., :3].clip(0, 1).cpu().numpy()  # bb203b1 names it pred_features
@@ -100,6 +109,9 @@ def main():
             alpha = o["pred_opacity"][0, ..., 0].cpu().numpy()
             s = compare_eval.scores(pred, gt, alpha > 0.5, metrics)
             s["view"] = names[i] or f"view_{i}"
+            if os.environ.get("LOG_CTRL"):
+                s["ctrl"] = ctrl[-1] if ctrl else None
+                s["input_mean_alpha_le_0.5"] = float(rad[alpha <= 0.5].mean()) if (alpha <= 0.5).any() else None
             rows.append(s)
             real8, rend8 = ((x * 255).round().astype(np.uint8) for x in (gt, pred))
             Image.fromarray(real8).save(os.path.join(out, f"real_{i}.png"))

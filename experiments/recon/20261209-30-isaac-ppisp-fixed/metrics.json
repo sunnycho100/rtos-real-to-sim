@@ -1,0 +1,93 @@
+{
+ "run_id": "20261209-30-isaac-ppisp-fixed",
+ "script": "sim/sunny-scene-recon/chtc/c30.sh",
+ "commit": "9a7c3f73",
+ "scene": "delivery_area",
+ "split": "calibration and gates on card 28's 6 training views; scores on the 6 held-out views at 2069 px",
+ "n_trials": 1,
+ "seeds": [
+  42
+ ],
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "aa_op": 3,
+ "exported_rp_valid": true,
+ "exported_rp_children": [
+  "HdrColor",
+  "PPISPControllerPool_0",
+  "ControllerFeatures",
+  "PPISPController_0",
+  "ControllerParams",
+  "PPISPAuto",
+  "LdrColor"
+ ],
+ "lpips_alex_isaac_best_ppisp_arm": 0.21,
+ "best_arm": "B",
+ "arm_a": "dropped at the smoke gate",
+ "arm_a_align_psnr_after_tone_fit_min": 47.21,
+ "arm_a_mean_abs_vs_ldr_max": 0.00084,
+ "arm_a_mean_abs_vs_ldr_max_of_255": 0.214,
+ "arm_a_lpips_vs_grut_ppisp_spg": 0.2605,
+ "arm_a_lpips_vs_grut_ppisp_ldr": 0.2601,
+ "arm_b_train_psnr_vs_grut_ppisp": {
+  "scale": 14.13,
+  "scale_power": 26.38
+ },
+ "arm_b_form": "scale_power",
+ "arm_b_calibration": {
+  "scale": 0.76,
+  "gamma": 0.393,
+  "clip": 1.3975
+ },
+ "isaac_hdr_max": 1004.0,
+ "arm_b_lpips": 0.21,
+ "arm_b_psnr": 22.054,
+ "arm_b_ssim": 0.884,
+ "arm_b_lpips_per_view": [
+  0.1622,
+  0.2098,
+  0.2263,
+  0.2378,
+  0.2337,
+  0.1898
+ ],
+ "arm_b_psnr_per_view": [
+  20.309,
+  20.88,
+  25.075,
+  22.881,
+  20.538,
+  22.643
+ ],
+ "ref_lpips_per_view": [
+  0.1266,
+  0.1948,
+  0.2318,
+  0.245,
+  0.2825,
+  0.2059
+ ],
+ "ref_psnr_per_view": [
+  25.004,
+  25.039,
+  24.281,
+  24.473,
+  19.751,
+  21.233
+ ],
+ "arm_b_psnr_minus_ref_per_view": [
+  -4.7,
+  -4.16,
+  0.79,
+  -1.59,
+  0.79,
+  1.41
+ ],
+ "arm_b_max_psnr_drop_vs_ref": 4.694,
+ "arm_b_coverage": 0.9998,
+ "ref_lpips": 0.2144,
+ "arm_b_minus_ref_lpips": -0.0045,
+ "counting_arm": null,
+ "card29_best_setting": "card 28's (card 29 changed nothing), so the note comparison is the same 0.2144",
+ "ref_coverage": 0.9992,
+ "arm_b_views_over_1db_drop": 3
+}

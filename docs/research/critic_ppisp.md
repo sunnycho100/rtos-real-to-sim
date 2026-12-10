@@ -32,3 +32,232 @@ Verdict changed from falsified to inconclusive: arm A was not run, B is confound
 ## Card 28 after (independent critic, 2026-12-09)
 
 No leakage: the 6 choice views are training views (0676 to 0711), disjoint from the held-out set, and the choice compares Isaac against 3DGRUT renders without photos; only the chosen setting was rendered on held-out views. Falsified and keep follow the rule's middle branch. The 0.0031 miss is inside noise (per-view LPIPS spread about 0.05, one trial). Overclaims removed: the data shows sRGB-decoded values stored before the tone map but not whether the export or the renderer decodes, and the remaining gap's cause is untested (training residual 0.028 LPIPS). The mechanism half of the hypothesis (clamp or hdr_raw) was wrong. Handing the setting to manip is the lead's call.
+
+## Card 29 before (2026-12-09)
+
+Verdict before fixes: do not lock. No held-out leakage: the AA choice and the gain use only card 28's training views (seed 42), reused for seed 7. Required and applied:
+- The noise test was not a noise test: each seed's gap is paired against its own 3DGRUT score, so seed spread mostly cancels, and a two-seed mean loosens card 28's bar. Now reported as the 12 paired per-view gaps (mean, standard error, sign count) with the repeat render as the floor; a base reading at or under 0.01 "meets the bar", not "matches 3DGRUT".
+- Rule and code disagreed on the "lower but above 0.01" branch; both now use "lower by more than 0.003".
+- isaac_c28.py could leave a setting from the previous candidate if its default read None; it now stops, and reads every setting back.
+- Seed naming fixed (seed 7 throughout).
+- Smoke gaps closed: held-out base renders of both seeds checked for missing or black, Isaac exit codes checked, a missing score reported as C29_SCORE_FAIL instead of C29_DONE.
+Suggestions taken: seed 7's Isaac PSNR against its 3DGRUT 22.905, settings read back, repeat spread as mean and max, export flags stated.
+
+## Card 30 before (2026-12-09)
+
+Verdict before fixes: do not lock. No held-out leakage; c30_score's rule matched the card (the 0.20 cap binds before the 0.006 margin). Required and applied:
+- Arm B now declares two calibration forms (scale, scale with a power) since one scalar cannot undo a curve; the choice is by training PSNR.
+- B's gate now compares PPISP output against 3DGRUT's PPISP-on training render on covered pixels, so values above 1 that drive the controller count.
+- A's gate checks all 6 views: alignment with the plain LdrColor at 30 dB after a per-channel cubic fit (a stale or unretargeted frame fails), a minimum difference (a plain tone map fails), and lower LPIPS than LdrColor against 3DGRUT's PPISP-on render.
+- An empty spg image drops A; any other exception, or the exported RenderProduct missing after a view, stops the card.
+- The unimplemented fallback (copying shader prims) was removed from the card. The critic's claim that the package lacks ppisp_usd_spg_auto.usda was checked and is wrong: unzip -l lists it.
+- P60: Isaac exit codes, held-out files for each passing arm and a missing score now stop the card.
+Suggestions taken: clip at the 99.9th percentile, coverage reported with the 1 dB check, the counting arm printed, c30.sh waits until card 29 has started and exited.
+
+## Card 31 before (independent critic, 2026-12-09)
+
+Twelve findings, all applied before lock.
+- **Must-fix:** the launcher logged `$?` after `$(date -u)` had reset it, so every Isaac rc read 0 and the exit-code gate could never fire. The same pattern is in c29.sh and c30.sh, so at close their sessions are checked from their logs instead. c31.sh now captures rc first.
+- **Wording:**
+  - The hypothesis now claims about 40 percent of the training residual (both fixed: 0.019 or less), not most.
+  - A passing pad gate shows the odd width triggers the offset and a 2070 product removes it, not how RTX handles odd widths.
+  - A failing gate refutes the two-fault claim for the offset. It does not prove the even width innocent, since a 2070 product could add an error of its own.
+- **Pad gate tightened:**
+  - The x offset and scale must reach 0.05. The noise floor is 3DGRUT against photos: up to 0.02 px and 0.045 per 1000 px per view.
+  - The other four terms (dx per v, dy at cx, dy per u and per v) must stay within 0.05 of the no-pad setting. Base already has a dy-per-v term of -0.086 that the pad is not meant to change.
+- **Base reference:** base is re-rendered in the held-out sessions and is the paired reference, because DLSS is temporal and card 31's sessions differ from card 29's. The run stops if the in-session base drifts from card 29's base by more than card 29's repeat spread.
+- **Code:**
+  - View pairings are matched by name and order, never by a bare zip.
+  - A score failure stops the run (P60).
+  - One render product is alive at a time.
+  - AA and DLSS modes are read back per candidate.
+  - The code tarball contents are checked.
+  - The 6.0.1 render is capped at 600 s.
+
+## Card 29 after (independent critic, 2026-12-09)
+
+Inconclusive and keep, with nothing falsified. Neither AA arm was scored on held-out views. AA off as set left the renders unchanged, with the same high-frequency content as base, so op 0 most likely never reached the renderer: the read-back proves the value, not the pipeline. The base reading is real: 0.013, positive on every view. Its SE is 0.0025 over 6 views, since the seeds' per-view gaps correlate at 0.987; it is 0.0017 only if the 12 gaps are treated as independent. The bar sits about 1.2 SE under it, so this is a point reading.
+
+Three deviations must be stated:
+- **Guard design.** The guard used AA off as the stand-in for all AA, which is why DLAA never reached held-out views.
+- **Exit-code check.** It never ran. Its place is taken by the end-of-run files, the absence of tracebacks, and the black checks.
+- **Gain.** It was a no-op on 8-bit pixels, so "final" is base.
+
+The post-hoc shift map and diagnosis are training-only, shim-scored, and compare Isaac with 3DGRUT. They motivate card 31 and must not be claimed to close the gap.
+
+Do not claim:
+- AA has no effect.
+- The gain helped.
+- A final setting was tested.
+- Isaac matches 3DGRUT.
+
+## Card 30 after (independent critic, 2026-12-09)
+
+Falsified and drop, with cap3m and card 28's setting staying. B fails all three conditions:
+- Its LPIPS is 0.2100, above 0.20.
+- Its margin is 0.0045, under the 0.006 needed.
+- Three views drop more than 1 dB: views 0, 1 and 3, by up to 4.694 dB.
+
+The range prediction holds at its top; the point prediction missed by 0.030.
+
+A was not tested on its merits. Its image matched stock LdrColor at render-noise level, and no positive control was run. Claim only that no PPISP effect reached the image through the HydraTexture read path, never that the exported shaders cannot run.
+
+B tests the fitted transform plus the torch controller, not PPISP auto-exposure on the Isaac camera. Its calibration check is in-sample, and truncation, sub-pixel misalignment and the clip all flatten the log-linear fit. So controller behaviour and calibration error cannot be separated.
+
+Fixes applied:
+- Wording: per-view claims use PSNR ranks, not brightness.
+- metrics.json: ref_coverage added.
+- Evidence: the Kit log greps added.
+- The broken exit-code check is stated as a deviation.
+
+Next: park PPISP-in-Isaac behind card 31. Run a positive control for A, and a per-view check of calibrated Isaac HDR against 3DGRUT radiance, only if manip needs exposure in Isaac.
+
+## Card 32 before (independent critic, 2026-12-09)
+
+Verdict: lock after fixes 1, 2, 5 and 6. The selftest, Umeyama fit, centre maths, name matching and arc-length thirds were correct.
+
+1. BLOCKING, wrong recipe: the draft ran the incremental mapper with ground-truth intrinsics, while poses.sh uses global_mapper with self-calibrated PINHOLE. Known focal length removes the forward-walking depth ambiguity and biases toward no drift.
+2. BLOCKING, no noise floor: on an 8.8 m walk with zero drift the scorer's spread is 0.04 percent median (0.08 at p95) at 2 mm centre noise, 0.10 (0.21) at 5 mm, 0.21 (0.44) at 1 cm. The predicted 2 cm ATE puts noise at the rule.
+3. NON-BLOCKING: the per-third scale is valid; thirds under-read a linear ramp slightly against quarters (2D/3 against 3D/4), favouring no drift.
+4. NON-BLOCKING: one 2 m pair per third spreads 0.23 percent from 2 mm noise alone, so it is not the taped check in miniature.
+5. BLOCKING: a crash in scoring or the summary could still log C32_DONE.
+6. BLOCKING: the watcher killed the parent before the containers and missed a manip run still going past 13 min.
+7. NON-BLOCKING: guards for PINHOLE, equal-length names, poses.sh's images.txt parsing, the copied scorer.
+8. NON-BLOCKING: no repeat; exhaustive matching may run past 60 min, so log stage times.
+
+Fixes applied before lock:
+- 1: primary and only arm is poses.sh's recipe (exhaustive, global_mapper, no camera_params). The ground-truth-intrinsics arm is dropped and listed in limits.
+- 2: sigma per axis from the per-third fit residuals, a 1000-draw null on ground truth plus that noise; a scene is over only above both 0.2 percent and its null_p95. Added to the decision rule.
+- 4: replaced by the first-10 to last-10 mean-centre ratio per third, reported only.
+- 5: drift.json and the summary's exit code are checked; C32_SCORE_FAIL otherwise. model_converter failures stop the run.
+- 6: containers (labelled rtos=c32) are killed before the parent; running manip runs count from their last start line. Tested on the box with synthetic logs.
+- 7: name-length assert, poses.sh parsing for the model count, scorer presence check. PINHOLE read from cameras.txt is gone with fix 1.
+- 8: stage times logged; no repeat, listed in limits.
+- Also found while fixing: this COLMAP names the options FeatureExtraction and FeatureMatching, not SiftExtraction and SiftMatching; the draft would have failed at extraction.
+- Lead's note: the card declares scope up to 12 m and a linear per-metre extrapolation to 20 m, reported as a model, not evidence.
+
+## Card 32 after (independent critic, 2026-12-09)
+
+Verdict: stopped, no result; the two finished scenes are failed solves, not drift, so the marker-constrained branch does not fire.
+
+1. The smoke_gate makes a manip stop a stop without result. A finished run would not have earned the branch either: the count measures the wrong quantity, and the card had no solve-validity gate (its ATE prediction was the unwritten one).
+2. Failed solve: ATE 1.24 and 1.31 m is 12 to 13 times the predicted high; within-third residual RMS 23 and 29 cm, so the path is bent, not rescaled. Electro's end ratios (0.95, 4.2, 5.1) disagree with its local scales, pointing to a collapsed second half. The noise null is fitted on this distortion.
+3. Cause: with no EXIF COLMAP starts at 1.2 times the width (about 1090 px, twice the truth) and global_mapper warns it needs a focal prior; rotation averaging then rejects 27 and 22 percent of edges. The final focal errors are symptoms. The fixed principal point (a constant 4.8 degree offset) is secondary.
+4. Follow-up is valid as a calibration diagnostic if: the database camera is set to ground truth with prior_focal_length 1; stored two-view geometry is confirmed F-based or re-verified; focal, principal point and extra refinement are off; ATE under 0.1 m and within-third RMS under 5 cm are locked as gates; a self-calibrated rerun from the same database first reproduces 0.17 and 0.85; the mapper runs twice. Add a view_graph_calibrator arm without ground truth (the phone case). A pass shows the drift came from calibration, not that self-calibrated solves hold. Forest matching is not a few minutes.
+5. Manip slowdown: 799 s against a mean of 688 s, one run of a different config; memory-bandwidth contention is plausible but not shown. Run mapper steps between manip runs and forest matching only in a manip-free window.
+6. metrics.json: drop the drift branch and over list, spread_20m means nothing here; frames are 908 by 515, not 752 by 480; c32.log's "models 2" counts folders, the mapper kept 1; add the solved pose lines.
+
+Applied at close: all of 6 (metrics corrected, pose lines and the focal-prior log grep in evidence, the frame size and model count noted in result.json). The protocol change is the lead's takeaway: calibrate the lens on a ChArUco board and fix it in the solve. 4 and 5 go into the follow-up card.
+
+## Card 33 before (independent critic, 2026-12-09)
+
+Verdict: lock after fix 1. Every "Card 32 after" condition is met; configs 3 and 6 sum to the 15884 pairs card 32's rotation averaging saw, and their inliers come from F and H RANSAC with no intrinsics, so reusing the 1089.6 px database does not bias K or V.
+
+1. BLOCKING, no power at the predicted operating point: on a synthetic 11.5 m walk the null_p95 is 0.0016 at 0.9 cm within-third RMS, 0.0032 at 1.7 cm, 0.0060 at 3.3 cm and 0.0094 at 5.1 cm. The gate admits up to 5 cm, so "none over" could not reject the rule.
+2. NON-BLOCKING: a control of "ATE over 0.5 m" sends a still-failing S between 0.1 and 0.5 m to inconclusive; use the validity gate.
+3. NON-BLOCKING, poses.sh: under set -e, `matcher && touch matched` does not exit on a matcher failure.
+4. NON-BLOCKING: confirm offline what the mapper did: the focal-prior warning gone in K, rejected pairs against 4272 of 15884, the database camera after view_graph_calibrator and whether it rewrote two-view geometry.
+5. NON-BLOCKING: guard the arm setup chain; rm -rf the scene dir first so cp -al cannot nest on a rerun.
+6. NON-BLOCKING: the watcher should kill the launcher before the containers.
+7. Checked fine: the DKE prefix, empty expansions, dirname, cp -al with poses.sh's mv, poses.sh exit 1 still scored, camera field 9, the summary, the 2-CPU limit. Check disk.
+8. NON-BLOCKING: declare the branch for K failing on 2 or more scenes; report identical K runs; confirm manip writes "all done".
+
+Applied before lock:
+- 1: drift is read only on readable scenes (both K runs valid and null_p95 under 0.002); fewer than 2 readable gives "too noisy to test". In the decision rule and the summary.
+- 2: the control passes when S is invalid by the same gate, ATE reported.
+- 3: matcher and marker are separate statements.
+- 4: each poses.sh arm logs the count of the focal-prior warning, the first rejected-pair line and the database camera and two-view configs after the run (dbcam, tested on electro's database).
+- 5: arm setup is guarded and each scene and arm directory is removed first.
+- 6: the watcher kills the launcher first.
+- 7: free disk is logged at start (166 GB free); undistorted copies are deleted after scoring.
+- 8: the K-fails branch is declared; identical K runs are reported; manip's script writes "all done" (predictivity_run.sh line 41).
+- Lead's request: card 04's DSLR check (no prior, V, K on the 44 photos at 1920 px) is added, reported only.
+- The summary was run on synthetic results for all five branches.
+
+## Card 31 after (independent critic, 2026-12-09)
+
+The conclusion stands: supported, keep dlaa_pad. Every number, hash, gate and the decision rule were recomputed from the evidence and match. Seven findings, all applied in metrics.json and result.json.
+- **Should-fix:**
+  - The 6.0.1 sentence overclaimed. It now says 6.0.1 renders dlaa_pad within 0.0004 of 6.1, with no 6.0.1 base in this card, the 6.0.1 renders unchecked for size, and one setting reading back None.
+  - The hypothesis's "about 40 percent" is now checked: the fixes remove 0.487 of the training residual.
+- **Minor:**
+  - DLAA's training LPIPS drifted from card 29 (0.0209 against 0.0205) while base repeats exactly. Reported as open.
+  - Attribution says the two arms add up nearly (held out and training sums given). Under the base AA mode the pad arm is not the offset alone.
+  - The SE treats 12 views as independent; per-seed values are added.
+  - 3DGRUT's and card 29's per-view held-out scores are copied into evidence/inputs. The 0.0042 gap and the zero drift recompute from them.
+  - Per-view shift fits were not saved. The gate is written on the 6-view mean, so this is recorded, not rerun.
+
+## Card 34 before
+
+Opus critic on card.json, isaac_c34.py, c34.sh and r5.sh's c34_score arm, 2026-12-09. 5 blockers, 6 should-fix, 6 notes.
+
+1. Blocker: card 30 not cited; its arm A already read an exported PPISP product through a HydraTexture and matched plain LdrColor within 0.214 of 255. Applied: cited, with the four deltas named (validation product, camera unedited, root-layer open, viewport HydraTexture).
+2. Blocker: no control against plain LdrColor; the smoke could not tell "graph absent" from "graph off scale". Applied: a plain control per view (same Gaussians, own camera, card31 settings), card 30's 0.5 of 255 difference test, a positive control (CRF gammas doubled on view 0 must move the image by 2 of 255), and separate failure reasons.
+3. Blocker: cards 28 and 30 say Isaac's HDR is off 3DGRUT's scale (power 0.393), so a running graph may still miss. Applied: stated in the hypothesis; prediction made conditional, with the smoke more likely to fail at the scale check.
+4. Blocker: the PPISP Gaussians alone score 0.1838 in 3DGRUT, so the 0.006 bar over card 31 can be met without the graph. Applied: the plain control is scored; the graph is credited only at 0.006 below plain plus the on-against-off check.
+5. Blocker: pose read at a USD time code, not the time rendered. Applied: timeline time logged before and after each read, gated at i/24.
+6. Should-fix: checks on view 0 only. Applied: all 6 views.
+7. Should-fix: authored tone op not checked. Applied: read back and reported, not assumed.
+8. Should-fix: 0.006 is not twice card 23's seed spread (0.0021). Applied: cited as card 27's bar.
+9. Should-fix: in-place copy of r5.sh. Applied: copy then mv.
+10. Should-fix: cutoff checked once before lock waits. Applied: checked again after the lock.
+11. Should-fix: Isaac exit code not acted on. Applied: no json stops with the code; Tracebacks logged.
+12 to 15. Notes applied: stale outputs removed first; trap matches "20261209-34 isaac" only; camera and viewport re-read at the end; the validation camera checked on CPU before the slot (6 samples, poses exact; arccos misread float32 rounding as 0.115 degree, so the gate uses the chord form).
+16. Note not applied: tone selection on the training product needs 3DGRUT PPISP training renders that do not exist; declared in limits.
+17. Note applied: budget 25 GPU min; the 0.0042 gap labelled as two-seed paired.
+
+## Card 34 after
+
+Opus critic on the evidence after the smoke stop (positive control 0.176 of 255 against the 2.0 gate). Verdict inconclusive, not falsified; decision drop.
+
+1. That the tone op had no effect on the product fits both readings: LdrColor carries the graph's output, or it carries HdrColor passed through with no graph. With plain black, card 28's tone comparison does not carry over, and the product's USD settings may override carb. Not evidence that the graph runs.
+2. The darker image and a power below 1 fit card 30's HDR scale and a pass-through with no graph alike. Several power fits hit the 0.5 floor of the search. Write "off scale, consistent with card 30"; it does not separate the two.
+3. From diag.json the product's brightness ranks the 6 views exactly as 3DGRUT's ISP-off render does, not as PPISP or the photos. A power from the means, product against off, is about 2.0 on the 4 unclipped views (1.97, 2.03, 1.99, 2.00) and scatters from 1.1 to 2.97 against PPISP. One fixed curve on ISP-off radiance with no per-view exposure, while 3DGRUT's controller varies by view. Consistent with the graph absent or its controller inert; do not write "graph absent".
+4. The positive control edited unconnected crfGamma floats (raw about 0.357). Whether SPG reads them per frame, and how the .cu maps them, is unknown: a hypothesis, not a finding. Report a noise floor from the two tone candidates' view-0 images.
+5. Gate bug: plain failed only on an exception; the black check covered the candidates only, so card 30's 0.5 of 255 test ran against a black image. Likely cause: opening the USDZ as the root layer applied its customLayerData render settings while our own camera lacks the exported camera's exposure neutralisation. A harness confound, stated as likely.
+6. The Kit log names only the omni.rtx.spg 0.4.0 startup, with no nvrtc, ppisp or compile line. Weak, the log level may hide them.
+7. result.json says: smoke failed on the positive control; plain black on all 6 views and missed by the gate; pose, intrinsics and timeline passed; the product sharp, tone-insensitive and following ISP-off per view; not scored, cap3m with card 31's dlaa_pad stays. Not "the graph runs off scale", not falsified, no LPIPS.
+8. Drop, and fold the follow-ups into one card.
+9. Next card: one boot, view 0, three fresh opens: the original USDZ twice (noise floor), a repacked USDZ whose ppisp_usd_spg_auto.cu writes a constant or 0.25 times its input, and one with the LdrColor RenderVar's connection removed; read LdrColor and HdrColor in each. About 10 GPU min, no plain and no scoring. Before it, the free CPU check: a pixel power fit against ISP-off from 0.3 and its radial residual (the trained vignetting should show if the graph runs).
+
+Applied: all nine. The noise floor and the CPU check ran after the stop (evidence/diag2.json).
+
+## Card 35 before
+
+Opus critic on the draft (2 blockers, 4 should-fix, 4 notes).
+
+1. Blocker: the ISP-off PNGs are raw radiance with no encode, so Isaac's product is radiance decoded as sRGB, not radiance; fed to PPISP as it is the arm fails because of us. Applied: i8 is the exact sRGB encode of the product (card 34's diag3 picks it over a 1/2.22 power on every view); card 34's notes corrected (card 30's 0.393 agrees, it is not contradicted).
+2. Blocker: g8 quantised in radiance space while Isaac quantised in decoded space. Applied: g8 is decode, quantise, encode. Smoke now checks the clipped shares (dry run: within 0.0016 on every view).
+3. Should-fix: "closer to PPISP than ISP-off" comes almost free through any ISP. Applied: attribution is PSNR to G's own render, i8 against raw, with g8 as the floor.
+4. Should-fix: card 31's Gaussians differ from cap3m_ppisp's. Applied: raw (card 34's product, no PPISP) on the same Gaussians; PPISP credited only if i8 is 0.006 below raw. The different alpha masks of the 1 dB rule are in limits.
+5. Should-fix: the range check was always true and nothing checked Isaac's view order. Applied: i8 against g8 before PPISP at 33 dB or more on unclipped pixels. Not applied: a separate g8 noise floor (g8 against G is the cost being measured). The 0.006 bar inside the 0.05 per-view spread is in limits.
+6. Should-fix: the controller's choices were not logged. Applied: LOG_CTRL in grut_heldout.py keeps exposure and colour per view, and the input's mean on alpha 0.5 or less.
+7. Note: isaaclab_ppisp wording overclaimed. Applied: None against 0.0 and weight parity are the port card's first gate; the port must re-encode Isaac's HDR.
+8. Note: hypothesis said every view, rule 5 of 6; the gate uses card 25's rerun. Applied.
+9. Note: power against sRGB curve. Applied: sRGB, from diag3.
+10. Note: arm exit status and r5.sh restore. Applied: each scoring run must leave its mean line; r5.sh and code.tgz restored at the end. Card 35 is folded into one step under one lock that gives up at 23:00 UTC (the lead's box timing).
+
+## Card 35 after
+
+Opus critic on the run (smoke passed; counts and credited).
+
+1. The rule's outcome recomputes: i8 0.1707 under 0.1995, worst PSNR drop 0.52 dB, 6 of 6 views toward G, 0.006 below raw. i8 beats card 31 on every view; view 4 gives 0.44 of the gain. State the concentration.
+2. The -0.0348 is card 23's checkpoint carried into Isaac (3DGRUT goes 0.2013 to 0.1648 across the same asset swap; card 31 also had the pad). Credit holds only by the raw control, and most of i8 minus raw is the sRGB encode. PPISP's own LPIPS share is about 0.013 against ISP-off and 0.009 against card 26's seed-42 crf_vig (0.1795; 0.1769 is seed 7), on float radiance; its decisive share is the per-view exposure in PSNR.
+3. g8 below G is LPIPS only (PSNR 0.22 dB lower); clipping alone does not explain view 1. Unexplained, with a hypothesis. Report the gap to G (0.0059) beside the gap to g8 (0.0119).
+4. Narrow the deploy claim: offline torch PPISP on saved 8-bit renders of the exported camera. The port gates: our own camera reproduces card 34's product; isaaclab_ppisp's controller matches the logged exposure within 0.01 EV and prior 0.0 acts as None; a positive control above a noise floor; the float re-encode matches i8; judged against card 31's bar.
+5. Prediction table: the i8 point miss is the g8 miss.
+6. Must not say: PPISP lowers LPIPS by 0.161; Isaac within the bar without the g8 figure; 8-bit or clipping improves the render; live, deployed or robot camera; the twin's look is now 0.1707; isaaclab parity; ready for manip.
+
+Applied: all six; the notes open with the critic's framing.
+
+## Card 33 after (independent critic, 2026-12-10)
+
+The conclusion stands: CALIB kept, no valid self-calibrated solve, the scale over the rule on both readable scenes, verdict falsified with decision keep. No blocking finding. Every number, hash and branch was recomputed and matches; summary.py is byte-identical to the block in c33.sh, and rerunning it with -i on the saved JSONs is legitimate.
+- **Should-fix (all applied in result.json):**
+  - The null treats per-frame residuals as independent; SfM residuals are smooth, so null_p95 is optimistic. A rough bound (2 x within-third RMS over third length) gives about 0.35 and 0.19 percent; both spreads still exceed it.
+  - "Drift" overstates the shape: the per-third scales step up early in the walk. The 20 m line assumes linear drift and is now called a model only.
+  - Forest's walk is not nearly straight (last third 0.83 m end to end). Recorded as a correction to the card's limits.
+  - Card 04 note reworded: card 32's no-prior command does not reproduce the 11-26 figure; V does.
+  - The repeat measured nothing (1e-13 m on delivery_area), and K_runs_identical uses exact equality. Stated.
+- **Open:** if the markers that constrain the solve are the ones measured, the four ratios agree by construction. Raised with the lead; poses.sh has no marker-constraint path yet.
+- **Minor:** the poses.sh exit also stops recon.sh, r3.sh and still-photo captures where V worked; the decision's scope is spelled out; the CPU overrun is disclosed.

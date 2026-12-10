@@ -1,0 +1,17 @@
++ echo 'export rc 0'
+export rc 0
+Wed Dec  9 10:33:50 UTC 2026 isaac train rc 0
+renders c29/isaac_train/*_[0-5].png 18 ok
+lpips_vs_grut {"base": 0.0285, "aa_off": 0.0278, "dlaa": 0.0205} aa_effect 0.00037
+chosen base gain 1.0004 lpips_with_gain 0.0284 use_gain True
+SELECTED
+Wed Dec  9 11:35:37 UTC 2026 isaac held42 rc 0
+Wed Dec  9 11:37:09 UTC 2026 isaac held7 rc 0
+renders c29/isaac_held42/base_[0-5].png 6 ok
+renders c29/isaac_held7/base_[0-5].png 6 ok
+Wed Dec  9 11:38:31 UTC 2026 isaac v601 rc 0
+}'
+base_gap {"mean": 0.01304082324107488, "se": 0.0016746206211913275, "positive": 12, "n": 12} final_gap {"mean": 0.01304082324107488, "se": 0.0016746206211913275, "positive": 12, "n": 12}
+repeat {"max_abs": 0.0, "mean": 0.0} seed7_psnr_minus_grut -0.106
+RULE base_misses_bar, base_stays
+C29_DONE Wed Dec  9 11:41:01 UTC 2026

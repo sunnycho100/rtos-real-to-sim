@@ -1,0 +1,80 @@
+{
+ "observed": {
+  "posctl_mean_abs_diff": 0.176
+ },
+ "prediction_error": {
+  "posctl_mean_abs_diff": -9.824
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/c34.log",
+   "sha256": "a5f63883e1f4ec78388632e5c9bfb89ad751d94dbb2baccce1f0e905b5b2aea8",
+   "what": "step log, Isaac exit code, the smoke line with its failure reason"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/isaac_c34.json",
+   "sha256": "69343a0afac3b3e5a70dd5130dcd3f7f556ae1213928c94a49f81bb0487587fa",
+   "what": "Isaac build, authored settings, product and camera bind read back at start and end, per-view pose, intrinsics, timeline, settings read back, mean pixel per candidate and plain, the positive control"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/kit_spg_lines.txt",
+   "sha256": "1abd051a6386889ef3968d7838f15e34f57f4156f9975e92dec7669127308f44",
+   "what": "Kit log lines naming SPG, nvrtc, ppisp or shader"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/isaac.log",
+   "sha256": "246eb97ece25af4e5232d3219f00aae5fc5559485d82d35badd095afeb0af824",
+   "what": "full Isaac session log"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag.py",
+   "sha256": "24a924b84bf30dc23fee4c95687aca79baae5d34926589169486b66c496dc76e",
+   "what": "post-hoc check on the box CPU: means, PSNR against 3DGRUT's renders and the photos, a global power fit"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag.json",
+   "sha256": "c88074474479290bce48e455e075c831c4b3e9e41bafc2aedee5ba90e94f1274",
+   "what": "output of diag.py"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag2.py",
+   "sha256": "ae3b6ca15de293730afe8d345a83489ccfc11d9ce9d570caed37b174b4ae8266",
+   "what": "post-hoc check: the positive control's noise floor and a pixel power fit against 3DGRUT's ISP-off and PPISP renders with its radial residual"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag2.json",
+   "sha256": "1bca74f249f16c5c13f32be35a0914afc0ef857b095e8537616948cc17e271cc",
+   "what": "output of diag2.py"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/authored_0_half.jpg",
+   "sha256": "0134b34a17d87b751a8ef39ff6a3a1b4a2895648b2475491c293b1e5b61a3313",
+   "what": "view 0 through the exported product, half size"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/plain_0_half.jpg",
+   "sha256": "9b2e1e04990bea7a3c309c31ea07c8772c2b101981ed9062c02b38c3be0b3020",
+   "what": "view 0 through our own camera and render product, half size (black)"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag3.py",
+   "sha256": "13d528e16c57dc4b6ffad2155fd7ecf20e86c3c3f6dc560618560da843fd3cae",
+   "what": "post-hoc check: the sRGB encode of the product, and a 1/2.2 power, against 3DGRUT's raw radiance"
+  },
+  {
+   "path": "experiments/recon/20261209-34-isaac-ppisp-spg-native/evidence/diag3.json",
+   "sha256": "04d89ed79630107a61120b2349c63b8f10a44351f10752d843dd449a6d3d99c4",
+   "what": "output of diag3.py"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Stopped at the smoke gate before scoring (P60), about 4.7 GPU min. The positive control (view 0, PPISPAuto's three CRF gammas doubled) changed the image by 0.176 of 255 against the 2.0 gate, and the two tone candidates' view-0 images differ from each other by 0.209 (post hoc), so the control's effect is inside the noise floor. Every other check passed: the viewport stayed bound to the product, the camera unchanged, poses exact on all 6 views, intrinsics within 0.00013 px, the timeline at i/24 before and after each read. The product renders a sharp scene that the tone op does not change (op 2 and op 1 with sRGB give the same image). The plain control (our own camera and render product) rendered black on all 6 views (mean at most 0.96 of 255); the gate checked plain for errors only, so card 30's difference test (54.571 of 255) ran against a black image. Likely cause, not shown: opening the USDZ as the root layer applies its render settings, and our camera lacks the exported camera's exposure neutralisation. Post hoc, on the box CPU (diag2.py): the product equals 3DGRUT's ISP-off render of the same Gaussians raised to a power of 2.20 to 2.24 on every view, 34.98 to 40.58 dB on unclipped pixels, with a radial residual within 0.83 of 255. Against 3DGRUT's PPISP render the best power scatters from 1.22 to 4.0 (the search's top), 20.31 to 31.23 dB, with a radial trend up to 27.14 of 255 (the trained vignetting). 3DGRUT's ISP-off render is its raw radiance clipped to 1 with no encode (grut_heldout.py with NO_POST), so the product is that radiance decoded as if it were sRGB: the exact sRGB encode of the product gives the radiance back at 35.09 to 39.06 dB on unclipped pixels with no fitted parameter, better than a 1/2.2 power on every view (diag3.py). A fixed curve on every view with no exposure, CRF or vignetting, which is what the image would be if the PPISP graph were absent or passed its input through. The Kit log shows only the omni.rtx.spg 0.4.0 startup, no compile line (weak; the log level may hide them). Read across: Isaac treats the NuRec radiance as sRGB-encoded colour and linearises it; card 30's HDR power of 0.393 points the same way. The sRGB encode of Isaac's output recovers 3DGRUT's radiance without a gain or a fitted power. Predictions: smoke_passes 0.35 (range 0.15 to 0.6), smoke failed; positive control 10.0 predicted, 0.176 observed, inside the 0 to 40 range. No LPIPS. The decision rule's else branch holds: cap3m.usdz with card 31's dlaa_pad stays."
+}

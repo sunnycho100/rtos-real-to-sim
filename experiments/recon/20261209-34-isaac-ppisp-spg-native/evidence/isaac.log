@@ -1,0 +1,437 @@
+2026-12-09T20:17:01Z [Info] [carb] Logging to file: /opt/IsaacSim/kit/logs/Kit/Isaac-Sim Python/6.1/kit_20261209_201701.log
+2026-12-09T20:17:01Z [10ms] [Warning] [omni.ext.plugin] [ext: .config] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/.config' or '/home/ubuntu/recon/run/.config/config'
+2026-12-09T20:17:01Z [10ms] [Warning] [omni.ext.plugin] [ext: c27] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c27' or '/home/ubuntu/recon/run/c27/config'
+2026-12-09T20:17:01Z [10ms] [Warning] [omni.ext.plugin] [ext: c31] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c31' or '/home/ubuntu/recon/run/c31/config'
+2026-12-09T20:17:01Z [10ms] [Warning] [omni.ext.plugin] [ext: eth3d] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/eth3d' or '/home/ubuntu/recon/run/eth3d/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: grut_da] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/grut_da' or '/home/ubuntu/recon/run/grut_da/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: pf1] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/pf1' or '/home/ubuntu/recon/run/pf1/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_35k] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_35k' or '/home/ubuntu/recon/run/r5_cap3m_35k/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_mv] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_mv' or '/home/ubuntu/recon/run/r5_cap3m_mv/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_mv_smoke] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_mv_smoke' or '/home/ubuntu/recon/run/r5_mv_smoke/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: __pycache__] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/__pycache__' or '/home/ubuntu/recon/run/__pycache__/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: c34] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c34' or '/home/ubuntu/recon/run/c34/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_c30_gate] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c30_gate' or '/home/ubuntu/recon/run/r5_c30_gate/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_off] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_off' or '/home/ubuntu/recon/run/r5_ppisp_off/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: rig] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/rig' or '/home/ubuntu/recon/run/rig/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: runs] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/runs' or '/home/ubuntu/recon/run/runs/config'
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: v03] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/v03' or '/home/ubuntu/recon/run/v03/config'
+2026-12-09T20:17:01Z [13ms] [Warning] [omni.ext.plugin] [ext: 3dgrut] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/3dgrut' or '/home/ubuntu/recon/run/3dgrut/config'
+2026-12-09T20:17:01Z [13ms] [Warning] [omni.ext.plugin] [ext: pyextra_r5] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/pyextra_r5' or '/home/ubuntu/recon/run/pyextra_r5/config'
+2026-12-09T20:17:01Z [13ms] [Warning] [omni.ext.plugin] [ext: r5_c28_select] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c28_select' or '/home/ubuntu/recon/run/r5_c28_select/config'
+2026-12-09T20:17:01Z [13ms] [Warning] [omni.ext.plugin] [ext: r5_c29_export] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c29_export' or '/home/ubuntu/recon/run/r5_c29_export/config'
+2026-12-09T20:17:01Z [13ms] [Warning] [omni.ext.plugin] [ext: r5_c31_score] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c31_score' or '/home/ubuntu/recon/run/r5_c31_score/config'
+2026-12-09T20:17:01Z [15ms] [Warning] [omni.ext.plugin] [ext: .torch] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/.torch' or '/home/ubuntu/recon/run/.torch/config'
+2026-12-09T20:17:01Z [15ms] [Warning] [omni.ext.plugin] [ext: c33] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c33' or '/home/ubuntu/recon/run/c33/config'
+2026-12-09T20:17:01Z [15ms] [Warning] [omni.ext.plugin] [ext: evchk] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/evchk' or '/home/ubuntu/recon/run/evchk/config'
+2026-12-09T20:17:01Z [16ms] [Warning] [omni.ext.plugin] [ext: r5_c31_select] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c31_select' or '/home/ubuntu/recon/run/r5_c31_select/config'
+2026-12-09T20:17:01Z [16ms] [Warning] [omni.ext.plugin] [ext: r5_c30_score] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c30_score' or '/home/ubuntu/recon/run/r5_c30_score/config'
+2026-12-09T20:17:01Z [16ms] [Warning] [omni.ext.plugin] [ext: r5_c29_select] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c29_select' or '/home/ubuntu/recon/run/r5_c29_select/config'
+2026-12-09T20:17:01Z [16ms] [Warning] [omni.ext.plugin] [ext: v01] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/v01' or '/home/ubuntu/recon/run/v01/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: .nv] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/.nv' or '/home/ubuntu/recon/run/.nv/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: cap] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/cap' or '/home/ubuntu/recon/run/cap/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: code19] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/code19' or '/home/ubuntu/recon/run/code19/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: r5_c28_score] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c28_score' or '/home/ubuntu/recon/run/r5_c28_score/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: r5_c29_score] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c29_score' or '/home/ubuntu/recon/run/r5_c29_score/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: readout] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/readout' or '/home/ubuntu/recon/run/readout/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: usdz] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/usdz' or '/home/ubuntu/recon/run/usdz/config'
+2026-12-09T20:17:01Z [18ms] [Warning] [omni.ext.plugin] [ext: v02] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/v02' or '/home/ubuntu/recon/run/v02/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: .cache] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/.cache' or '/home/ubuntu/recon/run/.cache/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: .flex_gemm] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/.flex_gemm' or '/home/ubuntu/recon/run/.flex_gemm/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: c32] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c32' or '/home/ubuntu/recon/run/c32/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: code_courtyard] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/code_courtyard' or '/home/ubuntu/recon/run/code_courtyard/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: r5_c30_train_rad] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c30_train_rad' or '/home/ubuntu/recon/run/r5_c30_train_rad/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m' or '/home/ubuntu/recon/run/r5_cap3m/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: r5_mv_resume] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_mv_resume' or '/home/ubuntu/recon/run/r5_mv_resume/config'
+2026-12-09T20:17:01Z [21ms] [Warning] [omni.ext.plugin] [ext: r5_prior] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_prior' or '/home/ubuntu/recon/run/r5_prior/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: out] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/out' or '/home/ubuntu/recon/run/out/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: moge_da] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/moge_da' or '/home/ubuntu/recon/run/moge_da/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: pre10] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/pre10' or '/home/ubuntu/recon/run/pre10/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: r5_c28_train] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c28_train' or '/home/ubuntu/recon/run/r5_c28_train/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp' or '/home/ubuntu/recon/run/r5_cap3m_ppisp/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: r5_prior_smoke] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_prior_smoke' or '/home/ubuntu/recon/run/r5_prior_smoke/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: r5_heldout_check] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_heldout_check' or '/home/ubuntu/recon/run/r5_heldout_check/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: work] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/work' or '/home/ubuntu/recon/run/work/config'
+2026-12-09T20:17:01Z [26ms] [Warning] [omni.ext.plugin] [ext: r5_c27_export] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c27_export' or '/home/ubuntu/recon/run/r5_c27_export/config'
+2026-12-09T20:17:01Z [26ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp_s2] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2' or '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2/config'
+2026-12-09T20:17:01Z [28ms] [Warning] [omni.ext.plugin] [ext: pyextra] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/pyextra' or '/home/ubuntu/recon/run/pyextra/config'
+2026-12-09T20:17:01Z [28ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_static] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_static' or '/home/ubuntu/recon/run/r5_ppisp_static/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: c28] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c28' or '/home/ubuntu/recon/run/c28/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: c29] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c29' or '/home/ubuntu/recon/run/c29/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: c30] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/c30' or '/home/ubuntu/recon/run/c30/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: code] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/code' or '/home/ubuntu/recon/run/code/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: r5_c27_score] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_c27_score' or '/home/ubuntu/recon/run/r5_c27_score/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_prior] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_prior' or '/home/ubuntu/recon/run/r5_cap3m_prior/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_s2] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_s2' or '/home/ubuntu/recon/run/r5_cap3m_s2/config'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1796847421.795565  635240 descriptor_database.cc:633] File already exists in database: grpc/health/v1/health.proto
+W0000 00:00:1796847421.795606  635240 message.cc:301] Protobuf GeneratedMessageFactory: File is already registered: grpc/health/v1/health.proto
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: repo_contracts] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/repo_contracts' or '/home/ubuntu/recon/run/repo_contracts/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: smoke_prior] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/smoke_prior' or '/home/ubuntu/recon/run/smoke_prior/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: v11] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/v11' or '/home/ubuntu/recon/run/v11/config'
+2026-12-09T20:17:01Z [30ms] [Warning] [omni.ext.plugin] [ext: v15] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/v15' or '/home/ubuntu/recon/run/v15/config'
+[0.091s] [ext: omni.assets.plugins-0.0.0] startup
+[0.092s] [ext: omni.blobkey-1.1.2] startup
+[0.093s] [ext: omni.kit.async_engine-0.0.3] startup
+[0.658s] [ext: omni.client.lib-1.1.1] startup
+[0.684s] [ext: omni.client-1.3.0] startup
+[0.689s] [ext: omni.protobuf.lib-1.0.1] startup
+[0.691s] [ext: omni.grpc.lib-1.0.0] startup
+[0.697s] [ext: omni.metrics.core-0.0.3] startup
+[0.697s] [ext: omni.datastore-0.0.0] startup
+[0.698s] [ext: omni.gpu_foundation.shadercache.vulkan-1.0.0] startup
+[0.702s] [ext: omni.hsscclient-1.1.4] startup
+[0.703s] [ext: omni.stats-1.0.1] startup
+[0.704s] [ext: omni.ujitso.default-1.0.0] startup
+[0.708s] [ext: omni.gpu_foundation-0.0.0] startup
+[1.047s] [ext: carb.windowing.plugins-1.0.1] startup
+[1.048s] [ext: omni.kit.renderer.init-1.0.1] startup
+2026-12-09T20:17:02Z [1,080ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 595.91.07     | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA L40S                      | Yes: 0 |     | 46068   MB | 10de      | 0          |
+|     |                                  |        |     |            | 26b9      | 35d71f30.. |
+|     |                                  |        |     |            | 30        |            |
+|=============================================================================================|
+| OS: 24.04.5 LTS (Noble Numbat) ubuntu, Version: 24.04.5, Kernel: 7.0.0-1012-aws
+| Processor: AMD EPYC 7R13 Processor
+| Cores: 4 | Logical Cores: 8
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 63422 | Free Memory: 59536
+| Total Page/Swap (MB): 0 | Free Page/Swap: 0
+|---------------------------------------------------------------------------------------------|
+2026-12-09T20:17:02Z [1,716ms] [Warning] [omni.rtx] ECC is enabled on physical device 0
+2026-12-09T20:17:02Z [1,717ms] [Warning] [omni.rtx] PCIe link width current (8) and maximum (16) for device 0 don't match.
+[1.894s] [ext: omni.kit.pipapi-0.0.0] startup
+[1.899s] [ext: omni.kit.pip_archive-0.0.0] startup
+[1.899s] [ext: isaacsim.pip.newton-0.11.0] startup
+[1.900s] [ext: isaacsim.pip.nv-1.0.2] startup
+[1.900s] [ext: isaacsim.pip.onnx-1.0.1] startup
+[1.901s] [ext: omni.pip.compute-1.9.5] startup
+[1.902s] [ext: omni.isaac.core_archive-5.4.0] startup
+[1.903s] [ext: omni.kit.telemetry-0.5.2] startup
+[1.976s] [ext: omni.kit.loop-isaac-1.6.2] startup
+[1.978s] [ext: omni.kit.test-2.1.1] startup
+[2.370s] [ext: omni.materialx.libs-1.0.9] startup
+[2.385s] [ext: omni.gpucompute.plugins-0.0.0] startup
+[2.386s] [ext: omni.usd.config-1.0.8] startup
+[2.393s] [ext: omni.usd.libs-1.0.3] startup
+[2.507s] [ext: omni.iray.libs-0.0.1] startup
+[2.514s] [ext: omni.mdl-57.0.6] startup
+[2.729s] [ext: omni.mdl.neuraylib-0.2.22] startup
+[2.735s] [ext: omni.kit.usd.mdl-1.1.11] startup
+[2.890s] [ext: omni.appwindow-1.2.2] startup
+[2.894s] [ext: omni.kit.renderer.core-1.3.1] startup
+2026-12-09T20:17:04Z [2,885ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-09T20:17:04Z [2,885ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+[2.931s] [ext: omni.kit.renderer.capture-2.0.1] startup
+[2.935s] [ext: omni.kit.renderer.imgui-2.1.0] startup
+2026-12-09T20:17:04Z [2,915ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-09T20:17:04Z [2,915ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+2026-12-09T20:17:04Z [2,916ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+2026-12-09T20:17:04Z [2,916ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+[3.023s] [ext: omni.ui-3.3.1] startup
+[3.048s] [ext: omni.kit.mainwindow-1.0.4] startup
+[3.051s] [ext: carb.audio-0.1.0] startup
+[3.057s] [ext: omni.uiaudio-1.0.0] startup
+[3.058s] [ext: omni.kit.uiapp-0.0.0] startup
+[3.058s] [ext: omni.usd.schema.metrics.assembler-110.1.0] startup
+[3.062s] [ext: omni.usd.schema.audio-0.0.1] startup
+[3.067s] [ext: omni.usd_resolver-1.0.0] startup
+[3.071s] [ext: omni.usd.core-1.10.10] startup
+[3.075s] [ext: omni.metropolis.schema-0.0.3] startup
+[3.076s] [ext: isaacsim.anim.robot.schema-0.1.1] startup
+[3.078s] [ext: isaacsim.common-6.2.0] startup
+[3.079s] [ext: omni.usd.schema.anim-0.0.1] startup
+[3.102s] [ext: omni.usd.schema.geospatial-0.0.1] startup
+[3.105s] [ext: omni.usd.schema.omnigraph-1.0.1] startup
+[3.114s] [ext: omni.usd.schema.semantics-0.0.0] startup
+[3.117s] [ext: omni.activity.core-1.0.4] startup
+[3.119s] [ext: omni.cubric-0.1.0] startup
+[3.120s] [ext: omni.graph.exec-0.9.6] startup
+[3.120s] [ext: omni.hydra.scene_delegate-0.3.5] startup
+[3.125s] [ext: usdrt.scenegraph-7.6.3] startup
+[3.162s] [ext: omni.hydra.usdrt_delegate-7.5.2] startup
+[3.170s] [ext: omni.inspect-1.0.2] startup
+[3.173s] [ext: omni.kit.actions.core-1.2.0] startup
+[3.178s] [ext: omni.kit.audiodeviceenum-1.0.2] startup
+[3.181s] [ext: omni.kit.commands-1.5.0] startup
+[3.193s] [ext: omni.kit.exec.core-0.13.6] startup
+[3.196s] [ext: omni.kit.usd_undo-0.1.8] startup
+[3.197s] [ext: omni.kit.window.popup_dialog-2.0.26] startup
+[3.210s] [ext: omni.kit.widget.connection_manager-1.0.3] startup
+[3.244s] [ext: omni.timeline-1.1.0] startup
+[3.248s] [ext: omni.usd-1.18.0] startup
+[3.399s] [ext: omni.graph.core-3.1.5] startup
+[3.403s] [ext: omni.kit.notification_manager-1.0.16] startup
+[3.411s] [ext: isaacsim.core.deprecation_manager-0.4.4] startup
+[3.415s] [ext: isaacsim.replicator.agent.schema-0.1.1] startup
+[3.416s] [ext: isaacsim.robot.schema-7.0.2] startup
+[3.425s] [ext: isaacsim.robot_motion.schema-0.2.2] startup
+[3.427s] [ext: omni.anim.behavior.schema-110.3.0] startup
+[3.432s] [ext: omni.anim.graph.schema-110.3.0] startup
+[3.440s] [ext: omni.anim.navigation.schema-110.3.0] startup
+[3.444s] [ext: omni.behavior.tree.schema-110.3.0] startup
+[3.446s] [ext: omni.isaac.ml_archive-3.4.0] startup
+[3.447s] [ext: omni.kit.asset_converter-6.0.5] startup
+2026-12-09T20:17:04Z [3,428ms] [Warning] [asset_converter_native_bindings._bootstrap] A different OpenUSD (pxr) build was already imported from /opt/IsaacSim/extscache/omni.usd.schema.physx-110.3.2+110.3.0.lx64.r.cp312.u7f4/pxr before usd-convert-asset loaded. The host pxr bindings will remain in use rather than reloading the bundled OpenUSD at /opt/IsaacSim/extscache/omni.kit.asset_converter-6.0.5+110.1.1.lx64.r.cp312.u7f4/asset_converter_native_bindings/libs/lib/python/pxr, /opt/IsaacSim/extscache/omni.kit.asset_converter-6.0.5+110.1.1.lx64.r.cp312.u7f4/asset_converter_native_bindings/libs/python/pxr. Mixing USD builds in one process can cause ABI and singleton conflicts; prefer importing usd_convert_asset first, or run the converter in a separate process/venv when mixing unrelated USD builds.
+[3.475s] [ext: omni.pip.cloud-1.5.5] startup
+[3.509s] [ext: omni.usd.schema.flow-110.0.0] startup
+[3.510s] [ext: omni.usd.schema.newton-1.4.0] startup
+[3.512s] [ext: omni.usd.schema.mujoco-1.1.4] startup
+[3.513s] [ext: omni.usd.schema.omni_dome_light-1.0.0] startup
+[3.514s] [ext: omni.usd.schema.omni_lens_distortion-1.0.0] startup
+[3.515s] [ext: omni.usd.schema.omni_projectors-1.0.0] startup
+[3.516s] [ext: omni.usd.schema.omni_sensors-0.0.0] startup
+[3.528s] [ext: omni.usd.schema.omniscripting-1.0.1] startup
+[3.534s] [ext: omni.usd.schema.physical_lighting-0.1.0] startup
+[3.538s] [ext: omni.usd.schema.physx-110.3.2] startup
+[3.577s] [ext: omni.usd.schema.render_settings.rtx-1.0.3] startup
+[3.583s] [ext: omni.usd.schema.usd_particle_field-1.0.0] startup
+[3.584s] [ext: isaacsim.core.version-2.2.1] startup
+[3.587s] [ext: omni.kit.menu.core-1.3.0] startup
+[3.593s] [ext: omni.kit.menu.utils-2.2.8] startup
+[3.649s] [ext: isaacsim.app.about-2.3.2] startup
+[3.664s] [ext: isaacsim.asset.transformer-6.1.0] startup
+[3.674s] [ext: omni.scene.optimizer.core-110.2.1] startup
+[3.746s] [ext: isaacsim.asset.importer.utils-1.9.1] startup
+[3.765s] [ext: omni.convexdecomposition-110.3.2] startup
+[3.769s] [ext: omni.physics-110.3.2] startup
+[3.774s] [ext: omni.physx.gpu-110.3.2] startup
+[3.774s] [ext: omni.physx.foundation-110.3.2] startup
+[3.776s] [ext: omni.usdphysics-110.3.2] startup
+[3.779s] [ext: omni.physx.cooking-110.3.2] startup
+[3.783s] [ext: omni.physx-110.3.2] startup
+[3.812s] [ext: omni.physics.physx-110.3.2] startup
+[3.814s] [ext: isaacsim.asset.exporter.urdf-2.2.6] startup
+[3.861s] [ext: omni.kit.clipboard-1.1.1] startup
+[3.863s] [ext: omni.kit.usd.layers-2.7.2] startup
+[3.901s] [ext: omni.kit.widget.context_menu-1.5.0] startup
+[3.913s] [ext: omni.kit.context_menu-1.10.0] startup
+[3.926s] [ext: omni.kit.helper.file_utils-0.1.10] startup
+[3.933s] [ext: omni.kit.widget.nucleus_info-2.0.2] startup
+[3.936s] [ext: omni.kit.search_core-1.0.8] startup
+[3.939s] [ext: omni.kit.widget.path_field-2.0.13] startup
+[3.944s] [ext: omni.kit.widget.browser_bar-2.0.11] startup
+[3.948s] [ext: omni.kit.widget.filebrowser-2.14.0] startup
+[3.987s] [ext: omni.kit.widget.nucleus_connector-2.4.0] startup
+[3.989s] [ext: omni.kit.widget.options_menu-1.1.7] startup
+[4.002s] [ext: omni.kit.widget.options_button-1.0.3] startup
+[4.004s] [ext: omni.kit.widget.search_delegate-1.0.10] startup
+[4.010s] [ext: omni.ui.scene-2.0.4] startup
+[4.019s] [ext: omni.kit.window.filepicker-3.0.14] startup
+[4.139s] [ext: omni.kit.window.file_importer-1.1.22] startup
+[4.145s] [ext: omni.kit.material.library-3.1.7] startup
+[4.185s] [ext: isaacsim.asset.transformer.rules-1.7.18] startup
+[4.280s] [ext: omni.usdex.libs-2.3.0] startup
+[4.293s] [ext: isaacsim.asset.importer.mjcf-3.12.1] startup
+[4.299s] [ext: omni.kit.primitive.mesh-1.1.1] startup
+[4.318s] [ext: omni.kit.stage_template.core-1.1.23] startup
+[4.321s] [ext: omni.kit.stage_templates-2.0.3] startup
+[4.329s] [ext: omni.usd.metrics.assembler-110.1.2] startup
+[4.333s] [ext: omni.warp.core-1.16.0] startup
+[5.063s] [ext: isaacsim.core.experimental.utils-0.23.0] startup
+[5.066s] [ext: isaacsim.asset.importer.urdf-3.11.10] startup
+[5.084s] [ext: omni.physics.stageupdate-110.3.2] startup
+[5.088s] [ext: omni.physics.tensors-110.3.2] startup
+[5.110s] [ext: omni.physx.tensors-110.3.2] startup
+[5.115s] [ext: isaacsim.core.simulation_manager-1.17.1] startup
+[5.161s] [ext: isaacsim.storage.native-1.11.0] startup
+[5.173s] [ext: omni.usd.metrics.assembler.physics-110.3.2] startup
+[5.192s] [ext: isaacsim.core.utils-4.1.9] startup
+[5.202s] [ext: isaacsim.core.prims-0.11.7] startup
+[9.246s] [ext: isaacsim.core.api-5.3.2] startup
+[9.305s] [ext: isaacsim.core.cloner-1.7.5] startup
+[9.312s] [ext: isaacsim.test.docstring-1.3.2] startup
+[9.351s] [ext: isaacsim.core.experimental.prims-1.10.8] startup
+[9.442s] [ext: isaacsim.core.experimental.primdata-0.3.6] startup
+[9.445s] [ext: omni.graph.tools-1.81.0] startup
+[9.603s] [ext: omni.graph-1.142.5] startup
+[9.764s] [ext: isaacsim.core.experimental.actuators-0.1.6] startup
+[9.814s] [ext: isaacsim.core.experimental.materials-0.10.0] startup
+[9.837s] [ext: isaacsim.core.experimental.objects-0.9.0] startup
+[10.303s] [ext: omni.hydra.engine.stats-1.0.5] startup
+[10.307s] [ext: omni.hydra.rtx.shadercache.vulkan-1.0.0] startup
+[10.309s] [ext: omni.index.libs-392300.961.0] startup
+[10.309s] [ext: omni.index-1.0.1] startup
+[10.310s] [ext: omni.ujitso.client-0.0.0] startup
+[10.311s] [ext: omni.usd.schema.playback-1.1.0] startup
+[10.312s] [ext: omni.volume-0.5.2] startup
+[10.319s] [ext: omni.hydra.rtx-1.0.4] startup
+2026-12-09T20:17:11Z [10,314ms] [Warning] [omni.log] Source: omni.hydra was already registered.
+[10.369s] [ext: omni.kit.hydra_texture-1.6.2] startup
+[10.375s] [ext: omni.kit.raycast.query-1.2.0] startup
+[10.382s] [ext: omni.kit.viewport.legacy_gizmos-1.0.24] startup
+[10.386s] [ext: omni.kit.viewport.registry-104.0.6] startup
+[10.388s] [ext: omni.kit.viewport.scene_camera_model-1.0.7] startup
+[10.394s] [ext: omni.kit.widget.viewport-110.0.0] startup
+[10.421s] [ext: omni.kit.window.drop_support-1.0.8] startup
+[10.423s] [ext: omni.kit.viewport.window-110.0.1] startup
+[10.488s] [ext: omni.kit.viewport.utility-2.1.0] startup
+[10.494s] [ext: isaacsim.core.rendering_manager-0.5.1] startup
+[10.523s] [ext: omni.graph.action_core-1.1.9] startup
+[10.528s] [ext: omni.graph.action_nodes_core-2.11.0] startup
+[10.532s] [ext: omni.graph.action_nodes-2.11.0] startup
+[10.606s] [ext: omni.graph.action-2.10.2] startup
+[10.608s] [ext: omni.graph.image.core-0.6.1] startup
+[10.610s] [ext: omni.graph.image.nodes-1.3.2] startup
+[10.611s] [ext: omni.graph.nodes_core-2.11.0] startup
+[10.620s] [ext: omni.graph.nodes-2.12.0] startup
+[10.629s] [ext: omni.kit.hotkeys.core-1.4.0] startup
+[10.631s] [ext: omni.kit.property.adapter.core-1.1.1] startup
+[10.637s] [ext: omni.kit.property.adapter.usd-1.0.6] startup
+[10.642s] [ext: omni.kit.widget.filter-1.1.8] startup
+[10.646s] [ext: omni.kit.widget.highlight_label-1.0.3] startup
+[10.649s] [ext: omni.kit.widget.searchfield-1.1.8] startup
+[10.656s] [ext: omni.kit.window.file_exporter-1.0.38] startup
+[10.661s] [ext: omni.kit.widget.stage-4.6.5] startup
+[10.737s] [ext: omni.kit.window.content_browser_registry-0.0.6] startup
+[10.740s] [ext: omni.kit.window.file-2.0.15] startup
+[10.761s] [ext: omni.kit.window.content_browser-3.1.12] startup
+[10.792s] [ext: omni.kit.window.property-1.15.2] startup
+[10.920s] [ext: omni.kit.property.usd-4.9.14] startup
+[11.048s] [ext: omni.graph.scriptnode-2.10.2] startup
+[11.071s] [ext: omni.kit.widget.searchable_combobox-1.0.7] startup
+[11.077s] [ext: omni.kit.widget.settings-2.0.1] startup
+[11.091s] [ext: omni.kit.window.preferences-1.8.5] startup
+[11.123s] [ext: omni.kit.viewport.menubar.core-110.0.3] startup
+[11.177s] [ext: omni.syntheticdata-0.6.17] startup
+[11.278s] [ext: omni.replicator.nv-1.1.6] startup
+[11.302s] [ext: omni.videoencoding-0.2.1] startup
+[11.310s] [ext: omni.replicator.core-1.13.36] startup
+2026-12-09T20:17:12Z [11,379ms] [Warning] [pxr.Semantics] pxr.Semantics is deprecated - please use Semantics instead
+2026-12-09T20:17:12Z [11,610ms] [Warning] [omni.replicator.core.scripts.extension] No material configuration file, adding configuration to material settings directly.
+[12.434s] [ext: isaacsim.core.nodes-5.10.13] startup
+[12.568s] [ext: isaacsim.core.throttling-2.3.7] startup
+[12.573s] [ext: omni.kit.manipulator.viewport-107.0.1] startup
+[12.578s] [ext: omni.graph.visualization.nodes-2.1.4] startup
+[12.608s] [ext: omni.kit.window.extensions-1.5.16] startup
+[12.660s] [ext: isaacsim.gui.components-1.8.9] startup
+[12.698s] [ext: isaacsim.robot.surface_gripper-3.6.3] startup
+[12.726s] [ext: isaacsim.robot.manipulators-3.4.5] startup
+[12.759s] [ext: isaacsim.robot_motion.lula-4.1.4] startup
+[12.772s] [ext: isaacsim.robot_motion.motion_generation-8.2.9] startup
+[12.803s] [ext: isaacsim.cortex.framework-1.0.20] startup
+[12.806s] [ext: isaacsim.cortex.behaviors-2.0.18] startup
+[12.809s] [ext: isaacsim.examples.base-1.3.4] startup
+[12.816s] [ext: omni.kit.widget.zoombar-1.0.7] startup
+[12.819s] [ext: omni.kit.browser.core-2.3.18] startup
+[12.842s] [ext: omni.kit.browser.folder.core-2.0.3] startup
+[12.872s] [ext: omni.kit.widget.stage_icons-1.0.8] startup
+[12.874s] [ext: omni.kit.window.stage-2.6.1] startup
+[12.883s] [ext: omni.kit.menu.stage-1.2.7] startup
+[12.887s] [ext: omni.kit.usd.collect-3.0.6] startup
+[12.908s] [ext: omni.kit.widget.prompt-1.0.7] startup
+[12.912s] [ext: omni.kit.tool.collect-2.2.19] startup
+[12.925s] [ext: isaacsim.examples.browser-0.3.4] startup
+[12.934s] [ext: omni.kit.search.files-1.0.4] startup
+[12.937s] [ext: omni.kit.widget.calendar-1.0.9] startup
+[12.941s] [ext: omni.kit.widget.extended_searchfield-1.0.31] startup
+[12.982s] [ext: omni.simready.content.browser-0.3.8] startup
+[13.517s] [ext: isaacsim.gui.content_browser-0.5.1] startup
+[13.525s] [ext: omni.kit.selection-0.1.6] startup
+[13.531s] [ext: isaacsim.gui.menu-2.10.12] startup
+[13.573s] [ext: isaacsim.gui.property-1.6.4] startup
+[13.618s] [ext: omni.kit.viewport.actions-110.1.0] startup
+[13.631s] [ext: omni.kit.viewport.menubar.display-110.0.0] startup
+[13.638s] [ext: isaacsim.gui.sensors.icon-2.2.4] startup
+[13.649s] [ext: omni.behavior.scripting.core-110.3.0] startup
+[13.666s] [ext: isaacsim.replicator.behavior-1.6.2] startup
+[13.698s] [ext: isaacsim.replicator.experimental.domain_randomization-1.2.10] startup
+[13.762s] [ext: isaacsim.replicator.domain_randomization-1.2.3] startup
+[13.912s] [ext: isaacsim.replicator.writers-1.5.6] startup
+[14.046s] [ext: isaacsim.robot.experimental.wheeled_robots-0.2.14] startup
+[14.163s] [ext: isaacsim.robot_motion.experimental.motion_generation-7.1.2] startup
+[14.199s] [ext: isaacsim.robot.policy.examples-7.2.0] startup
+[14.679s] [ext: isaacsim.robot.wheeled_robots-5.2.5] startup
+[14.693s] [ext: isaacsim.robot.wheeled_robots.nodes-0.1.12] startup
+[14.772s] [ext: isaacsim.robot_motion.controllers-0.3.2] startup
+[14.803s] [ext: isaacsim.robot_motion.cumotion-1.4.0] startup
+[14.841s] [ext: omni.kit.numpy.common-0.1.3] startup
+[14.844s] [ext: omni.rtx.spg-0.4.0] startup
+[14.854s] [ext: omni.sensors.nv.camera-1.0.0] startup
+[14.863s] [ext: isaacsim.sensors.camera-1.7.13] startup
+[14.948s] [ext: isaacsim.sensors.experimental.physics-3.3.0] startup
+[14.973s] [ext: omni.sensors.net-1.0.1] startup
+[14.977s] [ext: omni.sensors.nv.common-3.0.0] startup
+[14.994s] [ext: omni.sensors.nv.materials-2.0.0] startup
+[15.000s] [ext: omni.sensors.nv.acoustic-3.0.0] startup
+[15.005s] [ext: omni.sensors.nv.ids-2.0.1] startup
+[15.009s] [ext: omni.sensors.nv.lidar-3.0.0] startup
+[15.016s] [ext: omni.sensors.nv.radar-3.0.0] startup
+[15.021s] [ext: isaacsim.sensors.experimental.rtx-1.9.0] startup
+[15.913s] [ext: isaacsim.sensors.physics.nodes-1.6.2] startup
+[15.925s] [ext: isaacsim.util.debug_draw-3.2.6] startup
+[15.933s] [ext: isaacsim.sensors.physx-2.5.7] startup
+[15.955s] [ext: isaacsim.sensors.rtx-15.17.5] startup
+[15.983s] [ext: isaacsim.simulation_app-2.19.0] startup
+[15.984s] [ext: omni.anim.curve.core-1.6.1] startup
+[16.026s] [ext: omni.graph.ui_nodes-2.11.1] startup
+[16.126s] [ext: omni.kit.manipulator.camera-110.1.0] startup
+[16.159s] [ext: omni.kit.manipulator.selector-1.1.4] startup
+[16.163s] [ext: omni.kit.manipulator.transform-107.0.1] startup
+[16.197s] [ext: omni.kit.widget.toolbar-2.1.0] startup
+[16.224s] [ext: omni.kit.manipulator.tool.snap-1.5.15] startup
+[16.241s] [ext: omni.kit.viewport.manipulator.transform-107.0.4] startup
+[16.250s] [ext: omni.kit.manipulator.prim.core-108.0.2] startup
+[16.284s] [ext: omni.kit.manipulator.prim.usd-107.0.3] startup
+[16.290s] [ext: omni.kit.manipulator.prim-108.0.0] startup
+[16.290s] [ext: omni.kit.manipulator.selection-110.0.0] startup
+[16.298s] [ext: omni.kit.menu.create-2.0.2] startup
+[16.303s] [ext: omni.kit.property.audio-1.0.18] startup
+[16.312s] [ext: omni.kit.property.camera-1.0.14] startup
+[16.317s] [ext: omni.kit.property.geometry-2.1.2] startup
+[16.332s] [ext: omni.kit.property.light-1.0.16] startup
+[16.397s] [ext: omni.kit.property.material-1.14.10] startup
+[16.435s] [ext: omni.kit.property.render-1.2.2] startup
+[16.438s] [ext: omni.kit.property.transform-1.6.12] startup
+[16.472s] [ext: omni.kit.property.bundle-1.5.2] startup
+[16.477s] [ext: omni.kit.usdz_export-1.1.1] startup
+[16.488s] [ext: omni.kit.tool.asset_importer-6.0.2] startup
+[16.521s] [ext: omni.kit.ui.actions-1.0.5] startup
+[16.526s] [ext: omni.kit.viewport.menubar.camera-107.0.14] startup
+[16.551s] [ext: omni.kit.viewport.menubar.lighting-107.3.2] startup
+[16.567s] [ext: omni.kit.viewport.menubar.render-110.1.1] startup
+[16.586s] [ext: omni.kit.viewport.menubar.settings-110.0.1] startup
+[16.607s] [ext: omni.kit.window.console-1.1.10] startup
+[16.621s] [ext: omni.kit.window.status_bar-0.1.11] startup
+[16.626s] [ext: omni.kit.window.toolbar-3.0.3] startup
+[16.632s] [ext: omni.ocio-0.1.1] startup
+[16.634s] [ext: omni.physx.commands-110.3.2] startup
+[16.662s] [ext: omni.replicator.replicator_yaml-2.0.12] startup
+[16.703s] [ext: omni.rtx.window.settings-0.8.2] startup
+[16.725s] [ext: omni.rtx.settings.core-0.7.1] startup
+[16.751s] [ext: omni.usd.metrics.assembler.ui-110.1.1] startup
+[16.775s] [ext: semantics.schema.editor-2.0.2] startup
+[16.794s] [ext: semantics.schema.property-2.0.2] startup
+[16.802s] [ext: omni.kit.menu.common-2.0.2] startup
+[16.807s] [ext: isaacsim.exp.base-6.1.0] startup
+[16.807s] [ext: isaacsim.exp.base.python-6.1.0] startup
+[16.812s] Simulation App Starting
+[18.723s] Simulation App Startup Complete
+[18.735s] app ready
+Starting kit application with the following args:  ['/home/ubuntu/IsaacSim/exts/isaacsim.simulation_app/isaacsim/simulation_app/simulation_app.py', '/home/ubuntu/IsaacSim/apps/isaacsim.exp.base.python.kit', '--/app/tokens/exe-path=/home/ubuntu/IsaacSim/kit', '--/persistent/app/viewport/displayOptions=3094', '--/rtx/materialDb/syncLoads=True', '--/rtx/hydra/materialSyncLoads=True', '--/omni/kit/plugin/syncUsdLoads=True', '--/app/renderer/resolution/width=2069', '--/app/renderer/resolution/height=1378', '--/app/window/width=1440', '--/app/window/height=900', '--/renderer/multiGpu/enabled=True', '--/app/fastShutdown=True', '--/app/installSignalHandlers=0', '--ext-folder', '/home/ubuntu/IsaacSim/exts', '--ext-folder', '/home/ubuntu/IsaacSim/apps', '--/physics/cudaDevice=0', '--/plugins/carb.tasking.plugin/threadCount=8', '--/plugins/omni.tbb.globalcontrol/maxThreadCount=8', '--portable', '--no-window', '--/app/window/hideUi=1']
+Passing the following args to the base kit application:  ['c27/ppisp_spg.usdz', 'r5_ppisp_off/cap3m_ppisp/on/views.json', 'c34/isaac']
+Warp 1.16.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA L40S" (44 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /home/ubuntu/.cache/warp/1.16.0
+[isaac_c34] {"index": 0, "name": "DSC_0675.JPG", "errors": {}, "timeline_before": 0.0, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.0, "authored": 90.48, "posctl_mean_abs_diff": 0.176, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.0, "card31": 90.48, "plain": 0.96}
+[isaac_c34] {"index": 1, "name": "DSC_0683.JPG", "errors": {}, "timeline_before": 0.041666666666666664, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.041666666666666664, "authored": 24.93, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.041666666666666664, "card31": 24.93, "plain": 0.1}
+[isaac_c34] {"index": 2, "name": "DSC_0691.JPG", "errors": {}, "timeline_before": 0.08333333333333333, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.08333333333333333, "authored": 57.76, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.08333333333333333, "card31": 57.76, "plain": 0.58}
+[isaac_c34] {"index": 3, "name": "DSC_0699.JPG", "errors": {}, "timeline_before": 0.125, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.125, "authored": 44.57, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.125, "card31": 44.57, "plain": 0.41}
+[isaac_c34] {"index": 4, "name": "DSC_0707.JPG", "errors": {}, "timeline_before": 0.16666666666666666, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.16666666666666666, "authored": 74.88, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.16666666666666666, "card31": 74.88, "plain": 0.74}
+[isaac_c34] {"index": 5, "name": "DSC_0715.JPG", "errors": {}, "timeline_before": 0.20833333333333334, "pose_dt_m": 0.0, "pose_dr_deg": 0.0, "fx_err_px": 1.2350468523436575e-05, "fy_err_px": 2.9814923436788376e-06, "cx_err_px": -0.00012199450225125474, "cy_err_px": -6.0986472476542986e-05, "authored_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 2}, "authored_timeline_after": 0.20833333333333334, "authored": 37.91, "card31_settings_read_back": {"/rtx/post/aa/op": 4, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/tonemap/op": 1}, "card31_timeline_after": 0.20833333333333334, "card31": 37.91, "plain": 0.31}
+2026-12-09T20:17:21Z [19,898ms] [Warning] [omni.rtx] Detected deprecated setting 'rtx:matteObject:visibility:secondaryRays' in file, converted to new settings, please save the file to keep the change.
+2026-12-09T20:18:15Z [73,937ms] [Warning] [omni.syntheticdata.plugin] OgnSdPostRenderVarToHost : rendervar copy from texture directly to host buffer is counter-performant. Please use copy from texture to device buffer first.
+2026-12-09T20:21:25Z [264,667ms] [Warning] [carb] Client omni.hydratexture.plugin has acquired [carb::settings::ISettings v1.1] 100 times. Consider accessing this interface with carb::getCachedInterface() (Performance warning)
+2026-12-09T20:21:37Z [276,851ms] [Warning] [carb] Plugin interface for a client: omni.hydratexture.plugin was already released.
+[276.997s] Simulation App Shutting Down

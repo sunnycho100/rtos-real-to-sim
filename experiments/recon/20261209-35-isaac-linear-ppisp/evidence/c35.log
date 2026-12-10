@@ -1,0 +1,10 @@
+C35_START Wed Dec  9 20:51:27 UTC 2026
+view 0: i8 vs g8 before PPISP 34.98 dB on unclipped pixels; clipped share 3DGRUT 0.0927 Isaac 0.0933
+view 1: i8 vs g8 before PPISP 38.98 dB on unclipped pixels; clipped share 3DGRUT 0.0003 Isaac 0.0003
+view 2: i8 vs g8 before PPISP 35.93 dB on unclipped pixels; clipped share 3DGRUT 0.0069 Isaac 0.0062
+view 3: i8 vs g8 before PPISP 37.20 dB on unclipped pixels; clipped share 3DGRUT 0.0076 Isaac 0.0072
+view 4: i8 vs g8 before PPISP 37.02 dB on unclipped pixels; clipped share 3DGRUT 0.0715 Isaac 0.0719
+view 5: i8 vs g8 before PPISP 37.95 dB on unclipped pixels; clipped share 3DGRUT 0.0043 Isaac 0.0038
+SMOKE OK
+RULE {"lpips": {"G": 0.1648, "g8": 0.1588, "i8": 0.1707, "raw": 0.3321}, "psnr": {"G": 25.805, "g8": 25.587, "i8": 25.325, "raw": 13.537}, "i8_minus_card31_lpips": -0.0348, "i8_minus_raw_lpips": -0.1614, "i8_minus_g8_lpips": 0.0119, "g8_minus_g_lpips": -0.006, "i8_minus_grut_ppisp_0.1648": 0.0059, "psnr_drop_vs_card31_db": [-2.037, 0.124, -4.258, -0.784, -5.07, 0.52], "max_psnr_drop_vs_card31_db": 0.52, "psnr_to_G_render_db": {"g8": [32.51, 46.57, 38.21, 40.28, 37.45, 49.65], "i8": [31.56, 36.22, 34.69, 36.19, 34.89, 37.27], "raw": [17.62, 8.56, 15.18, 13.64, 14.69, 11.54]}, "i8_minus_raw_psnr_to_G_db": [13.94, 27.66, 19.51, 22.55, 20.2, 25.73], "views_toward_G": 6, "counts": true, "ppisp_credited": true}
+C35_DONE Wed Dec  9 21:13:15 UTC 2026

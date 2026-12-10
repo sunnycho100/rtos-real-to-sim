@@ -1,0 +1,7 @@
+/scratch/c29/isaac_train/dlaa_0.png {"shift_px": [0.45, 0.04], "hf_ratio": [0.901, 0.71, 0.451], "gain": [1.0003, 1.0008, 1.0004], "raw": [37.0, 0.0108], "shift_undone": [40.74, 0.0091], "shift_gain_undone": [40.74, 0.009]}
+/scratch/c29/isaac_train/dlaa_1.png {"shift_px": [0.38, -0.02], "hf_ratio": [0.886, 0.674, 0.452], "gain": [1.0009, 1.0015, 1.0014], "raw": [33.36, 0.0204], "shift_undone": [36.31, 0.0168], "shift_gain_undone": [36.32, 0.0168]}
+/scratch/c29/isaac_train/dlaa_2.png {"shift_px": [0.51, 0.02], "hf_ratio": [0.894, 0.706, 0.482], "gain": [1.0017, 1.0025, 1.0022], "raw": [34.95, 0.0248], "shift_undone": [38.31, 0.0205], "shift_gain_undone": [38.34, 0.0205]}
+/scratch/c29/isaac_train/dlaa_3.png {"shift_px": [0.56, 0.01], "hf_ratio": [0.881, 0.672, 0.446], "gain": [1.0005, 1.0013, 1.0011], "raw": [35.19, 0.0217], "shift_undone": [38.53, 0.0172], "shift_gain_undone": [38.53, 0.0172]}
+/scratch/c29/isaac_train/dlaa_4.png {"shift_px": [0.7, 0.01], "hf_ratio": [0.921, 0.683, 0.399], "gain": [1.0004, 1.0008, 1.0], "raw": [31.65, 0.0227], "shift_undone": [36.78, 0.0183], "shift_gain_undone": [36.78, 0.0183]}
+/scratch/c29/isaac_train/dlaa_5.png {"shift_px": [0.67, 0.05], "hf_ratio": [0.91, 0.73, 0.503], "gain": [1.0017, 1.0024, 1.002], "raw": [35.1, 0.023], "shift_undone": [41.06, 0.0156], "shift_gain_undone": [41.08, 0.0156]}
+mean {"raw": [34.5417, 0.0206], "shift_undone": [38.6217, 0.0162], "shift_gain_undone": [38.6317, 0.0162]}

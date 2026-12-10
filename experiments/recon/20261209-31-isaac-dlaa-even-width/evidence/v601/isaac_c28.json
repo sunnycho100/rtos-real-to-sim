@@ -1,0 +1,101 @@
+{
+ "isaac_sim": "pip 6.0.1.0",
+ "usdz": "cap3m.usdz",
+ "defaults": {
+  "/rtx/post/aa/op": 3,
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/tonemap/op": 6
+ },
+ "auto_exposure": false,
+ "logged": {
+  "/rtx/rendermode": "RealTimePathTracing",
+  "/rtx/post/aa/op": 3,
+  "/rtx/post/dlss/execMode": 0,
+  "/rtx/rtpt/gaussian/maxGaussiansToAccumulate": null
+ },
+ "aa_op": 3,
+ "dlss_exec_mode": 0,
+ "dlss_supported": true,
+ "candidates": {
+  "dlaa_pad": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "/rtx/post/aa/op": 4,
+   "_pad_even": true
+  }
+ },
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0675.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 100.21
+  },
+  {
+   "index": 1,
+   "name": "DSC_0683.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 123.77
+  },
+  {
+   "index": 2,
+   "name": "DSC_0691.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 102.98
+  },
+  {
+   "index": 3,
+   "name": "DSC_0699.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 102.43
+  },
+  {
+   "index": 4,
+   "name": "DSC_0707.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 124.32
+  },
+  {
+   "index": 5,
+   "name": "DSC_0715.JPG",
+   "dlaa_pad_settings_read_back": {
+    "/rtx/post/aa/op": 4,
+    "/rtx/post/dlss/execMode": 0,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/tonemap/op": 1
+   },
+   "dlaa_pad_render_width": 2070,
+   "dlaa_pad": 100.8
+  }
+ ]
+}

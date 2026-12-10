@@ -1,0 +1,6 @@
+{
+ "base": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true},
+ "dlaa": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/aa/op": 4},
+ "pad": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true, "_pad_even": true},
+ "dlaa_pad": {"/rtx/post/tonemap/op": 1, "/rtx/post/tonemap/enableSrgbToGamma": true, "/rtx/post/aa/op": 4, "_pad_even": true}
+}

@@ -1,0 +1,19 @@
+Wed Dec  9 15:53:18 UTC 2026 isaac train rc 0
+renders c31/isaac_train/*_[0-5].png 24 ok
+base 0.0285 {"dx_const": 0.519, "dx_per_1000px_u": 0.522, "dx_per_1000px_v": -0.021, "dy_const": 0.01, "dy_per_1000px_u": -0.012, "dy_per_1000px_v": -0.086}
+dlaa 0.0209 {"dx_const": 0.504, "dx_per_1000px_u": 0.528, "dx_per_1000px_v": -0.001, "dy_const": 0.002, "dy_per_1000px_u": -0.004, "dy_per_1000px_v": -0.104}
+pad 0.0229 {"dx_const": 0.009, "dx_per_1000px_u": 0.008, "dx_per_1000px_v": -0.009, "dy_const": 0.017, "dy_per_1000px_u": -0.002, "dy_per_1000px_v": -0.11}
+dlaa_pad 0.0146 {"dx_const": 0.003, "dx_per_1000px_u": 0.007, "dx_per_1000px_v": -0.018, "dy_const": 0.004, "dy_per_1000px_u": -0.004, "dy_per_1000px_v": -0.107}
+GATES pad PASS dlaa PASS arms {"a": "dlaa", "b": "pad", "c": "dlaa_pad"} adopt dlaa_pad
+Wed Dec  9 15:58:00 UTC 2026 isaac held42 rc 0
+Wed Dec  9 16:01:55 UTC 2026 isaac held7 rc 0
+renders c31/isaac_held42/*_[0-5].png 24 ok
+renders c31/isaac_held7/*_[0-5].png 24 ok
+Wed Dec  9 16:03:36 UTC 2026 isaac v601 rc 0
+base_vs_card29_base {"mean": 0.0, "max_abs": 0.0, "card29_repeat_max_abs": 0.0}
+a dlaa gap {"mean": 0.006408229470252991, "se": 0.0014548344675373382, "positive": 10, "n": 12} minus_base {"mean": -0.006632593770821889, "se": 0.0003508646621593271, "positive": 0, "n": 12}
+b pad gap {"mean": 0.011288394530614218, "se": 0.0016658943519710858, "positive": 12, "n": 12} minus_base {"mean": -0.0017524287104606628, "se": 0.00014247122165851638, "positive": 0, "n": 12}
+c dlaa_pad gap {"mean": 0.004214396700263023, "se": 0.001502266312262622, "positive": 8, "n": 12} minus_base {"mean": -0.008826426540811857, "se": 0.00028171852325047076, "positive": 0, "n": 12}
+base_gap {"mean": 0.01304082324107488, "se": 0.0016746206211913275, "positive": 12, "n": 12}
+RULE dlaa_pad replaces_card_28_setting, meets_0.01_bar
+C31_DONE Wed Dec  9 16:07:51 UTC 2026

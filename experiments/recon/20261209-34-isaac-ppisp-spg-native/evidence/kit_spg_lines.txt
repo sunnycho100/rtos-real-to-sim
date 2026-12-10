@@ -1,0 +1,8 @@
+2026-12-09T20:17:01Z [11ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_off] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_off' or '/home/ubuntu/recon/run/r5_ppisp_off/config'
+2026-12-09T20:17:01Z [23ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp' or '/home/ubuntu/recon/run/r5_cap3m_ppisp/config'
+2026-12-09T20:17:01Z [26ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp_s2] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2' or '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2/config'
+2026-12-09T20:17:01Z [28ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_static] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_static' or '/home/ubuntu/recon/run/r5_ppisp_static/config'
+[0.698s] [ext: omni.gpu_foundation.shadercache.vulkan-1.0.0] startup
+[10.307s] [ext: omni.hydra.rtx.shadercache.vulkan-1.0.0] startup
+[14.844s] [ext: omni.rtx.spg-0.4.0] startup
+Passing the following args to the base kit application:  ['c27/ppisp_spg.usdz', 'r5_ppisp_off/cap3m_ppisp/on/views.json', 'c34/isaac']

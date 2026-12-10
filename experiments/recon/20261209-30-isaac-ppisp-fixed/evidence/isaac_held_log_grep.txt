@@ -1,0 +1,19 @@
+      1 [isaac_c30] {"index": 5, "name": "DSC_0715.JPG", "errors": {}}
+      1 [isaac_c30] {"index": 4, "name": "DSC_0707.JPG", "errors": {}}
+      1 [isaac_c30] {"index": 3, "name": "DSC_0699.JPG", "errors": {}}
+      1 [isaac_c30] {"index": 2, "name": "DSC_0691.JPG", "errors": {}}
+      1 [isaac_c30] {"index": 1, "name": "DSC_0683.JPG", "errors": {}}
+      1 [isaac_c30] {"index": 0, "name": "DSC_0675.JPG", "errors": {}}
+      1 Passing the following args to the base kit application:  ['c27/ppisp_spg.usdz', 'r5_ppisp_off/cap3m_ppisp/on/views.json', 'c30/isaac_held']
+      1 2026-12-09T12:10:31Z [3,303ms] [Warning] [asset_converter_native_bindings._bootstrap] A different OpenUSD (pxr) build was already imported from /opt/IsaacSim/extscache/omni.usd.schema.semantics-0.0.0+00c488ae.lx64.r.cp312/pxr before usd-convert-asset loaded. The host pxr bindings will remain in use rather than reloading the bundled OpenUSD at /opt/IsaacSim/extscache/omni.kit.asset_converter-6.0.5+110.1.1.lx64.r.cp312.u7f4/asset_converter_native_bindings/libs/lib/python/pxr, /opt/IsaacSim/extscache/omni.kit.asset_converter-6.0.5+110.1.1.lx64.r.cp312.u7f4/asset_converter_native_bindings/libs/python/pxr. Mixing USD builds in one process can cause ABI and singleton conflicts; prefer importing usd_convert_asset first, or run the converter in a separate process/venv when mixing unrelated USD builds.
+      1 2026-12-09T12:10:31Z [2,815ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+      1 2026-12-09T12:10:31Z [2,815ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+      1 2026-12-09T12:10:31Z [2,814ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+      1 2026-12-09T12:10:31Z [2,814ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+      1 2026-12-09T12:10:31Z [2,785ms] [Warning] [carb] Failed to startup plugin carb.windowing-glfw.plugin (interfaces: [carb::windowing::IGLContext v1.0],[carb::windowing::IWindowing v1.5]) (impl: carb.windowing-glfw.plugin)
+      1 2026-12-09T12:10:31Z [2,785ms] [Warning] [carb.windowing-glfw.plugin] GLFW initialization failed.
+      1 2026-12-09T12:10:29Z [1,078ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+      1 2026-12-09T12:10:28Z [9ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp_s2] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2' or '/home/ubuntu/recon/run/r5_cap3m_ppisp_s2/config'
+      1 2026-12-09T12:10:28Z [22ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_off] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_off' or '/home/ubuntu/recon/run/r5_ppisp_off/config'
+      1 2026-12-09T12:10:28Z [20ms] [Warning] [omni.ext.plugin] [ext: r5_ppisp_static] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_ppisp_static' or '/home/ubuntu/recon/run/r5_ppisp_static/config'
+      1 2026-12-09T12:10:28Z [15ms] [Warning] [omni.ext.plugin] [ext: r5_cap3m_ppisp] Extensions config 'extension.toml' doesn't exist '/home/ubuntu/recon/run/r5_cap3m_ppisp' or '/home/ubuntu/recon/run/r5_cap3m_ppisp/config'

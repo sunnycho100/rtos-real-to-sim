@@ -1,0 +1,115 @@
+{
+ "id": "20261209-34-isaac-ppisp-spg-native",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-27-isaac-camera-exposure",
+ "proposed_by": "scout, docs/research/scout/ppisp_spg_isaac.md (div/scout 607b7c19), reviewed against card 27's evidence by recon",
+ "hypothesis": "Card 27's arm A failed in its harness: isaac_c27.py attached an annotator to the exported validation RenderProduct, which nothing rendered (an empty array), after retargeting its camera away from the exporter's <cam>_val_ppisp camera that neutralises Kit's exposure. Card 27's run json lists shaders on both products and its export warnings are the expected ones. Card 30 then pointed a replicator HydraTexture at the exported training product with its camera retargeted, and the rgb read matched plain LdrColor within 0.214 of 255, with no positive control. This card changes four things against card 30: the validation product (the held-out views are its own time samples), the camera left as exported, the USDZ opened as the root layer, and the viewport's HydraTexture bound to the product; and it adds a positive control. Claim: rendered this way the exported PPISP graph reaches Isaac's image, and if it matches 3DGRUT's PPISP render, Isaac's held-out LPIPS on delivery_area drops below card 31's 0.2055 (seed 42, dlaa_pad on cap3m) and below the same Gaussians rendered plain in Isaac. Known risk (cards 28 and 30): Isaac's HDR is not on 3DGRUT's radiance scale (card 30 needed a power of 0.393), and the neutral camera fixes exposure scale, not a power, so a running graph may still land far from 3DGRUT's render; the controls separate that from a graph that never runs.",
+ "change": "One Isaac session (isaac_c34.py). Opens card 27's c27/ppisp_spg.usdz as the root layer, leaves /Render/dslr_images_undistorted_val unedited (shaders, camera, 2069 by 1378), sets the active viewport's render_product_path to it, sets DLAA (/rtx/post/aa/op 4), and for held-out view i sets the timeline to time code i and reads the rgb annotator (the product's LdrColor, connected by the export to PPISPAuto's output) after 3 steps of 32 subframes; the timeline time is logged before and after each read. Two tone candidates, because it is not known whether Kit's tone map applies after the graph: authored (whatever the opened layer sets; its tone op is read back and reported, not assumed to be 2) and card31 (op 1 with sRGB to gamma). Controls: posctl, view 0 with PPISPAuto's three CRF gammas doubled; plain, each view through our own camera and render product with card31's settings and DLAA (the same Gaussians, no graph). Candidate fixed by mean PSNR against 3DGRUT's own PPISP renders of the 6 views (r5_ppisp_off/cap3m_ppisp/on), never the photos. No even-width pad (it needs a camera edit), on the product and on plain alike.",
+ "alternative": "Card 31's dlaa_pad on cap3m.usdz, the twin's current look, seed 42: held-out LPIPS 0.2055, PSNR 23.408. If the graph does not reach the image, or reaches it off scale, the fallbacks (scout's compiled .cu through 3DGRUT's ppisp_cuda_ppisp_runtime.py, or a per-view HDR comparison as card 30 asked) are follow-up cards.",
+ "baseline": {
+  "cards": [
+   "20261209-31-isaac-dlaa-even-width",
+   "20261208-23-grut-ppisp-cap3m",
+   "20261209-27-isaac-camera-exposure",
+   "20261209-30-isaac-ppisp-fixed"
+  ],
+  "card31_dlaa_pad_s42": {
+   "lpips_alex": 0.2055,
+   "psnr": 23.408,
+   "per_view_psnr": [
+    25.135,
+    25.223,
+    24.455,
+    24.554,
+    19.791,
+    21.289
+   ]
+  },
+  "grut_ppisp_s42": {
+   "lpips_alex": 0.1648,
+   "psnr": 25.805
+  },
+  "grut_ppisp_s42_isp_off": {
+   "lpips_alex": 0.1838,
+   "psnr": 20.354
+  },
+  "card30_arm_a_max_abs_diff_vs_plain": 0.214,
+  "card30_hdr_power": 0.393,
+  "card31_isaac_gap_lpips_two_seed_paired": 0.0042
+ },
+ "metric": {
+  "name": "lpips_alex_isaac_ppisp_spg",
+  "script": "sim/sunny-scene-recon/chtc/c34.sh, colab/isaac_c34.py (self-check: python isaac_c34.py), chtc/r5.sh arm c34_score",
+  "command": "on the AWS box from ~/recon/run: bash c34.sh (waits for c34.go, the lead's slot; refuses to start after 21:30 UTC)",
+  "scene": "delivery_area",
+  "split": "card 23's 6 held-out views (every 8th DSLR image) at 2069 by 1378",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ],
+  "definition": "grut_heldout.py with PNG_FROM=c34/isaac:<selected> and PNG_FROM=c34/isaac:plain on card 23's seed-42 PPISP checkpoint (its alpha masks, post-processing skipped), the sealed compare_eval.scores against the photos, mean over the 6 views. Attribution per view: PSNR of the selected render against 3DGRUT's PPISP render minus PSNR against 3DGRUT's ISP-off render."
+ },
+ "predicted": {
+  "value": 0.185,
+  "low": 0.165,
+  "high": 0.215,
+  "note": "conditional on the smoke passing: card 23's 0.1648 plus card 31's two-seed Isaac gap 0.0042 plus about 0.002 for no pad is 0.171 if the graph runs on 3DGRUT's scale; the point is moved toward plain because cards 28 and 30 say Isaac's HDR is off scale. Unconditional expectation: the positive control passes and the scale check (25 dB against 3DGRUT's PPISP render of view 0) fails",
+  "smoke_passes": {
+   "value": 0.35,
+   "low": 0.15,
+   "high": 0.6
+  },
+  "posctl_mean_abs_diff": {
+   "value": 10.0,
+   "low": 0.0,
+   "high": 40.0
+  },
+  "plain_lpips": {
+   "value": 0.195,
+   "low": 0.185,
+   "high": 0.215
+  },
+  "psnr": {
+   "value": 24.5,
+   "low": 21.0,
+   "high": 25.8
+  },
+  "views_closer_to_isp_on": {
+   "value": 6,
+   "low": 4,
+   "high": 6
+  },
+  "spg_resolves": "uncertain: per-camera CUDA compiled by the SPG runtime at load, flagged EXPERIMENTAL by the exporter; 3DGRUT lists NuRec for Isaac Sim 5.0 to 6.0 and the box runs 6.1.0-rc.26"
+ },
+ "decision_rule": "Counts as the twin's look if mean held-out LPIPS is at least 0.006 below card 31's seed-42 dlaa_pad 0.2055 (card 27's bar) and no view's PSNR is more than 1 dB below card 31's on that view. The gain is credited to the PPISP graph only if it is also at least 0.006 below the plain control and at least 5 of 6 views are closer (PSNR) to 3DGRUT's PPISP render than to its ISP-off render; if it counts without that, the gain is the PPISP-trained Gaussians and the follow-up is plain PPISP Gaussians as the twin asset. If it counts and is credited, the twin's look becomes ppisp_spg.usdz rendered through its exported product, manip gets a note for after card 20, and the gap to 3DGRUT's 0.1648 is reported against card 31's 0.01 bar. Otherwise cap3m.usdz with card 31's dlaa_pad stays.",
+ "smoke_gate": "Before Isaac: every input present (3DGRUT's PPISP and ISP-off renders of all 6 views included), the USDZ lists ppisp_usd_spg_auto.usda, .cu, .cu.lua, ppisp_controller_0.cu and .cu.lua, and no output of an earlier attempt is left. After the one Isaac session, stop (P60) before scoring if: no isaac_c34.json (Isaac exit code logged); the viewport is not bound to the product, or the product's camera changed, at the bind or at the end; on any of the 6 views the camera at its time code is more than 1 mm or 0.01 degree (chord form) from views.json or fx, fy, cx, cy are off by more than 0.5 px, or the timeline before or after a read is not i/24; the plain control failed on any view; the positive control changes view 0 by less than 2 of 255 mean absolute difference (graph does not reach the image); or no tone candidate has 6 non-black renders differing from plain by at least 0.5 of 255 on average (card 30's test) with view 0 at least 25 dB against 3DGRUT's PPISP render and closer to it than to the ISP-off render (graph reaches the image off scale). Each failure is logged with its own reason; Kit log lines naming SPG, nvrtc, ppisp or shader go to evidence either way.",
+ "out_of_scope": "New training or export; the CUDA fallback; courtyard; seed 7; changing card 31's setting for cap3m.",
+ "limits": "One seed. The tone candidate is chosen on the held-out views against 3DGRUT's renders, not the photos (2 candidates; choosing on the training product would need 3DGRUT PPISP training renders that do not exist). The PPISP Gaussians differ from cap3m's, so the comparison with card 31 is between twin assets; the plain control is what separates the graph from the Gaussians, and both share the missing pad (card 31 measured it at about 0.002 LPIPS). The pose check reads USD at the logged timeline time, not the renderer's internal time; the comparison with 3DGRUT's renders is the image-level check.",
+ "isaac_build": "~/IsaacSim 6.1.0-rc.26; the session logs the settings it starts with, the viewport's product and the camera before and after the bind, and every candidate's settings read back",
+ "gpu_lock": "~/LOCK at 20 s polling, per step (Isaac session, score)",
+ "no_install": "PYTHONNOUSERSITE=1, nothing installed (P49)",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "aws_l40s, the Isaac 6.1 box (c27/ppisp_spg.usdz, card 23's checkpoint and the 3DGRUT reference renders are there)",
+  "breakdown": "one Isaac session about 15 (boot, 6 views by 2 candidates plus plain, the positive control, 32 subframes; timeout 25), score 4 (two PNG sets); starts on c34.go from the lead's hold_fleet4.sh, refuses to start or render after 21:30 UTC"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "PPISP": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0"
+ },
+ "license_note": "Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "checks": {
+  "usdz_members": "unzip -l c27/ppisp_spg.usdz on the box lists default.usda, gauss.usda, ppisp_spg.nurec and the five SPG sidecars; default.usda connects the product's LdrColor RenderVar to PPISPAuto.outputs:PPISPColor, resolution 2069 by 1378, camera dslr_images_undistorted_val_ppisp",
+  "validation_camera": "pxr on CPU (rtos-recon image) over default.usda: the camera has time samples 0 to 5, and at each the pose equals views.json to 0 m and 0 degrees (chord form; arccos of the trace read up to 0.115 degree from float32 rounding, which is why the gate uses the chord); gauss.usda's intrinsics give fx 1136.1967, cx 1039.08, cy 688.0233 by the harness's formulas",
+  "references": "r5_ppisp_off/cap3m_ppisp/on reproduces card 23 (0.1648, 25.805); off is 0.1838, 20.354; c31/score_s42_dlaa_pad is 0.2055; all list the 6 views in the same order",
+  "pose_self_check": "python isaac_c34.py: zero error on a view's own matrix, a 1 cm and 1 degree move read back exactly",
+  "gate_logic_dry_run": "the smoke and rule code run on the box CPU with stand-ins: 3DGRUT's PPISP renders as authored and ISP-off as card31 and plain gives SMOKE OK, authored selected, counts and graph_credited true; positive control 0.1 and a timeline reset on view 3 give SMOKE FAIL with both reasons",
+  "critic": "docs/research/critic_ppisp.md, Card 34 before: 17 findings, applied except the training-product tone selection (declared in limits)"
+ }
+}

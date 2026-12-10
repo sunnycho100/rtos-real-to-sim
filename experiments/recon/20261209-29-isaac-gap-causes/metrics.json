@@ -1,0 +1,102 @@
+{
+ "run_id": "20261209-29-isaac-gap-causes",
+ "script": "sim/sunny-scene-recon/chtc/c29.sh",
+ "commit": "2afb6310",
+ "scene": "delivery_area",
+ "split": "choices on card 28's 6 training views; scores on the 6 held-out views at 2069 px",
+ "n_trials": 2,
+ "seeds": [
+  42,
+  7
+ ],
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "isaac_defaults_read": {
+  "aa_op": 3,
+  "dlss_exec_mode": 0,
+  "dlss_supported": true,
+  "dlss_exec_mode_note": "0 read as Performance from Isaac 6.1's known issues; not confirmed against the Kit enum"
+ },
+ "train_lpips_vs_grut": {
+  "base": 0.0285,
+  "aa_off": 0.0278,
+  "dlaa": 0.0205
+ },
+ "aa_effect_mean_abs": 0.00037,
+ "aa_has_effect": false,
+ "chosen": "base",
+ "gain": 1.0004,
+ "train_lpips_with_gain": 0.0284,
+ "use_gain": true,
+ "paired_gap_lpips_final": 0.013,
+ "paired_gap_lpips_final_se": 0.0017,
+ "paired_gap_lpips_base": 0.013,
+ "paired_gap_lpips_base_se": 0.0017,
+ "paired_gap_positive": 12,
+ "paired_gap_n": 12,
+ "paired_gaps_s42": [
+  0.0073,
+  0.0216,
+  0.0166,
+  0.015,
+  0.0066,
+  0.0114
+ ],
+ "paired_gaps_s7": [
+  0.0082,
+  0.022,
+  0.0169,
+  0.0152,
+  0.0042,
+  0.0114
+ ],
+ "repeat_render_spread_lpips": 0.0,
+ "isaac_lpips_seed42": 0.2144,
+ "isaac_psnr_seed42": 23.297,
+ "isaac_lpips_seed7": 0.2173,
+ "isaac_psnr_seed7": 22.8,
+ "seed7_psnr_minus_grut": -0.106,
+ "isaac_6_0_1_lpips_seed42": 0.2184,
+ "grut_lpips_seed42": 0.2013,
+ "grut_lpips_seed7": 0.2043,
+ "rule": "base_misses_bar, base_stays",
+ "scout_diagnose_train_mean": {
+  "base_raw_psnr": 34.66,
+  "base_raw_lpips": 0.0284,
+  "base_shift_undone_psnr": 38.37,
+  "base_shift_undone_lpips": 0.0244,
+  "dlaa_raw_lpips": 0.0206,
+  "dlaa_shift_undone_lpips": 0.0162,
+  "dlaa_shift_undone_psnr": 38.62,
+  "base_top_band_hf_ratio_range": [
+   0.219,
+   0.343
+  ],
+  "dlaa_top_band_hf_ratio_range": [
+   0.399,
+   0.503
+  ],
+  "aa_off_raw_lpips": 0.028,
+  "scorer": "torchmetrics LPIPS alex through a shim (scout_diagnose/lpips_shim.py), borders of 16 px cropped; not the locked metric"
+ },
+ "shift_map_train": {
+  "isaac_vs_grut_dx_const_px_range": [
+   0.491,
+   0.538
+  ],
+  "isaac_vs_grut_dx_per_1000px_u_range": [
+   0.494,
+   0.559
+  ],
+  "grut_vs_photo_dx_const_px_range": [
+   -0.004,
+   0.02
+  ],
+  "even_width_prediction_dx_const_px": 0.5,
+  "even_width_prediction_dx_per_1000px_u": 0.483
+ },
+ "paired_gap_lpips_base_se_per_view": 0.0025,
+ "paired_gap_seed_correlation": 0.987,
+ "paired_gap_seed42": 0.0131,
+ "paired_gap_seed7": 0.013,
+ "isaac_6_0_1_paired_gap_seed42": 0.0171
+}

@@ -1,0 +1,8 @@
+Wed Dec  9 11:57:17 UTC 2026 isaac train rc 0
+SMOKE_OK A_DROP B_OK
+Wed Dec  9 12:13:22 UTC 2026 isaac held rc 0
+}'
+A dropped at the smoke gate
+B 0.21 4.694 
+RESULT counting_arm None
+C30_DONE Wed Dec  9 12:13:52 UTC 2026

@@ -1,0 +1,60 @@
+2026-12-09T14:36:18Z waiting for manip's card
+2026-12-09T20:16:18Z manip done, start; disk 164G free
+2026-12-09T20:16:18Z forest: resume exhaustive matching
+2026-12-10T00:16:22Z forest matched
+2026-12-10T00:16:24Z delivery_area calib 1 PINHOLE 908 515 541.911 541.618 499.646 231.773; c32 db 
+camera [1089.6, 1089.6, 454.0, 257.5] prior 0 configs [(1, 12073), (3, 12016), (6, 3868), (7, 9)]
+2026-12-10T00:18:31Z delivery_area S {"n_matched": 237, "path_m": 11.549, "global_scale": 0.7656, "ate_m": 1.23679, "median_err_m": 1.14102, "local_scale_spread": 0.16911, "sigma_m": 0.22971, "end_ratio_spread": 0.63247, "null_p50": 0.03333, "null_p95": 0.07148, "n_gt": 237}
+2026-12-10T00:20:01Z delivery_area K1 prior warning 0; marked 2579 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [541.91, 541.62, 499.65, 231.77] prior 1 configs [(1, 12073), (3, 12016), (6, 3868), (7, 9)]
+2026-12-10T00:20:03Z delivery_area K1 {"n_matched": 237, "path_m": 11.549, "global_scale": 0.82039, "ate_m": 0.01318, "median_err_m": 0.01152, "local_scale_spread": 0.01115, "sigma_m": 0.00331, "end_ratio_spread": 0.01042, "null_p50": 0.00054, "null_p95": 0.00109, "n_gt": 237}
+2026-12-10T00:21:33Z delivery_area K2 prior warning 0; marked 2579 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [541.91, 541.62, 499.65, 231.77] prior 1 configs [(1, 12073), (3, 12016), (6, 3868), (7, 9)]
+2026-12-10T00:21:35Z delivery_area K2 {"n_matched": 237, "path_m": 11.549, "global_scale": 0.82039, "ate_m": 0.01318, "median_err_m": 0.01152, "local_scale_spread": 0.01115, "sigma_m": 0.00331, "end_ratio_spread": 0.01042, "null_p50": 0.00054, "null_p95": 0.00109, "n_gt": 237}
+2026-12-10T00:24:49Z delivery_area V1 prior warning 0; marked 1050 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [614.44, 614.44, 454.0, 257.5] prior 1 configs [(1, 14439), (2, 5893), (3, 3757), (6, 3868), (7, 9)]
+2026-12-10T00:24:51Z delivery_area V1 {"n_matched": 237, "path_m": 11.549, "global_scale": 0.75845, "ate_m": 1.06199, "median_err_m": 1.03186, "local_scale_spread": 1.04038, "sigma_m": 0.35416, "end_ratio_spread": 1.16379, "null_p50": 0.04767, "null_p95": 0.10236, "n_gt": 237}
+2026-12-10T00:28:16Z delivery_area V2 prior warning 0; marked 1061 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [614.44, 614.44, 454.0, 257.5] prior 1 configs [(1, 14446), (2, 5938), (3, 3705), (6, 3868), (7, 9)]
+2026-12-10T00:28:18Z delivery_area V2 {"n_matched": 237, "path_m": 11.549, "global_scale": 1e-05, "ate_m": 2.96427, "median_err_m": 2.83454, "local_scale_spread": 2.99899, "sigma_m": 0.63638, "end_ratio_spread": 2.99621, "null_p50": 0.08118, "null_p95": 0.1665, "n_gt": 237}
+2026-12-10T00:28:19Z electro calib 1 PINHOLE 905 519 544.163 543.351 498.399 279.61; c32 db 
+camera [1086.0, 1086.0, 452.5, 259.5] prior 0 configs [(1, 30903), (3, 10651), (6, 3237), (7, 59)]
+2026-12-10T00:31:31Z electro S {"n_matched": 300, "path_m": 11.814, "global_scale": 0.38184, "ate_m": 1.28318, "median_err_m": 0.88014, "local_scale_spread": 1.06548, "sigma_m": 0.29358, "end_ratio_spread": 1.32908, "null_p50": 0.1261, "null_p95": 0.17581, "n_gt": 300}
+2026-12-10T00:33:56Z electro K1 prior warning 0; marked 1659 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [544.16, 543.35, 498.4, 279.61] prior 1 configs [(1, 30903), (3, 10651), (6, 3237), (7, 59)]
+2026-12-10T00:33:58Z electro K1 {"n_matched": 300, "path_m": 11.814, "global_scale": 0.40657, "ate_m": 0.83866, "median_err_m": 0.5238, "local_scale_spread": 0.50848, "sigma_m": 0.23482, "end_ratio_spread": 0.05352, "null_p50": 0.08917, "null_p95": 0.132, "n_gt": 300}
+2026-12-10T00:36:12Z electro K2 prior warning 0; marked 1659 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [544.16, 543.35, 498.4, 279.61] prior 1 configs [(1, 30903), (3, 10651), (6, 3237), (7, 59)]
+2026-12-10T00:36:14Z electro K2 {"n_matched": 300, "path_m": 11.814, "global_scale": 0.42289, "ate_m": 0.74259, "median_err_m": 0.44306, "local_scale_spread": 0.47587, "sigma_m": 0.21497, "end_ratio_spread": 0.14015, "null_p50": 0.07773, "null_p95": 0.11754, "n_gt": 300}
+2026-12-10T00:39:03Z electro V1 prior warning 0; marked 272 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [608.76, 608.76, 452.5, 259.5] prior 1 configs [(1, 34383), (2, 4319), (3, 2840), (4, 3), (6, 3237), (7, 68)]
+2026-12-10T00:39:05Z electro V1 {"n_matched": 300, "path_m": 11.814, "global_scale": 0.51478, "ate_m": 0.25471, "median_err_m": 0.21848, "local_scale_spread": 0.30075, "sigma_m": 0.05799, "end_ratio_spread": 0.28618, "null_p50": 0.00995, "null_p95": 0.0207, "n_gt": 300}
+2026-12-10T00:41:55Z electro V2 prior warning 0; marked 272 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [608.76, 608.76, 452.5, 259.5] prior 1 configs [(1, 34382), (2, 4293), (3, 2869), (4, 3), (6, 3237), (7, 66)]
+2026-12-10T00:41:57Z electro V2 {"n_matched": 300, "path_m": 11.814, "global_scale": 0.516, "ate_m": 0.25376, "median_err_m": 0.21737, "local_scale_spread": 0.28771, "sigma_m": 0.05743, "end_ratio_spread": 0.2743, "null_p50": 0.00982, "null_p95": 0.02045, "n_gt": 300}
+2026-12-10T00:42:00Z forest calib 3 PINHOLE 908 517 543.476 542.696 495.679 244.091; c32 db 
+camera [1089.6, 1089.6, 454.0, 258.5] prior 0 configs [(1, 22181), (3, 4287), (6, 6427), (7, 1)]
+2026-12-10T00:54:36Z forest S {"n_matched": 257, "path_m": 8.743, "global_scale": 0.54856, "ate_m": 0.56726, "median_err_m": 0.40728, "local_scale_spread": 0.8746, "sigma_m": 0.13147, "end_ratio_spread": 0.93505, "null_p50": 0.10868, "null_p95": 0.15006, "n_gt": 257}
+2026-12-10T01:01:25Z forest K1 prior warning 0; marked 1602 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [543.48, 542.7, 495.68, 244.09] prior 1 configs [(1, 22181), (3, 4287), (6, 6427), (7, 1)]
+2026-12-10T01:01:27Z forest K1 {"n_matched": 257, "path_m": 8.743, "global_scale": 0.58235, "ate_m": 0.00502, "median_err_m": 0.00344, "local_scale_spread": 0.00741, "sigma_m": 0.00158, "end_ratio_spread": 0.00874, "null_p50": 0.00039, "null_p95": 0.00085, "n_gt": 257}
+2026-12-10T01:08:19Z forest K2 prior warning 0; marked 1602 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [543.48, 542.7, 495.68, 244.09] prior 1 configs [(1, 22181), (3, 4287), (6, 6427), (7, 1)]
+2026-12-10T01:08:22Z forest K2 {"n_matched": 257, "path_m": 8.743, "global_scale": 0.58235, "ate_m": 0.00502, "median_err_m": 0.00344, "local_scale_spread": 0.0074, "sigma_m": 0.00158, "end_ratio_spread": 0.00874, "null_p50": 0.00039, "null_p95": 0.00085, "n_gt": 257}
+2026-12-10T01:19:07Z forest V1 prior warning 0; marked 1978 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [736.91, 736.91, 454.0, 258.5] prior 1 configs [(1, 24094), (2, 713), (3, 1661), (6, 6427), (7, 1)]
+2026-12-10T01:19:09Z forest V1 {"n_matched": 257, "path_m": 8.743, "global_scale": 0.57359, "ate_m": 0.41311, "median_err_m": 0.43698, "local_scale_spread": 0.43344, "sigma_m": 0.08578, "end_ratio_spread": 0.48504, "null_p50": 0.05169, "null_p95": 0.08276, "n_gt": 257}
+2026-12-10T01:30:15Z forest V2 prior warning 0; marked 2010 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [736.91, 736.91, 454.0, 258.5] prior 1 configs [(1, 24091), (2, 707), (3, 1670), (6, 6427), (7, 1)]
+2026-12-10T01:30:18Z forest V2 {"n_matched": 257, "path_m": 8.743, "global_scale": 0.54934, "ate_m": 0.52583, "median_err_m": 0.53426, "local_scale_spread": 0.60577, "sigma_m": 0.09833, "end_ratio_spread": 0.68996, "null_p50": 0.06589, "null_p95": 0.09984, "n_gt": 257}
+2026-12-10T01:30:41Z dslr 44 photos, calib 1 PINHOLE 1920 1279 1054.2030927835053 1054.2896907216495 963.7494845360825 638.0268041237114
+2026-12-10T01:38:13Z dslr matched; 
+camera [2304.0, 2304.0, 960.0, 639.5] prior 0 configs [(1, 628), (3, 292), (6, 26)]
+2026-12-10T01:38:41Z dslr N {"n_matched": 44, "path_m": 37.794, "global_scale": 0.60702, "ate_m": 2.24063, "median_err_m": 1.99092, "local_scale_spread": 1.19297, "sigma_m": 0.75745, "end_ratio_spread": NaN, "null_p50": 0.22211, "null_p95": 0.39895, "n_gt": 44}
+2026-12-10T01:39:08Z dslr V prior warning 0; marked 4 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [1052.48, 1052.48, 960.0, 639.5] prior 1 configs [(1, 670), (2, 241), (3, 9), (6, 26)]
+2026-12-10T01:39:09Z dslr V {"n_matched": 44, "path_m": 37.794, "global_scale": 0.83426, "ate_m": 0.02607, "median_err_m": 0.0239, "local_scale_spread": 0.00456, "sigma_m": 0.01048, "end_ratio_spread": NaN, "null_p50": 0.00202, "null_p95": 0.00397, "n_gt": 44}
+2026-12-10T01:39:31Z dslr K prior warning 0; marked 41 image pairs as invalid with relative rotation error > 10 degrees; 
+camera [1054.2, 1054.29, 963.75, 638.03] prior 1 configs [(1, 628), (3, 292), (6, 26)]
+2026-12-10T01:39:32Z dslr K {"n_matched": 44, "path_m": 37.794, "global_scale": 0.83467, "ate_m": 0.00399, "median_err_m": 0.00379, "local_scale_spread": 0.00031, "sigma_m": 0.00165, "end_ratio_spread": NaN, "null_p50": 0.00032, "null_p95": 0.00062, "n_gt": 44}
+2026-12-10T01:39:33Z C33_SCORE_FAIL summary rc 0

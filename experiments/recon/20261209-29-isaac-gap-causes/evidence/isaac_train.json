@@ -1,0 +1,157 @@
+{
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "usdz": "cap3m.usdz",
+ "defaults": {
+  "/rtx/post/aa/op": 3,
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/tonemap/op": 6
+ },
+ "auto_exposure": false,
+ "aa_op": 3,
+ "dlss_exec_mode": 0,
+ "dlss_supported": true,
+ "candidates": {
+  "base": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true
+  },
+  "aa_off": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "/rtx/post/aa/op": 0
+  },
+  "dlaa": {
+   "/rtx/post/tonemap/op": 1,
+   "/rtx/post/tonemap/enableSrgbToGamma": true,
+   "/rtx/post/aa/op": 4
+  }
+ },
+ "views": [
+  {
+   "index": 0,
+   "name": "DSC_0676.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 94.83,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 94.8,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 94.77
+  },
+  {
+   "index": 1,
+   "name": "DSC_0682.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 128.6,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 128.6,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 128.54
+  },
+  {
+   "index": 2,
+   "name": "DSC_0689.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 102.53,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 102.55,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 102.5
+  },
+  {
+   "index": 3,
+   "name": "DSC_0697.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 95.46,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 95.44,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 95.39
+  },
+  {
+   "index": 4,
+   "name": "DSC_0704.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 95.86,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 95.84,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 95.65
+  },
+  {
+   "index": 5,
+   "name": "DSC_0711.JPG",
+   "base_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true
+   },
+   "base": 68.26,
+   "aa_off_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 0
+   },
+   "aa_off": 68.26,
+   "dlaa_settings_read_back": {
+    "/rtx/post/tonemap/op": 1,
+    "/rtx/post/tonemap/enableSrgbToGamma": true,
+    "/rtx/post/aa/op": 4
+   },
+   "dlaa": 68.25
+  }
+ ]
+}

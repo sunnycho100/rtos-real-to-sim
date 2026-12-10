@@ -1,0 +1,56 @@
+{
+ "observed": {
+  "lpips_alex_isaac_linear_ppisp": 0.1707
+ },
+ "prediction_error": {
+  "lpips_alex_isaac_linear_ppisp": -0.0093
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/c35.log",
+   "sha256": "24f173fb727c43dcd04608b4cdca7f715d6e5c242ec71aead29b593c10c77942",
+   "what": "step log: smoke lines per view (i8 against g8 before PPISP, clipped shares), the rule line"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/c35_summary.json",
+   "sha256": "053c6aa9529f2570ea712cb13d6bcdbe2d8866a44e707be6ceb84e02f94a85ec",
+   "what": "the rule's output, PSNR to G's render per arm, the controller's exposure and colour per view for G, g8 and i8, input means on alpha 0.5 or less"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/run_r5_c35.log",
+   "sha256": "b7ccb1a0de6f2dcf13fbeb2dbe068e044bad4f899c6c07405b4eec661dbe676a",
+   "what": "the r5.sh step log (lock, the four grut_heldout.py runs)"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/score_G/heldout.json",
+   "sha256": "855e301fbbdb06d61ea3896aa9a42d2d6334c9d3b89540757516e3b5332d55b3",
+   "what": "sealed-scorer held-out scores per view, G"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/score_g8/heldout.json",
+   "sha256": "1c96b8b994c6fed6a4c79412b214bced1d2e4eaedf7bc31974092e3b0c703a8f",
+   "what": "sealed-scorer held-out scores per view, g8"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/score_i8/heldout.json",
+   "sha256": "bfa331e6833bbf8fd2398eb7d662ff32066475890a3796e21513ce87d01c259a",
+   "what": "sealed-scorer held-out scores per view, i8"
+  },
+  {
+   "path": "experiments/recon/20261209-35-isaac-linear-ppisp/evidence/score_raw/heldout.json",
+   "sha256": "4981bca8e56e9aeb4838d928e161d89b4a2f2b644d6a898c74e21e48573f0d94",
+   "what": "sealed-scorer held-out scores per view, raw"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "3DGRUT's PPISP, applied offline to the sRGB encode of card 34's saved 8-bit Isaac renders (exported validation camera, DSLR vignetting and response curve, controller with no exposure prior), scores held-out LPIPS 0.1707 and PSNR 25.325 on seed 42, 0.0348 below card 31's 0.2055 and lower on every view (by 0.0177 to 0.0921; view 4 gives 0.44 of the gain, 0.023 on average without it), so the rule counts and credits PPISP against the raw control. That gain is mostly card 23's PPISP checkpoint (3DGRUT itself goes 0.2013 to 0.1648 across the same asset swap, and card 31 also had the width pad this product lacks), and most of i8 minus raw (0.1614) is the parameter-free sRGB encode card 34 found; PPISP's own share is about 0.0131 LPIPS against 3DGRUT's ISP-off render (0.1838) and 0.0088 against card 26's best seed-42 static post-process (crf_vig, 0.1795), both measured on float radiance, plus the per-view exposure that lifts PSNR from 20.354 to 25.325 where card 26 showed no static curve gets within 1 dB. i8 sits 0.0059 above 3DGRUT's 0.1648, inside card 31's 0.01 bar, but 0.0119 above the same 8-bit path on 3DGRUT's own radiance (g8, 0.1588) and above 3DGRUT on all 6 views; g8 beats 3DGRUT on LPIPS only (0.218 dB lower PSNR), for a reason not shown (a hypothesis: 8-bit shadows and clipped negatives in near-linear dark areas that PPISP then lifts). Exposure on views never trained on: the controller picks it from the render alone; on Isaac's input it matches its choice on g8 within 0.001 EV on every view (-0.434 to 0.614 EV) and on G within 0.042 EV (view 0, the most clipped). The smoke passed: G reproduced card 25's per-view scores, i8 matched g8 before PPISP at 34.98 to 38.98 dB on unclipped pixels, and the clipped shares agreed within 0.0007. Nothing ran on a live Isaac camera, isaaclab_ppisp, a robot lens or a robot trajectory: the port must first reproduce card 34's product with a camera we author, match the logged controller outputs within 0.01 EV (and show prior 0.0 acts as None), pass a positive control above a noise floor, and is judged against card 31's bar, not against 0.1707. Card 31's dlaa_pad stays the shipped look until then. Predictions: i8 0.18 (0.168 to 0.2), observed 0.1707, inside and 0.0093 better than the point, all of it from g8 (predicted 0.172, observed 0.1588, below the range; g8 minus G predicted positive, observed -0.006); i8 minus g8 predicted 0.006, observed 0.0119, inside; PSNR 24.5 predicted, 25.325 observed, inside; raw 0.3 predicted, 0.3321 observed, inside; views toward G 6 of 6 as predicted (uninformative, raw is 8 to 17 dB off G). About 3.5 GPU min of the 10 budgeted, no Isaac session.",
+ "handoff": "recon only: the port card (isaaclab_ppisp on a live Isaac camera over card 27's USDZ, whose _ppisp cameras already carry every ppisp attribute and the controller weights). No manip handoff until the port scores."
+}

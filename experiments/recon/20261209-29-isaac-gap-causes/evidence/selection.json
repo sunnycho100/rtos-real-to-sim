@@ -1,0 +1,13 @@
+{
+ "lpips_vs_grut": {
+  "base": 0.0284538675720493,
+  "aa_off": 0.027815549013515312,
+  "dlaa": 0.02046352190275987
+ },
+ "aa_effect": 0.0003714344056788832,
+ "aa_has_effect": false,
+ "chosen": "base",
+ "gain": 1.0003514289855957,
+ "lpips_with_gain": 0.028448263183236122,
+ "use_gain": true
+}

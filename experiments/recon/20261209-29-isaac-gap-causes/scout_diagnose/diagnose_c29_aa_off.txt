@@ -1,0 +1,7 @@
+/scratch/c29/isaac_train/aa_off_0.png {"shift_px": [0.47, 0.02], "hf_ratio": [0.809, 0.531, 0.271], "gain": [1.0003, 1.0008, 1.0005], "raw": [37.19, 0.0169], "shift_undone": [40.55, 0.0153], "shift_gain_undone": [40.55, 0.0153]}
+/scratch/c29/isaac_train/aa_off_1.png {"shift_px": [0.39, -0.02], "hf_ratio": [0.807, 0.521, 0.306], "gain": [1.0009, 1.0014, 1.0013], "raw": [33.4, 0.0282], "shift_undone": [36.2, 0.0247], "shift_gain_undone": [36.21, 0.0247]}
+/scratch/c29/isaac_train/aa_off_2.png {"shift_px": [0.52, 0.03], "hf_ratio": [0.82, 0.551, 0.326], "gain": [1.0014, 1.0023, 1.0021], "raw": [34.99, 0.0317], "shift_undone": [38.14, 0.0276], "shift_gain_undone": [38.16, 0.0276]}
+/scratch/c29/isaac_train/aa_off_3.png {"shift_px": [0.56, 0.01], "hf_ratio": [0.807, 0.516, 0.302], "gain": [1.0003, 1.0011, 1.0009], "raw": [35.25, 0.0292], "shift_undone": [38.44, 0.025], "shift_gain_undone": [38.44, 0.0249]}
+/scratch/c29/isaac_train/aa_off_4.png {"shift_px": [0.7, 0.02], "hf_ratio": [0.843, 0.523, 0.225], "gain": [0.9993, 0.9997, 0.9991], "raw": [31.81, 0.0319], "shift_undone": [36.32, 0.0282], "shift_gain_undone": [36.32, 0.0282]}
+/scratch/c29/isaac_train/aa_off_5.png {"shift_px": [0.68, 0.05], "hf_ratio": [0.838, 0.571, 0.351], "gain": [1.0018, 1.0025, 1.0024], "raw": [35.27, 0.0302], "shift_undone": [40.69, 0.023], "shift_gain_undone": [40.71, 0.023]}
+mean {"raw": [34.6517, 0.028], "shift_undone": [38.39, 0.024], "shift_gain_undone": [38.3983, 0.0239]}

@@ -1,0 +1,88 @@
+{
+ "id": "20261209-33-walked-focal-prior",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-32-walked-scale-drift",
+ "hypothesis": "Card 32's walked single-camera solves failed because global_mapper had no focal prior (it started at 1089.6 px against a true 541.911). With the lens intrinsics fixed (poses.sh CALIB, ETH3D's calibration as the stand-in for a board-calibrated phone) the solves become valid (ATE under 0.1 m, within-third RMS under 5 cm) on at least 2 of 3 scenes in both runs; view_graph_calibrator without ground truth does the same on at least 2 of 3. On the valid fixed-intrinsics solves, the scale along the walk then stays within the capture protocol's 0.2 percent drift rule.",
+ "change": "poses.sh gains a focal prior: CALIB=cameras.txt writes known PINHOLE intrinsics into the database (set_camera.py, prior_focal_length 1) and holds them fixed in global_mapper (focal, principal point and extra refinement off); without CALIB it runs view_graph_calibrator before global_mapper. It also reuses a matched database (CAPTURE/sfm/matched). Arms per scene, all from card 32's matched database (two-view geometry checked: fundamental-matrix based, no calibrated pairs, so it does not depend on the old intrinsics): S, card 32's self-calibrated global_mapper command (the control); K1 and K2, poses.sh with CALIB; V1 and V2, poses.sh without CALIB. Forest's matching is resumed first. Card 04 check (reported only): delivery_area's 44 DSLR photos resized to 1920 px as in the 11-26 compare_splat run, matched once, then no prior (N, card 32's command), V and K (ETH3D's DSLR calibration scaled to 1920 px), once each.",
+ "limits": "Ground-truth intrinsics stand in for a board calibration; a real ChArUco calibration carries its own error, so K is an upper bound on what a calibrated phone gets, and it biases toward no drift. A pass shows card 32's failure came from calibration, not that a self-calibrated solve holds. ETH3D's rig frames are global-shutter, 908 by 515 (delivery_area, forest) and 905 by 519 (electro), undistorted, grayscale; walks 8.7 to 11.8 m, nearly straight, no crossings. The result bounds drift only over those lengths. Thirds of 3 to 4 m slightly under-read a linear drift against the protocol's 5 m quarters (2D/3 against 3D/4). The stored two-view inlier sets come from card 32's matching and are shared by all arms. The ground-truth pose error is not known and enters the noise null through the fit residuals. The drift read needs a solve with within-third RMS near 1 cm or less: at 1.7 cm the null_p95 is already about 0.0032 (critic's synthetic check), so readable scenes may be few.",
+ "scope": "Drift is bounded only over 8.7 to 11.8 m. The 20 m figure is a linear per-metre extrapolation declared now (spread x 20 / path_m), reported as a model, not evidence, as in card 32.",
+ "baseline": {
+  "card32_ate_m": {
+   "delivery_area": 1.236,
+   "electro": 1.307
+  },
+  "card32_local_scale_spread": {
+   "delivery_area": 0.172,
+   "electro": 0.846
+  },
+  "protocol_drift_rule": 0.002
+ },
+ "metric": {
+  "name": "solve validity, then local_scale_spread",
+  "script": "sim/sunny-scene-recon/chtc/c33.sh, colab/poses.sh, colab/set_camera.py (--selftest), colab/scale_drift.py (--selftest)",
+  "command": "on the AWS box from ~/recon/run: bash c33.sh (waits for manip's card to log all done; CPU only, docker --cpus 2, nice 19, 2 threads where COLMAP takes them; no ~/LOCK)",
+  "scene": "ETH3D low-res rig sequences delivery_area, electro, forest, cam4 only",
+  "split": "every cam4 frame; no held-out set (pose accuracy)",
+  "n_trials": 15,
+  "seeds": [],
+  "definition": "per arm and scene, scale_drift.py as card 32 (one similarity for global scale and ATE; per-third similarities; spread = (max minus min) over mean; noise null from the per-third residuals, 1000 draws, null_p95). Valid solve: at least 90 percent of ground-truth cam4 frames registered, ATE under 0.1 m, within-third RMS (sigma_m times sqrt 3) under 0.05 m. A scene is over if its spread exceeds both 0.002 and its null_p95."
+ },
+ "predicted": {
+  "value": 0.003,
+  "low": 0.0005,
+  "high": 0.02,
+  "note": "median local_scale_spread over scenes where both K runs are valid",
+  "K_valid_scenes": {
+   "value": 3,
+   "low": 2,
+   "high": 3
+  },
+  "V_valid_scenes": {
+   "value": 2,
+   "low": 0,
+   "high": 3
+  },
+  "K_ate_m": {
+   "value": 0.03,
+   "low": 0.005,
+   "high": 0.1
+  },
+  "K_over_scenes": {
+   "value": 1,
+   "low": 0,
+   "high": 3
+  },
+  "K_readable_scenes": {
+   "value": 2,
+   "low": 0,
+   "high": 3
+  },
+  "dslr_N_median_err_m": {
+   "value": 0.023,
+   "low": 0.01,
+   "high": 0.05
+  }
+ },
+ "decision_rule": "Control: S must be an invalid solve (by the gate below) on delivery_area and electro, with its ATE reported; otherwise card 32's failure did not reproduce and nothing below is read (inconclusive). poses.sh: the CALIB path is kept if K is valid in both runs on at least 2 of 3 scenes, and the protocol's lens calibration step stands. If K is valid on fewer than 2: a lens calibration is not enough on these walks, CALIB is not adopted as the fix and the protocol's calibration step is flagged as unproven. The view_graph_calibrator default is kept if V is valid in both runs on at least 2 of 3 scenes; otherwise poses.sh is changed to exit when CALIB is missing. Drift is read only on readable scenes: both K runs valid and null_p95 under 0.002 in both (a noisier solve cannot reject the 0.2 percent rule). At least 2 readable scenes are needed, else 'too noisy to test' (K valid on 2+ but under 2 readable) or 'too few valid'. A readable scene is over if both K runs exceed max(0.002, null_p95). 2 or more over: walked single-camera SfM drifts beyond the rule even with a calibrated lens over about 10 m, so the protocol makes the marker-constrained solve the default and keeps the four-length check after it. None over: no evidence against the rule up to 12 m, protocol as written. One over: mixed, protocol as written and reported. If the measured branch is none or mixed but 2 or more readable scenes are over at 20 m by the declared extrapolation: 'holds to 12 m, not shown at 20 m'. K1 and K2 identical on a scene is reported (the repeat then measured nothing). Card 04's DSLR check is reported only: it confirms or not the 11-26 figure (44 of 44, 2.3 cm median) and gets a note on card 04's result, not an edit.",
+ "smoke_gate": "Stops (P60) if a code file or card 32's database is missing or forest's matching fails. A failed mapper or poses.sh run in an arm is a measured outcome (that arm invalid), not a stop. C33_SCORE_FAIL if the summary fails. Stops without a result if a manip run takes over 13 min, finished or running (the card starts only after manip's card logs all done, so this is insurance).",
+ "checks": {
+  "selftest": "scale_drift.py --selftest and set_camera.py --selftest pass",
+  "set_camera_smoke": "set_camera.py on a copy of card 32's delivery_area database wrote (541.911, 541.618, 499.646, 231.773) with prior_focal_length 1 inside rtos-recon",
+  "two_view_geometry": "card 32's databases: delivery_area configs 1 (12073), 3 (12016), 6 (3868), 7 (9); electro 1 (30903), 3 (10651), 6 (3237), 7 (59); no calibrated (2) pairs",
+  "critic": "docs/research/critic_ppisp.md, Card 33 before",
+  "summary_logic": "the summary block run on synthetic results returns no_evidence_against_rule, drift_over_rule, too_noisy_to_test, control_failed and too_few_valid in the matching cases",
+  "manip_all_done": "predictivity_run.sh line 41 writes 'all done' to the card log"
+ },
+ "notes_lead": "delivery_area v0 (card 02, da_v0.sh) is unaffected: it reads ETH3D's given poses and calibration (dslr_calibration_undistorted, fx 3408.59) and runs no solve. Card 04's from-images arm (da_sfm via poses.sh on ETH3D's undistorted DSLR photos, which carry no EXIF focal) had the same missing prior; card 04 is open with no evidence and nothing shipped depends on it.",
+ "budget": {
+  "gpu_minutes": 0,
+  "cpu": "about 100 min at 2 threads: forest matching resumed (card 32 matched the others in 16 and 29 min), 15 mapper runs of a few minutes, the DSLR check (44 photos, 946 pairs)",
+  "where": "aws_cpu"
+ },
+ "license": {
+  "COLMAP": "BSD"
+ },
+ "license_note": "ETH3D data (CC BY-NC-SA 4.0) used internally for evaluation only, as in every earlier ETH3D card"
+}

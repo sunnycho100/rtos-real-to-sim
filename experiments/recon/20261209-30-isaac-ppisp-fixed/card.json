@@ -1,0 +1,65 @@
+{
+ "id": "20261209-30-isaac-ppisp-fixed",
+ "division": "recon",
+ "date": "2026-12-09",
+ "kind": "benchmark",
+ "source_card": "20261209-27-isaac-camera-exposure",
+ "hypothesis": "With card 27's two pipeline faults fixed, PPISP's per-view auto-exposure works on the Isaac camera and beats cap3m.usdz there: the PPISP Gaussians score at most 0.20 LPIPS in Isaac, better than cap3m's 0.2144 by more than 0.006.",
+ "change": "The card 27 export of card 23's seed 42 checkpoint (SPG controller; the package holds default.usda, gauss.usda, both .cu shaders with their .lua and ppisp_usd_spg_auto.usda). (A) PPISP's exported shaders, run on the training RenderProduct /Render/dslr_images_undistorted (the export wired its PPISP chain there; card 27 read the validation RenderProduct, which has none): its camera is retargeted to each view and a replicator HydraTexture is pointed at it. No fallback in this card. (B) Isaac's HdrColor brought to 3DGRUT's radiance scale, then through PPISP in torch (grut_heldout HDR_FROM). Two declared calibration forms, fitted on the 6 training views: scale only, and scale with a power; the one whose PPISP output better matches 3DGRUT's PPISP output on the training views is used.",
+ "baseline": {
+  "cards": [
+   "20261209-27-isaac-camera-exposure",
+   "20261209-28-isaac-tonemap"
+  ],
+  "isaac_cap3m_lpips": 0.2144,
+  "isaac_cap3m_psnr": 23.297,
+  "grut_ppisp_lpips_seed42": 0.1648,
+  "card27_arm_b_lpips": 0.8686
+ },
+ "metric": {
+  "name": "lpips_alex_isaac_best_ppisp_arm",
+  "script": "sim/sunny-scene-recon/chtc/c30.sh, colab/isaac_c30.py, r5.sh arms c30_train_rad, c30_gate and c30_score; grut_heldout.py SAVE_RAD, HDR_FROM with HDR_SCALE, HDR_GAMMA and HDR_CLIP, PNG_FROM; sealed compare_eval.scores",
+  "command": "on the AWS box from ~/recon/run: bash c30.sh (starts after c29.sh exits; per-step ~/LOCK at 20 s)",
+  "scene": "delivery_area",
+  "split": "calibration on 6 training views (card 28's); scores on the 6 held-out views",
+  "n_trials": 1,
+  "seeds": [
+   42
+  ]
+ },
+ "predicted": {
+  "value": 0.18,
+  "low": 0.165,
+  "high": 0.21,
+  "arm_a_resolves": "uncertain (EXPERIMENTAL export path)",
+  "arm_b_calibrated_training_psnr": {
+   "value": 28.0,
+   "low": 20.0,
+   "high": 36.0,
+   "note": "PPISP output against 3DGRUT's PPISP output, training views"
+  }
+ },
+ "decision_rule": "Card 27's rule, against card 28's cap3m number: a PPISP arm counts if its held-out LPIPS is at most 0.20, beats 0.2144 by more than 0.006, and no view is more than 1 dB below cap3m's PSNR under card 28's setting. First counting arm in order A (native shaders), B (torch controller on Isaac's HDR) becomes the robot camera's exposure path and unlocks the PPISP export for predictivity (manip told). If none counts, cap3m.usdz with card 28's setting stays.",
+ "smoke_gate": "All on the 6 training views. B runs if its chosen form's PPISP output matches 3DGRUT's PPISP-on training render at 25 dB or better (mean over views, covered pixels; both through the same PPISP path, the training frames' own exposure); else B drops. A runs if every one of the 6 spg views exists, aligns with Isaac's plain LdrColor of the same view at 30 dB or better after a per-channel cubic tone fit (catches a stale or unretargeted camera), differs from it by at least 0.5 of 255 in mean (catches a plain tone map), and beats it in LPIPS against 3DGRUT's PPISP-on training render; else A drops. An empty spg image means the shaders did not resolve: A drops. Any other script fault, a non-zero Isaac exit code, missing 3DGRUT training renders, missing held-out renders for an arm that passed, or a missing score stops the card (P60).",
+ "out_of_scope": "Courtyard, retraining, a second seed (only if an arm counts).",
+ "isaac_build": "~/IsaacSim 6.1.0-rc.26; a counting arm is re-rendered once with manip's 6.0.1 venv before the handoff",
+ "gpu_lock": "~/LOCK at 20 s polling, per step",
+ "no_install": "PYTHONNOUSERSITE=1, nothing installed (P49)",
+ "budget": {
+  "gpu_minutes": 25,
+  "where": "aws_l40s",
+  "breakdown": "3DGRUT training radiance 3; Isaac smoke 5; Isaac held-out session 6; torch controller and scoring 8; spare 3"
+ },
+ "license": {
+  "3DGRUT": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0",
+  "PPISP": "Apache-2.0"
+ },
+ "license_note": "Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render",
+ "sealed_sha256": {
+  "sim/sunny-scene-recon/colab/compare_eval.py": "98ddd11c6481d4fe0af86e5d2609a272333e4bf7baeb5f1ba7ba1c02efae4abb"
+ },
+ "comparison_note": "Locked before card 29 closed, so the comparison number is card 28's: cap3m.usdz in Isaac with Linear tone map and sRGB on, held-out LPIPS 0.2144 (per view from c28/score_held). If card 29 later changes the best Isaac setting, the result reports card 30's arms against that too, as a note; the verdict stays against 0.2144.",
+ "calibration_rule": "Fitted on training pixels where 3DGRUT radiance is in (0.02, 1) and Isaac HdrColor is above 1e-4 and finite. scale: median ratio of 3DGRUT radiance to Isaac HdrColor. scale_power: log-linear least squares of 3DGRUT radiance on Isaac HdrColor. clip: the 99.9th percentile of 3DGRUT radiance on the training views. The chosen form is the one with the higher PSNR of PPISP output against 3DGRUT's PPISP-on training render, on pixels the Gaussians cover. Nothing uses the held-out views.",
+ "report_notes": "Coverage of each arm and of card 28's reference is reported next to the 1 dB per-view check (different alpha masks)."
+}

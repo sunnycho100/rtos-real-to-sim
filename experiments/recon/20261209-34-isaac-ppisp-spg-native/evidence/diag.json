@@ -1,0 +1,85 @@
+{
+ "0": {
+  "mean_authored": 90.48,
+  "mean_on": 99.14,
+  "mean_off": 141.48,
+  "mean_real": 105.01,
+  "mean_plain": 0.96,
+  "psnr_vs_on": 17.62,
+  "psnr_vs_off": 13.07,
+  "psnr_vs_real": 17.05,
+  "sat_frac": 0.093,
+  "best_power": 0.75,
+  "psnr_on_after_power": 19.12
+ },
+ "1": {
+  "mean_authored": 24.93,
+  "mean_on": 116.46,
+  "mean_off": 80.95,
+  "mean_real": 121.26,
+  "mean_plain": 0.1,
+  "psnr_vs_on": 8.56,
+  "psnr_vs_off": 12.9,
+  "psnr_vs_real": 8.0,
+  "sat_frac": 0.0,
+  "best_power": 0.5,
+  "psnr_on_after_power": 15.01
+ },
+ "2": {
+  "mean_authored": 57.76,
+  "mean_on": 100.17,
+  "mean_off": 121.09,
+  "mean_real": 98.81,
+  "mean_plain": 0.58,
+  "psnr_vs_on": 15.18,
+  "psnr_vs_off": 11.88,
+  "psnr_vs_real": 15.29,
+  "sat_frac": 0.006,
+  "best_power": 0.6,
+  "psnr_on_after_power": 28.17
+ },
+ "3": {
+  "mean_authored": 44.57,
+  "mean_on": 95.8,
+  "mean_off": 106.47,
+  "mean_real": 100.89,
+  "mean_plain": 0.41,
+  "psnr_vs_on": 13.64,
+  "psnr_vs_off": 12.07,
+  "psnr_vs_real": 12.63,
+  "sat_frac": 0.007,
+  "best_power": 0.5,
+  "psnr_on_after_power": 30.36
+ },
+ "4": {
+  "mean_authored": 74.88,
+  "mean_on": 112.37,
+  "mean_off": 130.78,
+  "mean_real": 120.6,
+  "mean_plain": 0.74,
+  "psnr_vs_on": 14.69,
+  "psnr_vs_off": 12.54,
+  "psnr_vs_real": 13.44,
+  "sat_frac": 0.072,
+  "best_power": 0.55,
+  "psnr_on_after_power": 24.53
+ },
+ "5": {
+  "mean_authored": 37.91,
+  "mean_on": 102.98,
+  "mean_off": 96.91,
+  "mean_real": 81.76,
+  "mean_plain": 0.31,
+  "psnr_vs_on": 11.54,
+  "psnr_vs_off": 12.47,
+  "psnr_vs_real": 14.82,
+  "sat_frac": 0.004,
+  "best_power": 0.5,
+  "psnr_on_after_power": 23.99
+ },
+ "posctl": {
+  "mean": 0.176,
+  "p99": 2.0,
+  "frac_gt2": 0.0084
+ }
+}

@@ -293,3 +293,23 @@
 20261209-49-deliveries-3r2dock-lacam3-nearestfree-pointmass-cpu
 20261209-50-deliveries-3r2dock-lacam3-jointsplit-pointmass-cpu
 20261209-51-deliveries-3r2dock-ccbs-jointsplit-pointmass-cpu
+# verified on claude/nostalgic-cohen-1ff3d8 at fbfd1508 before its squash merge
+20261208-04-one-pose-solve
+20261208-05-tnt-meetingroom
+20261208-19-courtyard-v0
+20261208-20-courtyard-cap3m
+20261208-21-collider-free-floor
+20261208-22-camera-path-floor
+20261208-23-grut-ppisp-cap3m
+20261208-24-courtyard-cap3m-seed2
+20261208-25-ppisp-isp-or-gaussians
+20261209-26-ppisp-static-postprocess
+20261209-27-isaac-camera-exposure
+20261209-28-isaac-tonemap
+20261209-29-isaac-gap-causes
+20261209-30-isaac-ppisp-fixed
+20261209-31-isaac-dlaa-even-width
+20261209-32-walked-scale-drift
+20261209-33-walked-focal-prior
+20261209-34-isaac-ppisp-spg-native
+20261209-35-isaac-linear-ppisp

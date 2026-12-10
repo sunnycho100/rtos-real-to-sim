@@ -1,0 +1,126 @@
+{
+ "run_id": "20261209-31-isaac-dlaa-even-width",
+ "script": "sim/sunny-scene-recon/chtc/c31.sh",
+ "commit": "99a82273",
+ "scene": "delivery_area",
+ "split": "gates and the adoption candidate on card 28's 6 training views; scores on the 6 held-out views, seeds 42 and 7",
+ "n_trials": 2,
+ "seeds": [
+  42,
+  7
+ ],
+ "isaac_sim": "6.1.0-rc.26+release.49347.2d230af4.gl",
+ "adoption_minus_base_lpips": -0.0088,
+ "adoption_minus_base_lpips_se": 0.00028,
+ "adoption_candidate": "dlaa_pad",
+ "pad_gate": true,
+ "dlaa_gate": true,
+ "train_lpips_vs_grut": {
+  "base": 0.0285,
+  "dlaa": 0.0209,
+  "pad": 0.0229,
+  "dlaa_pad": 0.0146
+ },
+ "train_shift": {
+  "base": {
+   "dx_const": 0.519,
+   "dx_per_1000px_u": 0.522,
+   "dx_per_1000px_v": -0.021,
+   "dy_const": 0.01,
+   "dy_per_1000px_u": -0.012,
+   "dy_per_1000px_v": -0.086
+  },
+  "dlaa": {
+   "dx_const": 0.504,
+   "dx_per_1000px_u": 0.528,
+   "dx_per_1000px_v": -0.001,
+   "dy_const": 0.002,
+   "dy_per_1000px_u": -0.004,
+   "dy_per_1000px_v": -0.104
+  },
+  "pad": {
+   "dx_const": 0.009,
+   "dx_per_1000px_u": 0.008,
+   "dx_per_1000px_v": -0.009,
+   "dy_const": 0.017,
+   "dy_per_1000px_u": -0.002,
+   "dy_per_1000px_v": -0.11
+  },
+  "dlaa_pad": {
+   "dx_const": 0.003,
+   "dx_per_1000px_u": 0.007,
+   "dx_per_1000px_v": -0.018,
+   "dy_const": 0.004,
+   "dy_per_1000px_u": -0.004,
+   "dy_per_1000px_v": -0.107
+  }
+ },
+ "base_vs_card29_base_max_abs": 0.0,
+ "base_gap_lpips": 0.013,
+ "base_gap_lpips_se": 0.0017,
+ "heldout_mean_lpips": {
+  "base": 0.2159,
+  "dlaa": 0.2092,
+  "pad": 0.2141,
+  "dlaa_pad": 0.207
+ },
+ "heldout_mean_psnr": {
+  "base": 23.048,
+  "dlaa": 23.045,
+  "pad": 23.153,
+  "dlaa_pad": 23.156
+ },
+ "arm_a_dlaa": {
+  "minus_base_lpips": -0.0066,
+  "minus_base_se": 0.00035,
+  "minus_base_positive": 0,
+  "gap_lpips": 0.0064,
+  "gap_se": 0.0015,
+  "gap_positive": 10,
+  "n": 12,
+  "max_psnr_drop_vs_base_db": 0.026
+ },
+ "arm_b_pad": {
+  "minus_base_lpips": -0.0018,
+  "minus_base_se": 0.00014,
+  "minus_base_positive": 0,
+  "gap_lpips": 0.0113,
+  "gap_se": 0.0017,
+  "gap_positive": 12,
+  "n": 12,
+  "max_psnr_drop_vs_base_db": -0.04
+ },
+ "arm_c_dlaa_pad": {
+  "minus_base_lpips": -0.0088,
+  "minus_base_se": 0.00028,
+  "minus_base_positive": 0,
+  "gap_lpips": 0.0042,
+  "gap_se": 0.0015,
+  "gap_positive": 8,
+  "n": 12,
+  "max_psnr_drop_vs_base_db": -0.04
+ },
+ "isaac_6_0_1_dlaa_pad_lpips_s42": 0.2059,
+ "isaac_6_0_1_dlaa_pad_psnr_s42": 23.401,
+ "isaac_6_1_dlaa_pad_lpips_s42": 0.2055,
+ "grut_lpips_mean_two_seeds": 0.2028,
+ "rule": "dlaa_pad replaces_card_28_setting, meets_0.01_bar",
+ "meets_0_01_bar": true,
+ "replaces_card_28_setting": true,
+ "settings_read_back": "aa op 4 on dlaa and dlaa_pad, 3 on base and pad, DLSS execMode 0, width 2070 on pad arms and 2069 otherwise, every view of all four sessions",
+ "gpu_minutes_observed": 18.4,
+ "gpu_minutes_note": "from the lock seen at 15:49:30 to C31_DONE 16:07:51 UTC, an upper bound on lock time after the start",
+ "adoption_minus_base_lpips_per_seed": {
+  "s42": -0.0089,
+  "s7": -0.0087
+ },
+ "train_residual_share_removed": 0.487,
+ "arms_sum_minus_base_lpips": -0.0084,
+ "arms_sum_train_lpips_drop": 0.0132,
+ "dlaa_pad_train_lpips_drop": 0.0139,
+ "dlaa_train_lpips_card29": 0.0205,
+ "isaac_6_0_1_minus_6_1_lpips_s42": 0.0004,
+ "isaac_6_0_1_base_lpips_s42_card29": 0.2184,
+ "isaac_6_0_1_minus_card29_6_0_1_base": -0.0125,
+ "per_view_shift_fits_saved": false
+}

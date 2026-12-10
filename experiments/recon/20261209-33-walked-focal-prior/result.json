@@ -1,0 +1,36 @@
+{
+ "observed": {
+  "median_K_local_scale_spread": 0.009274
+ },
+ "prediction_error": {
+  "median_K_local_scale_spread": 0.006274
+ },
+ "verdict": "falsified",
+ "decision": "keep",
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-33-walked-focal-prior/evidence/c33.log",
+   "sha256": "2e73793ee65500a5505de792b49516b85a8fe3eb0311f0e66873dc59db3e6cd1",
+   "what": "step log: setup, forest's resumed matching, per arm and scene the focal-prior warning count, rejected pairs, database camera and two-view configs, and scale_drift.py's output"
+  },
+  {
+   "path": "experiments/recon/20261209-33-walked-focal-prior/evidence/c33_summary.json",
+   "sha256": "20b45c732fd80fbfe6968b4114198e7a170cd68487d56862860c9d3ef4746e36",
+   "what": "the locked summary's output, rerun with stdin attached: every arm's validity and drift numbers, the branch, card 04's DSLR check"
+  },
+  {
+   "path": "experiments/recon/20261209-33-walked-focal-prior/evidence/summary.py",
+   "sha256": "802c02e815d967ff5e1009e0cff2e8434814ac97a93e87ad962cfaa01946bd60",
+   "what": "the summary block cut unchanged from c33.sh lines 93 to 124, as rerun"
+  }
+ ],
+ "notes": "Control reproduced card 32: S was invalid on delivery_area (ATE 1.237 m) and electro (1.283 m), and on forest (0.567 m). Decision keep means the CALIB path is kept; the same close drops view_graph_calibrator as poses.sh's default and changes the capture protocol. CALIB is kept: K was valid in both runs on delivery_area (ATE 0.0132 m) and forest (0.0050 m), 2 of 3 scenes, so the protocol's lens calibration step stands. Electro failed even with ETH3D's intrinsics fixed (ATE 0.839 m and 0.743 m), so a calibrated lens is not enough on every walk. view_graph_calibrator gave no valid solve on any scene in either run (best electro, ATE 0.254 m), so poses.sh now exits 2 when CALIB is missing, per the rule. That also stops recon.sh and r3.sh when called without CALIB, and still-photo captures where V worked (DSLR 2.39 cm below); a still-photo path would need its own card. Scale along the walk: both readable scenes are over the rule. The local scale spread between thirds is 0.0111 on delivery_area (11.5 m walk, null_p95 0.0011) and 0.0074 on forest (8.7 m, null_p95 0.00085), against 0.002. The change is step-like rather than linear: the per-third scales rise 0.95 then 0.16 percent on delivery_area and 0.50 then 0.24 percent on forest, so it reads more as a jump early in the walk than as slow drift. The null treats per-frame residuals as independent, while SfM residuals are smooth along the path, so null_p95 is optimistic; a rough bound of 2 x within-third RMS over third length gives about 0.35 and 0.19 percent, and both spreads still exceed it. So by the rule the capture protocol now makes the marker-constrained solve the default, with the four-length check after it (docs/capture_protocol.md). Over 20 m by the declared extrapolation both are also over; that line assumes linear drift, which the step-like pattern does not support, so it is a model only. The hypothesis is falsified on two of its three claims (V validity, drift within the rule); its first claim (K valid on 2 of 3) holds, and the decision keeps the CALIB path. Predicted median spread 0.003, observed 0.009274, inside the declared range 0.0005 to 0.02. The repeat runs measured almost nothing: with intrinsics fixed, global_mapper's two runs differ by 1.3e-13 m in ATE on delivery_area and 1.2e-6 m on forest, so K1 and K2 are not independent samples and 'valid in both runs' rests on one effective run per scene; only electro (0.096 m) varied. K_runs_identical uses exact float equality, so it reads empty despite the 1e-13 m difference. The drift read rests on the noise null from the fit residuals, not on run-to-run spread. Card 04 (reported only): delivery_area's 44 DSLR photos at 1920 px with poses.sh's no-prior command (N) register 44 of 44 but at a median error of 1.99 m, so card 32's no-prior command does not reproduce the 11-26 figure (44 of 44, 2.3 cm median); V does (2.39 cm), and the 11-26 GLOMAP-style solve probably ran its own view-graph calibration. K gives 0.38 cm. Card 04's da_sfm arm ran poses.sh with no prior and needs re-reading with this; a note goes on card 04. Deviation, disclosed: the summary step logged C33_SCORE_FAIL with rc 0 because c33.sh ran the heredoc through docker run without -i, so python read an empty script and exited 0. The block was cut unchanged from c33.sh and rerun with -i at 01:44Z on the same per-arm score files (evidence/summary.py); c33.sh now passes -i. No measurement was redone. Budget: 0 GPU minutes; about 323 CPU minutes on the box from manip's finish at 20:16Z to 01:39Z, mostly forest's resumed matching, against about 100 budgeted. Correction to the locked card's limits: forest's walk is not nearly straight; its last third spans only 0.83 m end to end, and its end ratio there points the other way from its local scale. Open (critic): if the same markers constrain the solve, the four ratios agree by construction, so the check no longer tests the scale independently; poses.sh has no marker-constraint path yet.",
+ "handoff": null
+}

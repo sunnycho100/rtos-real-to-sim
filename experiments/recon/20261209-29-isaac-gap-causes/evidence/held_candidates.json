@@ -1,0 +1,6 @@
+{
+ "base": {
+  "/rtx/post/tonemap/op": 1,
+  "/rtx/post/tonemap/enableSrgbToGamma": true
+ }
+}

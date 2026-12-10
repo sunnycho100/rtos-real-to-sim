@@ -1,0 +1,150 @@
+{
+ "floor_authored_vs_card31_view0": 0.209,
+ "floor_frac_gt2": 0.0114,
+ "posctl_vs_authored": 0.176,
+ "posctl_vs_card31": 0.174,
+ "0": {
+  "off": {
+   "power": 2.24,
+   "psnr_unclipped": 34.98,
+   "radial_residual_by_fifth": [
+    -0.46,
+    -0.39,
+    0.13,
+    0.66,
+    0.81
+   ]
+  },
+  "on": {
+   "power": 1.22,
+   "psnr_unclipped": 20.31,
+   "radial_residual_by_fifth": [
+    27.14,
+    8.84,
+    2.46,
+    -6.82,
+    -8.25
+   ]
+  }
+ },
+ "1": {
+  "off": {
+   "power": 2.2,
+   "psnr_unclipped": 40.58,
+   "radial_residual_by_fifth": [
+    0.53,
+    0.61,
+    0.43,
+    0.01,
+    -0.25
+   ]
+  },
+  "on": {
+   "power": 4.0,
+   "psnr_unclipped": 25.74,
+   "radial_residual_by_fifth": [
+    -2.65,
+    2.31,
+    4.04,
+    3.55,
+    7.99
+   ]
+  }
+ },
+ "2": {
+  "off": {
+   "power": 2.22,
+   "psnr_unclipped": 36.04,
+   "radial_residual_by_fifth": [
+    -0.22,
+    -0.13,
+    -0.09,
+    -0.07,
+    0.21
+   ]
+  },
+  "on": {
+   "power": 1.68,
+   "psnr_unclipped": 28.37,
+   "radial_residual_by_fifth": [
+    -2.46,
+    -4.17,
+    -2.14,
+    2.84,
+    5.04
+   ]
+  }
+ },
+ "3": {
+  "off": {
+   "power": 2.22,
+   "psnr_unclipped": 38.39,
+   "radial_residual_by_fifth": [
+    0.83,
+    0.11,
+    0.11,
+    0.25,
+    0.05
+   ]
+  },
+  "on": {
+   "power": 1.92,
+   "psnr_unclipped": 31.23,
+   "radial_residual_by_fifth": [
+    -5.1,
+    -5.02,
+    -1.73,
+    2.38,
+    9.35
+   ]
+  }
+ },
+ "4": {
+  "off": {
+   "power": 2.22,
+   "psnr_unclipped": 38.14,
+   "radial_residual_by_fifth": [
+    -0.18,
+    -0.2,
+    0.01,
+    0.03,
+    0.29
+   ]
+  },
+  "on": {
+   "power": 1.74,
+   "psnr_unclipped": 24.43,
+   "radial_residual_by_fifth": [
+    -11.03,
+    -5.85,
+    0.8,
+    5.64,
+    5.64
+   ]
+  }
+ },
+ "5": {
+  "off": {
+   "power": 2.22,
+   "psnr_unclipped": 38.87,
+   "radial_residual_by_fifth": [
+    0.72,
+    0.29,
+    0.31,
+    0.34,
+    0.6
+   ]
+  },
+  "on": {
+   "power": 2.48,
+   "psnr_unclipped": 30.37,
+   "radial_residual_by_fifth": [
+    -1.67,
+    -4.37,
+    -0.57,
+    4.38,
+    8.6
+   ]
+  }
+ }
+}

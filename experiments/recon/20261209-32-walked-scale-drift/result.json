@@ -1,0 +1,75 @@
+{
+ "observed": {
+  "delivery_area_ate_m": 1.236395353238132,
+  "electro_ate_m": 1.307139996285419,
+  "delivery_area_fx_error": 0.2614,
+  "electro_fx_error": 0.0654
+ },
+ "prediction_error": {
+  "delivery_area_ate_m": 1.2164,
+  "electro_ate_m": 1.2871
+ },
+ "verdict": "inconclusive",
+ "decision": "drop",
+ "evidence": [
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/c32.log",
+   "sha256": "905aaa805b61d8897f381fc2ef42958d0a8f05cddd78705529276dbe8ca2954f",
+   "what": "step log, stage times, per-scene scores and the manip stop"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/delivery_area/drift.json",
+   "sha256": "e090fa3ec2396c6c0d85f9e69d1821fe502f03fd3e86513aedeea24a5af876ec",
+   "what": "delivery_area scorer output"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/electro/drift.json",
+   "sha256": "f0a30256dda43e5a1cace9ad942c761b5939fee2fc5bd586464e0cb6688d2902",
+   "what": "electro scorer output"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/delivery_area/txt/0/cameras.txt",
+   "sha256": "3c37ce50224e4b815b5f3cfc87e409523edb6fcbbfc849b4987301cfdf3b9f8f",
+   "what": "delivery_area self-calibrated camera"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/electro/txt/0/cameras.txt",
+   "sha256": "67fc279fa760447e38c0baef6a0edcd079d9ee0b2514cb6e607d31bffdbedd9c",
+   "what": "electro self-calibrated camera"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/delivery_area/txt/0/images_poses.txt",
+   "sha256": "6fce2d9a21447b847732c7c315cad9e1cb0fac86a6135507beb10a5ca610b907",
+   "what": "delivery_area solved pose lines"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/electro/txt/0/images_poses.txt",
+   "sha256": "5c0b5b6cc5143182073723fcf8aeeeacf3e8ad8b8da5e2858d95e390774bf138",
+   "what": "electro solved pose lines"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/delivery_area/map.log",
+   "sha256": "1696e3e98a7103cc8c01925c263fbaa1a76476dffe5031b174afd74d1c76ca3b",
+   "what": "delivery_area global_mapper log"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/electro/map.log",
+   "sha256": "1dbbe1d890792cf7350dad304b1a591f56da588b22ca26c3e01a1f6867a1c19b",
+   "what": "electro global_mapper log"
+  },
+  {
+   "path": "experiments/recon/20261209-32-walked-scale-drift/evidence/focal_prior_grep.txt",
+   "sha256": "e1466096c7662d882bf1a5e8eaa642bbdcb1748168daa5c4cfd57901cc93e6bb",
+   "what": "starting focal 1089.6 px and global_mapper's missing focal prior warning"
+  }
+ ],
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "notes": "Stopped at 14:21:22Z under the lead's 13 min condition (manip yaw-v2 run 799 s against 668 to 710 s for its six previous full runs, probably slowed by this card's CPU load), with forest stopped during matching. By the smoke_gate a stop gives no result, so the verdict is inconclusive and the drift rule's branch does not fire. The two completed solves registered every frame but failed: ATE 1.236 m and 1.307 m on 11.549 m and 11.814 m walks, against a predicted 0.02 m (high 0.1). The within-third residual RMS is 0.229 m and 0.289 m, so the path is bent, not rescaled, and the local scale spreads (0.172 and 0.846) measure that bend, not the slow drift the protocol's 0.2 percent rule assumes; electro's end ratios disagree with its local scales, which points to a collapsed second half. Cause: with no EXIF, COLMAP started at a focal length of 1089.6 px, about twice the truth, and global_mapper warned that it depends on a focal prior. It ended 26.1 and 6.5 percent high with the principal point fixed at the image centre, and rotation averaging rejected 4272 of 15884 and 3014 of 13888 pairs. The card had no solve-validity gate; the ATE prediction was the unwritten one. Corrections to the locked card: frames are 908 by 515 and 905 by 519, not 752 by 480; c32.log's 'models 2' counts sparse folders, and the mapper kept 1. Consequences: the capture protocol now calibrates the lens on a ChArUco board before the walk and fixes the intrinsics in the solve (lead's takeaway). poses.sh solves without a focal prior, so frames cut from phone video (no EXIF) start from the same default; it needs the board calibration or view_graph_calibrator before global_mapper. Next: a follow-up with intrinsics fixed from ETH3D's calibration as the stand-in for a pre-calibrated phone, on the box CPU after manip's card finishes, with solve-validity gates locked.",
+ "handoff": null
+}

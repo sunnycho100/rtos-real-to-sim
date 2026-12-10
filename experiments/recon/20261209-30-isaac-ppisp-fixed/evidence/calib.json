@@ -1,0 +1,16 @@
+{
+ "clip": 1.3974609375,
+ "cands": {
+  "scale": {
+   "scale": 2.81444332998997,
+   "gamma": 1.0
+  },
+  "scale_power": {
+   "scale": 0.7599976668271173,
+   "gamma": 0.39296730978969174
+  }
+ },
+ "isaac_hdr_max": 1004.0,
+ "isaac_hdr_nonfinite": 0,
+ "chosen": "scale_power"
+}

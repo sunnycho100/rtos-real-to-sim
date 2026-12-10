@@ -1,0 +1,142 @@
+{
+ "run_id": "c32",
+ "script": "sim/sunny-scene-recon/chtc/c32.sh, colab/scale_drift.py",
+ "commit": "17c74a84",
+ "scene": "ETH3D rig delivery_area, electro (forest stopped after extraction)",
+ "split": "all cam4 frames",
+ "n_trials": 2,
+ "seeds": [],
+ "recipe": "SIFT CPU, exhaustive, global_mapper, self-calibrated PINHOLE",
+ "stopped": "manip run 799 s over 780 s at 14:21:22Z, during forest matching",
+ "scenes": {
+  "delivery_area": {
+   "n_matched": 237,
+   "path_m": 11.549,
+   "global_scale": 0.7657010065329943,
+   "ate_m": 1.236395353238132,
+   "local_scales": [
+    0.875419472064681,
+    1.0244766361686495,
+    1.0442099705911498
+   ],
+   "local_scale_spread": 0.17199498999763968,
+   "sigma_m": 0.22931885132361263,
+   "ends": [
+    {
+     "gt_m": 3.0791,
+     "ratio": 0.8447042238317364
+    },
+    {
+     "gt_m": 3.3105,
+     "ratio": 1.577527371318355
+    },
+    {
+     "gt_m": 3.3417,
+     "ratio": 1.0513763267710254
+    }
+   ],
+   "end_ratio_spread": 0.6329066180975222,
+   "null_p50": 0.03325958844664447,
+   "null_p95": 0.07140653126920928,
+   "n_gt": 237,
+   "usable": true,
+   "fx_solved": 683.55,
+   "fy_solved": 674.65,
+   "fx_gt": 541.911,
+   "fx_error": 0.2614,
+   "cx_offset_px": -45.6,
+   "cy_offset_px": 25.7
+  },
+  "electro": {
+   "n_matched": 300,
+   "path_m": 11.814,
+   "global_scale": 0.37880450416163963,
+   "ate_m": 1.307139996285419,
+   "local_scales": [
+    0.9372283064723915,
+    1.7289730343509657,
+    2.352361465700983
+   ],
+   "local_scale_spread": 0.8459392940478054,
+   "sigma_m": 0.28941265517159276,
+   "ends": [
+    {
+     "gt_m": 3.537,
+     "ratio": 0.9458018220470368
+    },
+    {
+     "gt_m": 1.9725,
+     "ratio": 4.1754306611434835
+    },
+    {
+     "gt_m": 3.549,
+     "ratio": 5.109282095309518
+    }
+   ],
+   "end_ratio_spread": 1.220900544537296,
+   "null_p50": 0.12329758322424633,
+   "null_p95": 0.17306994344599397,
+   "n_gt": 300,
+   "usable": true,
+   "fx_solved": 579.73,
+   "fy_solved": 559.69,
+   "fx_gt": 544.163,
+   "fx_error": 0.0654,
+   "cx_offset_px": -45.9,
+   "cy_offset_px": -20.1
+  }
+ },
+ "delivery_area_local_scale_spread": 0.17199498999763968,
+ "delivery_area_null_p95": 0.07140653126920928,
+ "delivery_area_ate_m": 1.236395353238132,
+ "delivery_area_fx_error": 0.2614,
+ "delivery_area_sigma_m": 0.22931885132361263,
+ "delivery_area_path_m": 11.549,
+ "electro_local_scale_spread": 0.8459392940478054,
+ "electro_null_p95": 0.17306994344599397,
+ "electro_ate_m": 1.307139996285419,
+ "electro_fx_error": 0.0654,
+ "electro_sigma_m": 0.28941265517159276,
+ "electro_path_m": 11.814,
+ "usable": [
+  "delivery_area",
+  "electro"
+ ],
+ "rule": "stopped_no_result",
+ "rule_note": "manip stop: no result by the smoke_gate. The 2 completed solves failed (ATE 12 to 13 times the predicted high, within-third residual RMS 23 and 29 cm), so their spreads measure a bent path, not the slowly varying scale the 0.2 percent rule assumes",
+ "manip_full_run_s_before": [
+  702,
+  710,
+  703,
+  673,
+  671,
+  668
+ ],
+ "manip_run_s_during_c32": 799,
+ "initial_focal_px": 1089.6,
+ "rotation_averaging_rejected_pairs": {
+  "delivery_area": [
+   4272,
+   15884
+  ],
+  "electro": [
+   3014,
+   13888
+  ]
+ },
+ "match_min": {
+  "delivery_area": 16,
+  "electro": 29
+ },
+ "models_kept": 1,
+ "frame_size": {
+  "delivery_area": [
+   908,
+   515
+  ],
+  "electro": [
+   905,
+   519
+  ]
+ }
+}

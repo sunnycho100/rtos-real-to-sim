@@ -1,0 +1,232 @@
+{
+ "run_id": "20261209-35-isaac-linear-ppisp",
+ "script": "sim/sunny-scene-recon/chtc/c35.sh",
+ "commit": "331a687b",
+ "scene": "delivery_area",
+ "split": "card 23's 6 held-out views at 2069 by 1378, never trained on",
+ "n_trials": 1,
+ "seeds": [
+  42
+ ],
+ "isaac_input": "card 34's saved product renders (Isaac 6.1.0-rc.26), no Isaac session",
+ "lpips_alex_isaac_linear_ppisp": 0.1707,
+ "psnr_isaac_linear_ppisp": 25.325,
+ "ssim_isaac_linear_ppisp": 0.8981,
+ "lpips": {
+  "G": 0.1648,
+  "g8": 0.1588,
+  "i8": 0.1707,
+  "raw": 0.3321
+ },
+ "psnr": {
+  "G": 25.805,
+  "g8": 25.587,
+  "i8": 25.325,
+  "raw": 13.537
+ },
+ "i8_minus_card31_lpips": -0.0348,
+ "i8_minus_raw_lpips": -0.1614,
+ "i8_minus_g8_lpips": 0.0119,
+ "g8_minus_g_lpips": -0.006,
+ "i8_gap_to_grut_ppisp_lpips": 0.0059,
+ "per_view_lpips": {
+  "G": [
+   0.0954,
+   0.158,
+   0.1848,
+   0.1972,
+   0.1819,
+   0.1713
+  ],
+  "g8": [
+   0.0901,
+   0.1492,
+   0.1853,
+   0.1922,
+   0.171,
+   0.1654
+  ],
+  "i8": [
+   0.0998,
+   0.1651,
+   0.1984,
+   0.2051,
+   0.1827,
+   0.173
+  ],
+  "raw": [
+   0.1782,
+   0.5368,
+   0.2898,
+   0.3707,
+   0.305,
+   0.3119
+  ]
+ },
+ "per_view_psnr": {
+  "G": [
+   28.16,
+   25.37,
+   29.86,
+   25.28,
+   25.49,
+   20.67
+  ],
+  "g8": [
+   27.57,
+   25.37,
+   29.21,
+   25.51,
+   25.12,
+   20.73
+  ],
+  "i8": [
+   27.17,
+   25.1,
+   28.71,
+   25.34,
+   24.86,
+   20.77
+  ],
+  "raw": [
+   17.05,
+   8.0,
+   15.29,
+   12.63,
+   13.44,
+   14.82
+  ]
+ },
+ "psnr_drop_vs_card31_db": [
+  -2.037,
+  0.124,
+  -4.258,
+  -0.784,
+  -5.07,
+  0.52
+ ],
+ "max_psnr_drop_vs_card31_db": 0.52,
+ "psnr_to_G_render_db": {
+  "g8": [
+   32.51,
+   46.57,
+   38.21,
+   40.28,
+   37.45,
+   49.65
+  ],
+  "i8": [
+   31.56,
+   36.22,
+   34.69,
+   36.19,
+   34.89,
+   37.27
+  ],
+  "raw": [
+   17.62,
+   8.56,
+   15.18,
+   13.64,
+   14.69,
+   11.54
+  ]
+ },
+ "views_toward_G": 6,
+ "controller_exposure_ev": {
+  "G": [
+   -0.476,
+   0.614,
+   -0.2,
+   -0.077,
+   -0.15,
+   0.167
+  ],
+  "g8": [
+   -0.435,
+   0.615,
+   -0.194,
+   -0.056,
+   -0.147,
+   0.165
+  ],
+  "i8": [
+   -0.434,
+   0.614,
+   -0.193,
+   -0.056,
+   -0.147,
+   0.164
+  ]
+ },
+ "controller_exposure_i8_minus_g8_max_abs_ev": 0.001,
+ "controller_exposure_i8_minus_g_max_abs_ev": 0.042,
+ "input_mean_alpha_le_0.5": {
+  "G": [
+   0.08976615220308304,
+   null,
+   null,
+   null,
+   null,
+   0.09456535428762436
+  ],
+  "g8": [
+   0.09002852439880371,
+   null,
+   null,
+   null,
+   null,
+   0.09591511636972427
+  ],
+  "i8": [
+   0.08721831440925598,
+   null,
+   null,
+   null,
+   null,
+   0.09487646818161011
+  ]
+ },
+ "smoke_i8_vs_g8_db": [
+  34.98,
+  38.98,
+  35.93,
+  37.2,
+  37.02,
+  37.95
+ ],
+ "counts": true,
+ "ppisp_credited": true,
+ "gpu_minutes": 3.5,
+ "card31_per_view_lpips": [
+  0.1174,
+  0.1848,
+  0.2232,
+  0.2348,
+  0.2748,
+  0.1981
+ ],
+ "i8_gain_vs_card31_per_view": [
+  0.0176,
+  0.0197,
+  0.0248,
+  0.0297,
+  0.0921,
+  0.0251
+ ],
+ "view4_share_of_gain": 0.44,
+ "mean_gain_without_view4": 0.023,
+ "grut_asset_swap_lpips": {
+  "cap3m": 0.2013,
+  "cap3m_ppisp": 0.1648,
+  "difference": -0.0365
+ },
+ "ppisp_share_refs": {
+  "grut_isp_off": 0.1838,
+  "card26_crf_vig_s42": 0.1795,
+  "i8": 0.1707
+ },
+ "i8_minus_grut_isp_off": -0.0131,
+ "i8_minus_card26_crf_vig_s42": -0.0088,
+ "g8_minus_g_psnr_db": -0.218
+}
