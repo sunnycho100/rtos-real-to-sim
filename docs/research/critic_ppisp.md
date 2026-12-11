@@ -472,3 +472,17 @@ Applied before lock:
 - (12) Signed tilt.
 - (13) Card wording: rested on the belt end before step 2 picked it up (manip's predicate unchanged).
 - (14 to 17) Usage fixed; budget at about 5600 updates; numbers aligned; conveyor starts at 0.585 m; the spare moved to cell (0.3, 0.3), in sight of both views on every seed and on the laser-checked floor.
+
+## Card 42 after (Opus fallback, 2026-12-11)
+
+Neon failed to start (rc 55), so the review ran on the Opus critic as neon_review.sh says. Verdict: the locked rule is applied correctly (falsified, drop, checks 1 and 3), and both amendments are legitimate. Amendment 1 is a rename before the scored run. Amendment 2 changes nothing, since every box value was already a whole number. Ten issues, all applied in result.json, metrics.json and the report:
+1. "Let go at 82.2 s" was wrong: the gripper opened on schedule at 81.78 s at tray height, 0.34 m off the tray. The workpiece had come within 0.072 m of the tray at 77.25 s, then moved away during the descent.
+2. The check 3 diagnosis rested on the seen fraction, which counts frames with no red at all. The stronger evidence is in the tracks: at 7 to 8 px/s, 1 px reads as about 0.14 s; the residual shifts 2 to 3 px between resting and carried; and fits per moving segment disagree in sign. So the estimator's single offset is the problem. Before item 3 named it.
+3. The wide-view claim cited a post hoc vertical-only fit: now the gated wide fits, plus seed 2's wide transport at -0.1 s (on the gate). The vertical-only fits are dropped.
+4. The seeds 0 and 1 tracking comparison was not traceable: poses for all seeds and diagnose_c42.py (schedule rebuilt from an approximate start) are now evidence.
+5. Seen-fraction predictions were unreported. Wide unload 0.264 to 0.288 is below its 0.3 low.
+6. "Touched none" overstated it: now "no contact visible, fall ballistic, contacts not logged".
+7. The elbow configuration differs already at the belt pick (66 s), before the swing.
+8. Composite wording: sharp away from the frame edges; the wide foreground floor is streaked.
+9. Background gains reported (0.987 close, 0.657 wide).
+10. Licenses: Kit and RTX exception and Neon-written plans added.

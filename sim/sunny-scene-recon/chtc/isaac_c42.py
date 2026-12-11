@@ -426,8 +426,8 @@ def score(out, real_dir, views_json):
         ok = (lg > 10) & (lg < 245) & (lr > 10)
         gain = float(np.median(lg[ok] / lr[ok]))
         rg = np.clip(r * gain, 0, 255)
-        u0, v0, u1, v1 = info["composite"][k]["bbox"]
-        g0, h0, g1, h1 = info["composite"][k]["bbox_grown"]
+        u0, v0, u1, v1 = map(int, info["composite"][k]["bbox"])  # the job writes them as floats (json default=float)
+        g0, h0, g1, h1 = map(int, info["composite"][k]["bbox_grown"])
         full = np.ones(lr.shape, bool)
         box = np.zeros(lr.shape, bool)
         box[v0:v1, u0:u1] = True

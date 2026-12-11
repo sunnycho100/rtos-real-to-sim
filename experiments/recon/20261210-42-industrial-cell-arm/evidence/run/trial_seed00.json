@@ -1,0 +1,115 @@
+{
+ "seed": 0,
+ "success": true,
+ "predicates": {
+  "step1_on_belt": true,
+  "in_zone": true,
+  "resting": true,
+  "released": true,
+  "plan_valid": true
+ },
+ "plan_reasons": [],
+ "steps": [
+  {
+   "start_s": 0.0,
+   "duration_s": 48.333333,
+   "log_start_s": 0.0,
+   "log_duration_s": 48.334,
+   "source_updates": 1070
+  },
+  {
+   "start_s": 52.866667,
+   "duration_s": 34.766667,
+   "log_start_s": 52.874,
+   "log_duration_s": 34.772,
+   "source_updates": 833
+  }
+ ],
+ "dtau_min": 0.01666666666666572,
+ "dtau_max": 0.016666666666672825,
+ "render_lag": {
+  "close": {
+   "unload": {
+    "dt_s": -0.18333333333333332,
+    "median_err_px": 1.3019381926221922,
+    "n_moving_seen": 686,
+    "offset_px": [
+     -0.8508752576659049,
+     -0.6264076291547269
+    ],
+    "seen": 0.5058823529411764
+   },
+   "transport": {
+    "dt_s": -0.06666666666666667,
+    "median_err_px": 1.24140985484186,
+    "n_moving_seen": 1140,
+    "offset_px": [
+     -1.0019232358935142,
+     0.09808486094209456
+    ],
+    "seen": 1.0
+   }
+  },
+  "wide": {
+   "unload": {
+    "dt_s": 0.0,
+    "median_err_px": 0.34266941509395243,
+    "n_moving_seen": 144,
+    "offset_px": [
+     -1.3034005177632935,
+     -0.16836600626055542
+    ],
+    "seen": 0.26405228758169935
+   },
+   "transport": {
+    "dt_s": -0.016666666666666666,
+    "median_err_px": 0.3786202418462714,
+    "n_moving_seen": 182,
+    "offset_px": [
+     -1.3033876057177167,
+     -0.07612052156088112
+    ],
+    "seen": 0.34357762017336485
+   }
+  }
+ },
+ "workpiece_motion": {
+  "first_s": 16.05,
+  "last_s": 81.8,
+  "outside_steps": 0
+ },
+ "spare": {
+  "dropped_this_trial": true,
+  "drop_z": -0.6951709726293519,
+  "fell_mm": 29.930855945782376,
+  "final_err_mm": 0.06908540055539092,
+  "min_err_after_settle_mm": 0.06908540055539092,
+  "slide_mm": 0.0,
+  "landing_offset_mm": 0.04899481243416697,
+  "tilt_deg": 0.11513994446564917
+ },
+ "video": {
+  "close": {
+   "written": 2798,
+   "frames": 2798,
+   "fps": 30.0,
+   "ffmpeg_rc": 0
+  },
+  "wide": {
+   "written": 2798,
+   "frames": 2798,
+   "fps": 30.0,
+   "ffmpeg_rc": 0
+  }
+ },
+ "black_frames": 0,
+ "final_cube": [
+  -0.1602,
+  0.479,
+  0.145
+ ],
+ "wp_start_z": 0.225,
+ "wp_start_z_expected": 0.225,
+ "updates": 5597,
+ "wall_s": 267.5
+}

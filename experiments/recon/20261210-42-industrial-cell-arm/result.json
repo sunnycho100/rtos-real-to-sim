@@ -1,0 +1,194 @@
+{
+ "observed": {
+  "arm_success": 2,
+  "step_timing_err_max_s": 0.007333,
+  "render_lag_abs_max_s": 0.183333,
+  "render_track_err_max_px": 1.69491,
+  "spare_final_err_mm": 0.069085,
+  "composite_inside_changed_close": 0.469528,
+  "composite_inside_changed_wide": 0.309266,
+  "composite_outside_changed_max": 3e-06,
+  "bg_close_outside_agree_frac": 0.86832,
+  "bg_wide_outside_agree_frac": 0.904974,
+  "bg_close_outside_tiles_ssim07": 0.880512,
+  "bg_wide_outside_tiles_ssim07": 0.882183,
+  "unload_seen_min_close": 0.505882,
+  "unload_seen_min_wide": 0.264052,
+  "bg_gain_close": 0.987281,
+  "bg_gain_wide": 0.657008
+ },
+ "prediction_error": {
+  "arm_success": -1,
+  "step_timing_err_max_s": 3.3e-05,
+  "render_lag_abs_max_s": 0.133333,
+  "render_track_err_max_px": 0.19491,
+  "spare_final_err_mm": 0.269085,
+  "composite_inside_changed_close": 0.019528,
+  "composite_inside_changed_wide": -0.190734,
+  "composite_outside_changed_max": 3e-06,
+  "bg_close_outside_agree_frac": 0.06832,
+  "bg_wide_outside_agree_frac": 0.154974,
+  "bg_close_outside_tiles_ssim07": 0.080512,
+  "bg_wide_outside_tiles_ssim07": 0.132183,
+  "unload_seen_min_close": -0.294118,
+  "unload_seen_min_wide": -0.435948
+ },
+ "verdict": "falsified",
+ "decision": "drop",
+ "checks": {
+  "arm_success_all_seeds": false,
+  "steps_on_log_time": true,
+  "render_matches_sim_time": false,
+  "spare_rests_on_collider": true,
+  "composite_all_views": true
+ },
+ "failures": {
+  "check_1": "seed 2: the arm entered the transport with its elbow low and out to the side, already at the belt pick (66 s), unlike seeds 0 and 1. Its error to the commanded target grew from 72 s (median 91.6 mm over 72 to 76 s against 21.3 and 23.3 mm for seeds 0 and 1); the workpiece came within 0.072 m of the tray centre at 77.25 s, then moved away during the descent. The gripper opened on schedule at 81.783333 s at tray height (z 0.1431) but 0.343 m off the tray, and the workpiece fell to the floor (about 82.4 s); in_zone and resting false. No contact is visible and its fall is ballistic; contacts were not logged. Joint angles were not logged, so the cause stays open.",
+  "check_3": "falsified as locked; the evidence points to the instrument, not the render timing. Both views come from the same updates and the wide view fits 0 to -0.016667 s in unload. In the close view the workpiece moves 7 to 8 px/s in unload, so 1 px of centroid shift reads as about 0.14 s; the residual differs by 2 to 3 px between resting and carried, and fits per moving segment with their own offsets disagree in sign (seed 0: -0.133333, 0.016667, -0.016667 s; seed 2: 0.016667, -0.05, -0.283333 s). Hand occlusion fits the direction of the shift; not proven. The before review named this mechanism (item 3), and the lock-time fix covered only a constant offset."
+ },
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/c42_isaac.json",
+   "sha256": "dae056feecc5854c61488680a2d629f937d93aac5aeda3da33c7489be32dcf71",
+   "what": "checks, gates, per-seed trials (predicates, steps, lag fits, spare, video), composite, settings read-back"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/c42_job.out",
+   "sha256": "171d91c3c574d6d3e0a702a91f5d0b2e738b6539aaf7081d7d10cce2e785ef8b",
+   "what": "job stdout (Isaac start, per-seed lines, checks)"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/c42_score.json",
+   "sha256": "206836b1778ac7f8e33781006c3f6fe4fc14089d9f2653ed35b68eedccc5adaf",
+   "what": "splat-alone render against the capture photos: gain, agreement, SSIM tiles, PSNR over full frame, cell box, outside"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/elbow_seeds012_t66_70_74.jpg",
+   "sha256": "29e98b4e972f4a3caef2fce76bca4a10bd07b789690c7a4fa8b09093d8b8f1d6",
+   "what": "rows seeds 0, 1, 2 at 66, 70, 74 s: seed 2 enters the swing with the elbow in another configuration"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/poses_seed02.json",
+   "sha256": "4fa62ddbdd6067fe2654af9b4d18027b18c1407d656bac0bb641bc0f5bb053ee",
+   "what": "seed 2 per-update workpiece, spare and gripper width"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/seed02_drop_close_t76_to_82.jpg",
+   "sha256": "6af4dc7f7a426bc044eb5b28f474ddf48ae56295b1f612b278de780ce1fba233",
+   "what": "seed 2 close crops at 76, 78, 79, 80, 81, 82 s: the wrist folds and the arm swings down"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/seed_00_close.mp4",
+   "sha256": "4e014e56bc168660abaa6389065905f6adee09c5f90bf3a9bdad138b2a59422f",
+   "what": "seed 0 close view, 1280x852, 30 fps, log -1 to about 92 s"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/seed_00_wide.mp4",
+   "sha256": "292b001982e0654f6918dc47af522e14fb49ed7198828e22bdd3598c43ea0aca",
+   "what": "seed 0 wide view (the corridor around the cell)"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/seed_02_close.mp4",
+   "sha256": "7219d923021bfb8ef5d4611ce3770c63dced87d27c57ee1d444f86b11bdf0791",
+   "what": "seed 2 close view, the failed transport (workpiece dropped at 82.2 s)"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/splat_alone_close.png",
+   "sha256": "49f78baec3d7c7fee7549af32c97fffdde9f9debc0a25b6e31f33848d47bf3fb",
+   "what": "composite, cell hidden, DSC_0699"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/splat_alone_wide.png",
+   "sha256": "ec239067e70eb769e7655f894c4b0529b0a1c3486dbb7e47f4cc7f35286cff20",
+   "what": "composite, cell hidden, DSC_0715"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/still_close_t61.png",
+   "sha256": "97b6b9a1e9eccfe8d0d9ed230e473769e4d515c17445e98e94959459dcb1cfed",
+   "what": "seed 0 close still at log 61 s"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/still_wide_t80.png",
+   "sha256": "586df28389b57d92820b80128b39bc9579b6c6ac55163adaed55c1bdf4298ee6",
+   "what": "seed 0 wide still at log 80 s"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/tracks_seed00.npz",
+   "sha256": "7ab121206b0e181315bb6452d418cbbcb91c9a15385b14d1c7ef552f3ba0f8ef",
+   "what": "per-update rendered centroid and projected simulated position per view"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/tracks_seed01.npz",
+   "sha256": "29e837c461db0cb6b56684ecd9ddce1a994c48f94497afccdbf00eb0fed6af3c",
+   "what": "per-update rendered centroid and projected simulated position per view"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/tracks_seed02.npz",
+   "sha256": "a35abb7431c91605822418304a4f88d1237a295e495cdbd593f8c7ed6db70011",
+   "what": "per-update rendered centroid and projected simulated position per view"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/trial_seed00.json",
+   "sha256": "c70d85b76442cd0a4c0efabbf343114bb2c4e7ca5d340847b2c76760ff9dc95e",
+   "what": "per-seed trial record"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/trial_seed01.json",
+   "sha256": "39e639398b91d7d99b92c7c735af3d5bd222eb63d67a207f5c4202e80a523b07",
+   "what": "per-seed trial record"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/trial_seed02.json",
+   "sha256": "6e17eac43304dbc54a41b7b9c6faa9e7c8e69388e5b8ed750f9d605e5a9ef7e2",
+   "what": "per-seed trial record"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/with_cell_close.png",
+   "sha256": "f64ea27c6b4268e21598f0e50dae64e91d2a893fbeeae3d4f0a578377411971d",
+   "what": "composite, cell shown, DSC_0699 at 2069x1378"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/with_cell_wide.png",
+   "sha256": "8bc81cb4b560b1608e968230bd838b33862ce63f4d8fb19362ba0812780d2cb9",
+   "what": "composite, cell shown, DSC_0715"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/framing_close.jpg",
+   "sha256": "99549fefb3b39ce8e6de2d80210d199aa18dfc8e278e697a5c6c0af55fcd7cc9",
+   "what": "pre-lock framing over the capture photo"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/framing_wide.jpg",
+   "sha256": "a60aa1e1beab42c96ca93d5ca823cb4c839473a86438f380cb75de9336f5ddb1",
+   "what": "pre-lock framing over the capture photo"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/poses_seed00.json",
+   "sha256": "2225f911d9482119f8c86827914edbc23797eba822f8c7df5bacf00336699379",
+   "what": "seed 0 per-update workpiece, spare and gripper width"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/poses_seed01.json",
+   "sha256": "074857d76cdf56a4876f9c2a40ce81a1cfc123b9cfd3c6bf4a1ae4a62c4ef00c",
+   "what": "seed 1 per-update workpiece, spare and gripper width"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/diagnose_c42.py",
+   "sha256": "2fa5b383817df52a70d4f12847762158520fc39846c85eafe0ad1b2da0851329",
+   "what": "laptop diagnostics: tracking error against the rebuilt schedule, open time, per-segment close-view lag fits"
+  },
+  {
+   "path": "experiments/recon/20261210-42-industrial-cell-arm/evidence/run/diagnose_c42.json",
+   "sha256": "c581ba71bbbac5332b8e5166fe4c5ad548f03574b19e6f74ef95405e7b79aacf",
+   "what": "output of diagnose_c42.py"
+  }
+ ],
+ "notes": "Attempt 1 (9464511) stopped at stage setup on invalid USD names (amendment 1). The laptop scorer cast fix (amendment 2) went in before the background score was read. Settings read back tone map 6 and anti-aliasing 3, as card 41 run 1, although the job set 1 and 4; ran on an L40S. Wide-view seed 2 transport fits -0.1 s, on the gate, during the failed transport."
+}

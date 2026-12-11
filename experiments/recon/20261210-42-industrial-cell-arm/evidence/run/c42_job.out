@@ -1,0 +1,8 @@
+NVRM version: NVIDIA UNIX x86_64 Kernel Module  570.195.03  Sat Sep 20 01:10:00 UTC 2025
+[vulkan_user] got https://us.download.nvidia.com/tesla/570.195.03/NVIDIA-Linux-x86_64-570.195.03.run
+[vulkan_user] driver 570.195.03, libraries in /var/lib/condor/execute/slot1/dir_2725991/scratch/nvrun-570.195.03
+	deviceName         = NVIDIA L40S
+[isaac_c42] seed 0: ok {'step1_on_belt': True, 'in_zone': True, 'resting': True, 'released': True, 'plan_valid': True} steps [{'start_s': 0.0, 'duration_s': 48.333333, 'log_start_s': 0.0, 'log_duration_s': 48.334, 'source_updates': 1070}, {'start_s': 52.866667, 'duration_s': 34.766667, 'log_start_s': 52.874, 'log_duration_s': 34.772, 'source_updates': 833}] wall 267.5
+[isaac_c42] seed 1: ok {'step1_on_belt': True, 'in_zone': True, 'resting': True, 'released': True, 'plan_valid': True} steps [{'start_s': 0.0, 'duration_s': 48.333333, 'log_start_s': 0.0, 'log_duration_s': 48.334, 'source_updates': 1157}, {'start_s': 52.866667, 'duration_s': 34.766667, 'log_start_s': 52.874, 'log_duration_s': 34.772, 'source_updates': 1014}] wall 260.7
+[isaac_c42] seed 2: FAIL {'step1_on_belt': True, 'in_zone': False, 'resting': False, 'released': True, 'plan_valid': True} steps [{'start_s': 0.0, 'duration_s': 48.333333, 'log_start_s': 0.0, 'log_duration_s': 48.334, 'source_updates': 1188}, {'start_s': 52.866667, 'duration_s': 34.766667, 'log_start_s': 52.874, 'log_duration_s': 34.772, 'source_updates': 937}] wall 260.9
+[isaac_c42] {"arm_success_all_seeds": false, "steps_on_log_time": true, "render_matches_sim_time": false, "spare_rests_on_collider": true, "composite_all_views": true} smoke_ok True

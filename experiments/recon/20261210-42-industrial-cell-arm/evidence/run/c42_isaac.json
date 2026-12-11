@@ -1,0 +1,465 @@
+{
+ "isaac_settings": {
+  "/rtx/post/tonemap/op": 6,
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/aa/op": 3,
+  "/app/player/useFixedTimeStepping": true,
+  "/rtx/rendermode": "RealTimePathTracing"
+ },
+ "floor_z": -0.0015722830060775905,
+ "floor_p5": -0.005066902605189228,
+ "floor_p95": 0.00025968252026169425,
+ "T_twin_from_cell": [
+  [
+   0.8191520442889918,
+   0.573576436351046,
+   0.0,
+   -4.25
+  ],
+  [
+   -0.573576436351046,
+   0.8191520442889918,
+   0.0,
+   1.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.7484277169939224
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "stock_deactivated": [
+  "/World/ground_plane"
+ ],
+ "views": {
+  "close": "DSC_0699.JPG",
+  "wide": "DSC_0715.JPG"
+ },
+ "spare_surface_z": -0.750170972629352,
+ "spare_surface_n": 20,
+ "composite": {
+  "close": {
+   "bbox": [
+    547.0,
+    419.0,
+    1468.0,
+    1203.0
+   ],
+   "bbox_grown": [
+    507.0,
+    379.0,
+    1508.0,
+    1243.0
+   ],
+   "inside_changed": 0.4695276318996654,
+   "outside_changed": 0.0,
+   "splat_mean": 102.42699952743087,
+   "splat_std": 42.28876571259193
+  },
+  "wide": {
+   "bbox": [
+    1185.0,
+    677.0,
+    1924.0,
+    1212.0
+   ],
+   "bbox_grown": [
+    1145.0,
+    637.0,
+    1964.0,
+    1252.0
+   ],
+   "inside_changed": 0.3092661211791636,
+   "outside_changed": 2.556022692369463e-06,
+   "splat_mean": 122.15830399359494,
+   "splat_std": 66.2425821959068
+  }
+ },
+ "camera_ready_s": {
+  "close": 74.1,
+  "wide": 1.9
+ },
+ "appearance": {
+  "file": "cap3m.usdz",
+  "sha256": "d68e65d594881f45dba48223b60bf441c104a6a2057432c34574a19b9e2c5871"
+ },
+ "collider": {
+  "file": "collider_v03.ply",
+  "sha256": "bb84a41dd207d1e20817a1e6cb1834a90f611b3dda384cd7d8ed884915f89203"
+ },
+ "video_camera_ready_s": 1.8,
+ "trials": [
+  {
+   "seed": 0,
+   "success": true,
+   "predicates": {
+    "step1_on_belt": true,
+    "in_zone": true,
+    "resting": true,
+    "released": true,
+    "plan_valid": true
+   },
+   "plan_reasons": [],
+   "steps": [
+    {
+     "start_s": 0.0,
+     "duration_s": 48.333333,
+     "log_start_s": 0.0,
+     "log_duration_s": 48.334,
+     "source_updates": 1070
+    },
+    {
+     "start_s": 52.866667,
+     "duration_s": 34.766667,
+     "log_start_s": 52.874,
+     "log_duration_s": 34.772,
+     "source_updates": 833
+    }
+   ],
+   "dtau_min": 0.01666666666666572,
+   "dtau_max": 0.016666666666672825,
+   "render_lag": {
+    "close": {
+     "unload": {
+      "dt_s": -0.18333333333333332,
+      "median_err_px": 1.3019381926221922,
+      "n_moving_seen": 686,
+      "offset_px": [
+       -0.8508752576659049,
+       -0.6264076291547269
+      ],
+      "seen": 0.5058823529411764
+     },
+     "transport": {
+      "dt_s": -0.06666666666666667,
+      "median_err_px": 1.24140985484186,
+      "n_moving_seen": 1140,
+      "offset_px": [
+       -1.0019232358935142,
+       0.09808486094209456
+      ],
+      "seen": 1.0
+     }
+    },
+    "wide": {
+     "unload": {
+      "dt_s": 0.0,
+      "median_err_px": 0.34266941509395243,
+      "n_moving_seen": 144,
+      "offset_px": [
+       -1.3034005177632935,
+       -0.16836600626055542
+      ],
+      "seen": 0.26405228758169935
+     },
+     "transport": {
+      "dt_s": -0.016666666666666666,
+      "median_err_px": 0.3786202418462714,
+      "n_moving_seen": 182,
+      "offset_px": [
+       -1.3033876057177167,
+       -0.07612052156088112
+      ],
+      "seen": 0.34357762017336485
+     }
+    }
+   },
+   "workpiece_motion": {
+    "first_s": 16.05,
+    "last_s": 81.8,
+    "outside_steps": 0
+   },
+   "spare": {
+    "dropped_this_trial": true,
+    "drop_z": -0.6951709726293519,
+    "fell_mm": 29.930855945782376,
+    "final_err_mm": 0.06908540055539092,
+    "min_err_after_settle_mm": 0.06908540055539092,
+    "slide_mm": 0.0,
+    "landing_offset_mm": 0.04899481243416697,
+    "tilt_deg": 0.11513994446564917
+   },
+   "video": {
+    "close": {
+     "written": 2798,
+     "frames": 2798,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    },
+    "wide": {
+     "written": 2798,
+     "frames": 2798,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    }
+   },
+   "black_frames": 0,
+   "final_cube": [
+    -0.1602,
+    0.479,
+    0.145
+   ],
+   "wp_start_z": 0.225,
+   "wp_start_z_expected": 0.225,
+   "updates": 5597,
+   "wall_s": 267.5
+  },
+  {
+   "seed": 1,
+   "success": true,
+   "predicates": {
+    "step1_on_belt": true,
+    "in_zone": true,
+    "resting": true,
+    "released": true,
+    "plan_valid": true
+   },
+   "plan_reasons": [],
+   "steps": [
+    {
+     "start_s": 0.0,
+     "duration_s": 48.333333,
+     "log_start_s": 0.0,
+     "log_duration_s": 48.334,
+     "source_updates": 1157
+    },
+    {
+     "start_s": 52.866667,
+     "duration_s": 34.766667,
+     "log_start_s": 52.874,
+     "log_duration_s": 34.772,
+     "source_updates": 1014
+    }
+   ],
+   "dtau_min": 0.01666666666666572,
+   "dtau_max": 0.01666666666667993,
+   "render_lag": {
+    "close": {
+     "unload": {
+      "dt_s": -0.18333333333333332,
+      "median_err_px": 1.591173098184363,
+      "n_moving_seen": 629,
+      "offset_px": [
+       -0.5441224271331748,
+       -0.7240362587816094
+      ],
+      "seen": 0.5081699346405228
+     },
+     "transport": {
+      "dt_s": 0.0,
+      "median_err_px": 1.4384610041467198,
+      "n_moving_seen": 1140,
+      "offset_px": [
+       0.1496323882682873,
+       0.33580121385978146
+      ],
+      "seen": 0.9936883629191321
+     }
+    },
+    "wide": {
+     "unload": {
+      "dt_s": -0.016666666666666666,
+      "median_err_px": 0.4967297235033166,
+      "n_moving_seen": 156,
+      "offset_px": [
+       -1.3306993724672793,
+       -0.24457220079818853
+      ],
+      "seen": 0.2735294117647059
+     },
+     "transport": {
+      "dt_s": 0.0,
+      "median_err_px": 0.46786478095580925,
+      "n_moving_seen": 195,
+      "offset_px": [
+       -1.3306993724672793,
+       -0.31352047409342276
+      ],
+      "seen": 0.35502958579881655
+     }
+    }
+   },
+   "workpiece_motion": {
+    "first_s": 15.183333,
+    "last_s": 81.2,
+    "outside_steps": 0
+   },
+   "spare": {
+    "dropped_this_trial": false,
+    "drop_z": -0.6951709726293519,
+    "fell_mm": 29.930855945782376,
+    "final_err_mm": 0.06908540055539092,
+    "min_err_after_settle_mm": 0.06908540055539092,
+    "slide_mm": 0.0,
+    "landing_offset_mm": 0.04899481243416697,
+    "tilt_deg": 0.11513994446564917
+   },
+   "video": {
+    "close": {
+     "written": 2797,
+     "frames": 2797,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    },
+    "wide": {
+     "written": 2797,
+     "frames": 2797,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    }
+   },
+   "black_frames": 0,
+   "final_cube": [
+    -0.1813,
+    0.4599,
+    0.145
+   ],
+   "wp_start_z": 0.225,
+   "wp_start_z_expected": 0.225,
+   "updates": 5594,
+   "wall_s": 260.7
+  },
+  {
+   "seed": 2,
+   "success": false,
+   "predicates": {
+    "step1_on_belt": true,
+    "in_zone": false,
+    "resting": false,
+    "released": true,
+    "plan_valid": true
+   },
+   "plan_reasons": [],
+   "steps": [
+    {
+     "start_s": 0.0,
+     "duration_s": 48.333333,
+     "log_start_s": 0.0,
+     "log_duration_s": 48.334,
+     "source_updates": 1188
+    },
+    {
+     "start_s": 52.866667,
+     "duration_s": 34.766667,
+     "log_start_s": 52.874,
+     "log_duration_s": 34.772,
+     "source_updates": 937
+    }
+   ],
+   "dtau_min": 0.01666666666665151,
+   "dtau_max": 0.01666666666667993,
+   "render_lag": {
+    "close": {
+     "unload": {
+      "dt_s": -0.15,
+      "median_err_px": 1.6223029942826415,
+      "n_moving_seen": 772,
+      "offset_px": [
+       -0.7363079106952455,
+       -0.35692062157423265
+      ],
+      "seen": 0.5640522875816993
+     },
+     "transport": {
+      "dt_s": -0.03333333333333333,
+      "median_err_px": 1.6949102197169066,
+      "n_moving_seen": 956,
+      "offset_px": [
+       -0.802806889520042,
+       0.1374671023650933
+      ],
+      "seen": 0.6758675078864353
+     }
+    },
+    "wide": {
+     "unload": {
+      "dt_s": 0.0,
+      "median_err_px": 0.3049646558424862,
+      "n_moving_seen": 212,
+      "offset_px": [
+       -1.3291440161532364,
+       -0.11803247884108714
+      ],
+      "seen": 0.2875816993464052
+     },
+     "transport": {
+      "dt_s": -0.1,
+      "median_err_px": 0.934173352610683,
+      "n_moving_seen": 260,
+      "offset_px": [
+       -1.3637760507853045,
+       -0.11803247884108714
+      ],
+      "seen": 0.3840694006309148
+     }
+    }
+   },
+   "workpiece_motion": {
+    "first_s": 15.466667,
+    "last_s": 82.533333,
+    "outside_steps": 0
+   },
+   "spare": {
+    "dropped_this_trial": false,
+    "drop_z": -0.6951709726293519,
+    "fell_mm": 29.930855945782376,
+    "final_err_mm": 0.06908540055539092,
+    "min_err_after_settle_mm": 0.06908540055539092,
+    "slide_mm": 0.0,
+    "landing_offset_mm": 0.04899481243416697,
+    "tilt_deg": 0.11513994446564917
+   },
+   "video": {
+    "close": {
+     "written": 2797,
+     "frames": 2797,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    },
+    "wide": {
+     "written": 2797,
+     "frames": 2797,
+     "fps": 30.0,
+     "ffmpeg_rc": 0
+    }
+   },
+   "black_frames": 0,
+   "final_cube": [
+    -0.0024,
+    0.3202,
+    -0.7238
+   ],
+   "wp_start_z": 0.225,
+   "wp_start_z_expected": 0.225,
+   "updates": 5595,
+   "wall_s": 260.9
+  }
+ ],
+ "checks": {
+  "arm_success_all_seeds": false,
+  "steps_on_log_time": true,
+  "render_matches_sim_time": false,
+  "spare_rests_on_collider": true,
+  "composite_all_views": true
+ },
+ "gates": {
+  "timing_s": 0.1,
+  "dt_s": 1e-06,
+  "track_px": 3.0,
+  "min_moving": 30,
+  "rest_mm": 3.0,
+  "sink_mm": 3.0,
+  "slide_mm": 5.0,
+  "tilt_deg": 10.0,
+  "inside_changed_min": 0.1,
+  "outside_changed_max": 0.01
+ },
+ "smoke_ok": true
+}
