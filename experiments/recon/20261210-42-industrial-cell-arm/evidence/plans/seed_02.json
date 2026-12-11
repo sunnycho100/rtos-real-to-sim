@@ -1,0 +1,138 @@
+{
+ "seed": 2,
+ "arm": "neon",
+ "source": "card 20261210-21 plans_neon.jsonl on main",
+ "scene": {
+  "seed": 2,
+  "boxes": {
+   "warehouse_slot": {
+    "top_centre": [
+     -0.1914,
+     -0.4738,
+     0.2
+    ],
+    "yaw_rad": -1.9547,
+    "size": [
+     0.12,
+     0.12,
+     0.2
+    ]
+   },
+   "belt_end": {
+    "top_centre": [
+     0.5126,
+     -0.0163,
+     0.08
+    ],
+    "yaw_rad": -0.0318,
+    "size": [
+     0.12,
+     0.12,
+     0.08
+    ]
+   },
+   "oven_tray": {
+    "top_centre": [
+     -0.1763,
+     0.4755,
+     0.12
+    ],
+    "yaw_rad": 1.9259,
+    "size": [
+     0.14,
+     0.14,
+     0.12
+    ]
+   }
+  },
+  "workpiece": {
+   "centre": [
+    -0.2039,
+    -0.4916,
+    0.225
+   ],
+   "yaw_rad": -0.135,
+   "size": 0.05
+  }
+ },
+ "plan": {
+  "steps": [
+   {
+    "log_step": "Unload from High-Bay Warehouse",
+    "skills": [
+     {
+      "skill": "move_to",
+      "target": [
+       -0.2039,
+       -0.4916,
+       0.4
+      ]
+     },
+     {
+      "skill": "grasp",
+      "target": [
+       -0.2039,
+       -0.4916,
+       0.225
+      ]
+     },
+     {
+      "skill": "move_to",
+      "target": [
+       0.5126,
+       -0.0163,
+       0.4
+      ]
+     },
+     {
+      "skill": "place",
+      "target": [
+       0.5126,
+       -0.0163,
+       0.105
+      ]
+     }
+    ]
+   },
+   {
+    "log_step": "Transport to Oven",
+    "skills": [
+     {
+      "skill": "move_to",
+      "target": [
+       0.5126,
+       -0.0163,
+       0.35
+      ]
+     },
+     {
+      "skill": "grasp",
+      "target": [
+       0.5126,
+       -0.0163,
+       0.105
+      ]
+     },
+     {
+      "skill": "move_to",
+      "target": [
+       -0.1763,
+       0.4755,
+       0.35
+      ]
+     },
+     {
+      "skill": "place",
+      "target": [
+       -0.1763,
+       0.4755,
+       0.145
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "valid": true,
+ "reasons": []
+}

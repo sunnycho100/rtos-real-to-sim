@@ -438,3 +438,37 @@ Stands with fixes. Neon re-verified the evidence hashes, the video frame count a
 6. Workpiece slide was measured from the first dynamic update: the slide from the release pose (0.004961 mm) is added.
 7. Run 1's timing called "the same": now "similar", with its lag 3 and its odd settings read-back (tone map 6, anti-aliasing 3) noted.
 8. The activity duration above its predicted high and the tray's zero-drop hold now appear in the report. Not done: CHTC job logs for the GPU minutes stay on the submit node.
+
+## Card 42 before (Gemini Neon, 2026-12-10)
+
+Verdict: three blockers, then lock. Neon confirmed the copied executor matches isaac_factory.py, that the stretch is exact on all three plans (each grip fires once, never faster than the source), and that the even-width products and the 1280 px intrinsics agree with the OpenCV projection to 1e-13 px.
+1. BLOCKING: surface_z kept vertices with |z| below 0.3 m, written for the twin frame, but the job passes cell-frame vertices whose floor is at -0.75 m, so the spare would spawn 0.8 m up and check 4 would fail on the fit, not the physics.
+2. BLOCKING: the orange rack decks and card 21's orange tray pass the red test after the sRGB curve, inside the 120 px box at every station.
+3. BLOCKING: check 3 compared window ends at 1.5 px on a 30 Hz track; stretched lifts move only 3 to 6 px/s, so a 1 px centroid shift from the fingers moves an end by 0.2 to 0.3 s, and the RTX lag (1 to 3 updates on card 41) was not handled.
+4. The workpiece spawned inside the belt-end box during warm-up and the composite stills.
+5. No settle after the reset before timing starts and the spare drops (isaac_factory.py settles 30 updates).
+6. Rack and oven colliders 15 to 17 cm from the hand's axis; the Neon plans do not know them.
+7. Two full-resolution products alive at once; grab did not check the frame size; a video-camera failure would retry as a Vulkan failure.
+8. Check 2 read only the schedule's index arithmetic and passed with no steps; ffmpeg's exit code ignored; an empty ffprobe reply would raise.
+9. The background metric masked out the cell's box, where floaters matter most; luma within 25 is loose; mean-ratio gain is biased by clipped lights.
+10. "Industrial-size cell" overclaims a 0.5 m cobot workspace; reconstructed and authored parts not listed; the site lies outside twin.json's laser-checked free_floor and the collider's provenance there was not checked.
+11. Fps and ffmpeg failures belonged in the smoke gate; check 6 duplicated it; identical close and wide predictions.
+12. Spare tilt took |cos|, hiding a flip.
+13. The belt predicate latches through the idle gap, not only step 1.
+14 to 17 (minor): --score usage, budget update count, number mismatches, conveyor overlap with the belt end, spare hidden behind the tray in the close view.
+
+Applied before lock:
+- (1) surface_z works in the cell frame around the floor at -0.75 m and asserts at least 3 vertices; the selftest fits a cell-frame floor.
+- (2) No authored colour is red-dominant (stations steel, grey and dark; decks ochre); the red test is pure red (R above 80, G and B below 25); the selftest checks every authored colour at 0.3 to 1.5 times the light, a photographed red and orange.
+- (3) Every update is tracked (60 Hz; the video stays 30 fps). Check 3 now fits the time shift between the rendered and the simulated pixel tracks over the moving samples the render sees, with one constant offset, and gates the shift at 0.1 s and the median error at 3 px, needing 30 moving samples in at least one view per seed and state. The RTX lag is inside the shift, so it needs no probe. The selftest finds a 3-update lag on a 6 px/s track with 0.7 px noise that is unseen a third of the time, keeps it under an offset, and finds a 0.3 s lag.
+- (4) The workpiece starts on the warehouse slot; boxes are set to their yaw at creation.
+- (5) 30 settle updates after the reset; the spare drops after them.
+- (6) Rack and oven fronts moved to 0.85 m from the base (colliders kept; the site check repeated: no collider point inside them).
+- (7) One full-resolution product at a time; grab checks the frame size; the video cameras exit 4.
+- (8) Check 2 needs both steps and that the simulated workpiece moves (above 1 cm/s) only inside the logged steps grown by 0.1 s; ffmpeg's code, frame count and 30 fps are smoke; the ffprobe read is guarded.
+- (9) Scored over three masks (full, cell box, outside the grown box) with a median gain over unclipped pixels: per-channel agreement within 20, the share of 16 px tiles with SSIM of at least 0.7, and PSNR. Card 31's 3DGRUT renders score 0.87 and 0.92 outside the box on it, which sets the predictions.
+- (10) The card says bench-height cell with industrial-size equipment, lists reconstructed and authored parts, and states: v0 and v0.3 colliders are identical within 0.45 m of the site and the spare (original TSDF), the spare lands inside free_floor, the base 4 cm outside it in the roofed area that has no laser ground.
+- (11) Smoke and checks aligned with the code; per-view predictions; a seen-fraction prediction.
+- (12) Signed tilt.
+- (13) Card wording: rested on the belt end before step 2 picked it up (manip's predicate unchanged).
+- (14 to 17) Usage fixed; budget at about 5600 updates; numbers aligned; conveyor starts at 0.585 m; the spare moved to cell (0.3, 0.3), in sight of both views on every seed and on the laser-checked floor.

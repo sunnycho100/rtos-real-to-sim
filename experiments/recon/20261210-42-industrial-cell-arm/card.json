@@ -1,0 +1,156 @@
+{
+ "id": "20261210-42-industrial-cell-arm",
+ "division": "recon",
+ "date": "2026-12-10",
+ "kind": "benchmark",
+ "source_card": "20261210-41-smartfactory-isaac",
+ "requested_by": "Sunghwan, through the lead (2026-12-10): card 41 reads as a toy on the floor; make the cell industrial size, put manip's arm in it doing the two logged steps, and film it from near the capture path",
+ "hypothesis": "The delivery_area splat with its collider carries a bench-height robot cell with industrial-size equipment around it, in which manip's Franka, driven by card 21's Neon plans and scripted executor, does the two logged steps (Unload from High-Bay Warehouse, Transport to Oven) at log time: every locked seed succeeds, each step runs for its logged duration and the workpiece moves only inside the logged steps, the render shows the workpiece at the simulated time, the cell composites into the splat seen from two capture cameras, and a workpiece dropped on the reconstructed floor rests on it.",
+ "change": "From card 41: (1) Scale: the station layout is card 21's (Fischertechnik layout times 2.247, each box 0.5 m from the arm's base) with the Franka on a 0.75 m pedestal, so the box tops are 0.83 to 0.95 m above the floor (a standard industrial bench is 0.9 m). Behind the stations, authored equipment at real size: a 2.25 m shelving rack behind the warehouse slot, a 0.73 m long conveyor (top 0.83 m) from the belt end, a 1.6 m oven housing behind the tray; the rack and oven fronts stand 0.85 m from the base, clear of the hand. (2) Motion: the crane and gripper replay is replaced by the Franka executing card 21's Neon plans for seeds 0, 1 and 2 (plans_neon.jsonl on main, re-checked against each seed's scene) with isaac_factory.py's executor copied unchanged, except that each step's commanded path is stretched in time to its logged duration (48.334 s and 34.772 s) and step 2 starts at its logged start (52.874 s). (3) Site and cameras: the cell stands at twin (-4.25, 1.0), yaw -35 degrees, on a floor flat to 5.3 mm (p5 to p95) and clear of collider points up to 2.4 m; it is filmed from two of card 31's held-out capture views at their own pose and intrinsics: DSC_0699 (close, 3.9 m) and DSC_0715 (wide, 5.5 m, the corridor around the cell). Full-resolution stills (2069 x 1378), one render product at a time, for the composite and the photo comparison; 1280 x 852 videos with the intrinsics scaled. Only the workpiece is red: the stations, rack and oven take colours no red test can pick up.",
+ "limits": "The arm is a Franka, not the factory's crane and vacuum gripper; it does both steps as pick and place, with a hand-off on the belt end as in card 21, inside card 21's 0.5 m workspace with a 5 cm workpiece; the arm never enters the rack or the oven. Reconstructed: the splat (everything but the cell), the floor height the cell stands on, and the floor under the spare. Authored: the pedestal, the three station boxes (extended down to the floor), the rack, conveyor and oven, the arm, both workpieces and the lights. So the workpiece in the plan rests on an authored tray; only the spare tests the reconstructed collider. The collider at the site and at the spare is the original TSDF (v0 and v0.3 agree vertex for vertex within 0.45 m, so floor_fill did not touch it). The spare lands inside twin.json's laser-checked free_floor; the base stands 4 cm outside it, in the roofed area that has no laser ground. The stretch slows the arm about 2.5 times against card 21's speeds. The background agreement with the photos is reported, not gated.",
+ "scope": "delivery_area v0.3 twin (cap3m.usdz, collider_v03.ply), Isaac Sim 6.0.1 on CHTC, seeds 0 to 2 of card 21's Neon plans, case WF_111_0",
+ "baseline": {
+  "card_21_neon_success": "20 of 20 (seeds 0 to 19, overhead camera, no twin)",
+  "card_41_timing_err_s": 0.05,
+  "card_41_spare_final_err_mm": -0.173878,
+  "card_31_heldout": {
+   "DSC_0699": {
+    "lpips": 0.237117,
+    "psnr": 24.465664
+   },
+   "DSC_0715": {
+    "lpips": 0.199782,
+    "psnr": 21.246614
+   }
+  }
+ },
+ "metric": {
+  "name": "arm success over the locked seeds",
+  "script": "sim/sunny-scene-recon/chtc/isaac_c42.py, c42.sh, c42.sub; sim/manip/factory_scene.py, sim/manip/load_twin.py, sim/sunny-scene-recon/colab/isaac_heldout.py",
+  "command": "on CHTC from ~/rtos-recon: condor_submit c42.sub (c41_in.tar on staging); then on the laptop python3 isaac_c42.py --score c42_out REAL_DIR views.json",
+  "scene": "delivery_area twin, cell at twin (-4.25, 1.0), yaw -35 degrees",
+  "split": "none",
+  "n_trials": 3,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "definition": "Success per seed is card 21's: over the final 1.0 s hold the workpiece is on the oven tray (centre within the zone), resting (z within 0.01 m of tray top plus half the cube, speed at most 0.02 m/s) and released, it rested released on the belt end for 0.3 s before step 2 picked it up, and the plan is valid against the seed's scene. Also per seed: each step's duration and start from the timeline against the log, and the times the simulated workpiece moves faster than 1 cm/s against the logged steps; per view and state (unload until log 50 s, transport after), every update's rendered workpiece (centroid of pure red: R above 80, G and B below 25, in a 120 px box around its simulated position) against its simulated position projected through the same camera: the time shift between the two tracks that minimises the median pixel error over the moving samples the render sees, with one constant offset (visible faces against the centre); the spare dropped 3 cm onto the reconstructed collider at the start of seed 0; the composite per view; per view, the splat-alone render (no cell) against the capture photo after one gain (the median luma ratio over unclipped pixels), over the full frame, the cell's box and the rest outside the box grown by 40 px: the share of pixels within 20 levels in every channel, the share of 16 px tiles with luma SSIM of at least 0.7, and PSNR (background agreement, the floater-free proxy, reported)."
+ },
+ "predicted": {
+  "value": "3 of 3",
+  "success": {
+   "value": 3,
+   "low": 3,
+   "high": 3
+  },
+  "step_timing_err_max_s": {
+   "value": 0.0073,
+   "low": 0.0,
+   "high": 0.0084,
+   "note": "quantisation to 1/60 s: 2900 and 2086 updates, step 2 starts at update 3172 after t 0"
+  },
+  "render_lag_abs_max_s": {
+   "value": 0.05,
+   "low": 0.0,
+   "high": 0.1,
+   "note": "card 41 measured a 1 to 3 update RTX annotator lag"
+  },
+  "render_track_err_px": {
+   "value": 1.5,
+   "low": 0.3,
+   "high": 3.0
+  },
+  "workpiece_seen_frac": {
+   "close": {
+    "value": 0.8,
+    "low": 0.4,
+    "high": 1.0
+   },
+   "wide": {
+    "value": 0.7,
+    "low": 0.3,
+    "high": 1.0
+   }
+  },
+  "spare_final_err_mm": {
+   "value": -0.2,
+   "low": -3.0,
+   "high": 3.0
+  },
+  "composite_inside_changed": {
+   "close": {
+    "value": 0.45,
+    "low": 0.2,
+    "high": 0.8
+   },
+   "wide": {
+    "value": 0.5,
+    "low": 0.2,
+    "high": 0.85
+   }
+  },
+  "composite_outside_changed": {
+   "value": 0.0,
+   "low": 0.0,
+   "high": 0.01
+  },
+  "background_agreement_outside": {
+   "close": {
+    "value": 0.8,
+    "low": 0.55,
+    "high": 0.92
+   },
+   "wide": {
+    "value": 0.75,
+    "low": 0.45,
+    "high": 0.93
+   },
+   "note": "reported, not gated; card 31's 3DGRUT renders score 0.87 and 0.92 on this metric (outside a box of the same size, laptop check), and card 31's Isaac PSNR is 24.47 and 21.25, so Isaac sits lower, the wide view most"
+  },
+  "background_tiles_ssim07_outside": {
+   "close": {
+    "value": 0.8,
+    "low": 0.55,
+    "high": 0.92
+   },
+   "wide": {
+    "value": 0.75,
+    "low": 0.45,
+    "high": 0.92
+   }
+  }
+ },
+ "decision_rule": "Smoke (stop, no result, rerun allowed): exit 7 (Vulkan or no first camera frame) retries on another node; exit 4 if a frame is black, the video cameras give no frame, a video's frame count differs from the frames written, its rate is not 30 fps, ffmpeg fails, or the splat-alone render's mean is 10 levels or less; exit 3 if c42_isaac.json is missing. Checks: (1) the arm succeeds on all 3 seeds; (2) each seed has both steps, every step's duration and start within 0.1 s of the log, the simulated workpiece never moves (above 1 cm/s) outside the logged steps grown by 0.1 s, and every update advances the timeline 1/60 s within 1e-6 s; (3) per seed and state, at least one view has 30 or more moving samples it sees, and every such view's best time shift is within 0.1 s with a median error of 3 px or less; (4) the spare falls more than 20 mm, ends within 3 mm of the collider plane fitted under it, never more than 3 mm below it after 0.5 s, moves at most 5 mm in plan and tilts at most 10 degrees after 0.5 s; (5) per view the splat-alone mean is above 10, at least 0.10 of the pixels in the cell's box change by more than 25 levels when the cell is shown and at most 0.01 outside the box grown by 40 px. All pass: supported, keep (the twin carries a bench-height cell with industrial-size equipment, a planned arm doing the logged steps at log time, filmed from capture views). A failure of 1: falsified for the arm in this cell, the failing seeds' predicates reported, no rerun under a changed rule. A failure of 3, 4 or 5: falsified for that part. A failure of 2 alone is a job fix and one rerun. Any code fix after a scored run is an amendment committed before the rerun is read.",
+ "smoke_gate": "exit codes 7, 4, 3 as in the decision rule; c42.sh reads the outcome from files (Kit exits 0 after close)",
+ "checks": {
+  "selftest": "python3 isaac_c42.py --selftest: each stretched step starts and lasts as logged to half an update, keeps its grips in order and holds the target through each grip, never moves faster than the source, the three Neon plans fit their durations; OpenCV projection equals USD's frustum rule for a capture view; the lag fit finds a 3-update lag on a slow (6 px/s) noisy track that is unseen a third of the time, keeps it under a constant offset, and finds a 0.3 s lag; pure red is found and a photographed red and orange are not; no authored colour reads as red at 0.3 to 1.5 times the light; surface_z fits a cell-frame floor (checked before lock)",
+  "framing_preview": "python3 isaac_c42.py --preview over the capture photos: the cell stands on the floor in both views, box 0.25 of the close frame and 0.14 of the wide (evidence/framing_close.jpg, framing_wide.jpg; checked before lock)",
+  "site": "collider at the site: floor p5 to p95 -5.1 to 0.3 mm over 0.9 m; no collider point more than 0.05 m above the floor inside any authored collider box or within 1 m of the base below 2.4 m; spare floor fitted from 20 vertices, 0.17 mm below the cell floor, in sight of both views on every seed; v0 and v0.3 colliders identical at the site and the spare (checked before lock)",
+  "plans": "card 21's Neon plans for seeds 0 to 2 pass factory_scene.check_plan on fs.sample(seed) (checked before lock, and again in the job)",
+  "critic": "docs/research/critic_ppisp.md, Card 42 before"
+ },
+ "budget": {
+  "gpu_minutes": 60,
+  "where": "chtc_l40s",
+  "breakdown": "Isaac start and the splat 6; composite stills 2; 3 trials of about 5600 updates with two 1280 x 852 RTX views about 12 each; retries 16"
+ },
+ "license": {
+  "ETH3D delivery_area (cap3m.usdz, collider, held-out photos)": "NC-internal",
+  "3DGRUT": "Apache-2.0",
+  "Isaac Sim": "Apache-2.0",
+  "Franka (Isaac Sim assets)": "Apache-2.0"
+ },
+ "license_note": "The Smart Factory event log (Malburg et al., Figshare 20130794) is CC BY 4.0, attribution in the report; only the two step names, durations and starts are used. ETH3D is CC BY-NC-SA 4.0, internal only. Card 21's plans were written by Gemini Neon. Kit and RTX under the Isaac Sim additional software license (the lead's recorded exception), used only to render.",
+ "inputs_sha256": {
+  "plans/seed_00.json": "e08c87302a44f8db2700ded61d3ad0cb667f57b9b75ec0b454f4c81ec16c0c44",
+  "plans/seed_01.json": "f141d1f274b33cd9fdcedc7c489e4142b148488f61c0b9047d418ff9247056cd",
+  "plans/seed_02.json": "0acece2106861d17747edc2e682bfed714b0094dcc79fcc3cfc8c42622864923",
+  "views.json (card 31 held-out)": "68bc91f1d38ea782317ba0a6a5faca52dd8167830f6a971358b9ef2cde1420a3",
+  "cap3m.usdz": "d68e65d594881f45dba48223b60bf441c104a6a2057432c34574a19b9e2c5871",
+  "collider_v03.ply": "bb84a41dd207d1e20817a1e6cb1834a90f611b3dda384cd7d8ed884915f89203",
+  "sim/manip/factory_scene.py": "08b249d97630471b37a71cd34a4896100afbadb94726b27d8bdcabe5754103c4",
+  "sim/manip/isaac_factory.py (executor source)": "e66190334567e562fced97c7440c128f48c2075161c9166db552bc7a2ff662f5"
+ }
+}
