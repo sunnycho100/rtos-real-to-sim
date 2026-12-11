@@ -327,3 +327,8 @@
 20261209-20-predictivity-collider-axis
 # verified on claude/inspiring-hawking-c04b9a at c9a556db before its squash merge
 20261210-21-isaac-smartfactory-neon-planner
+# verified on claude/nostalgic-cohen-1ff3d8 at 1033dd36 before its squash merge
+20261208-05-tnt-meetingroom
+20261210-39-marker-constrained-ba
+20261210-40-marker-chain-ba
+20261210-41-smartfactory-isaac

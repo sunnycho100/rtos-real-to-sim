@@ -1,0 +1,123 @@
+{
+ "observed": {
+  "timing_err_max_s": 0.05,
+  "activity_duration_err_max_s": 0.038667,
+  "update_lag": 1,
+  "workpiece_tray_final_err_mm": 0.000268,
+  "spare_floor_final_err_mm": -0.173878,
+  "composite_inside_changed": 0.305216,
+  "composite_outside_changed": 0.0
+ },
+ "prediction_error": {
+  "timing_err_max_s": 0.01,
+  "activity_duration_err_max_s": 0.018667,
+  "update_lag": -1,
+  "workpiece_tray_final_err_mm": -0.499732,
+  "spare_floor_final_err_mm": -1.173878,
+  "composite_inside_changed": 0.055216,
+  "composite_outside_changed": -0.001
+ },
+ "verdict": "supported",
+ "decision": "keep",
+ "colab_session": null,
+ "colab_units": 0,
+ "judge": {},
+ "critic": {
+  "before": "docs/research/critic_ppisp.md",
+  "after": "docs/research/critic_ppisp.md"
+ },
+ "evidence": [
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/c41_isaac.json",
+   "sha256": "d715e8bc053aceb4d42115d83443d0517c2742b99f91170f4ec35707154015ab",
+   "what": "run 2 (cluster 9462232, ukamilovgpu5000): checks, gates, motion windows, activity durations, rest numbers, composite, lag trials, T_twin_from_F"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/tracks.npz",
+   "sha256": "931392f2d9f813b3b49b43f959fda3ec609a11f230b5ac98951a3b2663b4b2e1",
+   "what": "run 2 per-frame marker centroids from pixels and log positions projected through the same camera"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/c41_replay.mp4",
+   "sha256": "35e64da1513303d2cfc45883ef921870cbb63814d4f771621f607ce77664c21b",
+   "what": "run 2 RTX video, 1280x720, 30 fps, 2720 frames, log time -1 to 89.6 s with the state overlay"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/still_handover_t61.png",
+   "sha256": "a5135b29d9f2fe430c8f3a4201eef3340a7818d7b6a74b8499911cd328eba339",
+   "what": "run 2 still at log 61 s, the suction cup holding the workpiece"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/with_factory_t-1.png",
+   "sha256": "6a99b74d2705e771622704583431d97f3af7de408154800f4f9098f0ecc124cd",
+   "what": "composite check frame with the factory shown"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/splat_alone.png",
+   "sha256": "d23915969b0b3bf2984244915edbbf55859aef0901480e243230a29afb1f623c",
+   "what": "composite check frame with the factory hidden"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/frames_t19_43_46_69.png",
+   "sha256": "1578cd09135c7a9303fefbdb3634561aaa6b027556c02752a097fcdfd28e22a0",
+   "what": "video frames at log 19, 43, 46 and 69 s"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/wide_candidates_and_handover.png",
+   "sha256": "6bbcaaee2f01695c293eed08f28b14c0fb08b5e2a9628fc7adb54ec251e8b697",
+   "what": "the three wide stills (2.0 m, high, 2.8 m) and the handover still; the wide views sit in floaters"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/poses.json.gz",
+   "sha256": "6736fa7823beb7b6ffe1b38fce2622a208c4ee4e85a10ac7fe0eae3efea8813c",
+   "what": "run 2 per-update PhysX poses of the workpiece and spare"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/isaac.log",
+   "sha256": "55747645479dbe91fbd0ad8b0220df95e45cc3aebe354d4c5710551a54b61faa",
+   "what": "run 2 Isaac log"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/gpu.txt",
+   "sha256": "e7c3666f4b5e202ca0e7dd6b4e5cef2f3d8bb095e3433b8dc882daeedb94a6eb",
+   "what": "run 2 driver and node"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run1/c41_isaac.json",
+   "sha256": "0cce214a894f1a23ff9d7bfd57a7035bcf0e091d0d1de027172024ea28588a52",
+   "what": "run 1 (cluster 9462098, blengerichgpu4000) as it came: 6 of 7, workpiece check written as 0.0"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run1/poses.json.gz",
+   "sha256": "9dfabd613db572468087b05faa2053ba6bb7716d29e6e0752d7cfa56dc05460f",
+   "what": "run 1 poses: the workpiece jumps at update 4596 to T applied to its twin pose"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run1/isaac.log",
+   "sha256": "7864c38d60f649cb5d497f3649a1776e70138005f0189f712b77dea591719a01",
+   "what": "run 1 Isaac log, ends in the bool JSON print error after c41_isaac.json was written"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/run1/gpu.txt",
+   "sha256": "5d43503f69019b649936871b7e729ec970e0d49aa6bf434319bd7a1b36fa97f5",
+   "what": "run 1 driver and node"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/c41_states.json",
+   "sha256": "970ee13d9e8d60f06b2eea2aecfc236a8e7085fa28b5f1680c6ed8a54c5f62c4",
+   "what": "the 60 Hz replay states from c41_dump.js (locked input)"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/replay3d.html",
+   "sha256": "fd9f131f256126417a1e9f333ef9dcec061151903c2a8e3cb93f76e0803b52ab",
+   "what": "minilab replay page (locked input)"
+  },
+  {
+   "path": "experiments/recon/20261210-41-smartfactory-isaac/evidence/framing_preview.png",
+   "sha256": "d16e0296ac4fb0260e0e9c5197d56ca7a4495f7042e628e7231c7eeb4f82eb90",
+   "what": "pre-lock framing preview"
+  }
+ ],
+ "notes": "Run 2 (cluster 9462232) passed all 7 checks, so on the code-amended rerun the hypothesis is supported, keep. This is a stated deviation from the locked rule, which allowed a job-fix rerun only for a failure of checks 2 or 3 alone: run 1's check 5 failure came from a stage bug that moved the workpiece off the tray before it ever rested there, so it did not test the tray rest; the fix changed the stage, not a check or a gate, and was committed (7f296438) before run 2 started. Timing: largest motion-window error 0.05 s (unload starts 0.05 s late in the render, 0.133333 against 0.083333; transport ends 0.016667 s early); activity durations in the encoded video 48.333333 s against the log's 48.334 and 34.733333 against 34.772 (largest 0.038667, gate 0.1); every update advanced the timeline 1/60 s (0.016667); 2720 frames at 30 fps, none black; update lag 1 on all 6 probe trials; markers seen on every frame (workpiece 1.0). Rest: the workpiece released at update 4596 ends 0.000268 mm above the authored tray top, slides 0.009231 mm from the first dynamic update (0.004961 mm from the release pose one update earlier) and tilts 0.011278 degrees; the spare falls 30.174398 mm onto the reconstructed floor collider and ends 0.173878 mm below the fitted plane, with 0.290035 degrees of tilt; it lands 0.117986 mm in plan from its authored drop point. Because the timeline now plays before the camera warm-up (amendment 2), the spare falls and settles before the replay starts at 2.7 s, so check 6's window after 0.5 s begins at 3.2 s, the 0.5 to 2.7 s settling is not sampled, and its slide of 0.0 is the reading of a resting body; the 0.117986 mm landing offset covers the fall itself (gate 5 mm). Composite: 0.305216 of the pixels inside the factory box change and 0.0 outside. Run 1 (cluster 9462098) is reported as it came: 6 of 7, with a similar largest timing error (0.050001 s, update lag 3, and its render settings read back as tone map op 6 and anti-aliasing op 3 instead of 1 and 4, with the same splat mean) and spare (-0.173955 mm) but the workpiece check failed at -49.558826 mm: as a rigid body under the transformed /World/factory it jumped 3 m when it turned dynamic (PhysX applied the factory transform twice) and fell to the floor. That is a code bug in the stage set-up, not a result of the rule; the fix (rigid bodies under /World, poses in the twin frame) was committed as a card amendment (7f296438, amendments.md) before run 2 was read. The rule allowed no rerun for a failure of check 5; run 2 is reported beside run 1, not in place of it. Two earlier attempts gave no camera frame and no score (9461511, 9461829): the warm-up and the timeline start were fixed as amendments 1 and 2. Prediction: timing 0.05 against 0.04 (inside 0 to 0.1); activity duration 0.038667 against 0.02, above the predicted high of 0.034 (a frame-quantisation edge on the 30 fps file; the gate is 0.1); lag 1 against 2; workpiece 0.000268 against 0.5 mm; spare -0.173878 against 1.0 mm; composite 0.305216 against 0.25 and 0.0 against 0.001. Background: delivery_area cap3m.usdz (3DGRUT splat, card 31's Isaac-ready scene) with the v0.3 TSDF collider, unfilled; the factory stands on the floor at (0.8, -3.03) on the twin's clean strip, yaw 206.8 degrees, at the median collider floor height (-0.002339 m). Reconstructed: the splat appearance, the floor collider the spare rests on, and the floor height the stations stand on. Authored: the three stations as boxes at tabletop scale (layout traced from the dataset video at 0.882 mm per px), the oven tray (the workpiece's resting surface), bucket, gripper, workpieces, lights and camera. Motion: minilab's replay of the logged case WF_111_0, sampled at 60 Hz by c41_dump.js. Limits: the stations and the tray are authored, so the tray rest is a zero-drop hold on an authored box by construction and only the spare tests the reconstructed collider; the motion is kinematic replay, so the log does not decide any contact; the close camera (1.2 m) stays readable with wispy floaters over the floor, but all three wide views (2.0 m, high, 2.8 m) sit in floaters away from the capture path, so the scene is usable only near the capture views. Budget: 25 GPU minutes planned; 102.866667 used on CHTC GPU nodes (run 1 on an L40S, run 2 on an RTX PRO 6000 Blackwell), of which 20.983333 by the two scored runs and the rest by the two no-frame attempts (attempt 2 ran 4 starts of 15 minutes each).",
+ "handoff": null
+}

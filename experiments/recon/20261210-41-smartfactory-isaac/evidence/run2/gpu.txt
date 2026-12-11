@@ -1,0 +1,2 @@
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  590.48.01  Release Build  (root@ukamilovgpu5000.chtc.wisc.edu)  Fri Jul 17 06:40:37 PM CDT 2026
+ukamilovgpu5000.chtc.wisc.edu

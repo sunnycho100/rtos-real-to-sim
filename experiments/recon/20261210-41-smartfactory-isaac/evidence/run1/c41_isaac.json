@@ -1,0 +1,268 @@
+{
+ "isaac_settings": {
+  "/rtx/post/tonemap/op": 6,
+  "/rtx/post/tonemap/enableSrgbToGamma": true,
+  "/rtx/post/aa/op": 3,
+  "/app/player/useFixedTimeStepping": true,
+  "/rtx/rendermode": "RealTimePathTracing"
+ },
+ "camera_ready_updates": 3,
+ "camera_ready_s": 97.1,
+ "z_base": -0.0023387997738044675,
+ "floor_p5": -0.005749331314273398,
+ "floor_p95": -0.00036109319061648044,
+ "T_twin_from_F": [
+  [
+   -0.8925858184521255,
+   0.4508775406894308,
+   0.0,
+   1.2129093998126668
+  ],
+  [
+   -0.4508775406894308,
+   -0.8925858184521255,
+   0.0,
+   -3.192033075470236
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   -0.0023387997738044675
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "cameras": {
+  "main": [
+   [
+    0.9999999264085107,
+    -0.00013470651810324518,
+    0.0003592173816086538,
+    0.7995396268019229
+   ],
+   [
+    -0.00038364433173093687,
+    -0.3511234157486947,
+    0.9363291086631857,
+    -4.2299999116902125
+   ],
+   [
+    0.0,
+    -0.9363291775690444,
+    -0.3511234415883917,
+    0.5976612002261955
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "wide": [
+   [
+    0.9999999264085107,
+    -0.00017642047553765601,
+    0.00034067402172788746,
+    0.7989257958711538
+   ],
+   [
+    -0.0003836443317308178,
+    -0.4598542138200937,
+    0.8879943439284568,
+    -5.82999979394383
+   ],
+   [
+    0.0,
+    -0.8879944092772878,
+    -0.4598542476614527,
+    1.5976612002261956
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "spare_surface_z": -0.0009273023674916463,
+ "spare_surface_n_vertices": 20,
+ "appearance": {
+  "file": "cap3m.usdz",
+  "sha256": "d68e65d594881f45dba48223b60bf441c104a6a2057432c34574a19b9e2c5871"
+ },
+ "collider": {
+  "file": "collider_v03.ply",
+  "sha256": "bb84a41dd207d1e20817a1e6cb1834a90f611b3dda384cd7d8ed884915f89203"
+ },
+ "lag_trials": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  3
+ ],
+ "lag": 3,
+ "lag_spread": 1,
+ "composite": {
+  "bbox": [
+   389,
+   205,
+   853,
+   605
+  ],
+  "inside_changed": 0.306729525862069,
+  "outside_changed": 0.0,
+  "splat_mean": 149.61068540219907,
+  "splat_std": 28.880594418827247,
+  "splat_black": false
+ },
+ "rois": {
+  "carriage": [
+   415,
+   210,
+   671,
+   380
+  ],
+  "rod": [
+   455,
+   263,
+   843,
+   463
+  ],
+  "workpiece": [
+   412,
+   194,
+   803,
+   485
+  ]
+ },
+ "sim": {
+  "updates": 5445,
+  "dtau_min": 0.01666666666666572,
+  "dtau_max": 0.016666666666672825,
+  "dt_log": 0.016666666666666666,
+  "physics_steps_per_update": [
+   2
+  ],
+  "pose_sources": [
+   "physx"
+  ]
+ },
+ "video": {
+  "path": "c41_replay.mp4",
+  "frames_written": 2720,
+  "mp4": {
+   "ffmpeg_rc": 0,
+   "frames": 2720,
+   "fps": 30.0
+  },
+  "first_t": -1.0,
+  "last_t": 89.633333,
+  "max_step_err_s": 6.666666773000318e-07,
+  "black_frames": 0,
+  "activities": {
+   "unload": {
+    "log_s": 48.334,
+    "video_s": 48.333333333333336,
+    "first_frame": 30,
+    "last_frame": 1480
+   },
+   "transport": {
+    "log_s": 34.772,
+    "video_s": 34.733333333333334,
+    "first_frame": 1617,
+    "last_frame": 2659
+   }
+  }
+ },
+ "motion_windows": {
+  "unload": {
+   "log": [
+    0.083333,
+    47.216667
+   ],
+   "render": [
+    0.1,
+    47.183333
+   ]
+  },
+  "transport": {
+   "log": [
+    52.9,
+    84.1
+   ],
+   "render": [
+    52.866667,
+    84.066667
+   ]
+  }
+ },
+ "track_seen": {
+  "carriage": 1.0,
+  "rod": 1.0,
+  "workpiece": 0.8444852941176471
+ },
+ "rest": {
+  "workpiece": {
+   "surface": "oven tray (authored)",
+   "surface_z": 0.04266120022619553,
+   "release_u": 4596,
+   "final_err_mm": -49.558825553305816,
+   "min_err_mm": -49.56041764924712,
+   "slide_mm": 0.015128311709782037,
+   "final_speed_mm_s": 0.0,
+   "tilt_deg": 0.062281647640193095
+  },
+  "spare": {
+   "surface": "reconstructed floor collider (v0.3 TSDF floor, unfilled here)",
+   "surface_z": -0.0009278231382300128,
+   "surface_z_start": -0.0009273023674916463,
+   "drop_m": 0.03,
+   "fell_mm": 30.174475335078316,
+   "final_err_mm": -0.1739545643399495,
+   "min_err_after_settle_mm": -0.1739545643399495,
+   "slide_mm": 0.0,
+   "tilt_deg": 0.2896144274089261
+  }
+ },
+ "window_diff_s": {
+  "unload": {
+   "start": 0.016667,
+   "end": -0.03333400000000353,
+   "duration": -0.05000100000000174
+  },
+  "transport": {
+   "start": -0.03333299999999895,
+   "end": -0.03333299999999895,
+   "duration": 0.0
+  }
+ },
+ "checks": {
+  "splat_renders_with_stations": true,
+  "sim_time_is_log_time": true,
+  "state_durations_in_video": true,
+  "motion_windows_match_log": true,
+  "workpiece_rests_on_tray": 0.0,
+  "spare_rests_on_collider": true,
+  "no_black_frames": true
+ },
+ "gates": {
+  "timing_s": 0.1,
+  "rest_mm": 3.0,
+  "sink_mm": 3.0,
+  "slide_mm": 5.0,
+  "tilt_deg": 10.0,
+  "dt_s": 1e-06,
+  "inside_changed_min": 0.1,
+  "outside_changed_max": 0.01
+ },
+ "smoke_ok": true
+}

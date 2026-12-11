@@ -426,3 +426,15 @@ Applied before lock:
 
 Answered, not changed:
 - (9) The code matches the page (three.js BoxGeometry(0.06, 0.05, 0.03) is 60 wide, 50 tall, 30 deep, top at 45 mm); the card text now spells out width, depth and height.
+
+## Card 41 after (Gemini Neon, 2026-12-10)
+
+Stands with fixes. Neon re-verified the evidence hashes, the video frame count and rate, the composite from the two PNGs, the motion windows from tracks.npz and the lag alignment; it confirmed run 1's workpiece jump as T applied to its twin pose, and that the amendment commit landed before run 2 started. Eight issues, all applied in result.json and the report:
+1. Keeping on run 2 departs from the locked rule (a rerun was allowed only for checks 2 or 3): now stated as a deviation, with why (run 1 never rested the workpiece on the tray; no check or gate changed).
+2. Playing the timeline before the warm-up moved check 6's "after 0.5 s" window to 3.2 s, so the spare's 0.0 slide reads a resting body: reported, with its landing offset from the drop point (0.117986 mm) as the measure of the fall.
+3. Run 2 ran on a Blackwell RTX PRO, not an L40S: corrected.
+4. The CC BY 4.0 attribution for the Smart Factory log and the ETH3D notice were missing from the report: added.
+5. "Looks clean" for the 1.2 m view overstated it: now "readable with wispy floaters".
+6. Workpiece slide was measured from the first dynamic update: the slide from the release pose (0.004961 mm) is added.
+7. Run 1's timing called "the same": now "similar", with its lag 3 and its odd settings read-back (tone map 6, anti-aliasing 3) noted.
+8. The activity duration above its predicted high and the tray's zero-drop hold now appear in the report. Not done: CHTC job logs for the GPU minutes stay on the submit node.

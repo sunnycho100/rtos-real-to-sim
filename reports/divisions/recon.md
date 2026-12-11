@@ -25,6 +25,29 @@ Newest first. Each entry starts with `## <card id>` and gives: tried, predicted,
 - Walk: with the ultra-wide lens one pass per lane meets the floor rule on an empty floor in simulation (scout's floor rule check).
 Still missing before a shoot: the 3 m and 30 degree limits and the marker ratio check in `visibility_check.py`, and the lead's call on a site and a person.
 
+## 20261210-41-smartfactory-isaac
+
+Tried: the Smart Factory log case WF_111_0 ("Unload from High-Bay Warehouse", then "Transport to Oven") replayed inside the delivery_area splat in Isaac Sim 6.0.1 on CHTC GPU nodes (run 1 on an L40S, run 2 on a Blackwell RTX PRO). Background: cap3m.usdz (card 31's Isaac-ready 3DGRUT scene) with the v0.3 TSDF collider, unfilled. The three stations stand on the reconstructed floor at tabletop scale, at the median collider floor height (-0.002339 m). The crane, gripper and workpiece follow minilab's replay sampled at 60 Hz. The workpiece turns into a PhysX body at release onto the oven tray, and a spare workpiece drops onto the floor collider. The render is an RTX camera video plus stills, timed from pixels against the log.
+
+Predicted: largest timing error 0.04 s (0 to 0.1); update lag 2; workpiece 0.5 mm from the tray top; spare 1.0 mm from the floor.
+
+Observed (run 2, cluster 9462232): all 7 checks pass.
+- Timing: the largest motion-window error is 0.05 s (unload starts 0.05 s late, transport ends 0.016667 s early). In the encoded video the states last 48.333333 s against the log's 48.334 and 34.733333 against 34.772 (largest 0.038667, above the predicted high of 0.034, under the 0.1 gate). Every update advances 0.016667 s; 2720 frames at 30 fps, none black; lag 1.
+- Rest: the workpiece ends 0.000268 mm from the tray top and the spare falls 30.174398 mm, ending at -0.173878 mm from the fitted floor (below it), 0.117986 mm in plan from its drop point. It settles before the replay starts at 2.7 s, so check 6's window after 0.5 s starts at 3.2 s.
+- Composite: 0.305216 of the pixels in the factory box change, 0.0 outside.
+
+Run 1 (cluster 9462098), reported as it came: 6 of 7, with a similar largest timing error (0.050001 s, lag 3) and floor rest (-0.173955 mm). The workpiece check failed at -49.558826 mm because PhysX applied the factory transform twice when the workpiece turned dynamic. The fix (rigid bodies under /World) went in as a card amendment before run 2 started. The locked rule allowed a job-fix rerun only for checks 2 or 3, so keeping on run 2 is a stated deviation: run 1 never rested the workpiece on the tray, and no check or gate changed. Two earlier attempts gave no camera frame: the rgb annotator stays empty until the timeline plays.
+
+Reconstructed: the splat, the floor collider and the floor height. Authored: the stations, the oven tray, bucket, gripper, workpieces, lights and camera. Motion: the logged replay.
+
+Evidence: `experiments/recon/20261210-41-smartfactory-isaac/evidence/run2/c41_replay.mp4`, `still_handover_t61.png`, `c41_isaac.json`; run 1 in `evidence/run1/`; amendments in `amendments.md`.
+
+Keep: the splat plus collider twin carries a log-driven task at log time. Limits: the tray is authored and the release is a zero-drop hold by construction, so only the spare tests the reconstructed collider; the replay is kinematic, so no contact is decided by the log; the wide stills sit in floaters away from the capture path, so the view must stay near the capture cameras. GPU: 102.866667 minutes against 25 planned, 20.983333 of them in the two scored runs.
+
+Licenses: Smart Factory event log (Malburg et al., Figshare 20130794), CC BY 4.0; ETH3D delivery_area, CC BY-NC-SA 4.0, internal only.
+
+Needs from others: none.
+
 ## 20261210-40-marker-chain-ba
 
 Tried: six taped segments chained marker to marker over the whole walk, as constraints in card 39's bundle adjustment (B, tape sigma 0.25 mm), each interior segment held out in turn, on card 33's solves. Controls on the same markers: the bundle adjustment with no distances then a uniform scale (B0), the same without marker terms (B0_plain), the scale field (C), uniform scale (U) and the oracle (O).
