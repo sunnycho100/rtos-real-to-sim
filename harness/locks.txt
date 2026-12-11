@@ -325,3 +325,5 @@
 # verified on claude/inspiring-hawking-c04b9a at 65b4ee5e before its squash merge
 20261208-16-libero-spatial-vla-ranking
 20261209-20-predictivity-collider-axis
+# verified on claude/inspiring-hawking-c04b9a at c9a556db before its squash merge
+20261210-21-isaac-smartfactory-neon-planner

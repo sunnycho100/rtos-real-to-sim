@@ -2,6 +2,22 @@
 
 Newest first. Each entry starts with `## <card id>` and gives: tried, predicted, observed, evidence, keep or drop, needs from others. Every number must be in that card's card.json or metrics.json (`python harness/check.py report reports/divisions/manip.md`).
 
+## 20261210-21-isaac-smartfactory-neon-planner
+
+Reason: Sunghwan asked, through the lead, for a real arm in Isaac Sim doing the Smart Factory pick and place from minilab's log replay, with Gemini Neon as the high-level planner.
+
+Tried: the two logged steps of case WF_111_0 (unload from the high-bay warehouse, then the vacuum gripper's transport to the oven) on a Franka in Isaac Sim. The warehouse slot, belt end and oven tray are boxes in the log's layout, scaled 2.247x so each sits 0.5 m from the base. Gemini Neon read the two log steps and the object poses on the laptop and wrote a skill plan (move_to, grasp, place); a fixed scripted template filled from the same poses was the baseline. One scripted executor ran both on CHTC, 20 seeds per arm with box and workpiece pose noise.
+
+Predicted: the two arms tie (scripted 0.9, Neon 0.85), Neon plan validity 0.95, commanded cycle time 0.39 and 0.5 of the logged step durations.
+
+Observed: tie, as predicted. Both arms succeeded on every seed (Wilson 0.8389 to 1.0), with no seed where only one succeeded. Every Neon plan parsed and passed the plan check, about 101.5 s per plan. Commanded cycle time per step: scripted 0.401 and 0.4987 of the log, Neon 0.3822 and 0.4532, because Neon chose lower hover heights; the scale and chosen speeds make these indicative only. The blind judge agreed on all 40 sheets. At this difficulty the task does not separate the planners: a tie at 20 per arm rules out only large gaps.
+
+Evidence: `experiments/manip/20261210-21-isaac-smartfactory-neon-planner/` (metrics from `sim/manip/factory_merge.py`, judge.json, the Neon plans, example sheets), all videos and sheets under `$RTOS_ARTIFACTS/evidence/20261210-21-isaac-smartfactory-neon-planner-<arm>/`; the RTX video of a success is the Neon arm's seed 0.
+
+Decision: keep. The Neon planner and this executor become the factory demo's planner and skill layer; ranking planners needs harder cases (the log's failures, tighter boxes, more noise). Recon's log-task splat scene had not landed, so the arm's fit in it is not checked.
+
+Needs from others: none.
+
 ## 20261209-20-predictivity-collider-axis
 
 Tried: the same 8 policy-task pairs (stock and yaw grasp, on table near, table far, measured floor and floor holes) in four Isaac twins that differ only in the collider file: R and its noise ceiling R2 (card 11 collider), C1 (v0 collider, floor sunk under the holes region) and C2 (v0.3 collider). 40 trials per pair, 1280 in all, on the AWS L40S. Ranked each twin's pairs against R2 with Spearman and MMRV (sim-to-sim).

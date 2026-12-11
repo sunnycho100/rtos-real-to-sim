@@ -1,0 +1,58 @@
+{
+ "observed": {
+  "neon_success_rate": 1.0,
+  "scripted_success_rate": 1.0,
+  "neon_plan_valid_rate": 1.0,
+  "neon_plan_parsed_rate": 1.0,
+  "judge_agree": 40,
+  "judge_n": 40
+ },
+ "prediction_error": 0.0,
+ "verdict": "supported",
+ "decision": "keep",
+ "compute": {
+  "where": "chtc",
+  "gpu": "NVIDIA L40S, 46068 MiB, 570.195.03",
+  "job": "clusters 9461942 (scripted), 9462006 (neon); dev 9461419, 9461420, 9461736, 9461737; Neon plans on the laptop through ~/.local/bin/gem, 101.5 s mean per plan"
+ },
+ "judge": {
+  "file": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/judge.json",
+  "agree": 40,
+  "n": 40,
+  "blind": "40 sheets shuffled under neutral names in one batch, mini judge, 4 questions on the final state",
+  "note": "40 of 40 agree. The overhead view hides the belt-end hand-off under the hand, so the judge rated the final state only; step 1 rests on the step1_on_belt predicate (20 of 20 in each arm)."
+ },
+ "notes": "Comparison 'tie', as predicted: scripted 20 of 20 and Neon 20 of 20 (both Wilson 0.8389 to 1.0), no discordant seed (McNemar p 1.0). Neon's 20 plans all parsed and passed the plan check (predicted 0.95 valid), 101.5 s per plan on average; each was the template's shape (hover, grasp, hover, place per log step) with its own hover heights, lower than the template's. Commanded cycle time over successes: scripted 19.384 s and 17.34 s per step (0.401 and 0.4987 of the logged 48.334 and 34.772 s), Neon 18.473 s and 15.759 s (0.3822 and 0.4532); step 1 includes the swing from the start pose, and the 2.247x scale and the chosen 0.25 and 0.10 m/s speeds make the ratios indicative only. Predictions: both success rates and Neon's validity landed in range, above their point values (0.9, 0.85, 0.95); the cycle ratios landed in range. n = 20 per arm rules out only large gaps: a tie is not evidence that the two planners are equivalent, and at 20 of 20 the task does not separate them; the next factory card needs harder cases (the log's failures, tighter boxes, more pose noise) to rank planners. Decision keep: the scripted arm clears the 14 of 20 executor floor, Neon is within 0.10 of it with validity at least 0.85, so the Neon planner and this executor become the factory demo's planner and skill layer. Recon's log-task splat scene had not landed on main at close, so whether the arm can drop into it is not checked.",
+ "evidence": [
+  {
+   "path": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/metrics.json",
+   "sha256": "d891e2e9447114fdbe749859679b542b797ab878beef174f178b56d2428ac586",
+   "what": "merged metrics: per arm success with Wilson intervals, paired McNemar, plan validity, cycle times (sim/manip/factory_merge.py)"
+  },
+  {
+   "path": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/judge.json",
+   "sha256": "7cde6c2301bdaa46c749903c1694c1ac3b304f171ab704e7b91303f47f102d90",
+   "what": "blind judge answers for all 40 sheets, de-blinded, with the sim success beside"
+  },
+  {
+   "path": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/plans_neon.jsonl",
+   "sha256": "11eb8a4d59aba3cc0f6280585bbef13b6669786bd910d454c673f68a267c9487",
+   "what": "the 20 Neon plans as sent to CHTC, with the plan check and planner seconds"
+  },
+  {
+   "path": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/evidence/neon_seed_00_sheet.jpg",
+   "sha256": "d2b324440f94c7eef4add57c7d0b78bed24b4c3b02d8c07f4c5c7466c7f7e455",
+   "what": "Neon plan, seed 0: slot to belt end to oven tray, success"
+  },
+  {
+   "path": "experiments/manip/20261210-21-isaac-smartfactory-neon-planner/evidence/scripted_seed_00_sheet.jpg",
+   "sha256": "74edce75c31067f7bfdd931b02f0dc5ea3ae43eba1da2f6467600f0416becaf2",
+   "what": "scripted plan, seed 0: success"
+  },
+  {
+   "path": "$RTOS_ARTIFACTS/evidence/20261210-21-isaac-smartfactory-neon-planner-neon/videos/seed_00.mp4",
+   "sha256": "04157e23a0608df8467b23ee0f5fcad6d00f83d6fd6cb589013f50eab7ddfe92",
+   "what": "RTX video (overhead, 1280 x 720) of the Neon plan on seed 0, a success"
+  }
+ ]
+}

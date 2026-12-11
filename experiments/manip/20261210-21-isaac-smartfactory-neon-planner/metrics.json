@@ -1,0 +1,67 @@
+{
+ "card": "20261210-21-isaac-smartfactory-neon-planner",
+ "script": "sim/manip/factory_merge.py",
+ "n_trials": 40,
+ "n_success": 40,
+ "success_rate": 1.0,
+ "per_arm": {
+  "scripted": {
+   "n": 20,
+   "n_success": 20,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.8389,
+    1.0
+   ],
+   "n_plan_parsed": 20,
+   "n_plan_valid": 20,
+   "n_step1_on_belt": 20,
+   "mean_cycle_s": [
+    19.384,
+    17.34
+   ],
+   "mean_cycle_ratio_to_log": [
+    0.401,
+    0.4987
+   ],
+   "mean_planner_s": 0.0,
+   "judge_agree": 20,
+   "judge_n": 20
+  },
+  "neon": {
+   "n": 20,
+   "n_success": 20,
+   "success_rate": 1.0,
+   "wilson95": [
+    0.8389,
+    1.0
+   ],
+   "n_plan_parsed": 20,
+   "n_plan_valid": 20,
+   "n_step1_on_belt": 20,
+   "mean_cycle_s": [
+    18.473,
+    15.759
+   ],
+   "mean_cycle_ratio_to_log": [
+    0.3822,
+    0.4532
+   ],
+   "mean_planner_s": 101.5,
+   "judge_agree": 20,
+   "judge_n": 20
+  }
+ },
+ "paired": {
+  "scripted_only": 0,
+  "neon_only": 0,
+  "mcnemar_p": 1.0
+ },
+ "neon_success_rate": 1.0,
+ "scripted_success_rate": 1.0,
+ "neon_plan_valid_rate": 1.0,
+ "neon_plan_parsed_rate": 1.0,
+ "comparison": "tie",
+ "judge_agree": 40,
+ "judge_n": 40
+}
