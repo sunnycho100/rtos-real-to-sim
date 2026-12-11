@@ -16,6 +16,7 @@ intrinsics, so the background is the splat where it was photographed.
 import json
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -94,10 +95,10 @@ def dressing():
     # conveyor from the belt end outward along +x: bed, side rails, legs (visual; the hand-off box is card 21's)
     x0, x1, wb, top = 0.585, 1.3, 0.3, 0.08 - 0.005
     out.append(("conv_bed", ((x0 + x1) / 2, 0, top - 0.02), (x1 - x0, wb, 0.04), 0.0, (0.15, 0.15, 0.15), False))
-    for s_ in (-1, 1):
-        out.append((f"conv_rail{s_}", ((x0 + x1) / 2, s_ * (wb / 2 + 0.02), top + 0.01), (x1 - x0, 0.03, 0.08), 0.0, (0.6, 0.6, 0.62), False))
-        for xl in (x0 + 0.05, x1 - 0.05):
-            out.append((f"conv_leg{s_}{xl:.2f}", (xl, s_ * (wb / 2 - 0.02), (z0 + top - 0.04) / 2), (0.05, 0.05, top - 0.04 - z0), 0.0, (0.4, 0.4, 0.42), False))
+    for i, s_ in enumerate((-1, 1)):  # names are USD identifiers: letters, digits, underscores
+        out.append((f"conv_rail{i}", ((x0 + x1) / 2, s_ * (wb / 2 + 0.02), top + 0.01), (x1 - x0, 0.03, 0.08), 0.0, (0.6, 0.6, 0.62), False))
+        for j, xl in enumerate((x0 + 0.05, x1 - 0.05)):
+            out.append((f"conv_leg{i}{j}", (xl, s_ * (wb / 2 - 0.02), (z0 + top - 0.04) / 2), (0.05, 0.05, top - 0.04 - z0), 0.0, (0.4, 0.4, 0.42), False))
     u = _unit("oven_tray")
     yaw = math.atan2(u[1], u[0])
     rc, d, w, h = 0.85 + 0.4, 0.8, 0.8, 1.6  # oven housing: front face at 0.85 m
@@ -360,6 +361,8 @@ def selftest():
             srgb = np.clip(255 * (np.clip(np.array(rgb) * gain, 0, 1) ** (1 / 2.2)), 0, 255)
             im = np.tile(srgb.astype(np.uint8), (6, 6, 1))
             assert np.isnan(red_centroid(im, (0, 0, 6, 6))[0]), rgb
+    names = [d[0] for d in dressing()]  # USD prim names (run 1 of card 42 died on conv_rail-1)
+    assert len(set(names)) == len(names) and all(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", n) for n in names), names
     w = np.c_[rng.uniform(-1, 1, (500, 2)), np.full(500, -H_PED + 0.002)]  # surface_z on a cell-frame floor
     assert abs(surface_z(w, (0.0, 0.0), r=0.2)[0] - (-H_PED + 0.002)) < 1e-9
     for k in (0, 1, 2):  # card 21's Neon plans fit their logged durations
