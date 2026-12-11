@@ -160,9 +160,11 @@ def cameras(s, T):
     dF /= np.linalg.norm(dF)
     tgt = (T @ np.r_[c + [0, 0, 0.15], 1])[:3]
     out = {}
-    for name, dist, up in (("main", CAM_DIST, CAM_UP), ("wide", WIDE_DIST, WIDE_UP)):
+    for name, dist, up in (("main", CAM_DIST, CAM_UP), ("wide", WIDE_DIST, WIDE_UP), ("wide_near", 2.0, 1.2)):
         eye = (T @ np.r_[c + dF * dist + [0, 0, up], 1])[:3]
         out[name] = look(eye, tgt)
+    eye = (T @ np.r_[c + dF * 0.6 + [0, 0, 1.7], 1])[:3]  # high over the factory, looking 1.2 m past it into the scene
+    out["wide_high"] = look(eye, (T @ np.r_[c - dF * 1.2, 1])[:3])
     return out
 
 
@@ -361,6 +363,8 @@ def run(twin_dir, splat, collider, states_json, out):
     def place(path, part):
         kind, cen, size, yaw = part[:4]
         t, r, sc = ops[path]
+        if path in WORLD:  # a rigid body: its pose in the twin frame (T only turns about z; the cylinder is symmetric about z)
+            cen = (T @ np.r_[cen, 1])[:3]
         t.Set(Gf.Vec3d(*map(float, cen)))
         if kind == "box":
             r.Set(float(math.degrees(yaw)))
@@ -369,17 +373,20 @@ def run(twin_dir, splat, collider, states_json, out):
         if sc is not None:
             sc.Set(Gf.Vec3f(*map(float, size)))
 
+    # rigid bodies sit directly under /World: under the transformed /World/factory, PhysX applied that transform twice
+    # when the workpiece turned dynamic (card 41 attempt 3: it jumped 3 m to T applied to its twin pose)
+    wp_path, sp_path = "/World/workpiece", "/World/spare"
+    WORLD = {wp_path, sp_path}
     for k, part in static_parts(s).items():
         make(f"/World/factory/{k}", part)
     for k, part in moving_parts(s, rows[0]).items():
-        make(f"/World/factory/{k}", part, rigid=(k == "workpiece"), kinematic=True)
-    wp_path = "/World/factory/workpiece"
+        make(wp_path if k == "workpiece" else f"/World/factory/{k}", part, rigid=(k == "workpiece"), kinematic=True)
     sp = list(spare_part(s))
     sp_xy = (T @ np.r_[sp[1], 1])[:2]
     sp_surf, sp_n = surface_z(wv, sp_xy)
     sp[1] = sp[1] + [0, 0, sp_surf - z_base + 0.03]  # 3 cm above the collider surface; it falls when the timeline plays
     sp_z0 = sp_surf + 0.03
-    make("/World/factory/spare", tuple(sp), rigid=True)
+    make(sp_path, tuple(sp), rigid=True)
 
     cams = cameras(s, T)
     cam = UsdGeom.Camera.Define(stage, "/World/cam")
@@ -416,8 +423,24 @@ def run(twin_dir, splat, collider, states_json, out):
         d = np.asarray(ann.get_data())
         return d[..., :3].copy() if d.ndim == 3 and d.size else None
 
-    for warm in range(600):
+    # play before the first frame: the rgb annotator gives no data while the timeline is stopped (card 41 attempts 1 and 2,
+    # 0 frames in 15 min; manip's isaac_t1.py plays first). The spare falls during the warm-up and settles before the replay.
+    tl = omni.timeline.get_timeline_interface()
+    stage.SetTimeCodesPerSecond(s["hz"])  # a new stage loops at end time code 100, 24 per second (card 41 critic)
+    stage.SetStartTimeCode(0)
+    stage.SetEndTimeCode(1e6)
+    tl.set_time_codes_per_second(s["hz"])
+    tl.set_start_time(0.0)
+    tl.set_end_time(1e4)
+    tl.set_looping(False)
+    tl.set_current_time(0.0)
+    tl.play()
+    import time
+    t_warm = time.time()
+    warm = 0
+    while time.time() - t_warm < 900:  # card 41 attempt 1: 600 updates (100 s) ended just as the splat and collider finished loading
         app.update()
+        warm += 1
         if grab() is not None:
             break
     if grab() is None:
@@ -428,7 +451,7 @@ def run(twin_dir, splat, collider, states_json, out):
         app.update()
     info = {"isaac_settings": {k: st.get(k) for k in ("/rtx/post/tonemap/op", "/rtx/post/tonemap/enableSrgbToGamma", "/rtx/post/aa/op",
                                                       "/app/player/useFixedTimeStepping", "/rtx/rendermode")},
-            "camera_ready_updates": warm + 1, "z_base": z_base, "floor_p5": z_p5, "floor_p95": z_p95,
+            "camera_ready_updates": warm, "camera_ready_s": round(time.time() - t_warm, 1), "z_base": z_base, "floor_p5": z_p5, "floor_p95": z_p95,
             "T_twin_from_F": T.tolist(), "cameras": {k: c.tolist() for k, c in cams.items()},
             "spare_surface_z": sp_surf, "spare_surface_n_vertices": sp_n, "appearance": {k: twin["appearance"][k] for k in ("file", "sha256")},
             "collider": {k: twin["collider"][k] for k in ("file", "sha256")}}
@@ -463,9 +486,12 @@ def run(twin_dir, splat, collider, states_json, out):
             app.update()
         return grab()
     # composite: the splat alone, then with the factory, the same camera and row 0
-    UsdGeom.Imageable(fac).MakeInvisible()
+    hide = [UsdGeom.Imageable(stage.GetPrimAtPath(x)) for x in ("/World/factory", wp_path, sp_path)]
+    for x in hide:
+        x.MakeInvisible()
     alone = settle()
-    UsdGeom.Imageable(fac).MakeVisible()
+    for x in hide:
+        x.MakeVisible()
     withf = settle()
     pts = np.concatenate([corners(p) for p in [*static_parts(s).values(), *moving_parts(s, rows[0]).values(), tuple(sp)]])
     uv, _ = project(cams["main"], (np.c_[pts, np.ones(len(pts))] @ T.T)[:, :3])
@@ -480,8 +506,10 @@ def run(twin_dir, splat, collider, states_json, out):
                          "splat_std": float(alone.std()), "splat_black": bool(alone.max() < 10)}
     Image.fromarray(alone).save(os.path.join(out, "splat_alone.png"))
     Image.fromarray(withf).save(os.path.join(out, "with_factory_t-1.png"))
-    set_cam(cams["wide"])
-    Image.fromarray(settle()).save(os.path.join(out, "still_wide.png"))
+    for name, Tc in cams.items():  # wide candidates (attempt 3's 2.8 m view sat behind the capture, in floaters)
+        if name.startswith("wide"):
+            set_cam(Tc)
+            Image.fromarray(settle()).save(os.path.join(out, f"still_{name}.png"))
     set_cam(cams["main"])
     settle()
 
@@ -511,17 +539,7 @@ def run(twin_dir, splat, collider, states_json, out):
         p, q = M.ExtractTranslation(), M.ExtractRotationQuat()
         return [p[0], p[1], p[2]], [q.GetReal(), *q.GetImaginary()], "usd"
 
-    tl = omni.timeline.get_timeline_interface()
-    stage.SetTimeCodesPerSecond(s["hz"])  # a new stage loops at end time code 100, 24 per second (card 41 critic)
-    stage.SetStartTimeCode(0)
-    stage.SetEndTimeCode(1e6)
-    tl.set_time_codes_per_second(s["hz"])
-    tl.set_start_time(0.0)
-    tl.set_end_time(1e4)
-    tl.set_looping(False)
-    tl.set_current_time(0.0)
-    tl.play()
-    app.update()  # the first update after play can advance 0 s; the replay starts on the next
+    app.update()  # the replay starts on the next update
     tau = [tl.get_current_time()]
     n_rows, rel_u = len(rows), None
     track = {k: np.full((n_rows, 2), np.nan) for k in COLORS}
@@ -541,12 +559,12 @@ def run(twin_dir, splat, collider, states_json, out):
             for k, part in moving_parts(s, r).items():
                 if k == "workpiece" and rel_u is not None:
                     continue
-                place(f"/World/factory/{k}", part)
+                place(wp_path if k == "workpiece" else f"/World/factory/{k}", part)
         n0 = len(steps)
         app.update()
         tau.append(tl.get_current_time())
         wpp, wpq, src = body(wp_path)
-        spp, spq, src2 = body("/World/factory/spare")
+        spp, spq, src2 = body(sp_path)
         poses.append({"u": u, "tau": tau[-1], "physics_steps": len(steps) - n0, "wp": wpp, "wp_q": wpq, "spare": spp, "spare_q": spq, "src": [src, src2]})
         img = grab()
         k_scene = u - lag
@@ -625,7 +643,7 @@ def run(twin_dir, splat, collider, states_json, out):
         lo, re = mw[n]["log"], mw[n]["render"]
         return None if not lo or not re else {"start": re[0] - lo[0], "end": re[1] - lo[1], "duration": (re[1] - re[0]) - (lo[1] - lo[0])}
     info["window_diff_s"] = {n: wdiff(n) for n in mw}
-    info["checks"] = {
+    info["checks"] = checks = {
         "splat_renders_with_stations": (not c["splat_black"]) and c["inside_changed"] >= g["inside_changed_min"] and c["outside_changed"] <= g["outside_changed_max"],
         "sim_time_is_log_time": abs(info["sim"]["dtau_min"] - DT) <= g["dt_s"] and abs(info["sim"]["dtau_max"] - DT) <= g["dt_s"],
         "state_durations_in_video": mp4["frames"] == frames_written and mp4["fps"] == FPS
@@ -637,6 +655,7 @@ def run(twin_dir, splat, collider, states_json, out):
                                    and R["spare"]["min_err_after_settle_mm"] >= -g["sink_mm"] and R["spare"]["slide_mm"] <= g["slide_mm"]
                                    and R["spare"]["tilt_deg"] <= g["tilt_deg"],
         "no_black_frames": info["video"]["black_frames"] == 0}
+    info["checks"] = {k: bool(v) for k, v in checks.items()}  # numpy bools were written as 0.0 by default=float (attempt 3)
     info["gates"] = g
     # smoke (card decision rule): a black frame, a spare whose read-back never moves, or a broken video file stops the card
     info["smoke_ok"] = bool(black == 0 and abs(R["spare"]["fell_mm"]) > 1 and mp4["frames"] == frames_written and ff_rc == 0)

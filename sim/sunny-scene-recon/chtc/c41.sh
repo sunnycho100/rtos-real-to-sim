@@ -15,6 +15,10 @@ rm -f $NVRUN_DIR/libGL.so* $NVRUN_DIR/libGLdispatch.so* $NVRUN_DIR/libOpenGL.so*
 vulkaninfo --summary 2>/dev/null | grep -m1 "deviceName.*NVIDIA" || { echo "vulkan pre-flight failed on $(hostname)" | tee c41_out/preflight.txt; tar czf c41_out.tar.gz c41_out; exit 7; }
 python isaac_c41.py twins/delivery_area/v0.3 cap3m.usdz collider_v03.ply c41_states.json c41_out > c41_out/isaac.log 2>&1; rc=$?
 grep -E "isaac_c41|Traceback|Error" c41_out/isaac.log | grep -v glinterop | tail -20
-[ -s c41_out/c41_isaac.json ] || { [ $rc = 7 ] || rc=3; }  # Kit can exit 0 after a traceback; 4 is a smoke failure (card)
+# Kit's app.close() ends the process with 0, so the outcome comes from the log and the json, not from python's exit code
+if grep -q "RTX camera never produced a frame" c41_out/isaac.log; then rc=7
+elif [ ! -s c41_out/c41_isaac.json ]; then rc=3
+elif python -c "import json,sys; sys.exit(0 if json.load(open('c41_out/c41_isaac.json')).get('smoke_ok') else 1)"; then rc=0
+else rc=4; fi
 tar czf c41_out.tar.gz c41_out
 exit $rc
